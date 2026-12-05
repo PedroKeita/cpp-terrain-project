@@ -17,24 +17,24 @@
 
 ## 📖 Overview
 
-**cpp-terrain-project** is an interactive C++ application that converts 2D drawings into detailed 3D terrains using advanced computer graphics and numerical methods. The system combines image processing, gradient-based reconstruction, and procedural noise generation to create realistic landscapes.
+**cpp-terrain-project** is an interactive C++ application that converts 2D drawings into detailed 3D terrains using advanced computer graphics and numerical methods. Each brush has a meaning (ridge, valley, plateau, water); strokes become height constraints solved with a sparse screened Poisson system, then enriched with fractal noise and erosion.
 
 ### 🎯 Purpose & Key Features
 
 | Feature | Description |
 |---------|-------------|
-| **🎨 Interactive Drawing** | Draw terrain profiles with adjustable brush sizes |
-| **📐 Gradient Extraction** | Uses Sobel operators to analyze image gradients |
-| **🧮 Poisson Reconstruction** | Solves Poisson equation to reconstruct 3D surfaces |
-| **🌊 Perlin Noise** | Adds natural-looking multi-octave procedural noise |
-| **🎭 3D Visualization** | Real-time OpenGL rendering with Libigl viewer |
-| **⚙️ Erosion Simulation** | Applies soft erosion algorithms for realism |
+| **🖌️ Semantic Brushes** | Paint ridges, valleys/rivers, plateaus and water, each with its own meaning |
+| **🧮 Constraint Solver** | Screened Poisson interpolation turns strokes into smooth, natural slopes |
+| **🏔️ Peak Shaping** | Concave mountain profiles with peaks and saddles varying along each ridge |
+| **🌊 Fractal Detail** | Ridged multifractal noise and domain warping remove the "pen stroke" look |
+| **🎲 Seeds & Variations** | Same sketch + new seed = a different terrain |
+| **⚙️ Erosion & Sea Level** | Soft erosion plus a flat sea that floods everything below sea level |
+| **🎭 3D Visualization** | OpenGL rendering with the Libigl viewer |
 
 ### 📦 Required Libraries
 | Library | Minimum Version | Purpose                                | Installation Command             |
 | ------- | --------------- | -------------------------------------- | -------------------------------- |
 | Eigen3  | 3.4+            | Linear algebra & sparse solvers        | `sudo apt install libeigen3-dev` |
-| OpenCV  | 4.5+            | Image processing & gradient extraction | `sudo apt install libopencv-dev` |
 | Qt5 / Qt6 | 5.15+ / 6.0+  | Graphical user interface (either works) | `sudo apt install qt6-base-dev`  |
 | Libigl  | Git submodule   | 3D mesh processing & visualization     | Included via Git submodule       |
 | CMake   | 3.16+           | Build system                           | `sudo apt install cmake`         |
@@ -46,21 +46,31 @@
 ```bash
 cpp-terrain-project/
 ├── include/terrain-generator/
-│   ├── TerrainGenerator.h
-│   ├── ImageToGradient.h
+│   ├── ConstraintSolver.h
+│   ├── DistanceTransform.h
+│   ├── LayeredTerrain.h
+│   ├── MainWindow.h
+│   ├── NoiseFields.h
+│   ├── PaintWidget.h
 │   ├── PerlinNoise.h
 │   ├── ShowTerrain.h
-│   ├── MainWindow.h
-│   └── PaintWidget.h
+│   ├── SketchLayers.h
+│   ├── TerrainFilters.h
+│   └── TerrainGenerator.h
 ├── src/
 │   ├── core/
-│   │   ├── TerrainGenerator.cpp
-│   │   ├── ImageToGradient.cpp
-│   │   └── PerlinNoise.cpp
+│   │   ├── ConstraintSolver.cpp    # screened Poisson with height constraints
+│   │   ├── DistanceTransform.cpp   # exact linear-time EDT
+│   │   ├── LayeredTerrain.cpp      # sketch layers -> heightmap
+│   │   ├── NoiseFields.cpp         # fBm, ridged noise, domain warp
+│   │   ├── PerlinNoise.cpp
+│   │   ├── TerrainFilters.cpp      # smoothing & soft erosion
+│   │   └── TerrainGenerator.cpp    # gradient-field Poisson reconstruction
 │   └── gui/
 │       ├── MainWindow.cpp
 │       ├── ShowTerrain.cpp
 │       └── PaintWidget.cpp
+├── tests/               # GoogleTest suite
 ├── external/libigl/     # graphics library 3D
 ├── docs/doxygen/        # document generated
 ├── .github/workflows/   # CI/CD (docs.yml)
@@ -141,7 +151,7 @@ make -j$(nproc)
 ```
 
 ### 🧪 Running Tests
-The core library (`terrain_core`) depends only on Eigen, so tests build without Qt/OpenCV.
+The core library (`terrain_core`) depends only on Eigen, so tests build without Qt.
 Eigen and GoogleTest are fetched automatically if not installed.
 ```bash
 cmake -S . -B build -DTERRAIN_BUILD_APP=OFF

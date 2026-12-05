@@ -21,7 +21,7 @@
 
 O **cpp-terrain-project** é uma aplicação interativa em C++ que converte desenhos 2D em terrenos 3D detalhados, utilizando técnicas avançadas de computação gráfica e métodos numéricos.
 
-O sistema combina processamento de imagens, reconstrução baseada em gradientes e geração de ruído procedural para criar paisagens realistas.
+Cada pincel tem um significado (cume, vale, planalto, água); os traços viram restrições de altura resolvidas por um sistema esparso screened Poisson, depois enriquecidas com ruído fractal e erosão.
 
 ---
 
@@ -29,12 +29,13 @@ O sistema combina processamento de imagens, reconstrução baseada em gradientes
 
 | Funcionalidade                 | Descrição                                           |
 | ------------------------------ | --------------------------------------------------- |
-| **🎨 Desenho Interativo**      | Criação de perfis de terreno com pincel ajustável   |
-| **📐 Extração de Gradientes**  | Uso do operador de Sobel para análise de gradientes |
-| **🧮 Reconstrução de Poisson** | Resolução da equação de Poisson para superfícies 3D |
-| **🌊 Ruído de Perlin**         | Geração de ruído procedural multi-octave            |
-| **🎭 Visualização 3D**         | Renderização OpenGL em tempo real com Libigl        |
-| **⚙️ Simulação de Erosão**     | Aplicação de erosão suave para maior realismo       |
+| **🖌️ Pincéis Semânticos**     | Desenhe cumes, vales/rios, planaltos e água, cada um com seu significado |
+| **🧮 Solver de Restrições**    | Interpolação screened Poisson transforma traços em encostas naturais |
+| **🏔️ Modelagem de Picos**      | Perfis côncavos, com picos e selas variando ao longo de cada cume |
+| **🌊 Detalhe Fractal**         | Ruído ridged multifractal e domain warping removem o "traço de caneta" |
+| **🎲 Sementes e Variações**    | Mesmo esboço + nova semente = um terreno diferente |
+| **⚙️ Erosão e Nível do Mar**   | Erosão suave e mar plano que inunda tudo abaixo do nível do mar |
+| **🎭 Visualização 3D**         | Renderização OpenGL com o viewer do Libigl |
 
 ---
 
@@ -43,7 +44,6 @@ O sistema combina processamento de imagens, reconstrução baseada em gradientes
 | Biblioteca | Versão Mínima | Finalidade                                | Comando de Instalação            |
 | ---------- | ------------- | ----------------------------------------- | -------------------------------- |
 | Eigen3     | 3.4+          | Álgebra linear e solvers esparsos         | `sudo apt install libeigen3-dev` |
-| OpenCV     | 4.5+          | Processamento de imagem e gradientes      | `sudo apt install libopencv-dev` |
 | Qt5 / Qt6  | 5.15+ / 6.0+  | Interface gráfica (qualquer um funciona)  | `sudo apt install qt6-base-dev`  |
 | Libigl     | Submódulo Git | Processamento e visualização de malhas 3D | Incluído via submódulo           |
 | CMake      | 3.16+         | Sistema de build                          | `sudo apt install cmake`         |
@@ -55,21 +55,31 @@ O sistema combina processamento de imagens, reconstrução baseada em gradientes
 ```bash
 cpp-terrain-project/
 ├── include/terrain-generator/
-│   ├── TerrainGenerator.h
-│   ├── ImageToGradient.h
+│   ├── ConstraintSolver.h
+│   ├── DistanceTransform.h
+│   ├── LayeredTerrain.h
+│   ├── MainWindow.h
+│   ├── NoiseFields.h
+│   ├── PaintWidget.h
 │   ├── PerlinNoise.h
 │   ├── ShowTerrain.h
-│   ├── MainWindow.h
-│   └── PaintWidget.h
+│   ├── SketchLayers.h
+│   ├── TerrainFilters.h
+│   └── TerrainGenerator.h
 ├── src/
 │   ├── core/
-│   │   ├── TerrainGenerator.cpp
-│   │   ├── ImageToGradient.cpp
-│   │   └── PerlinNoise.cpp
+│   │   ├── ConstraintSolver.cpp    # screened Poisson with height constraints
+│   │   ├── DistanceTransform.cpp   # exact linear-time EDT
+│   │   ├── LayeredTerrain.cpp      # sketch layers -> heightmap
+│   │   ├── NoiseFields.cpp         # fBm, ridged noise, domain warp
+│   │   ├── PerlinNoise.cpp
+│   │   ├── TerrainFilters.cpp      # smoothing & soft erosion
+│   │   └── TerrainGenerator.cpp    # gradient-field Poisson reconstruction
 │   └── gui/
 │       ├── MainWindow.cpp
 │       ├── ShowTerrain.cpp
 │       └── PaintWidget.cpp
+├── tests/               # GoogleTest suite
 ├── external/libigl/
 ├── docs/doxygen/
 ├── .github/workflows/
@@ -162,7 +172,7 @@ make -j$(nproc)
 ```
 
 ### 🧪 Rodando os Testes
-A biblioteca do núcleo (`terrain_core`) depende apenas do Eigen, então os testes compilam sem Qt/OpenCV.
+A biblioteca do núcleo (`terrain_core`) depende apenas do Eigen, então os testes compilam sem Qt.
 Eigen e GoogleTest são baixados automaticamente se não estiverem instalados.
 ```bash
 cmake -S . -B build -DTERRAIN_BUILD_APP=OFF

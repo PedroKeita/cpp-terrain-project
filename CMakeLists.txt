@@ -35,10 +35,11 @@ endif()
 # Core library (GUI-independent, depends only on Eigen)
 # -----------------------------------------------------------------------------
 add_library(terrain_core STATIC
+    src/core/ConstraintSolver.cpp
     src/core/DistanceTransform.cpp
     src/core/PerlinNoise.cpp
-    src/core/TerrainGenerator.cpp
     src/core/TerrainPipeline.cpp
+    src/core/TerrainGenerator.cpp
 )
 target_include_directories(terrain_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(terrain_core PUBLIC Eigen3::Eigen)
@@ -66,6 +67,7 @@ if(TERRAIN_BUILD_APP)
         src/core/ImageToGradient.cpp
         include/terrain-generator/MainWindow.h
         include/terrain-generator/PaintWidget.h
+        include/terrain-generator/ShowTerrain.h
     )
     target_include_directories(cpp-terrain-project PRIVATE
         ${OpenCV_INCLUDE_DIRS}
@@ -92,10 +94,11 @@ if(TERRAIN_BUILD_TESTS)
 
     enable_testing()
     add_executable(terrain_tests
+        tests/ConstraintSolverTest.cpp
         tests/DistanceTransformTest.cpp
         tests/PerlinNoiseTest.cpp
-        tests/TerrainGeneratorTest.cpp
         tests/TerrainPipelineTest.cpp
+        tests/TerrainGeneratorTest.cpp
     )
     target_link_libraries(terrain_tests PRIVATE terrain_core GTest::gtest_main)
     include(GoogleTest)

@@ -54,3 +54,21 @@ TEST(ConstraintSolver, RejectsInvalidInput) {
     EXPECT_THROW(solveConstrainedSurface(a, a, 0.0, 0), std::invalid_argument);
     EXPECT_THROW(solveConstrainedSurface(a, Eigen::MatrixXd::Constant(4, 4, -1), 0.1, 0), std::invalid_argument);
 }
+
+TEST(ConstraintSolver, CascadicMatchesDirectSolve) {
+    const int n = 160;
+    Eigen::MatrixXd target = Eigen::MatrixXd::Zero(n, n);
+    Eigen::MatrixXd weight = Eigen::MatrixXd::Zero(n, n);
+    for (int y = 30; y < 130; ++y) {  // a thin diagonal-ish ridge and a plateau
+        target(y, 40 + y / 4) = 100.0;
+        weight(y, 40 + y / 4) = 50.0;
+    }
+    target.block(20, 100, 30, 30).setConstant(45.0);
+    weight.block(20, 100, 30, 30).setConstant(50.0);
+    const double screening = 1.0 / (11.0 * 11.0);
+
+    using terrain::SolverMethod;
+    const Eigen::MatrixXd direct = solveConstrainedSurface(target, weight, screening, 8.0, SolverMethod::Direct);
+    const Eigen::MatrixXd cascadic = solveConstrainedSurface(target, weight, screening, 8.0, SolverMethod::Cascadic);
+    EXPECT_LT((direct - cascadic).cwiseAbs().maxCoeff(), 0.5);
+}

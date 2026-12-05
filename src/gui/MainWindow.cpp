@@ -42,7 +42,7 @@
 
 namespace {
 
-constexpr int kTerrainSize = 256;       ///< Heightmap resolution (cells per side)
+constexpr int kTerrainSize = 384;       ///< Preview resolution: ~1 s per generation
 constexpr int kSwatchSize = 12;         ///< Brush colour icon size in pixels
 constexpr int kErosionSteps = 10;       ///< Slider steps per 1.0 erosion density
 constexpr int kErosionMax = 30;         ///< Slider max (3.0 droplets per cell)

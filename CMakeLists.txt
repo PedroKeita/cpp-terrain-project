@@ -37,6 +37,7 @@ endif()
 add_library(terrain_core STATIC
     src/core/ConstraintSolver.cpp
     src/core/DistanceTransform.cpp
+    src/core/NoiseFields.cpp
     src/core/PerlinNoise.cpp
     src/core/TerrainPipeline.cpp
     src/core/TerrainGenerator.cpp
@@ -96,6 +97,7 @@ if(TERRAIN_BUILD_TESTS)
     add_executable(terrain_tests
         tests/ConstraintSolverTest.cpp
         tests/DistanceTransformTest.cpp
+        tests/NoiseFieldsTest.cpp
         tests/PerlinNoiseTest.cpp
         tests/TerrainPipelineTest.cpp
         tests/TerrainGeneratorTest.cpp

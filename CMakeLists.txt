@@ -43,6 +43,7 @@ add_library(terrain_core STATIC
     src/core/PerlinNoise.cpp
     src/core/TerrainFilters.cpp
     src/core/TerrainGenerator.cpp
+    src/core/TerrainMesh.cpp
 )
 target_include_directories(terrain_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(terrain_core PUBLIC Eigen3::Eigen)
@@ -101,6 +102,7 @@ if(TERRAIN_BUILD_TESTS)
         tests/PerlinNoiseTest.cpp
         tests/TerrainFiltersTest.cpp
         tests/TerrainGeneratorTest.cpp
+        tests/TerrainMeshTest.cpp
     )
     target_link_libraries(terrain_tests PRIVATE terrain_core GTest::gtest_main)
     include(GoogleTest)

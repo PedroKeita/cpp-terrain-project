@@ -37,6 +37,7 @@ endif()
 add_library(terrain_core STATIC
     src/core/ConstraintSolver.cpp
     src/core/DistanceTransform.cpp
+    src/core/HeightmapExport.cpp
     src/core/HydraulicErosion.cpp
     src/core/LayeredTerrain.cpp
     src/core/NoiseFields.cpp
@@ -96,6 +97,7 @@ if(TERRAIN_BUILD_TESTS)
     add_executable(terrain_tests
         tests/ConstraintSolverTest.cpp
         tests/DistanceTransformTest.cpp
+        tests/HeightmapExportTest.cpp
         tests/HydraulicErosionTest.cpp
         tests/LayeredTerrainTest.cpp
         tests/NoiseFieldsTest.cpp

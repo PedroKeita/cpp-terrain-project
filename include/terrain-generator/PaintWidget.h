@@ -6,6 +6,7 @@
 #ifndef PAINTWIDGET_H
 #define PAINTWIDGET_H
 
+#include "Decorations.h"
 #include "SketchLayers.h"
 
 #include <QImage>
@@ -20,10 +21,12 @@ class PaintWidget : public QWidget {
 public:
     explicit PaintWidget(QWidget* parent = nullptr);
 
-    /// Returns every layer resampled to size x size, values in [0, 1].
+    /// Returns every terrain layer resampled to size x size, values in [0, 1].
     terrain::SketchLayers layers(int size) const;
+    /// Flower density mask and animal stamps (positions normalised to [0, 1]).
+    terrain::DecorRequest decorations(int size) const;
 
-    bool isEmpty() const;                       ///< True when nothing has been drawn
+    bool isEmpty() const;                       ///< True when no terrain layer has been drawn
     void clear();                               ///< Erase all layers (undoable)
     void undo();                                ///< Revert the last stroke or clear
     void redo();                                ///< Re-apply the last undone action
@@ -38,8 +41,10 @@ public:
     static QColor brushColor(terrain::BrushType brush);
 
 signals:
-    /// Emitted when a stroke is finished or the canvas is cleared.
+    /// Emitted when a terrain-shaping change is finished (stroke, clear, undo).
     void sketchChanged();
+    /// Emitted when flowers or animals change; the terrain itself is unchanged.
+    void decorChanged();
     /// Emitted whenever undo/redo availability may have changed.
     void historyChanged(bool canUndo, bool canRedo);
     /// Emitted when the brush size is changed from the canvas (Ctrl + wheel).
@@ -55,18 +60,29 @@ protected:
     void leaveEvent(QEvent* e) override;
 
 private:
-    static constexpr int kLayerCount = 4;  ///< Ridge, Valley, Plateau, Water
+    static constexpr int kTerrainLayers = 4;  ///< Ridge, Valley, Plateau, Water
+    static constexpr int kLayerCount = 5;     ///< Terrain layers + flowers
     using Masks = std::array<QImage, kLayerCount>;
 
-    void paintStroke(const QPoint& from, const QPoint& to);
-    void rebuildDisplay();
-    void pushHistory();                       ///< Snapshot masks before a change
-    void restore(std::vector<Masks>& from, std::vector<Masks>& to);
-    void finishChange();                      ///< Refresh view and notify listeners
+    /// Everything the user drew; one undo step.
+    struct Sketch {
+        Masks masks;                               ///< White strokes on black, one per layer
+        std::vector<terrain::AnimalStamp> animals;
+    };
 
-    Masks m_masks;                            ///< White strokes on black, one per layer
-    std::vector<Masks> m_undoStack;           ///< QImage is implicitly shared: snapshots are cheap
-    std::vector<Masks> m_redoStack;
+    void paintStroke(const QPoint& from, const QPoint& to);
+    void eraseAnimals(const QPoint& at);
+    void stampAnimal(const QPoint& at);
+    void rebuildDisplay();
+    void drawAnimals(QPainter& p) const;
+    void pushHistory();                       ///< Snapshot the sketch before a change
+    void restore(std::vector<Sketch>& from, std::vector<Sketch>& to);
+    void finishChange(bool terrain, bool decor);  ///< Refresh view and notify listeners
+    bool isDecorBrush() const;
+
+    Sketch m_sketch;
+    std::vector<Sketch> m_undoStack;          ///< QImage is implicitly shared: snapshots are cheap
+    std::vector<Sketch> m_redoStack;
     QPoint m_cursor;                          ///< Last hover position for the brush outline
     bool m_cursorVisible = false;
     bool m_empty = true;

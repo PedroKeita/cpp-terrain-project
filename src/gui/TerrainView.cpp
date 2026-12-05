@@ -66,6 +66,12 @@ TerrainView::~TerrainView() {
     m_terrainShader.reset();
     m_waterShader.reset();
     m_skyShader.reset();
+    m_decorShader.reset();
+    for (DecorBatch& batch : m_decor) {
+        batch.shapeVbo.destroy();
+        batch.instanceVbo.destroy();
+        batch.vao.destroy();
+    }
     doneCurrent();
 }
 
@@ -82,6 +88,39 @@ void TerrainView::setTerrain(const Eigen::MatrixXd& heights, double seaLevel) {
     update();
 }
 
+void TerrainView::setDecorations(const std::vector<terrain::DecorInstance>& instances) {
+    for (DecorBatch& batch : m_decor) batch.pending.clear();
+    for (const terrain::DecorInstance& d : instances) {
+        auto& data = m_decor[static_cast<int>(d.kind)].pending;
+        data.insert(data.end(), {d.x, d.y, d.z, d.yaw, d.scale, d.color[0], d.color[1], d.color[2]});
+    }
+    m_decorDirty = true;
+    update();
+}
+
+void TerrainView::uploadDecorations() {
+    for (DecorBatch& batch : m_decor) {
+        batch.instanceVbo.bind();
+        batch.instanceVbo.allocate(batch.pending.data(), static_cast<int>(batch.pending.size() * sizeof(float)));
+        batch.instanceVbo.release();
+        batch.instances = static_cast<int>(batch.pending.size() / 8);
+    }
+    m_decorDirty = false;
+}
+
+void TerrainView::drawDecorations(const QMatrix4x4& viewProj, const QVector3D& eye, const QVector3D& sun) {
+    m_decorShader->bind();
+    m_decorShader->setUniformValue("uViewProj", viewProj);
+    bindTerrainUniforms(*m_decorShader, eye, sun);
+    for (DecorBatch& batch : m_decor) {
+        if (batch.instances == 0) continue;
+        batch.vao.bind();
+        glDrawArraysInstanced(GL_TRIANGLES, 0, batch.shapeVertices, batch.instances);
+        batch.vao.release();
+    }
+    m_decorShader->release();
+}
+
 void TerrainView::setSunAzimuth(int degrees) {
     m_sunAzimuth = static_cast<float>(degrees);
     update();
@@ -92,7 +131,8 @@ void TerrainView::initializeGL() {
     m_terrainShader = buildProgram(shaders::kTerrainVertex, shaders::kTerrainFragment);
     m_waterShader = buildProgram(shaders::kWaterVertex, shaders::kWaterFragment);
     m_skyShader = buildProgram(shaders::kSkyVertex, shaders::kSkyFragment);
-    if (!m_terrainShader || !m_waterShader || !m_skyShader) {
+    m_decorShader = buildProgram(shaders::kDecorVertex, shaders::kDecorFragment);
+    if (!m_terrainShader || !m_waterShader || !m_skyShader || !m_decorShader) {
         QMessageBox::critical(this, "OpenGL error",
                               "Could not compile the terrain shaders. OpenGL 3.3 is required.");
         return;
@@ -104,6 +144,31 @@ void TerrainView::initializeGL() {
     m_waterVao.create();
     m_waterVbo.create();
     m_skyVao.create();
+    for (int k = 0; k < kDecorKinds; ++k) {
+        DecorBatch& batch = m_decor[k];
+        const terrain::DecorShape shape = terrain::buildDecorShape(static_cast<terrain::DecorKind>(k));
+        constexpr int stride = terrain::DecorShape::kFloatsPerVertex * sizeof(float);
+        batch.vao.create();
+        batch.vao.bind();
+        batch.shapeVbo.create();
+        batch.shapeVbo.bind();
+        batch.shapeVbo.allocate(shape.vertices.data(), static_cast<int>(shape.vertices.size() * sizeof(float)));
+        const int sizes[] = {3, 3, 3, 1};
+        for (int a = 0, offset = 0; a < 4; offset += sizes[a], ++a) {
+            glEnableVertexAttribArray(a);
+            glVertexAttribPointer(a, sizes[a], GL_FLOAT, GL_FALSE, stride, reinterpret_cast<void*>(offset * sizeof(float)));
+        }
+        batch.instanceVbo.create();
+        batch.instanceVbo.bind();
+        for (int a = 4; a < 6; ++a) {
+            glEnableVertexAttribArray(a);
+            glVertexAttribPointer(a, 4, GL_FLOAT, GL_FALSE, 8 * sizeof(float), reinterpret_cast<void*>((a - 4) * 4 * sizeof(float)));
+            glVertexAttribDivisor(a, 1);
+        }
+        batch.vao.release();
+        batch.shapeVertices = static_cast<int>(shape.vertexCount());
+    }
+    m_decorDirty = true;  // (re)upload any instances set before the context existed
 
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_MULTISAMPLE);
@@ -182,6 +247,7 @@ void TerrainView::paintGL() {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     if (!m_terrainShader || !m_waterShader || !m_skyShader) return;
     if (m_meshDirty) uploadMesh();
+    if (m_decorDirty && m_decorShader) uploadDecorations();
 
     QMatrix4x4 projection, view;
     projection.perspective(kFieldOfView, m_aspect, kNearPlane, kFarPlane);
@@ -214,6 +280,7 @@ void TerrainView::paintGL() {
     glDrawElements(GL_TRIANGLES, m_indexCount, GL_UNSIGNED_INT, nullptr);
     m_terrainVao.release();
     m_terrainShader->release();
+    drawDecorations(viewProj, eye, sun);
 
     if (!m_showWater) {
         m_heightTexture->release(kHeightTextureUnit);

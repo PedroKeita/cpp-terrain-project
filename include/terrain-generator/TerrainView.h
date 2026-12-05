@@ -6,6 +6,7 @@
 #ifndef TERRAINVIEW_H
 #define TERRAINVIEW_H
 
+#include "Decorations.h"
 #include "TerrainMesh.h"
 
 #include <Eigen/Core>
@@ -17,7 +18,9 @@
 #include <QOpenGLWidget>
 #include <QPoint>
 #include <QVector3D>
+#include <array>
 #include <memory>
+#include <vector>
 
 /**
  * @class TerrainView
@@ -36,6 +39,9 @@ public:
     /// Replaces the displayed terrain. Faces at or below seaLevel get covered by water.
     void setTerrain(const Eigen::MatrixXd& heights, double seaLevel);
 
+    /// Replaces the flowers and animals drawn on top of the terrain.
+    void setDecorations(const std::vector<terrain::DecorInstance>& instances);
+
     /// Sun direction around the vertical axis, in degrees.
     void setSunAzimuth(int degrees);
 
@@ -50,6 +56,8 @@ protected:
 
 private:
     void uploadMesh();
+    void uploadDecorations();
+    void drawDecorations(const QMatrix4x4& viewProj, const QVector3D& eye, const QVector3D& sun);
     void resetCamera();
     QVector3D eyePosition() const;
     QVector3D sunDirection() const;
@@ -60,6 +68,20 @@ private:
     std::unique_ptr<QOpenGLShaderProgram> m_skyShader;
     std::unique_ptr<QOpenGLTexture> m_heightTexture;  ///< World Z per cell, sampled by shaders
     QOpenGLVertexArrayObject m_skyVao;                ///< Empty VAO for the full-screen triangle
+    std::unique_ptr<QOpenGLShaderProgram> m_decorShader;
+
+    /// One instanced model per decoration kind (flower, sheep, deer).
+    struct DecorBatch {
+        QOpenGLVertexArrayObject vao;
+        QOpenGLBuffer shapeVbo{QOpenGLBuffer::VertexBuffer};
+        QOpenGLBuffer instanceVbo{QOpenGLBuffer::VertexBuffer};
+        int shapeVertices = 0;
+        int instances = 0;
+        std::vector<float> pending;  ///< Instance data waiting for upload
+    };
+    static constexpr int kDecorKinds = 3;
+    std::array<DecorBatch, kDecorKinds> m_decor;
+    bool m_decorDirty = false;
     QOpenGLVertexArrayObject m_terrainVao;
     QOpenGLVertexArrayObject m_waterVao;
     QOpenGLBuffer m_terrainVbo{QOpenGLBuffer::VertexBuffer};

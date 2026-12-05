@@ -10,6 +10,7 @@
  */
 
 #include "../../include/terrain-generator/MainWindow.h"
+#include "../../include/terrain-generator/Decorations.h"
 #include "../../include/terrain-generator/HeightmapExport.h"
 #include "../../include/terrain-generator/LayeredTerrain.h"
 #include "../../include/terrain-generator/PaintWidget.h"
@@ -37,6 +38,7 @@
 #include <QThread>
 #include <QTimer>
 #include <QVBoxLayout>
+#include <iterator>
 #include <memory>
 #include <stdexcept>
 
@@ -145,6 +147,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     liveTimer->setInterval(kLiveDelayMs);
     connect(liveTimer, &QTimer::timeout, this, &MainWindow::onGenerateTerrain);
     connect(paintWidget, &PaintWidget::sketchChanged, this, &MainWindow::onSketchChanged);
+    connect(paintWidget, &PaintWidget::decorChanged, this, &MainWindow::onDecorChanged);
     connect(paintWidget, &PaintWidget::brushSizeRequested, brushSlider, &QSlider::setValue);
     connect(paintWidget, &PaintWidget::historyChanged, this, [this](bool canUndo, bool canRedo) {
         undoButton->setEnabled(canUndo);
@@ -176,13 +179,18 @@ QWidget* MainWindow::buildToolbar() {
         {terrain::BrushType::Plateau, "Plateau"},
         {terrain::BrushType::Water, "Water"},
         {terrain::BrushType::Eraser, "Eraser"},
+        {terrain::BrushType::Flowers, "Flowers"},
+        {terrain::BrushType::Sheep, "Sheep"},
+        {terrain::BrushType::Deer, "Deer"},
     };
+    int shortcut = 1;
     for (const auto& [type, name] : brushes) {
         auto* button = new QPushButton(name);
         button->setObjectName("brushBtn");
         button->setCheckable(true);
         button->setChecked(type == terrain::BrushType::Ridge);
         button->setIcon(colorSwatch(PaintWidget::brushColor(type)));
+        button->setToolTip(QString("Shortcut: %1").arg(shortcut++));
         brushGroup->addButton(button, static_cast<int>(type));
         bar->addWidget(button);
     }
@@ -419,8 +427,9 @@ void MainWindow::installShortcuts() {
 
     const terrain::BrushType order[] = {terrain::BrushType::Ridge, terrain::BrushType::Valley,
                                         terrain::BrushType::Plateau, terrain::BrushType::Water,
-                                        terrain::BrushType::Eraser};
-    for (int i = 0; i < 5; ++i) {
+                                        terrain::BrushType::Eraser, terrain::BrushType::Flowers,
+                                        terrain::BrushType::Sheep, terrain::BrushType::Deer};
+    for (int i = 0; i < static_cast<int>(std::size(order)); ++i) {
         const int id = static_cast<int>(order[i]);
         bind(QKeySequence(Qt::Key_1 + i), [this, id] { selectBrush(id); });
     }
@@ -433,6 +442,12 @@ void MainWindow::onBrushSizeChanged(int size) {
 
 void MainWindow::onErosionChanged(int value) {
     erosionLabel->setText(QString::number(value / static_cast<double>(kErosionSteps), 'f', 1) + "x");
+}
+
+void MainWindow::onDecorChanged() {
+    if (lastHeights.size() == 0) return;  // shown once the first terrain is generated
+    const terrain::DecorRequest request = paintWidget->decorations(static_cast<int>(lastHeights.rows()));
+    terrainView->setDecorations(terrain::placeDecorations(lastHeights, lastSeaLevel, request, seed));
 }
 
 void MainWindow::onNewSeed() {
@@ -461,6 +476,9 @@ void MainWindow::onGenerateTerrain() {
     const unsigned int usedSeed = seed;
     runGeneration(kTerrainSize, {}, [this, usedSeed](const Eigen::MatrixXd& heights, double seaLevel) {
         terrainView->setTerrain(heights, seaLevel);
+        lastHeights = heights;
+        lastSeaLevel = seaLevel;
+        onDecorChanged();
         statusLabel->setText(QString("Seed %1 - drag to orbit, wheel to zoom").arg(usedSeed));
     });
 }

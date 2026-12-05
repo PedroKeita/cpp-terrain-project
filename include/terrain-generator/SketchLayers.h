@@ -11,7 +11,7 @@
 namespace terrain {
 
 /// Kind of terrain feature a brush stroke represents.
-enum class BrushType { Ridge, Valley, Plateau, Water, Eraser };
+enum class BrushType { Ridge, Valley, Plateau, Water, Eraser, Flowers, Sheep, Deer };
 
 /**
  * @brief Per-feature coverage masks, all the same size, values in [0, 1].

@@ -242,6 +242,47 @@ void main() {
 }
 )";
 
+constexpr const char* kDecorVertex = R"(
+#version 330 core
+layout(location = 0) in vec3 aPos;
+layout(location = 1) in vec3 aNormal;
+layout(location = 2) in vec3 aColor;
+layout(location = 3) in float aTint;
+layout(location = 4) in vec4 iPosYaw;      // per instance: x, y, z, yaw
+layout(location = 5) in vec4 iScaleColor;  // per instance: scale, r, g, b
+uniform mat4 uViewProj;
+out vec3 vWorld;
+out vec3 vNormal;
+out vec3 vColor;
+void main() {
+    float c = cos(iPosYaw.w), s = sin(iPosYaw.w);
+    mat2 rot = mat2(c, s, -s, c);
+    vec3 p = aPos * iScaleColor.x;
+    p.xy = rot * p.xy;
+    vec3 n = aNormal;
+    n.xy = rot * n.xy;
+    vWorld = p + iPosYaw.xyz - vec3(0.0, 0.0, 0.0008);  // sink slightly so slopes don't show gaps
+    vNormal = n;
+    vColor = mix(aColor, iScaleColor.yzw, aTint);
+    gl_Position = uViewProj * vec4(vWorld, 1.0);
+}
+)";
+
+constexpr const char* kDecorFragment = "#version 330 core\n" TERRAIN_SHADER_COMMON R"(
+in vec3 vWorld;
+in vec3 vNormal;
+in vec3 vColor;
+out vec4 fragColor;
+void main() {
+    vec3 n = normalize(vNormal);
+    float shadow = sunShadow(vWorld + vec3(0.0, 0.0, 0.003));
+    float diffuse = max(dot(n, uSunDir), 0.0) * shadow;
+    vec3 sky = uZenithColor * (0.6 + 0.4 * n.z);
+    vec3 color = vColor * (diffuse * vec3(1.0, 0.93, 0.80) * 1.9 + sky * 0.8);
+    fragColor = vec4(finish(applyFog(color, vWorld)), 1.0);
+}
+)";
+
 #undef TERRAIN_SHADER_COMMON
 
 } // namespace shaders

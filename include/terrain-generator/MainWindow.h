@@ -44,6 +44,7 @@ public slots:
     void onNewSeed();                  ///< Rolls a new seed and regenerates if live
     void onSketchChanged();            ///< Schedules a live regeneration
     void onExport();                   ///< Generates at a chosen size and writes a file
+    void onDecorChanged();             ///< Re-places flowers and animals on the current terrain
 
 private:
     /// Extra work run on the worker thread after generation (may throw).
@@ -80,6 +81,8 @@ private:
     QPointer<QThread> worker;           ///< Running generation, if any
     bool regenerateQueued = false;      ///< A request arrived during a running generation
     unsigned int seed = 12345;          ///< Noise seed for terrain variation
+    Eigen::MatrixXd lastHeights;        ///< Terrain currently shown (empty before the first run)
+    double lastSeaLevel = 0.0;
 
     MainWindow(const MainWindow&) = delete;
     MainWindow& operator=(const MainWindow&) = delete;

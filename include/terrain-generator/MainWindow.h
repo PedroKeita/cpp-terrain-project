@@ -80,6 +80,8 @@ public slots:
 
     void onNewSeed();
 
+    void onErosionChanged(int value);
+
 private:
     /// @name UI Components
     /// @{
@@ -92,6 +94,8 @@ private:
     QPushButton* backButton;        ///< Button to return to drawing page
     QSlider* brushSlider;           ///< Slider for adjusting brush size
     QLabel* brushLabel;             ///< Label displaying current brush size
+    QSlider* erosionSlider;         ///< Slider for hydraulic erosion strength
+    QLabel* erosionLabel;           ///< Label displaying erosion strength
     QLabel* seedLabel;              ///< Label displaying current noise seed
     QPushButton* newSeedButton;     ///< Button to roll a new seed
     /// @}

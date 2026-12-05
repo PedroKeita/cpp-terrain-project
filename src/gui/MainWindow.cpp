@@ -25,12 +25,19 @@
 #include <QMessageBox>
 #include <QPainter>
 #include <QPixmap>
+#include <QPointer>
+#include <QProgressDialog>
+#include <QThread>
+#include <memory>
 #include <QRandomGenerator>
 #include "../../include/terrain-generator/LayeredTerrain.h"
 
 namespace {
 constexpr int kTerrainSize = 256; ///< Heightmap resolution (pixels per side)
 constexpr int kSwatchSize = 12;   ///< Brush colour icon size in pixels
+constexpr int kErosionSteps = 10; ///< Slider steps per 1.0 erosion density
+constexpr int kErosionMax = 30;   ///< Slider max (3.0 droplets per cell)
+constexpr int kErosionDefault = 10;
 
 QIcon colorSwatch(const QColor& color) {
     QPixmap pixmap(kSwatchSize, kSwatchSize);
@@ -202,6 +209,18 @@ MainWindow::MainWindow(QWidget* parent)
     brushLabel = new QLabel("4px");
     brushLabel->setFixedWidth(40);
 
+    // Erosion ("terrain age"): hydraulic erosion droplets per cell
+    QLabel* erosionIcon = new QLabel("Erosion:");
+    erosionSlider = new QSlider(Qt::Horizontal);
+    erosionSlider->setRange(0, kErosionMax);
+    erosionSlider->setValue(kErosionDefault);
+    erosionSlider->setFixedWidth(110);
+    erosionSlider->setToolTip("Terrain age: more rain droplets carve deeper gullies (0 = off)");
+    erosionLabel = new QLabel();
+    erosionLabel->setFixedWidth(40);
+    connect(erosionSlider, &QSlider::valueChanged, this, &MainWindow::onErosionChanged);
+    onErosionChanged(kErosionDefault);
+
     // Seed: same sketch + same seed = same terrain
     seedLabel = new QLabel();
     newSeedButton = new QPushButton("New Seed");
@@ -217,6 +236,9 @@ MainWindow::MainWindow(QWidget* parent)
     toolbarLayout->addWidget(brushIcon);
     toolbarLayout->addWidget(brushSlider);
     toolbarLayout->addWidget(brushLabel);
+    toolbarLayout->addWidget(erosionIcon);
+    toolbarLayout->addWidget(erosionSlider);
+    toolbarLayout->addWidget(erosionLabel);
     toolbarLayout->addStretch();
     toolbarLayout->addWidget(seedLabel);
     toolbarLayout->addWidget(newSeedButton);
@@ -323,18 +345,56 @@ void MainWindow::onGenerateTerrain()
 
     terrain::LayeredParams params;
     params.seed = seed;
+    params.erosionDensity = erosionSlider->value() / static_cast<double>(kErosionSteps);
+    const terrain::SketchLayers layers = paintWidget->layers(kTerrainSize);
 
-    try {
-        QApplication::setOverrideCursor(Qt::WaitCursor);
-        const Eigen::MatrixXd heightmap =
-            terrain::generateLayeredTerrain(paintWidget->layers(kTerrainSize), params);
-        QApplication::restoreOverrideCursor();
+    auto* progress = new QProgressDialog("Generating terrain (solving + eroding)...", QString(), 0, 100, this);
+    progress->setCancelButton(nullptr);
+    progress->setWindowModality(Qt::WindowModal);
+    progress->setMinimumDuration(0);
+    progress->setValue(0);
+    generateButton->setEnabled(false);
+
+    // Generation is pure, so it can run off the UI thread; results come back via shared state.
+    auto result = std::make_shared<Eigen::MatrixXd>();
+    auto error = std::make_shared<QString>();
+    const QPointer<QProgressDialog> dialog(progress);
+
+    QThread* worker = QThread::create([this, layers, params, result, error, dialog]() {
+        auto report = [this, dialog](double fraction) {
+            QMetaObject::invokeMethod(this, [dialog, fraction]() {
+                if (dialog) dialog->setValue(static_cast<int>(fraction * 100));
+            }, Qt::QueuedConnection);
+        };
+        try {
+            *result = terrain::generateLayeredTerrain(layers, params, report);
+        } catch (const std::exception& e) {
+            *error = QString::fromUtf8(e.what());
+        }
+    });
+
+    connect(worker, &QThread::finished, this, [this, worker, progress, result, error, params]() {
+        worker->deleteLater();
+        progress->close();
+        progress->deleteLater();
+        generateButton->setEnabled(true);
+        if (!error->isEmpty()) {
+            QMessageBox::warning(this, "Terrain generation failed", *error);
+            return;
+        }
         stack->setCurrentIndex(1);
-        showTerrain(heightmap, params.seaLevel);
-    } catch (const std::exception& e) {
-        QApplication::restoreOverrideCursor();
-        QMessageBox::warning(this, "Terrain generation failed", e.what());
-    }
+        showTerrain(*result, params.seaLevel);
+    });
+    worker->start();
+}
+
+/**
+ * @brief Updates the erosion label when the slider moves.
+ * @param value Slider value (kErosionSteps = 1.0 droplet per cell).
+ */
+void MainWindow::onErosionChanged(int value)
+{
+    erosionLabel->setText(QString::number(value / static_cast<double>(kErosionSteps), 'f', 1) + "x");
 }
 
 /**

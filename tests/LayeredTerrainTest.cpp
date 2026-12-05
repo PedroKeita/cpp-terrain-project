@@ -55,6 +55,7 @@ TEST(LayeredTerrain, PlateauIsFlatterThanRidge) {
     plateau.plateau.block(16, 16, 32, 32).setOnes();
     LayeredParams p;
     p.warpAmplitude = 0.0;
+    p.erosionDensity = 0.0;  // erosion roughness is platform-sensitive and tested separately
     const Eigen::MatrixXd hm = generateLayeredTerrain(plateau, p);
     const Eigen::MatrixXd top = hm.block(24, 24, 16, 16);
     EXPECT_NEAR(top.mean(), p.plateauHeight, 8.0);

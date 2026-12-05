@@ -82,7 +82,7 @@ float ambientOcclusion(vec3 p) {
 
 vec3 applyFog(vec3 color, vec3 world) {
     float dist = length(world - uCamPos);
-    float fog = 1.0 - exp(-0.03 * dist * dist);
+    float fog = 1.0 - exp(-0.012 * dist * dist);
     return mix(color, uFogColor, clamp(fog, 0.0, 1.0));
 }
 

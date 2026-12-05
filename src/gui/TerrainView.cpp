@@ -191,7 +191,7 @@ void TerrainView::paintGL() {
     const QVector3D sun = sunDirection();
 
     // Sky: full-screen triangle behind everything
-    glDepthMask(GL_FALSE);
+    glDisable(GL_DEPTH_TEST);  // the sky sits on the far plane and would fail the depth test
     m_skyShader->bind();
     m_skyShader->setUniformValue("uInvViewProj", viewProj.inverted());
     m_skyShader->setUniformValue("uSunDir", sun);
@@ -201,7 +201,7 @@ void TerrainView::paintGL() {
     glDrawArrays(GL_TRIANGLES, 0, 3);
     m_skyVao.release();
     m_skyShader->release();
-    glDepthMask(GL_TRUE);
+    glEnable(GL_DEPTH_TEST);
     if (!m_hasMesh) return;
 
     m_heightTexture->bind(kHeightTextureUnit);

@@ -105,6 +105,11 @@ if(TERRAIN_BUILD_TESTS)
         tests/TerrainMeshTest.cpp
     )
     target_link_libraries(terrain_tests PRIVATE terrain_core GTest::gtest_main)
+    if(MINGW)
+        # Bundle the runtime so tests never load a mismatched libstdc++/winpthread
+        # DLL from PATH (e.g. the copies shipped with Git for Windows).
+        target_link_options(terrain_tests PRIVATE -static)
+    endif()
     include(GoogleTest)
     gtest_discover_tests(terrain_tests)
 endif()

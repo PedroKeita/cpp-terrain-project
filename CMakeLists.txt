@@ -38,6 +38,7 @@ add_library(terrain_core STATIC
     src/core/ConstraintSolver.cpp
     src/core/Decorations.cpp
     src/core/DistanceTransform.cpp
+    src/core/FirstPerson.cpp
     src/core/HeightmapExport.cpp
     src/core/HydraulicErosion.cpp
     src/core/LayeredTerrain.cpp
@@ -99,6 +100,7 @@ if(TERRAIN_BUILD_TESTS)
         tests/ConstraintSolverTest.cpp
         tests/DecorationsTest.cpp
     tests/DistanceTransformTest.cpp
+    tests/FirstPersonTest.cpp
         tests/HeightmapExportTest.cpp
         tests/HydraulicErosionTest.cpp
         tests/LayeredTerrainTest.cpp

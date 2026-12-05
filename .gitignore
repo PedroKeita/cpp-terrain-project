@@ -107,3 +107,6 @@ Thumbs.db
 docs/wiki/.obsidian/workspace*.json
 docs/wiki/.obsidian/cache
 docs/wiki/.trash/
+
+# IDE
+.idea/

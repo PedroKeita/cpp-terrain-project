@@ -21,5 +21,6 @@ O ambiente onde foi desenvolvido não tinha Qt. Pontos de maior risco:
 - Quem já clonou antes fica com `external/libigl/` sobrando — pode apagar.
 
 ## 🟢 Ambiente
+- ✅ Resolvido: crash dos testes por `libstdc++-6.dll` do Git for Windows no PATH → link estático dos testes ([[Decisões#D10 — Testes com runtime estático no MinGW]]).
 - O `curl` do CMake na máquina de desenvolvimento falha no TLS ao baixar do GitHub → dependências via `GIT_REPOSITORY`.
 - Warnings LF/CRLF no git → falta `.gitattributes` ([[Plano de Refatoração#R10 — Higiene do repositório]]).

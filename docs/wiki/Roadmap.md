@@ -16,14 +16,14 @@ Voltar: [[00 - Index]] · Ver: [[Ideias de Features]], [[Plano de Refatoração]
 | 3 — Viewport | `QOpenGLWidget` + shaders, tela dividida, prévia ao vivo, remoção libigl/GLFW/glad | `6a5df17`…`523189e` |
 
 ## 🔜 Próximo: validação (bloqueante)
-- [ ] Compilar o app (Qt) e rodar — Fases 1–3 nunca foram compiladas. Ver [[Problemas Conhecidos]].
-- [ ] CI de build + testes ([[Ferramentas e Qualidade#CI]]).
+- [ ] Compilar o app (Qt) e rodar — a interface nunca foi compilada. Ver [[Problemas Conhecidos]].
+- [x] CI de build + testes + sanitizers + build do app em Qt 5.15 e 6.7 (`.github/workflows/ci.yml`) — **o primeiro push na develop vai validar a compilação da interface**.
 
 ## Fase 4 — Exportação e produtividade
-- [ ] Exportar heightmap **PNG 16-bit** e **RAW 16-bit** (Unity/Unreal) + **OBJ**.
+- [x] Exportar heightmap **PNG 16-bit**, **RAW 16-bit** (Unity), **PGM 16-bit** e **OBJ**, em 257/513/1025 (`92e97de`, `b855736`).
 - [ ] Salvar/abrir projeto (camadas + parâmetros + seed) em JSON + PNGs.
 - [ ] Desfazer/refazer no canvas (pilha de snapshots das máscaras).
-- [ ] Resolução de exportação maior (512/1024) → depende de [[Plano de Refatoração#R1 — Independência de resolução]].
+- [x] Resolução de exportação maior — R1 + erosão em grade limitada + solver cascádico: 1025² em ~6,7 s (era ~60 s).
 
 ## Fase 5 — Documentação
 - [ ] READMEs com novos prints/GIFs.

@@ -12,6 +12,7 @@
 #include <QOpenGLBuffer>
 #include <QOpenGLExtraFunctions>
 #include <QOpenGLShaderProgram>
+#include <QOpenGLTexture>
 #include <QOpenGLVertexArrayObject>
 #include <QOpenGLWidget>
 #include <QPoint>
@@ -20,7 +21,8 @@
 
 /**
  * @class TerrainView
- * @brief Renders a heightmap with slope/height texturing, sun lighting, fog and water.
+ * @brief Renders a heightmap with procedural texturing, ray-marched sun shadows,
+ *        ambient occlusion, a sky gradient, fog and depth-tinted water.
  *
  * Controls: left-drag orbits, right-drag pans, wheel zooms, double-click resets.
  */
@@ -51,9 +53,13 @@ private:
     void resetCamera();
     QVector3D eyePosition() const;
     QVector3D sunDirection() const;
+    void bindTerrainUniforms(QOpenGLShaderProgram& program, const QVector3D& eye, const QVector3D& sun);
 
     std::unique_ptr<QOpenGLShaderProgram> m_terrainShader;
     std::unique_ptr<QOpenGLShaderProgram> m_waterShader;
+    std::unique_ptr<QOpenGLShaderProgram> m_skyShader;
+    std::unique_ptr<QOpenGLTexture> m_heightTexture;  ///< World Z per cell, sampled by shaders
+    QOpenGLVertexArrayObject m_skyVao;                ///< Empty VAO for the full-screen triangle
     QOpenGLVertexArrayObject m_terrainVao;
     QOpenGLVertexArrayObject m_waterVao;
     QOpenGLBuffer m_terrainVbo{QOpenGLBuffer::VertexBuffer};
@@ -64,6 +70,9 @@ private:
     bool m_meshDirty = false;
     bool m_hasMesh = false;
     int m_indexCount = 0;
+    int m_gridWidth = 0;
+    int m_gridHeight = 0;
+    std::vector<float> m_heightTexels;  ///< Pending heightmap upload (row 0 = top of sketch)
     float m_waterZ = 0.0f;
     bool m_showWater = false;
 

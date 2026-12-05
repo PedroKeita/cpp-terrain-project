@@ -7,6 +7,7 @@
 #include "TerrainShaders.h"
 
 #include <QMatrix4x4>
+#include <QVector2D>
 #include <QMessageBox>
 #include <QMouseEvent>
 #include <QWheelEvent>
@@ -26,10 +27,12 @@ constexpr float kMaxPitch = 89.0f;
 constexpr float kOrbitSpeed = 0.4f;     ///< Degrees per pixel
 constexpr float kPanSpeed = 0.002f;     ///< World units per pixel per unit distance
 constexpr float kZoomFactor = 0.0012f;  ///< Per wheel angle unit
-constexpr float kSunElevation = 40.0f;  ///< Degrees above the horizon
+constexpr float kSunElevation = 32.0f;  ///< Degrees above the horizon
 constexpr float kWaterOffset = 0.0005f; ///< Lifts water slightly to avoid z-fighting
 constexpr float kWaterMargin = 0.02f;
-const QVector3D kFogLinear(0.50f, 0.62f, 0.78f);
+const QVector3D kFogLinear(0.62f, 0.70f, 0.80f);     ///< Horizon haze (linear RGB)
+const QVector3D kZenithLinear(0.22f, 0.38f, 0.66f);  ///< Sky overhead (linear RGB)
+constexpr int kHeightTextureUnit = 0;
 
 std::unique_ptr<QOpenGLShaderProgram> buildProgram(const char* vertex, const char* fragment) {
     auto program = std::make_unique<QOpenGLShaderProgram>();
@@ -58,13 +61,21 @@ TerrainView::~TerrainView() {
     m_waterVbo.destroy();
     m_terrainVao.destroy();
     m_waterVao.destroy();
+    m_skyVao.destroy();
+    m_heightTexture.reset();
     m_terrainShader.reset();
     m_waterShader.reset();
+    m_skyShader.reset();
     doneCurrent();
 }
 
 void TerrainView::setTerrain(const Eigen::MatrixXd& heights, double seaLevel) {
     m_mesh = terrain::buildTerrainMesh(heights);
+    m_gridWidth = static_cast<int>(heights.cols());
+    m_gridHeight = static_cast<int>(heights.rows());
+    m_heightTexels.resize(m_mesh.vertexCount());
+    for (std::size_t i = 0; i < m_heightTexels.size(); ++i)
+        m_heightTexels[i] = m_mesh.vertices[i * terrain::TerrainMesh::kFloatsPerVertex + 2];
     m_waterZ = static_cast<float>(seaLevel) * m_mesh.heightScale + kWaterOffset;
     m_showWater = m_mesh.minZ <= m_waterZ;
     m_meshDirty = true;
@@ -80,7 +91,8 @@ void TerrainView::initializeGL() {
     initializeOpenGLFunctions();
     m_terrainShader = buildProgram(shaders::kTerrainVertex, shaders::kTerrainFragment);
     m_waterShader = buildProgram(shaders::kWaterVertex, shaders::kWaterFragment);
-    if (!m_terrainShader || !m_waterShader) {
+    m_skyShader = buildProgram(shaders::kSkyVertex, shaders::kSkyFragment);
+    if (!m_terrainShader || !m_waterShader || !m_skyShader) {
         QMessageBox::critical(this, "OpenGL error",
                               "Could not compile the terrain shaders. OpenGL 3.3 is required.");
         return;
@@ -91,6 +103,7 @@ void TerrainView::initializeGL() {
     m_terrainEbo.create();
     m_waterVao.create();
     m_waterVbo.create();
+    m_skyVao.create();
 
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_MULTISAMPLE);
@@ -123,6 +136,15 @@ void TerrainView::uploadMesh() {
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, static_cast<int>(3 * sizeof(float)), nullptr);
     m_waterVao.release();
 
+    // Heightmap texture: bilinear filtering gives smooth shadow and depth lookups
+    m_heightTexture = std::make_unique<QOpenGLTexture>(QOpenGLTexture::Target2D);
+    m_heightTexture->setFormat(QOpenGLTexture::R32F);
+    m_heightTexture->setSize(m_gridWidth, m_gridHeight);
+    m_heightTexture->allocateStorage(QOpenGLTexture::Red, QOpenGLTexture::Float32);
+    m_heightTexture->setData(QOpenGLTexture::Red, QOpenGLTexture::Float32, m_heightTexels.data());
+    m_heightTexture->setMinMagFilters(QOpenGLTexture::Linear, QOpenGLTexture::Linear);
+    m_heightTexture->setWrapMode(QOpenGLTexture::ClampToEdge);
+
     m_indexCount = static_cast<int>(m_mesh.indices.size());
     m_hasMesh = true;
     m_meshDirty = false;
@@ -144,14 +166,22 @@ QVector3D TerrainView::sunDirection() const {
     return QVector3D(std::cos(el) * std::cos(az), std::cos(el) * std::sin(az), std::sin(el)).normalized();
 }
 
+void TerrainView::bindTerrainUniforms(QOpenGLShaderProgram& program, const QVector3D& eye,
+                                      const QVector3D& sun) {
+    const float* last = &m_mesh.vertices[(m_mesh.vertexCount() - 1) * terrain::TerrainMesh::kFloatsPerVertex];
+    program.setUniformValue("uHeight", kHeightTextureUnit);
+    program.setUniformValue("uHalf", QVector2D(std::abs(last[0]), std::abs(last[1])));
+    program.setUniformValue("uGrid", QVector2D(static_cast<float>(m_gridWidth), static_cast<float>(m_gridHeight)));
+    program.setUniformValue("uSunDir", sun);
+    program.setUniformValue("uCamPos", eye);
+    program.setUniformValue("uFogColor", kFogLinear);
+    program.setUniformValue("uZenithColor", kZenithLinear);
+}
+
 void TerrainView::paintGL() {
-    const QVector3D clear(std::pow(kFogLinear.x(), 1 / 2.2f), std::pow(kFogLinear.y(), 1 / 2.2f),
-                          std::pow(kFogLinear.z(), 1 / 2.2f));
-    glClearColor(clear.x(), clear.y(), clear.z(), 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-    if (!m_terrainShader || !m_waterShader) return;
+    if (!m_terrainShader || !m_waterShader || !m_skyShader) return;
     if (m_meshDirty) uploadMesh();
-    if (!m_hasMesh) return;
 
     QMatrix4x4 projection, view;
     projection.perspective(kFieldOfView, m_aspect, kNearPlane, kFarPlane);
@@ -160,11 +190,24 @@ void TerrainView::paintGL() {
     const QMatrix4x4 viewProj = projection * view;
     const QVector3D sun = sunDirection();
 
+    // Sky: full-screen triangle behind everything
+    glDepthMask(GL_FALSE);
+    m_skyShader->bind();
+    m_skyShader->setUniformValue("uInvViewProj", viewProj.inverted());
+    m_skyShader->setUniformValue("uSunDir", sun);
+    m_skyShader->setUniformValue("uFogColor", kFogLinear);
+    m_skyShader->setUniformValue("uZenithColor", kZenithLinear);
+    m_skyVao.bind();
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    m_skyVao.release();
+    m_skyShader->release();
+    glDepthMask(GL_TRUE);
+    if (!m_hasMesh) return;
+
+    m_heightTexture->bind(kHeightTextureUnit);
     m_terrainShader->bind();
     m_terrainShader->setUniformValue("uViewProj", viewProj);
-    m_terrainShader->setUniformValue("uSunDir", sun);
-    m_terrainShader->setUniformValue("uCamPos", eye);
-    m_terrainShader->setUniformValue("uFogColor", kFogLinear);
+    bindTerrainUniforms(*m_terrainShader, eye, sun);
     m_terrainShader->setUniformValue("uSeaZ", m_waterZ);
     m_terrainShader->setUniformValue("uMaxZ", m_mesh.maxZ);
     m_terrainVao.bind();
@@ -172,18 +215,20 @@ void TerrainView::paintGL() {
     m_terrainVao.release();
     m_terrainShader->release();
 
-    if (!m_showWater) return;
+    if (!m_showWater) {
+        m_heightTexture->release(kHeightTextureUnit);
+        return;
+    }
     glEnable(GL_BLEND);
     m_waterShader->bind();
     m_waterShader->setUniformValue("uViewProj", viewProj);
-    m_waterShader->setUniformValue("uSunDir", sun);
-    m_waterShader->setUniformValue("uCamPos", eye);
-    m_waterShader->setUniformValue("uFogColor", kFogLinear);
+    bindTerrainUniforms(*m_waterShader, eye, sun);
     m_waterVao.bind();
     glDrawArrays(GL_TRIANGLES, 0, 6);
     m_waterVao.release();
     m_waterShader->release();
     glDisable(GL_BLEND);
+    m_heightTexture->release(kHeightTextureUnit);
 }
 
 void TerrainView::resetCamera() {

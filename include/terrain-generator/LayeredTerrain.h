@@ -6,6 +6,7 @@
 #ifndef LAYEREDTERRAIN_H
 #define LAYEREDTERRAIN_H
 
+#include "HydraulicErosion.h"
 #include "SketchLayers.h"
 
 #include <Eigen/Core>
@@ -27,7 +28,8 @@ struct LayeredParams {
     double warpAmplitude = 5.0;    ///< Domain-warp displacement in cells (0 = off)
     double detailAmplitude = 28.0; ///< Ridged-noise detail amplitude at peak height
     double plainsAmplitude = 3.0;  ///< Gentle noise amplitude on low land
-    int erosionIterations = 2;     ///< Soft erosion passes
+    int erosionIterations = 2;     ///< Soft (thermal-like) erosion passes
+    double erosionDensity = 1.0;   ///< Erosion droplets per cell, i.e. terrain age (0 = off)
 };
 
 /**
@@ -41,12 +43,15 @@ struct LayeredParams {
  *  3. Domain warping removes the "drawn with a pen" look.
  *  4. Ridged multifractal detail is added proportionally to height
  *     (suppressed on plateaus), plus gentle plains noise.
- *  5. Soft erosion, then everything below sea level is flattened into water.
+ *  5. Hydraulic (droplet) erosion carves gullies and deposits sediment.
+ *  6. Soft erosion; drawn valleys/water are re-imposed so sediment cannot
+ *     fill them, then everything below sea level is flattened into water.
  *
  * @throws std::invalid_argument if layers are inconsistent or smaller than 3x3.
  */
 Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers,
-                                       const LayeredParams& params = {});
+                                       const LayeredParams& params = {},
+                                       const ProgressCallback& progress = {});
 
 } // namespace terrain
 

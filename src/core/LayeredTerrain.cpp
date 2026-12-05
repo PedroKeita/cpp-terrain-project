@@ -23,6 +23,7 @@ constexpr double kDetailFrequency = 0.045;
 constexpr double kPlainsFrequency = 0.012;
 constexpr int kDetailOctaves = 5;
 constexpr double kPlateauDetailDamping = 0.85;
+constexpr double kSolveProgress = 0.2;      ///< Share of progress before erosion starts
 
 struct Constraints {
     Eigen::MatrixXd target;
@@ -68,6 +69,18 @@ Eigen::MatrixXd sharpenPeaks(Eigen::MatrixXd hm, const SketchLayers& l, const La
     return hm;
 }
 
+/// Re-imposes valleys and water after erosion so drawn rivers are never silted up.
+Eigen::MatrixXd enforceLowFeatures(Eigen::MatrixXd hm, const SketchLayers& l, const LayeredParams& p) {
+    for (int y = 0; y < hm.rows(); ++y) {
+        for (int x = 0; x < hm.cols(); ++x) {
+            const double v = l.valley(y, x), w = l.water(y, x);
+            if (v > 0.0) hm(y, x) = hm(y, x) * (1.0 - v) + std::min(hm(y, x), p.valleyHeight) * v;
+            if (w > 0.0) hm(y, x) = hm(y, x) * (1.0 - w) + std::min(hm(y, x), p.waterDepth) * w;
+        }
+    }
+    return hm;
+}
+
 Eigen::MatrixXd addDetail(Eigen::MatrixXd hm, const SketchLayers& l, PerlinNoise& noise,
                           const LayeredParams& p) {
     for (int y = 0; y < hm.rows(); ++y) {
@@ -85,13 +98,16 @@ Eigen::MatrixXd addDetail(Eigen::MatrixXd hm, const SketchLayers& l, PerlinNoise
 
 } // namespace
 
-Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers, const LayeredParams& p) {
+Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers, const LayeredParams& p,
+                                       const ProgressCallback& progress) {
     if (!layers.isConsistent())
         throw std::invalid_argument("generateLayeredTerrain: layers must share a non-empty size");
     if (layers.rows() < 3 || layers.cols() < 3)
         throw std::invalid_argument("generateLayeredTerrain: sketch must be at least 3x3");
     if (p.mountainSpread <= 0.0)
         throw std::invalid_argument("generateLayeredTerrain: mountainSpread must be > 0");
+    if (p.erosionDensity < 0.0)
+        throw std::invalid_argument("generateLayeredTerrain: erosionDensity must be >= 0");
     if (p.peakSharpness <= 0.0 || p.peakHeight <= p.baseLevel)
         throw std::invalid_argument("generateLayeredTerrain: invalid peak parameters");
 
@@ -103,7 +119,21 @@ Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers, const Layered
     hm = sharpenPeaks(std::move(hm), layers, p);
     if (p.warpAmplitude > 0.0) hm = domainWarp(hm, noise, p.warpAmplitude, kWarpFrequency);
     hm = addDetail(std::move(hm), layers, noise, p);
+    if (progress) progress(kSolveProgress);
+
+    const int droplets = static_cast<int>(p.erosionDensity * static_cast<double>(hm.size()));
+    if (droplets > 0) {
+        HydraulicParams hp;
+        hp.droplets = droplets;
+        hp.seed = p.seed;
+        hp.heightScale = p.peakHeight;
+        hp.stopBelow = p.seaLevel;
+        auto scaled = [&](double f) { if (progress) progress(kSolveProgress + (1.0 - kSolveProgress) * f); };
+        hm = hydraulicErosion(hm, hp, scaled);
+    }
     hm = applySoftErosion(hm, p.erosionIterations);
+    hm = enforceLowFeatures(std::move(hm), layers, p);
+    if (progress) progress(1.0);
     return hm.cwiseMax(p.seaLevel);
 }
 

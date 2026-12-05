@@ -35,7 +35,7 @@ TEST(LayeredTerrain, RidgeRisesAboveSurroundings) {
     p.mountainSpread = 10.0;  // scaled to the small test grid
     const Eigen::MatrixXd hm = generateLayeredTerrain(withVerticalStroke(&SketchLayers::ridge, 32), p);
     const double crest = hm.block(kSize / 3, 28, kSize / 3, 9).maxCoeff();
-    EXPECT_GT(crest, 60.0);
+    EXPECT_GT(crest, 50.0);  // erosion lowers crests a little
     EXPECT_GT(crest, hm(kSize / 2, 2) + 40.0);
 }
 
@@ -75,4 +75,13 @@ TEST(LayeredTerrain, SeedControlsVariation) {
     b.seed = 777;
     EXPECT_TRUE(generateLayeredTerrain(l, a).isApprox(generateLayeredTerrain(l, a)));
     EXPECT_FALSE(generateLayeredTerrain(l, a).isApprox(generateLayeredTerrain(l, b)));
+}
+
+TEST(LayeredTerrain, ErosionKeepsDrawnRiverCarved) {
+    SketchLayers l = withVerticalStroke(&SketchLayers::ridge, 32);
+    for (int x = 20; x < 45; ++x) l.valley(kSize / 2, x) = 1.0;
+    LayeredParams p;
+    p.erosionDensity = 5.0;
+    const Eigen::MatrixXd hm = generateLayeredTerrain(l, p);
+    for (int x = 25; x < 40; ++x) EXPECT_LE(hm(kSize / 2, x), std::max(p.valleyHeight, p.seaLevel));
 }

@@ -9,10 +9,18 @@
 #include <QPainter>
 #include <QPen>
 #include <QResizeEvent>
+#include <QWheelEvent>
+#include <algorithm>
 
 using terrain::BrushType;
 
 namespace {
+
+constexpr std::size_t kMaxHistory = 60;   ///< Undo steps kept in memory
+constexpr int kGridSpacing = 40;          ///< Canvas guide grid in pixels
+constexpr int kMaxBrush = 40;
+const QColor kGridColor(236, 239, 243);
+const QColor kHintColor(150, 158, 170);
 
 /// Draw order on screen: lower layers first so water/valleys stay visible.
 constexpr std::array<BrushType, 4> kLayerOrder = {
@@ -49,7 +57,8 @@ Eigen::MatrixXd maskToMatrix(const QImage& mask, int size) {
 
 PaintWidget::PaintWidget(QWidget* parent) : QWidget(parent) {
     setMinimumSize(400, 300);
-    setCursor(Qt::CrossCursor);
+    setCursor(Qt::BlankCursor);  // the brush outline replaces the arrow
+    setMouseTracking(true);
 }
 
 QColor PaintWidget::brushColor(BrushType b) {
@@ -82,13 +91,46 @@ bool PaintWidget::isEmpty() const {
 }
 
 void PaintWidget::clear() {
+    if (m_empty) return;
+    pushHistory();
     for (QImage& mask : m_masks) mask.fill(Qt::black);
+    finishChange();
+}
+
+void PaintWidget::undo() { restore(m_undoStack, m_redoStack); }
+
+void PaintWidget::redo() { restore(m_redoStack, m_undoStack); }
+
+void PaintWidget::pushHistory() {
+    m_undoStack.push_back(m_masks);
+    if (m_undoStack.size() > kMaxHistory) m_undoStack.erase(m_undoStack.begin());
+    m_redoStack.clear();
+}
+
+void PaintWidget::restore(std::vector<Masks>& from, std::vector<Masks>& to) {
+    if (from.empty() || m_drawing) return;
+    to.push_back(m_masks);
+    Masks snapshot = from.back();
+    from.pop_back();
+    // Snapshots may predate a resize: bring them to the current canvas size
+    for (QImage& mask : snapshot)
+        if (mask.size() != size()) mask = mask.scaled(size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    m_masks = snapshot;
+    finishChange();
+}
+
+void PaintWidget::finishChange() {
+    m_empty = isEmpty();
     rebuildDisplay();
     update();
+    emit historyChanged(canUndo(), canRedo());
     emit sketchChanged();
 }
 
-void PaintWidget::setBrushSize(int size) { m_brushSize = size; }
+void PaintWidget::setBrushSize(int size) {
+    m_brushSize = size;
+    update();
+}
 
 void PaintWidget::setBrush(BrushType brush) { m_brush = brush; }
 
@@ -109,6 +151,14 @@ void PaintWidget::rebuildDisplay() {
     if (m_masks[0].isNull()) return;
     m_display = QImage(m_masks[0].size(), QImage::Format_RGB32);
     m_display.fill(Qt::white);
+    {
+        QPainter grid(&m_display);
+        grid.setPen(kGridColor);
+        for (int x = kGridSpacing; x < m_display.width(); x += kGridSpacing)
+            grid.drawLine(x, 0, x, m_display.height());
+        for (int y = kGridSpacing; y < m_display.height(); y += kGridSpacing)
+            grid.drawLine(0, y, m_display.width(), y);
+    }
 
     // Alpha-blend each layer colour using its mask value as coverage
     for (BrushType b : kLayerOrder) {
@@ -159,24 +209,69 @@ void PaintWidget::paintStroke(const QPoint& from, const QPoint& to) {
 void PaintWidget::paintEvent(QPaintEvent*) {
     QPainter p(this);
     p.drawImage(0, 0, m_display);
+    p.setRenderHint(QPainter::Antialiasing, true);
+
+    if (m_empty && !m_drawing) {
+        p.setPen(kHintColor);
+        QFont f = font();
+        f.setPointSize(f.pointSize() + 2);
+        p.setFont(f);
+        p.drawText(rect(), Qt::AlignCenter,
+                   "Draw ridges, rivers, plateaus and lakes\n"
+                   "1-5: brushes   [ ]: size   Ctrl+Z / Ctrl+Y: undo / redo");
+    }
+    if (m_cursorVisible) {
+        const QColor c = m_brush == BrushType::Eraser ? QColor(Qt::black) : brushColor(m_brush);
+        p.setBrush(Qt::NoBrush);
+        p.setPen(QPen(QColor(255, 255, 255, 200), 3));
+        p.drawEllipse(QPointF(m_cursor), m_brushSize, m_brushSize);
+        p.setPen(QPen(c, 1.5, m_brush == BrushType::Eraser ? Qt::DashLine : Qt::SolidLine));
+        p.drawEllipse(QPointF(m_cursor), m_brushSize, m_brushSize);
+    }
 }
 
 void PaintWidget::mousePressEvent(QMouseEvent* e) {
+    if (e->button() != Qt::LeftButton) return;
+    pushHistory();
     m_lastPoint = e->pos();
     m_drawing = true;
     paintStroke(m_lastPoint, m_lastPoint);
 }
 
 void PaintWidget::mouseMoveEvent(QMouseEvent* e) {
-    if (!m_drawing) return;
-    paintStroke(m_lastPoint, e->pos());
-    m_lastPoint = e->pos();
+    const QPoint old = m_cursor;
+    m_cursor = e->pos();
+    m_cursorVisible = true;
+    if (m_drawing) {
+        paintStroke(m_lastPoint, e->pos());
+        m_lastPoint = e->pos();
+        return;  // paintStroke already repaints
+    }
+    const int r = m_brushSize + 4;
+    update(QRect(old, old).adjusted(-r, -r, r, r));
+    update(QRect(m_cursor, m_cursor).adjusted(-r, -r, r, r));
 }
 
-void PaintWidget::mouseReleaseEvent(QMouseEvent*) {
-    if (!m_drawing) return;
+void PaintWidget::mouseReleaseEvent(QMouseEvent* e) {
+    if (!m_drawing || e->button() != Qt::LeftButton) return;
     m_drawing = false;
-    rebuildDisplay();  // restore correct layer ordering after the stroke
+    finishChange();  // also restores correct layer ordering after the stroke
+}
+
+void PaintWidget::wheelEvent(QWheelEvent* e) {
+    if (!(e->modifiers() & Qt::ControlModifier)) {
+        QWidget::wheelEvent(e);
+        return;
+    }
+    const int step = e->angleDelta().y() > 0 ? 1 : -1;
+    const int next = std::clamp(m_brushSize + step * std::max(1, m_brushSize / 8), 1, kMaxBrush);
+    emit brushSizeRequested(next);
     update();
-    emit sketchChanged();
+    e->accept();
+}
+
+void PaintWidget::leaveEvent(QEvent* e) {
+    m_cursorVisible = false;
+    update();
+    QWidget::leaveEvent(e);
 }

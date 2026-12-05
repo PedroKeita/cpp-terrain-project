@@ -31,6 +31,7 @@
 #include <QProgressBar>
 #include <QPushButton>
 #include <QRandomGenerator>
+#include <QShortcut>
 #include <QSlider>
 #include <QSplitter>
 #include <QThread>
@@ -144,6 +145,12 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     liveTimer->setInterval(kLiveDelayMs);
     connect(liveTimer, &QTimer::timeout, this, &MainWindow::onGenerateTerrain);
     connect(paintWidget, &PaintWidget::sketchChanged, this, &MainWindow::onSketchChanged);
+    connect(paintWidget, &PaintWidget::brushSizeRequested, brushSlider, &QSlider::setValue);
+    connect(paintWidget, &PaintWidget::historyChanged, this, [this](bool canUndo, bool canRedo) {
+        undoButton->setEnabled(canUndo);
+        redoButton->setEnabled(canRedo);
+    });
+    installShortcuts();
 
     resize(1400, 820);
 }
@@ -161,7 +168,7 @@ QWidget* MainWindow::buildToolbar() {
     bar->setSpacing(10);
 
     // Semantic brushes
-    auto* brushGroup = new QButtonGroup(this);
+    brushGroup = new QButtonGroup(this);
     brushGroup->setExclusive(true);
     const std::pair<terrain::BrushType, const char*> brushes[] = {
         {terrain::BrushType::Ridge, "Ridge"},
@@ -179,9 +186,16 @@ QWidget* MainWindow::buildToolbar() {
         brushGroup->addButton(button, static_cast<int>(type));
         bar->addWidget(button);
     }
-    connect(brushGroup, &QButtonGroup::idClicked, this, [this](int id) {
-        paintWidget->setBrush(static_cast<terrain::BrushType>(id));
-    });
+    connect(brushGroup, &QButtonGroup::idClicked, this, &MainWindow::selectBrush);
+
+    undoButton = new QPushButton("Undo");
+    undoButton->setToolTip("Undo last stroke (Ctrl+Z)");
+    undoButton->setEnabled(false);
+    connect(undoButton, &QPushButton::clicked, paintWidget, &PaintWidget::undo);
+    redoButton = new QPushButton("Redo");
+    redoButton->setToolTip("Redo (Ctrl+Y or Ctrl+Shift+Z)");
+    redoButton->setEnabled(false);
+    connect(redoButton, &QPushButton::clicked, paintWidget, &PaintWidget::redo);
 
     // Brush size
     brushSlider = new QSlider(Qt::Horizontal);
@@ -214,8 +228,13 @@ QWidget* MainWindow::buildToolbar() {
 
     auto* clearButton = new QPushButton("Clear");
     clearButton->setObjectName("clearBtn");
+    clearButton->setToolTip("Erase the whole sketch (can be undone)");
     connect(clearButton, &QPushButton::clicked, paintWidget, &PaintWidget::clear);
 
+    bar->addSpacing(6);
+    bar->addWidget(undoButton);
+    bar->addWidget(redoButton);
+    bar->addSpacing(6);
     bar->addWidget(new QLabel("Size:"));
     bar->addWidget(brushSlider);
     bar->addWidget(brushLabel);
@@ -379,6 +398,32 @@ void MainWindow::applyStyle() {
         }
     )";
     setStyleSheet(style);
+}
+
+void MainWindow::selectBrush(int id) {
+    if (QAbstractButton* button = brushGroup->button(id)) button->setChecked(true);
+    paintWidget->setBrush(static_cast<terrain::BrushType>(id));
+}
+
+void MainWindow::installShortcuts() {
+    auto bind = [this](const QKeySequence& keys, auto slot) {
+        connect(new QShortcut(keys, this), &QShortcut::activated, this, slot);
+    };
+    bind(QKeySequence::Undo, [this] { paintWidget->undo(); });
+    bind(QKeySequence::Redo, [this] { paintWidget->redo(); });
+    bind(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Z), [this] { paintWidget->redo(); });
+    bind(QKeySequence(Qt::Key_BracketLeft), [this] { brushSlider->setValue(brushSlider->value() - 2); });
+    bind(QKeySequence(Qt::Key_BracketRight), [this] { brushSlider->setValue(brushSlider->value() + 2); });
+    bind(QKeySequence(Qt::Key_G), [this] { onGenerateTerrain(); });
+    bind(QKeySequence(Qt::Key_N), [this] { onNewSeed(); });
+
+    const terrain::BrushType order[] = {terrain::BrushType::Ridge, terrain::BrushType::Valley,
+                                        terrain::BrushType::Plateau, terrain::BrushType::Water,
+                                        terrain::BrushType::Eraser};
+    for (int i = 0; i < 5; ++i) {
+        const int id = static_cast<int>(order[i]);
+        bind(QKeySequence(Qt::Key_1 + i), [this, id] { selectBrush(id); });
+    }
 }
 
 void MainWindow::onBrushSizeChanged(int size) {

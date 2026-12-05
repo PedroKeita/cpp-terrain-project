@@ -13,6 +13,7 @@
 
 class PaintWidget;
 class TerrainView;
+class QButtonGroup;
 class QCheckBox;
 class QLabel;
 class QProgressBar;
@@ -54,6 +55,8 @@ private:
     QWidget* buildToolbar();
     QWidget* buildBottomBar();
     void applyStyle();
+    void installShortcuts();           ///< Keyboard shortcuts for drawing
+    void selectBrush(int id);          ///< Checks the toolbar button and sets the brush
     void updateSeedLabel();
     void finishGeneration();
 
@@ -61,6 +64,9 @@ private:
     TerrainView* terrainView = nullptr;
     QPushButton* generateButton = nullptr;
     QPushButton* exportButton = nullptr;
+    QPushButton* undoButton = nullptr;
+    QPushButton* redoButton = nullptr;
+    QButtonGroup* brushGroup = nullptr;
     QCheckBox* livePreviewBox = nullptr;
     QSlider* brushSlider = nullptr;
     QLabel* brushLabel = nullptr;

@@ -12,7 +12,8 @@
  */
 
 #include "../../include/terrain-generator/TerrainGenerator.h"
-#include <Eigen/IterativeLinearSolvers>
+#include <Eigen/SparseCholesky>
+#include <stdexcept>
 
 /**
  * @brief Generates a height matrix by solving the Poisson equation for the gradient field.
@@ -20,9 +21,9 @@
  * The function reconstructs the height map from the derivative fields m_dx and m_dy.
  * The process works in three stages:
  *
- *  1. Assembly of vector b containing the divergence of the gradient field.
+ *  1. Assembly of vector b: edge-based divergence of the gradient field.
  *  2. Construction of the discrete Laplacian matrix using finite differences.
- *  3. Solving the system L * Z = b using the Conjugate Gradient method.
+ *  3. Solving the anchored system -L * Z = -b with sparse Cholesky (LDLT).
  *
  * @return Eigen::MatrixXd Matrix (h × w) with reconstructed heights.
  *
@@ -42,34 +43,22 @@ Eigen::MatrixXd TerrainGenerator::generate() {
     b.setZero();
 
     /**
-     * Divergence is calculated through finite differences:
+     * Edge-based divergence, consistent with the Laplacian below:
      *
-     * div = d/dx(dx) + d/dy(dy)
+     *   (L z)_i = sum_j (z_j - z_i)  ~=  sum_j g_ij
      *
-     * with special treatment for edges.
+     * where g_ij is the gradient averaged over the edge i -> j, signed by
+     * direction. Only existing neighbours contribute, which is exactly the
+     * Neumann boundary condition used by L (no artificial border error).
      */
     for (int y = 0; y < h; ++y) {
         for (int x = 0; x < w; ++x) {
-            int i = y * w + x;
-            double divX = 0, divY = 0;
-
-            // ----- d/dx -----
-            if (x > 0 && x < w - 1)
-                divX = (m_dx(y, x + 1) - m_dx(y, x - 1)) / 2.0;
-            else if (x == 0)
-                divX = m_dx(y, x + 1) - m_dx(y, x);
-            else
-                divX = m_dx(y, x) - m_dx(y, x - 1);
-
-            // ----- d/dy -----
-            if (y > 0 && y < h - 1)
-                divY = (m_dy(y + 1, x) - m_dy(y - 1, x)) / 2.0;
-            else if (y == 0)
-                divY = m_dy(y + 1, x) - m_dy(y, x);
-            else
-                divY = m_dy(y, x) - m_dy(y - 1, x);
-
-            b(i) = divX + divY;
+            double sum = 0.0;
+            if (x < w - 1) sum += (m_dx(y, x) + m_dx(y, x + 1)) / 2.0;
+            if (x > 0)     sum -= (m_dx(y, x) + m_dx(y, x - 1)) / 2.0;
+            if (y < h - 1) sum += (m_dy(y, x) + m_dy(y + 1, x)) / 2.0;
+            if (y > 0)     sum -= (m_dy(y, x) + m_dy(y - 1, x)) / 2.0;
+            b(y * w + x) = sum;
         }
     }
 
@@ -111,11 +100,23 @@ Eigen::MatrixXd TerrainGenerator::generate() {
     L.setFromTriplets(triplets.begin(), triplets.end());
 
     // -------------------------------------------------------------------------
-    // Solve the linear system: Lz = b
+    // Solve (-L) z = -b
+    //
+    // With Neumann borders L is singular (z is defined only up to a constant)
+    // and negative semi-definite. We negate it to get a positive semi-definite
+    // system and anchor pixel 0 (z(0) ~ 0) by adding 1 to its diagonal, which
+    // makes the matrix SPD so a sparse Cholesky (LDLT) solve is exact.
     // -------------------------------------------------------------------------
-    Eigen::ConjugateGradient<Eigen::SparseMatrix<double>> solver;
-    solver.compute(L);
-    Eigen::VectorXd z = solver.solve(b);
+    Eigen::SparseMatrix<double> A = -L;
+    A.coeffRef(0, 0) += 1.0;
+
+    Eigen::SimplicialLDLT<Eigen::SparseMatrix<double>> solver;
+    solver.compute(A);
+    if (solver.info() != Eigen::Success)
+        throw std::runtime_error("TerrainGenerator::generate: factorization failed");
+    Eigen::VectorXd z = solver.solve(-b);
+    if (solver.info() != Eigen::Success)
+        throw std::runtime_error("TerrainGenerator::generate: solve failed");
 
     // -------------------------------------------------------------------------
     // Convert the solution vector to h × w matrix

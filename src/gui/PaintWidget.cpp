@@ -200,7 +200,12 @@ void PaintWidget::paintStroke(const QPoint& from, const QPoint& to) {
         for (QImage& mask : m_masks) stroke(mask, Qt::black);
         rebuildDisplay();
     } else {
-        stroke(m_masks[layerIndex(m_brush)], Qt::white);
+        // Last stroke wins: painting a brush removes the other layers underneath,
+        // so the canvas and the generated terrain agree on what is on top.
+        const int active = layerIndex(m_brush);
+        for (int i = 0; i < kLayerCount; ++i)
+            if (i != active) stroke(m_masks[i], Qt::black);
+        stroke(m_masks[active], Qt::white);
         stroke(m_display, brushColor(m_brush));  // fast incremental preview
     }
     update();

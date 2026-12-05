@@ -5,6 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 option(TERRAIN_BUILD_APP   "Build the Qt desktop application" ON)
+option(TERRAIN_BUILD_TESTS "Build unit tests (GoogleTest)"     ON)
 
 include(FetchContent)
 if(POLICY CMP0169)
@@ -75,4 +76,28 @@ if(TERRAIN_BUILD_APP)
         ${OpenCV_LIBS}
         glad::glad
         glfw)
+endif()
+
+# -----------------------------------------------------------------------------
+# Tests
+# -----------------------------------------------------------------------------
+if(TERRAIN_BUILD_TESTS)
+    FetchContent_Declare(googletest
+        GIT_REPOSITORY https://github.com/google/googletest.git
+        GIT_TAG        v1.15.2
+        GIT_SHALLOW    TRUE)
+    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+    set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
+    FetchContent_MakeAvailable(googletest)
+
+    enable_testing()
+    add_executable(terrain_tests
+        tests/DistanceTransformTest.cpp
+        tests/PerlinNoiseTest.cpp
+        tests/TerrainGeneratorTest.cpp
+        tests/TerrainPipelineTest.cpp
+    )
+    target_link_libraries(terrain_tests PRIVATE terrain_core GTest::gtest_main)
+    include(GoogleTest)
+    gtest_discover_tests(terrain_tests)
 endif()

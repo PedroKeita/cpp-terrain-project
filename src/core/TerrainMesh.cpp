@@ -38,14 +38,14 @@ TerrainMesh buildTerrainMesh(const Eigen::MatrixXd& heights, double worldSize,
             const double spanX = (std::min(x + 1, w - 1) - std::max(x - 1, 0)) * cell;
             const double spanY = (std::min(y + 1, h - 1) - std::max(y - 1, 0)) * cell;
             double nx = -(z(y, x + 1) - z(y, x - 1)) / spanX;
-            double ny = -(z(y + 1, x) - z(y - 1, x)) / spanY;
+            double ny = (z(y + 1, x) - z(y - 1, x)) / spanY;
             double nz = 1.0;
             const double len = std::sqrt(nx * nx + ny * ny + nz * nz);
             nx /= len; ny /= len; nz /= len;
 
             const float v[TerrainMesh::kFloatsPerVertex] = {
                 static_cast<float>((x - (w - 1) / 2.0) * cell),
-                static_cast<float>((y - (h - 1) / 2.0) * cell),
+                static_cast<float>(((h - 1) / 2.0 - y) * cell),
                 static_cast<float>(z(y, x)),
                 static_cast<float>(nx), static_cast<float>(ny), static_cast<float>(nz)};
             mesh.vertices.insert(mesh.vertices.end(), v, v + TerrainMesh::kFloatsPerVertex);

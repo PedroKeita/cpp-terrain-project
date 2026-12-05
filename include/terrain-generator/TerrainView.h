@@ -68,7 +68,7 @@ private:
     bool m_showWater = false;
 
     // Orbit camera (Z up)
-    float m_yaw = -60.0f;
+    float m_yaw = -90.0f;
     float m_pitch = 35.0f;
     float m_distance = 3.2f;
     QVector3D m_target;

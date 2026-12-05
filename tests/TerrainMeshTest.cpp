@@ -27,9 +27,9 @@ TEST(TerrainMesh, IsCentredAndSpansWorldSize) {
     const float* first = &m.vertices[0];
     const float* last = &m.vertices[(m.vertexCount() - 1) * TerrainMesh::kFloatsPerVertex];
     EXPECT_FLOAT_EQ(first[0], -1.0f);
-    EXPECT_FLOAT_EQ(first[1], -1.0f);
+    EXPECT_FLOAT_EQ(first[1], 1.0f);  // top row of the sketch is the far (+Y) edge
     EXPECT_FLOAT_EQ(last[0], 1.0f);
-    EXPECT_FLOAT_EQ(last[1], 1.0f);
+    EXPECT_FLOAT_EQ(last[1], -1.0f);
 }
 
 TEST(TerrainMesh, FlatTerrainNormalsPointUp) {
@@ -60,4 +60,15 @@ TEST(TerrainMesh, TracksHeightRange) {
 TEST(TerrainMesh, RejectsInvalidInput) {
     EXPECT_THROW(buildTerrainMesh(Eigen::MatrixXd::Zero(1, 5)), std::invalid_argument);
     EXPECT_THROW(buildTerrainMesh(Eigen::MatrixXd::Zero(3, 3), 0.0), std::invalid_argument);
+}
+
+TEST(TerrainMesh, NormalFacesAwayFromHigherRows) {
+    // Heights rise toward the bottom of the sketch (higher row index = -Y in world)
+    Eigen::MatrixXd ramp(5, 5);
+    for (int y = 0; y < 5; ++y)
+        for (int x = 0; x < 5; ++x) ramp(y, x) = y * 10.0;
+    const TerrainMesh m = buildTerrainMesh(ramp);
+    const Eigen::Vector3d n = normalAt(m, 2 * 5 + 2);
+    EXPECT_GT(n.y(), 0.0);  // surface rises toward -Y, so it faces +Y
+    EXPECT_NEAR(n.x(), 0.0, 1e-6);
 }

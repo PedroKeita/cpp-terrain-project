@@ -114,7 +114,7 @@ void TerrainView::uploadMesh() {
 
     // Water: one quad covering the grid extents at sea level
     const float* last = &m_mesh.vertices[(m_mesh.vertexCount() - 1) * terrain::TerrainMesh::kFloatsPerVertex];
-    const float hx = last[0] + kWaterMargin, hy = last[1] + kWaterMargin, z = m_waterZ;
+    const float hx = std::abs(last[0]) + kWaterMargin, hy = std::abs(last[1]) + kWaterMargin, z = m_waterZ;
     const float quad[] = {-hx, -hy, z, hx, -hy, z, hx, hy, z, -hx, -hy, z, hx, hy, z, -hx, hy, z};
     m_waterVao.bind();
     m_waterVbo.bind();
@@ -187,7 +187,7 @@ void TerrainView::paintGL() {
 }
 
 void TerrainView::resetCamera() {
-    m_yaw = -60.0f;
+    m_yaw = -90.0f;
     m_pitch = 35.0f;
     m_distance = 3.2f;
     m_target = QVector3D();

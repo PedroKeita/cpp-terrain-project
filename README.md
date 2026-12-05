@@ -30,14 +30,13 @@
 | **🎲 Seeds & Variations** | Same sketch + new seed = a different terrain |
 | **💧 Hydraulic Erosion** | Thousands of simulated raindrops carve gullies and deposit sediment; an "Erosion" slider controls terrain age |
 | **⚙️ Sea Level** | Drawn rivers and water stay carved; a flat sea floods everything below sea level |
-| **🎭 3D Visualization** | OpenGL rendering with the Libigl viewer |
+| **🎭 Live 3D View** | Embedded OpenGL 3.3 viewport with slope/height texturing, sun lighting, fog and water; updates as you draw |
 
 ### 📦 Required Libraries
 | Library | Minimum Version | Purpose                                | Installation Command             |
 | ------- | --------------- | -------------------------------------- | -------------------------------- |
 | Eigen3  | 3.4+            | Linear algebra & sparse solvers        | `sudo apt install libeigen3-dev` |
 | Qt5 / Qt6 | 5.15+ / 6.0+  | Graphical user interface (either works) | `sudo apt install qt6-base-dev`  |
-| Libigl  | Git submodule   | 3D mesh processing & visualization     | Included via Git submodule       |
 | CMake   | 3.16+           | Build system                           | `sudo apt install cmake`         |
 
 
@@ -55,10 +54,11 @@ cpp-terrain-project/
 │   ├── NoiseFields.h
 │   ├── PaintWidget.h
 │   ├── PerlinNoise.h
-│   ├── ShowTerrain.h
 │   ├── SketchLayers.h
 │   ├── TerrainFilters.h
-│   └── TerrainGenerator.h
+│   ├── TerrainGenerator.h
+│   ├── TerrainMesh.h
+│   └── TerrainView.h
 ├── src/
 │   ├── core/
 │   │   ├── ConstraintSolver.cpp    # screened Poisson with height constraints
@@ -68,13 +68,14 @@ cpp-terrain-project/
 │   │   ├── NoiseFields.cpp         # fBm, ridged noise, domain warp
 │   │   ├── PerlinNoise.cpp
 │   │   ├── TerrainFilters.cpp      # smoothing & soft erosion
-│   │   └── TerrainGenerator.cpp    # gradient-field Poisson reconstruction
+│   │   ├── TerrainGenerator.cpp    # gradient-field Poisson reconstruction
+│   │   └── TerrainMesh.cpp         # heightmap -> GPU mesh
 │   └── gui/
 │       ├── MainWindow.cpp
-│       ├── ShowTerrain.cpp
-│       └── PaintWidget.cpp
+│       ├── PaintWidget.cpp
+│       ├── TerrainShaders.h        # GLSL 330 shaders
+│       └── TerrainView.cpp         # embedded OpenGL viewport
 ├── tests/               # GoogleTest suite
-├── external/libigl/     # graphics library 3D
 ├── docs/doxygen/        # document generated
 ├── .github/workflows/   # CI/CD (docs.yml)
 ├── CMakeLists.txt
@@ -102,28 +103,24 @@ cpp-terrain-project/
 ### 🖌 Drawing Interface
 | Control             | Action               | Description            |
 | ------------------- | -------------------- | ---------------------- |
-| Left-click + Drag   | Draw terrain profile | Create mountain shapes |
-| Brush Size Slider   | Adjust thickness     | 1px to 20px range      |
+| Brush buttons       | Pick a feature       | Ridge, Valley / River, Plateau, Water, Eraser |
+| Left-click + Drag   | Paint with the brush | Each brush has its own layer |
+| Size slider         | Adjust thickness     | 1px to 40px range      |
+| Erosion slider      | Terrain age          | 0x to 3.0x droplets per cell |
+| New Seed            | New variation        | Same sketch, different terrain |
 | Clear Button        | Reset canvas         | Start new drawing      |
-| Generate 3D Terrain | Process & visualize  | Opens 3D viewer        |
+| Generate 3D Terrain | Process & visualize  | Updates the 3D view    |
 
-### 🧊 3D Viewer Controls (Libigl)
+### 🧊 3D View Controls
 
-| Key / Control | Action            | Effect                     |
-| ------------- | ----------------- | -------------------------- |
-| Mouse Drag    | Rotate scene      | Orbit around terrain       |
-| Scroll        | Zoom in/out       | Adjust viewing distance    |
-| Shift + Drag  | Pan camera        | Move view horizontally     |
-| L, l          | Toggle wireframe  | Switch rendering mode      |
-| F, f          | Toggle face mode  | Change face rendering      |
-| O, o          | Toggle projection | Orthographic / Perspective |
-| S, s          | Toggle shadows    | Lighting effects           |
-| T, t          | Face fill toggle  | Solid / transparent faces  |
-| Z             | Reset view        | Default camera position    |
-| [ , ]         | Rotation mode     | Change control type        |
-| < , >         | Model toggle      | Switch models              |
-| ESC           | Close viewer      | Exit application           |
-
+| Control           | Action                  |
+| ----------------- | ----------------------- |
+| Left-drag         | Orbit around terrain    |
+| Right-drag        | Pan                     |
+| Mouse wheel       | Zoom in/out             |
+| Double-click      | Reset camera            |
+| Sun slider        | Rotate light direction  |
+| Live preview      | Regenerate after each stroke |
 
 ## 🧩 Building from Source
 
@@ -132,7 +129,7 @@ cpp-terrain-project/
 #### **1️⃣ Clone Repository**
 
 ```bash 
-git clone --recursive https://github.com/PedroKeita/cpp-terrain-project.git
+git clone https://github.com/PedroKeita/cpp-terrain-project.git
 cd cpp-terrain-project
 ```
 

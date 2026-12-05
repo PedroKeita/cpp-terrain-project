@@ -36,7 +36,7 @@ Cada pincel tem um significado (cume, vale, planalto, água); os traços viram r
 | **🎲 Sementes e Variações**    | Mesmo esboço + nova semente = um terreno diferente |
 | **💧 Erosão Hidráulica**       | Milhares de gotas de chuva simuladas cavam ravinas e depositam sedimentos; o slider "Erosion" controla a idade do terreno |
 | **⚙️ Nível do Mar**            | Rios e água desenhados continuam escavados; um mar plano inunda tudo abaixo do nível do mar |
-| **🎭 Visualização 3D**         | Renderização OpenGL com o viewer do Libigl |
+| **🎭 Visualização 3D ao Vivo** | Viewport OpenGL 3.3 embutida com textura por inclinação/altura, sol, névoa e água; atualiza enquanto você desenha |
 
 ---
 
@@ -46,7 +46,6 @@ Cada pincel tem um significado (cume, vale, planalto, água); os traços viram r
 | ---------- | ------------- | ----------------------------------------- | -------------------------------- |
 | Eigen3     | 3.4+          | Álgebra linear e solvers esparsos         | `sudo apt install libeigen3-dev` |
 | Qt5 / Qt6  | 5.15+ / 6.0+  | Interface gráfica (qualquer um funciona)  | `sudo apt install qt6-base-dev`  |
-| Libigl     | Submódulo Git | Processamento e visualização de malhas 3D | Incluído via submódulo           |
 | CMake      | 3.16+         | Sistema de build                          | `sudo apt install cmake`         |
 
 ---
@@ -64,10 +63,11 @@ cpp-terrain-project/
 │   ├── NoiseFields.h
 │   ├── PaintWidget.h
 │   ├── PerlinNoise.h
-│   ├── ShowTerrain.h
 │   ├── SketchLayers.h
 │   ├── TerrainFilters.h
-│   └── TerrainGenerator.h
+│   ├── TerrainGenerator.h
+│   ├── TerrainMesh.h
+│   └── TerrainView.h
 ├── src/
 │   ├── core/
 │   │   ├── ConstraintSolver.cpp    # screened Poisson with height constraints
@@ -77,13 +77,14 @@ cpp-terrain-project/
 │   │   ├── NoiseFields.cpp         # fBm, ridged noise, domain warp
 │   │   ├── PerlinNoise.cpp
 │   │   ├── TerrainFilters.cpp      # smoothing & soft erosion
-│   │   └── TerrainGenerator.cpp    # gradient-field Poisson reconstruction
+│   │   ├── TerrainGenerator.cpp    # gradient-field Poisson reconstruction
+│   │   └── TerrainMesh.cpp         # heightmap -> GPU mesh
 │   └── gui/
 │       ├── MainWindow.cpp
-│       ├── ShowTerrain.cpp
-│       └── PaintWidget.cpp
+│       ├── PaintWidget.cpp
+│       ├── TerrainShaders.h        # GLSL 330 shaders
+│       └── TerrainView.cpp         # embedded OpenGL viewport
 ├── tests/               # GoogleTest suite
-├── external/libigl/
 ├── docs/doxygen/
 ├── .github/workflows/
 ├── CMakeLists.txt
@@ -117,31 +118,26 @@ cpp-terrain-project/
 
 | Controle                    | Ação                   | Descrição               |
 | --------------------------- | ---------------------- | ----------------------- |
-| Clique esquerdo + Arrastar  | Desenhar terreno       | Criação de montanhas    |
-| Slider de Tamanho do Pincel | Ajustar espessura      | Intervalo de 1px a 20px |
+| Botões de pincel            | Escolher o elemento    | Cume, Vale/Rio, Planalto, Água, Borracha |
+| Clique esquerdo + Arrastar  | Pintar com o pincel    | Cada pincel tem sua camada |
+| Slider Size                 | Ajustar espessura      | Intervalo de 1px a 40px |
+| Slider Erosion              | Idade do terreno       | 0x a 3.0x gotas por célula |
+| New Seed                    | Nova variação          | Mesmo esboço, outro terreno |
 | Botão Clear                 | Limpar tela            | Novo desenho            |
-| Generate 3D Terrain         | Processar e visualizar | Abre o visualizador 3D  |
+| Generate 3D Terrain         | Processar e visualizar | Atualiza a vista 3D     |
 
 ---
 
-### 🧊 Controles do Visualizador 3D (Libigl)
+### 🧊 Controles da Visualização 3D
 
-| Tecla / Controle | Ação            | Efeito                    |
-| ---------------- | --------------- | ------------------------- |
-| Arrastar mouse   | Rotacionar cena | Orbitar terreno           |
-| Scroll           | Zoom            | Aproximar / afastar       |
-| Shift + Arrastar | Pan             | Mover câmera              |
-| L, l             | Wireframe       | Alternar modo             |
-| F, f             | Faces           | Alternar renderização     |
-| O, o             | Projeção        | Ortográfica / Perspectiva |
-| S, s             | Sombras         | Iluminação                |
-| T, t             | Preenchimento   | Faces sólidas/transp.     |
-| Z                | Reset           | Câmera padrão             |
-| [ , ]            | Modo rotação    | Tipo de controle          |
-| < , >            | Modelo          | Alternar modelos          |
-| ESC              | Sair            | Fechar aplicação          |
-
----
+| Controle             | Ação                          |
+| -------------------- | ----------------------------- |
+| Arrastar (esquerdo)  | Orbitar o terreno             |
+| Arrastar (direito)   | Mover câmera (pan)            |
+| Scroll               | Zoom                          |
+| Duplo clique         | Resetar câmera                |
+| Slider Sun           | Girar a direção do sol        |
+| Live preview         | Regerar após cada traço       |
 
 ## 🧩 Compilação a partir do Código-Fonte
 
@@ -150,7 +146,7 @@ cpp-terrain-project/
 #### 1️⃣ Clonar o Repositório
 
 ```bash
-git clone --recursive https://github.com/PedroKeita/cpp-terrain-project.git
+git clone https://github.com/PedroKeita/cpp-terrain-project.git
 cd cpp-terrain-project
 ```
 

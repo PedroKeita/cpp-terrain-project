@@ -6,8 +6,10 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include <Eigen/Core>
 #include <QMainWindow>
 #include <QPointer>
+#include <functional>
 
 class PaintWidget;
 class TerrainView;
@@ -40,8 +42,15 @@ public slots:
     void onErosionChanged(int value);  ///< Updates the erosion label
     void onNewSeed();                  ///< Rolls a new seed and regenerates if live
     void onSketchChanged();            ///< Schedules a live regeneration
+    void onExport();                   ///< Generates at a chosen size and writes a file
 
 private:
+    /// Extra work run on the worker thread after generation (may throw).
+    using WorkerStep = std::function<void(const Eigen::MatrixXd&)>;
+    /// Called on the UI thread when generation succeeded.
+    using DoneCallback = std::function<void(const Eigen::MatrixXd& heights, double seaLevel)>;
+
+    void runGeneration(int size, const WorkerStep& inWorker, const DoneCallback& onDone);
     QWidget* buildToolbar();
     QWidget* buildBottomBar();
     void applyStyle();
@@ -51,6 +60,7 @@ private:
     PaintWidget* paintWidget = nullptr;
     TerrainView* terrainView = nullptr;
     QPushButton* generateButton = nullptr;
+    QPushButton* exportButton = nullptr;
     QCheckBox* livePreviewBox = nullptr;
     QSlider* brushSlider = nullptr;
     QLabel* brushLabel = nullptr;

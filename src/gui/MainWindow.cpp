@@ -10,14 +10,20 @@
  */
 
 #include "../../include/terrain-generator/MainWindow.h"
+#include "../../include/terrain-generator/HeightmapExport.h"
 #include "../../include/terrain-generator/LayeredTerrain.h"
 #include "../../include/terrain-generator/PaintWidget.h"
 #include "../../include/terrain-generator/TerrainView.h"
 
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QFile>
+#include <QFileDialog>
+#include <QFileInfo>
 #include <QFrame>
 #include <QHBoxLayout>
+#include <QImage>
+#include <QInputDialog>
 #include <QLabel>
 #include <QMessageBox>
 #include <QPainter>
@@ -31,6 +37,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <memory>
+#include <stdexcept>
 
 namespace {
 
@@ -61,6 +68,29 @@ struct GenerationResult {
     double seaLevel = 0.0;
     QString error;
 };
+
+/// 16-bit grayscale PNG through Qt (Unreal accepts it directly).
+void writePng16(const QString& path, const Eigen::MatrixXd& heights) {
+    const std::vector<std::uint16_t> samples = terrain::toUint16(heights);
+    const int rows = static_cast<int>(heights.rows()), cols = static_cast<int>(heights.cols());
+    QImage image(cols, rows, QImage::Format_Grayscale16);
+    for (int y = 0; y < rows; ++y) {
+        auto* line = reinterpret_cast<quint16*>(image.scanLine(y));
+        for (int x = 0; x < cols; ++x) line[x] = samples[static_cast<std::size_t>(y) * cols + x];
+    }
+    if (!image.save(path, "PNG")) throw std::runtime_error("Could not write " + path.toStdString());
+}
+
+/// Picks the writer from the file extension. Runs on the worker thread.
+void exportTerrain(const QString& path, const Eigen::MatrixXd& heights) {
+    const QString suffix = QFileInfo(path).suffix().toLower();
+    const std::string file = QFile::encodeName(path).toStdString();
+    if (suffix == "png") writePng16(path, heights);
+    else if (suffix == "raw") terrain::writeRaw16(file, heights);
+    else if (suffix == "pgm") terrain::writePgm16(file, heights);
+    else if (suffix == "obj") terrain::writeObj(file, terrain::buildTerrainMesh(heights));
+    else throw std::runtime_error("Unsupported export format: ." + suffix.toStdString());
+}
 
 } // namespace
 
@@ -214,6 +244,10 @@ QWidget* MainWindow::buildBottomBar() {
     generateButton->setCursor(Qt::PointingHandCursor);
     connect(generateButton, &QPushButton::clicked, this, &MainWindow::onGenerateTerrain);
 
+    exportButton = new QPushButton("Export...");
+    exportButton->setToolTip("Export a heightmap (PNG/RAW/PGM 16-bit) or mesh (OBJ) at a chosen resolution");
+    connect(exportButton, &QPushButton::clicked, this, &MainWindow::onExport);
+
     progressBar = new QProgressBar();
     progressBar->setRange(0, 100);
     progressBar->setTextVisible(false);
@@ -230,6 +264,7 @@ QWidget* MainWindow::buildBottomBar() {
 
     bar->addWidget(livePreviewBox);
     bar->addWidget(generateButton);
+    bar->addWidget(exportButton);
     bar->addWidget(progressBar);
     bar->addWidget(statusLabel);
     bar->addStretch();
@@ -378,20 +413,57 @@ void MainWindow::onGenerateTerrain() {
         statusLabel->setText("Draw at least one stroke (e.g. a ridge)");
         return;
     }
+    const unsigned int usedSeed = seed;
+    runGeneration(kTerrainSize, {}, [this, usedSeed](const Eigen::MatrixXd& heights, double seaLevel) {
+        terrainView->setTerrain(heights, seaLevel);
+        statusLabel->setText(QString("Seed %1 - drag to orbit, wheel to zoom").arg(usedSeed));
+    });
+}
 
+void MainWindow::onExport() {
+    if (worker) {
+        statusLabel->setText("Wait for the current generation to finish, then export");
+        return;
+    }
+    if (paintWidget->isEmpty()) {
+        QMessageBox::information(this, "Nothing to export", "Draw a terrain before exporting.");
+        return;
+    }
+
+    const QString path = QFileDialog::getSaveFileName(
+        this, "Export terrain", "terrain.png",
+        "16-bit PNG heightmap (*.png);;Unity RAW 16-bit (*.raw);;16-bit PGM heightmap (*.pgm);;OBJ mesh (*.obj)");
+    if (path.isEmpty()) return;
+
+    const QStringList sizes = {"257", "513", "1025"};
+    bool ok = false;
+    const QString choice = QInputDialog::getItem(
+        this, "Export resolution",
+        "Heightmap size in cells (Unity prefers 2^n + 1; larger takes longer):", sizes, 1, false, &ok);
+    if (!ok) return;
+
+    auto writer = [path](const Eigen::MatrixXd& heights) { exportTerrain(path, heights); };
+    runGeneration(choice.toInt(), writer, [this, path](const Eigen::MatrixXd&, double) {
+        statusLabel->setText("Exported " + QFileInfo(path).fileName());
+    });
+}
+
+void MainWindow::runGeneration(int size, const WorkerStep& inWorker, const DoneCallback& onDone) {
     terrain::LayeredParams params;
     params.seed = seed;
     params.erosionDensity = erosionSlider->value() / static_cast<double>(kErosionSteps);
-    const terrain::SketchLayers layers = paintWidget->layers(kTerrainSize);
+    const terrain::SketchLayers layers = paintWidget->layers(size);
 
     progressBar->setValue(0);
     progressBar->setVisible(true);
-    statusLabel->setText("Generating...");
+    generateButton->setEnabled(false);
+    exportButton->setEnabled(false);
+    statusLabel->setText(QString("Generating %1x%1...").arg(size));
 
     auto result = std::make_shared<GenerationResult>();
     result->seaLevel = params.seaLevel;
 
-    worker = QThread::create([this, layers, params, result]() {
+    worker = QThread::create([this, layers, params, result, inWorker]() {
         auto report = [this](double fraction) {
             QMetaObject::invokeMethod(this, [this, fraction]() {
                 progressBar->setValue(static_cast<int>(fraction * 100));
@@ -399,17 +471,17 @@ void MainWindow::onGenerateTerrain() {
         };
         try {
             result->heights = terrain::generateLayeredTerrain(layers, params, report);
+            if (inWorker) inWorker(result->heights);
         } catch (const std::exception& e) {
             result->error = QString::fromUtf8(e.what());
         }
     });
 
-    connect(worker, &QThread::finished, this, [this, result]() {
+    connect(worker, &QThread::finished, this, [this, result, onDone]() {
         if (result->error.isEmpty()) {
-            terrainView->setTerrain(result->heights, result->seaLevel);
-            statusLabel->setText(QString("Seed %1 - drag to orbit, wheel to zoom").arg(seed));
+            onDone(result->heights, result->seaLevel);
         } else {
-            statusLabel->setText("Generation failed");
+            statusLabel->setText("Failed");
             QMessageBox::warning(this, "Terrain generation failed", result->error);
         }
         finishGeneration();
@@ -421,6 +493,8 @@ void MainWindow::finishGeneration() {
     worker->deleteLater();
     worker = nullptr;
     progressBar->setVisible(false);
+    generateButton->setEnabled(true);
+    exportButton->setEnabled(true);
     if (regenerateQueued) {
         regenerateQueued = false;
         onGenerateTerrain();

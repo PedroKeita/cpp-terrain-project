@@ -7,6 +7,7 @@
 #define TERRAINVIEW_H
 
 #include "Decorations.h"
+#include "FirstPerson.h"
 #include "TerrainMesh.h"
 
 #include <Eigen/Core>
@@ -15,7 +16,10 @@
 #include <QOpenGLShaderProgram>
 #include <QOpenGLTexture>
 #include <QOpenGLVertexArrayObject>
+#include <QElapsedTimer>
 #include <QOpenGLWidget>
+#include <QSet>
+#include <QTimer>
 #include <QPoint>
 #include <QVector3D>
 #include <array>
@@ -27,7 +31,9 @@
  * @brief Renders a heightmap with procedural texturing, ray-marched sun shadows,
  *        ambient occlusion, a sky gradient, fog and depth-tinted water.
  *
- * Controls: left-drag orbits, right-drag pans, wheel zooms, double-click resets.
+ * Orbit controls: left-drag orbits, right-drag pans, wheel zooms, double-click resets.
+ * Walk mode (first person): WASD move, mouse looks, Shift runs, Space jumps,
+ * E picks flowers, Esc leaves. Animals flee from the player.
  */
 class TerrainView : public QOpenGLWidget, protected QOpenGLExtraFunctions {
     Q_OBJECT
@@ -45,6 +51,16 @@ public:
     /// Sun direction around the vertical axis, in degrees.
     void setSunAzimuth(int degrees);
 
+    bool isWalking() const { return m_walking; }
+    bool hasTerrain() const { return m_hasMesh || m_meshDirty; }
+
+public slots:
+    /// Enters or leaves first-person walk mode (ignored until a terrain exists).
+    void setWalkMode(bool walking);
+
+signals:
+    void walkModeChanged(bool walking);
+
 protected:
     void initializeGL() override;
     void resizeGL(int w, int h) override;
@@ -53,10 +69,18 @@ protected:
     void mouseMoveEvent(QMouseEvent* e) override;
     void mouseDoubleClickEvent(QMouseEvent* e) override;
     void wheelEvent(QWheelEvent* e) override;
+    void keyPressEvent(QKeyEvent* e) override;
+    void keyReleaseEvent(QKeyEvent* e) override;
+    void focusOutEvent(QFocusEvent* e) override;
 
 private:
     void uploadMesh();
     void uploadDecorations();
+    void fillDecorBatch(terrain::DecorKind kind);
+    void walkTick();                      ///< Physics + wildlife step (walk mode timer)
+    void walkLook(const QPoint& pos);     ///< Mouse-look with cursor re-centring
+    void drawWalkHud();
+    terrain::WalkInput walkInput() const;
     void drawDecorations(const QMatrix4x4& viewProj, const QVector3D& eye, const QVector3D& sun);
     void resetCamera();
     QVector3D eyePosition() const;
@@ -78,10 +102,22 @@ private:
         int shapeVertices = 0;
         int instances = 0;
         std::vector<float> pending;  ///< Instance data waiting for upload
+        bool dirty = false;
     };
     static constexpr int kDecorKinds = 3;
     std::array<DecorBatch, kDecorKinds> m_decor;
-    bool m_decorDirty = false;
+    std::vector<terrain::DecorInstance> m_flowers;
+    std::vector<terrain::DecorInstance> m_animals;
+
+    // Walk mode
+    bool m_walking = false;
+    terrain::HeightField m_field;
+    terrain::Walker m_walker;
+    QSet<int> m_keys;
+    bool m_jumpQueued = false;
+    int m_flowersPicked = 0;
+    QTimer m_walkTimer;
+    QElapsedTimer m_walkClock;
     QOpenGLVertexArrayObject m_terrainVao;
     QOpenGLVertexArrayObject m_waterVao;
     QOpenGLBuffer m_terrainVbo{QOpenGLBuffer::VertexBuffer};

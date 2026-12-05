@@ -19,6 +19,7 @@ namespace {
 
 constexpr float kFieldOfView = 45.0f;
 constexpr float kNearPlane = 0.01f;
+constexpr float kWalkNearPlane = 0.002f;  ///< Eye height is only a few hundredths
 constexpr float kFarPlane = 50.0f;
 constexpr float kMinDistance = 0.4f;
 constexpr float kMaxDistance = 10.0f;
@@ -50,7 +51,9 @@ std::unique_ptr<QOpenGLShaderProgram> buildProgram(const char* vertex, const cha
 TerrainView::TerrainView(QWidget* parent) : QOpenGLWidget(parent) {
     setMinimumSize(320, 240);
     setFocusPolicy(Qt::StrongFocus);
-    setToolTip("Left-drag: orbit | Right-drag: pan | Wheel: zoom | Double-click: reset view");
+    setToolTip("Left-drag: orbit | Right-drag: pan | Wheel: zoom | Double-click: reset view | F: walk");
+    m_walkTimer.setInterval(16);
+    connect(&m_walkTimer, &QTimer::timeout, this, &TerrainView::walkTick);
 }
 
 TerrainView::~TerrainView() {
@@ -82,6 +85,8 @@ void TerrainView::setTerrain(const Eigen::MatrixXd& heights, double seaLevel) {
     m_heightTexels.resize(m_mesh.vertexCount());
     for (std::size_t i = 0; i < m_heightTexels.size(); ++i)
         m_heightTexels[i] = m_mesh.vertices[i * terrain::TerrainMesh::kFloatsPerVertex + 2];
+    const float* last = &m_mesh.vertices[(m_mesh.vertexCount() - 1) * terrain::TerrainMesh::kFloatsPerVertex];
+    m_field = {m_heightTexels, m_gridWidth, m_gridHeight, std::abs(last[0]), std::abs(last[1])};
     m_waterZ = static_cast<float>(seaLevel) * m_mesh.heightScale + kWaterOffset;
     m_showWater = m_mesh.minZ <= m_waterZ;
     m_meshDirty = true;
@@ -89,23 +94,34 @@ void TerrainView::setTerrain(const Eigen::MatrixXd& heights, double seaLevel) {
 }
 
 void TerrainView::setDecorations(const std::vector<terrain::DecorInstance>& instances) {
-    for (DecorBatch& batch : m_decor) batch.pending.clear();
-    for (const terrain::DecorInstance& d : instances) {
-        auto& data = m_decor[static_cast<int>(d.kind)].pending;
-        data.insert(data.end(), {d.x, d.y, d.z, d.yaw, d.scale, d.color[0], d.color[1], d.color[2]});
-    }
-    m_decorDirty = true;
+    m_flowers.clear();
+    m_animals.clear();
+    for (const terrain::DecorInstance& d : instances)
+        (d.kind == terrain::DecorKind::Flower ? m_flowers : m_animals).push_back(d);
+    for (int k = 0; k < kDecorKinds; ++k) fillDecorBatch(static_cast<terrain::DecorKind>(k));
     update();
+}
+
+void TerrainView::fillDecorBatch(terrain::DecorKind kind) {
+    DecorBatch& batch = m_decor[static_cast<int>(kind)];
+    batch.pending.clear();
+    const auto& source = kind == terrain::DecorKind::Flower ? m_flowers : m_animals;
+    for (const terrain::DecorInstance& d : source) {
+        if (d.kind != kind) continue;
+        batch.pending.insert(batch.pending.end(), {d.x, d.y, d.z, d.yaw, d.scale, d.color[0], d.color[1], d.color[2]});
+    }
+    batch.dirty = true;
 }
 
 void TerrainView::uploadDecorations() {
     for (DecorBatch& batch : m_decor) {
+        if (!batch.dirty) continue;
         batch.instanceVbo.bind();
         batch.instanceVbo.allocate(batch.pending.data(), static_cast<int>(batch.pending.size() * sizeof(float)));
         batch.instanceVbo.release();
         batch.instances = static_cast<int>(batch.pending.size() / 8);
+        batch.dirty = false;
     }
-    m_decorDirty = false;
 }
 
 void TerrainView::drawDecorations(const QMatrix4x4& viewProj, const QVector3D& eye, const QVector3D& sun) {
@@ -168,7 +184,7 @@ void TerrainView::initializeGL() {
         batch.vao.release();
         batch.shapeVertices = static_cast<int>(shape.vertexCount());
     }
-    m_decorDirty = true;  // (re)upload any instances set before the context existed
+    for (DecorBatch& batch : m_decor) batch.dirty = true;  // instances set before the context existed
 
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_MULTISAMPLE);
@@ -244,15 +260,29 @@ void TerrainView::bindTerrainUniforms(QOpenGLShaderProgram& program, const QVect
 }
 
 void TerrainView::paintGL() {
+    // The walk HUD paints with QPainter, which changes GL state: restore ours every frame
+    glDepthMask(GL_TRUE);
+    glDisable(GL_CULL_FACE);
+    glDisable(GL_SCISSOR_TEST);
+    glDisable(GL_STENCIL_TEST);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     if (!m_terrainShader || !m_waterShader || !m_skyShader) return;
     if (m_meshDirty) uploadMesh();
-    if (m_decorDirty && m_decorShader) uploadDecorations();
+    if (m_decorShader) uploadDecorations();
 
     QMatrix4x4 projection, view;
-    projection.perspective(kFieldOfView, m_aspect, kNearPlane, kFarPlane);
-    const QVector3D eye = eyePosition();
-    view.lookAt(eye, m_target, QVector3D(0, 0, 1));
+    projection.perspective(m_walking ? 70.0f : kFieldOfView, m_aspect,
+                           m_walking ? kWalkNearPlane : kNearPlane, kFarPlane);
+    QVector3D eye = eyePosition();
+    QVector3D center = m_target;
+    if (m_walking) {
+        const Eigen::Vector3f e = m_walker.eye(terrain::WalkParams{});
+        const Eigen::Vector3f d = m_walker.lookDirection();
+        eye = QVector3D(e.x(), e.y(), e.z());
+        center = eye + QVector3D(d.x(), d.y(), d.z());
+    }
+    view.lookAt(eye, center, QVector3D(0, 0, 1));
     const QMatrix4x4 viewProj = projection * view;
     const QVector3D sun = sunDirection();
 
@@ -282,20 +312,19 @@ void TerrainView::paintGL() {
     m_terrainShader->release();
     drawDecorations(viewProj, eye, sun);
 
-    if (!m_showWater) {
-        m_heightTexture->release(kHeightTextureUnit);
-        return;
+    if (m_showWater) {
+        glEnable(GL_BLEND);
+        m_waterShader->bind();
+        m_waterShader->setUniformValue("uViewProj", viewProj);
+        bindTerrainUniforms(*m_waterShader, eye, sun);
+        m_waterVao.bind();
+        glDrawArrays(GL_TRIANGLES, 0, 6);
+        m_waterVao.release();
+        m_waterShader->release();
+        glDisable(GL_BLEND);
     }
-    glEnable(GL_BLEND);
-    m_waterShader->bind();
-    m_waterShader->setUniformValue("uViewProj", viewProj);
-    bindTerrainUniforms(*m_waterShader, eye, sun);
-    m_waterVao.bind();
-    glDrawArrays(GL_TRIANGLES, 0, 6);
-    m_waterVao.release();
-    m_waterShader->release();
-    glDisable(GL_BLEND);
     m_heightTexture->release(kHeightTextureUnit);
+    if (m_walking) drawWalkHud();
 }
 
 void TerrainView::resetCamera() {
@@ -308,6 +337,10 @@ void TerrainView::resetCamera() {
 void TerrainView::mousePressEvent(QMouseEvent* e) { m_lastMouse = e->pos(); }
 
 void TerrainView::mouseMoveEvent(QMouseEvent* e) {
+    if (m_walking) {
+        walkLook(e->pos());
+        return;
+    }
     const QPoint delta = e->pos() - m_lastMouse;
     m_lastMouse = e->pos();
 
@@ -328,11 +361,13 @@ void TerrainView::mouseMoveEvent(QMouseEvent* e) {
 }
 
 void TerrainView::mouseDoubleClickEvent(QMouseEvent*) {
+    if (m_walking) return;
     resetCamera();
     update();
 }
 
 void TerrainView::wheelEvent(QWheelEvent* e) {
+    if (m_walking) return;
     m_distance = std::clamp(m_distance * (1.0f - e->angleDelta().y() * kZoomFactor),
                             kMinDistance, kMaxDistance);
     update();

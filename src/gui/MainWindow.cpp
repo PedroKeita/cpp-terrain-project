@@ -275,6 +275,16 @@ QWidget* MainWindow::buildBottomBar() {
     exportButton->setToolTip("Export a heightmap (PNG/RAW/PGM 16-bit) or mesh (OBJ) at a chosen resolution");
     connect(exportButton, &QPushButton::clicked, this, &MainWindow::onExport);
 
+    walkButton = new QPushButton("Walk (F)");
+    walkButton->setCheckable(true);
+    walkButton->setToolTip("Explore the terrain in first person: WASD, mouse, Space, E picks flowers, Esc exits");
+    connect(walkButton, &QPushButton::clicked, terrainView, &TerrainView::setWalkMode);
+    connect(terrainView, &TerrainView::walkModeChanged, this, [this](bool walking) {
+        walkButton->setChecked(walking);
+        if (walking) statusLabel->setText("Walking - Esc or F to return to the orbit view");
+        else if (!terrainView->hasTerrain()) statusLabel->setText("Generate a terrain first, then walk on it");
+    });
+
     progressBar = new QProgressBar();
     progressBar->setRange(0, 100);
     progressBar->setTextVisible(false);
@@ -292,6 +302,7 @@ QWidget* MainWindow::buildBottomBar() {
     bar->addWidget(livePreviewBox);
     bar->addWidget(generateButton);
     bar->addWidget(exportButton);
+    bar->addWidget(walkButton);
     bar->addWidget(progressBar);
     bar->addWidget(statusLabel);
     bar->addStretch();
@@ -424,6 +435,7 @@ void MainWindow::installShortcuts() {
     bind(QKeySequence(Qt::Key_BracketRight), [this] { brushSlider->setValue(brushSlider->value() + 2); });
     bind(QKeySequence(Qt::Key_G), [this] { onGenerateTerrain(); });
     bind(QKeySequence(Qt::Key_N), [this] { onNewSeed(); });
+    bind(QKeySequence(Qt::Key_F), [this] { terrainView->setWalkMode(!terrainView->isWalking()); });
 
     const terrain::BrushType order[] = {terrain::BrushType::Ridge, terrain::BrushType::Valley,
                                         terrain::BrushType::Plateau, terrain::BrushType::Water,

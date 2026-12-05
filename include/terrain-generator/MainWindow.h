@@ -65,6 +65,7 @@ private:
     TerrainView* terrainView = nullptr;
     QPushButton* generateButton = nullptr;
     QPushButton* exportButton = nullptr;
+    QPushButton* walkButton = nullptr;
     QPushButton* undoButton = nullptr;
     QPushButton* redoButton = nullptr;
     QButtonGroup* brushGroup = nullptr;

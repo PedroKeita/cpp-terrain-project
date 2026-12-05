@@ -75,6 +75,7 @@ if(TERRAIN_BUILD_APP)
         src/gui/MainWindow.cpp
         src/gui/PaintWidget.cpp
         src/gui/TerrainView.cpp
+        src/gui/TerrainViewWalk.cpp
         src/gui/TerrainShaders.h
         include/terrain-generator/MainWindow.h
         include/terrain-generator/PaintWidget.h

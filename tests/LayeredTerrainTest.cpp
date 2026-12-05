@@ -1,6 +1,7 @@
 #include "terrain-generator/LayeredTerrain.h"
 
 #include <gtest/gtest.h>
+#include <cmath>
 #include <stdexcept>
 
 using namespace terrain;
@@ -84,4 +85,41 @@ TEST(LayeredTerrain, ErosionKeepsDrawnRiverCarved) {
     p.erosionDensity = 5.0;
     const Eigen::MatrixXd hm = generateLayeredTerrain(l, p);
     for (int x = 25; x < 40; ++x) EXPECT_LE(hm(kSize / 2, x), std::max(p.valleyHeight, p.seaLevel));
+}
+
+namespace {
+
+/// Same sketch (ridge + plateau + coast) rasterised at any resolution.
+SketchLayers sketchAt(int n) {
+    SketchLayers l = SketchLayers::empty(n, n);
+    for (int y = 0; y < n; ++y) {
+        for (int x = 0; x < n; ++x) {
+            const double u = (x + 0.5) / n, v = (y + 0.5) / n;
+            if (std::abs(u - 0.3) < 0.012 && v > 0.15 && v < 0.85) l.ridge(y, x) = 1.0;
+            if (std::hypot(u - 0.65, v - 0.3) < 0.1) l.plateau(y, x) = 1.0;
+            if (u > 0.85) l.water(y, x) = 1.0;
+        }
+    }
+    return l;
+}
+
+Eigen::MatrixXd downsample2x(const Eigen::MatrixXd& m) {
+    Eigen::MatrixXd out(m.rows() / 2, m.cols() / 2);
+    for (int y = 0; y < out.rows(); ++y)
+        for (int x = 0; x < out.cols(); ++x)
+            out(y, x) = m.block(2 * y, 2 * x, 2, 2).mean();
+    return out;
+}
+
+} // namespace
+
+TEST(LayeredTerrain, ShapeIsIndependentOfResolution) {
+    LayeredParams p;
+    p.erosionDensity = 0.0;   // erosion detail is inherently resolution dependent
+    p.detailAmplitude = 0.0;  // compare the large-scale shape only
+    p.plainsAmplitude = 0.0;
+    const Eigen::MatrixXd low = generateLayeredTerrain(sketchAt(128), p);
+    const Eigen::MatrixXd high = downsample2x(generateLayeredTerrain(sketchAt(256), p));
+    const double rms = std::sqrt((low - high).array().square().mean());
+    EXPECT_LT(rms, 0.05 * p.peakHeight) << "RMS difference " << rms;
 }

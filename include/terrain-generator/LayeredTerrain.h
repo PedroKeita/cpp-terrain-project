@@ -13,7 +13,12 @@
 
 namespace terrain {
 
-/// Parameters for layered terrain generation. Heights are in arbitrary units.
+/**
+ * @brief Parameters for layered terrain generation. Heights are in arbitrary units.
+ *
+ * Lengths (mountainSpread, warpAmplitude) are measured in cells of a 256-cell map and
+ * scaled automatically, so the same sketch looks the same at any resolution.
+ */
 struct LayeredParams {
     unsigned int seed = 12345;     ///< Noise seed (same seed + sketch = same terrain)
     double peakHeight = 100.0;     ///< Nominal ridge height

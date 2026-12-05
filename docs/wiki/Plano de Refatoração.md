@@ -9,7 +9,8 @@ Voltar: [[00 - Index]] · Ver: [[Arquitetura]], [[Ferramentas e Qualidade]]
 
 Prioridade: 🔴 alta · 🟡 média · 🟢 baixa. Cada item diz **o problema**, **onde está** e **o que fazer**.
 
-## R1 — Independência de resolução 🔴
+## R1 — Independência de resolução
+**Prioridade:** 🔴
 **Problema:** `mountainSpread`, `warpAmplitude`, `kDetailFrequency`, `kWarpFrequency`, `kRidgeProfileFreq`
 e o raio da erosão estão **em células**. Gerar em 512² ou 1024² muda o visual (montanhas 2–4× mais estreitas, ruído mais fino).
 **Onde:** `src/core/LayeredTerrain.cpp`, `HydraulicErosion.h`.
@@ -17,38 +18,47 @@ e o raio da erosão estão **em células**. Gerar em 512² ou 1024² muda o visu
 dentro do pipeline (`cells = worldUnits × size`). Teste: gerar em 128² e 256², reduzir o maior para 128² e comparar (erro baixo).
 **Desbloqueia:** exportação em alta resolução ([[Roadmap#Fase 4 — Exportação e produtividade]]).
 
-## R2 — `PerlinNoise` const e thread-safe 🟡
+## R2 — `PerlinNoise` const e thread-safe
+**Prioridade:** 🟡
 **Problema:** `noise()`/`octaveNoise()` não são `const` e a classe não é copiável → impede paralelizar (`#pragma omp parallel for`) e obriga passar `PerlinNoise&` mutável.
 **Fazer:** marcar métodos `const` (eles só leem `p`), permitir cópia/move. Depois paralelizar os laços por pixel de `addDetail`, `domainWarp`, `buildConstraints`.
 
-## R3 — Código sem uso 🟡
+## R3 — Código sem uso
+**Prioridade:** 🟡
 - `DistanceTransform` — sem uso desde a Fase 1. **Opção A:** usar (ex.: largura de rio proporcional à distância da nascente, faixa de areia pela distância à água). **Opção B:** remover.
 - `TerrainGenerator` (Poisson de gradientes) — sem uso. Útil para um futuro pincel de "inclinação/gradiente". Decidir e registrar em [[Decisões]].
 - `adaptiveSmooth` — sem uso.
 - `tests/TerrainFiltersTest.cpp` ainda testa `adaptiveSmooth`.
 
-## R4 — Constantes "mágicas" do pipeline viram presets 🟡
+## R4 — Constantes "mágicas" do pipeline viram presets
+**Prioridade:** 🟡
 **Problema:** pesos e frequências são `constexpr` internos (`kConstraintWeight`, `kPlateauDetailDamping`...). Não dá para ajustar pela UI nem salvar.
 **Fazer:** mover para `LayeredParams` (com validação) + **presets** ("Alpes", "Mesa desértica", "Ilhas"). Base para salvar projeto.
 
-## R5 — `buildConstraints` calcula fBm para todos os pixels 🟢
+## R5 — `buildConstraints` calcula fBm para todos os pixels
+**Prioridade:** 🟢
 Só precisa onde `ridge > 0`. Ganho pequeno, mas trivial.
 
-## R6 — Solver: reaproveitar fatoração / multigrid 🟡
+## R6 — Solver: reaproveitar fatoração / multigrid
+**Prioridade:** 🟡
 Hoje cada geração refatora a matriz (~0,15 s). A estrutura de `−L + εI` não muda; só a diagonal `W` muda.
 **Opções:** (a) `analyzePattern` uma vez + `factorize` por geração; (b) **multigrid V-cycle** (escala para 1024², ver [[Referências de Pesquisa#Solvers]]); (c) solver em GPU (compute shader).
 
-## R7 — `PaintWidget`: custo do redesenho 🟢
+## R7 — `PaintWidget`: custo do redesenho
+**Prioridade:** 🟢
 `rebuildDisplay()` recompõe 4 camadas pixel a pixel a cada soltar de mouse e a **cada movimento com borracha**.
 **Fazer:** recompor só o retângulo sujo (`QRect` do traço), ou usar `QPainter` com `CompositionMode` sobre máscaras ARGB.
 
-## R8 — Estilo da UI fora do código 🟢
+## R8 — Estilo da UI fora do código
+**Prioridade:** 🟢
 O stylesheet (~120 linhas) está numa string em `MainWindow.cpp`. Mover para `resources/style.qss` + `.qrc`.
 
-## R9 — Shaders em arquivos 🟢
+## R9 — Shaders em arquivos
+**Prioridade:** 🟢
 `TerrainShaders.h` usa raw strings. Mover para `shaders/*.glsl` em `.qrc` → edição com syntax highlight e validação por `glslangValidator` na CI.
 
-## R10 — Higiene do repositório 🟢
+## R10 — Higiene do repositório
+**Prioridade:** 🟢
 - Adicionar `.gitattributes` (`* text=auto eol=lf`) → acaba com os warnings LF/CRLF.
 - `.idea/.gitignore` está versionado — remover `.idea/` do git.
 - `docs.yml` roda em `develop` e faz `sed` no `Doxyfile` em tempo de CI → fixar o Doxyfile no repo.

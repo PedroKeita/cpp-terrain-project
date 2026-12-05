@@ -37,9 +37,10 @@ endif()
 add_library(terrain_core STATIC
     src/core/ConstraintSolver.cpp
     src/core/DistanceTransform.cpp
+    src/core/LayeredTerrain.cpp
     src/core/NoiseFields.cpp
     src/core/PerlinNoise.cpp
-    src/core/TerrainPipeline.cpp
+    src/core/TerrainFilters.cpp
     src/core/TerrainGenerator.cpp
 )
 target_include_directories(terrain_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
@@ -97,9 +98,10 @@ if(TERRAIN_BUILD_TESTS)
     add_executable(terrain_tests
         tests/ConstraintSolverTest.cpp
         tests/DistanceTransformTest.cpp
+        tests/LayeredTerrainTest.cpp
         tests/NoiseFieldsTest.cpp
         tests/PerlinNoiseTest.cpp
-        tests/TerrainPipelineTest.cpp
+        tests/TerrainFiltersTest.cpp
         tests/TerrainGeneratorTest.cpp
     )
     target_link_libraries(terrain_tests PRIVATE terrain_core GTest::gtest_main)

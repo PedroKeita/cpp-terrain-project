@@ -1,0 +1,53 @@
+/**
+ * @file LayeredTerrain.h
+ * @brief Semantic sketch -> heightmap: constraints, solve, then natural detail.
+ */
+
+#ifndef LAYEREDTERRAIN_H
+#define LAYEREDTERRAIN_H
+
+#include "SketchLayers.h"
+
+#include <Eigen/Core>
+
+namespace terrain {
+
+/// Parameters for layered terrain generation. Heights are in arbitrary units.
+struct LayeredParams {
+    unsigned int seed = 12345;     ///< Noise seed (same seed + sketch = same terrain)
+    double peakHeight = 100.0;     ///< Nominal ridge height
+    double plateauHeight = 45.0;   ///< Height of plateau areas
+    double valleyHeight = -4.0;    ///< Target height of valley/river beds
+    double waterDepth = -15.0;     ///< Target height of water areas (below sea level)
+    double baseLevel = 8.0;        ///< Height of open plains far from any stroke
+    double seaLevel = 0.0;         ///< Everything below is flattened into water
+    double mountainSpread = 18.0;  ///< Approx. distance (cells) over which ridges fall off
+    double peakSharpness = 1.8;    ///< >1 gives concave slopes and sharp peaks (1 = off)
+    double ridgeVariation = 0.35;  ///< Fraction of peak height varied along a ridge
+    double warpAmplitude = 5.0;    ///< Domain-warp displacement in cells (0 = off)
+    double detailAmplitude = 28.0; ///< Ridged-noise detail amplitude at peak height
+    double plainsAmplitude = 3.0;  ///< Gentle noise amplitude on low land
+    int erosionIterations = 2;     ///< Soft erosion passes
+};
+
+/**
+ * @brief Generates a heightmap from semantic sketch layers.
+ *
+ * Pipeline:
+ *  1. Layers become weighted height constraints (ridge high, valley/water low,
+ *     plateau flat). Ridge targets vary along the stroke for peaks and saddles.
+ *  2. A screened Poisson solve interpolates smooth slopes between constraints,
+ *     then a power curve sharpens peaks (plateaus are kept flat).
+ *  3. Domain warping removes the "drawn with a pen" look.
+ *  4. Ridged multifractal detail is added proportionally to height
+ *     (suppressed on plateaus), plus gentle plains noise.
+ *  5. Soft erosion, then everything below sea level is flattened into water.
+ *
+ * @throws std::invalid_argument if layers are inconsistent or smaller than 3x3.
+ */
+Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers,
+                                       const LayeredParams& params = {});
+
+} // namespace terrain
+
+#endif // LAYEREDTERRAIN_H

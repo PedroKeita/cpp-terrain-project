@@ -78,6 +78,8 @@ public slots:
      */
     void onBrushSizeChanged(int size);
 
+    void onNewSeed();
+
 private:
     /// @name UI Components
     /// @{
@@ -90,7 +92,12 @@ private:
     QPushButton* backButton;        ///< Button to return to drawing page
     QSlider* brushSlider;           ///< Slider for adjusting brush size
     QLabel* brushLabel;             ///< Label displaying current brush size
+    QLabel* seedLabel;              ///< Label displaying current noise seed
+    QPushButton* newSeedButton;     ///< Button to roll a new seed
     /// @}
+
+    unsigned int seed = 12345;      ///< Noise seed for terrain variation
+    void updateSeedLabel();
 
     // Prevent copying to enforce singleton-like behavior
     MainWindow(const MainWindow&) = delete;             ///< Copy constructor disabled

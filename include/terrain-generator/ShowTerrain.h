@@ -16,6 +16,6 @@
  * @param heights Heightmap matrix (row-major, heights(y,x) = elevation)
  * @warning Requires LibIGL and OpenGL. For best performance, use heightmaps ≤512×512
  */
-void showTerrain(const Eigen::MatrixXd& heights);
+void showTerrain(const Eigen::MatrixXd& heights, double seaLevel = 0.0);
 
 #endif

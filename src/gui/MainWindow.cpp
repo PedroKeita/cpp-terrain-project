@@ -6,8 +6,8 @@
  * - User graphical interface
  * - Drawing page
  * - 3D visualization page
- * - Conversion of drawing to heightmap
- * - Application of noise, smoothing and erosion
+ * - Semantic brush selection and noise seed
+ * - Conversion of sketch layers to heightmap (terrain::generateLayeredTerrain)
  * - Sending heightmap to 3D renderer
  */
 
@@ -21,12 +21,28 @@
 #include <QSlider>
 #include <QFrame>
 #include <QApplication>
+#include <QButtonGroup>
+#include <QMessageBox>
+#include <QPainter>
+#include <QPixmap>
+#include <QRandomGenerator>
+#include "../../include/terrain-generator/LayeredTerrain.h"
 
 namespace {
 constexpr int kTerrainSize = 256; ///< Heightmap resolution (pixels per side)
+constexpr int kSwatchSize = 12;   ///< Brush colour icon size in pixels
+
+QIcon colorSwatch(const QColor& color) {
+    QPixmap pixmap(kSwatchSize, kSwatchSize);
+    pixmap.fill(Qt::transparent);
+    QPainter p(&pixmap);
+    p.setRenderHint(QPainter::Antialiasing);
+    p.setBrush(color);
+    p.setPen(QColor("#e0e0e0"));
+    p.drawEllipse(1, 1, kSwatchSize - 2, kSwatchSize - 2);
+    return QIcon(pixmap);
 }
-#include "../../include/terrain-generator/TerrainPipeline.h"
-#include <QMessageBox>
+}
 
 /**
  * @brief Constructs the main window and initializes the entire graphical interface.
@@ -72,6 +88,15 @@ MainWindow::MainWindow(QWidget* parent)
         }
         QPushButton#clearBtn:hover {
             background-color: #d32f2f;
+        }
+        QPushButton#brushBtn {
+            padding: 8px 14px;
+            font-size: 13px;
+            border: 2px solid transparent;
+        }
+        QPushButton#brushBtn:checked {
+            border: 2px solid #1a73e8;
+            background-color: #263850;
         }
         QPushButton#backBtn {
             background-color: #424242;
@@ -132,7 +157,8 @@ MainWindow::MainWindow(QWidget* parent)
     QLabel* titleLabel = new QLabel("3D Terrain Generator");
     titleLabel->setObjectName("title");
 
-    QLabel* subtitleLabel = new QLabel("Draw the terrain profile - the line defines the mountain top");
+    QLabel* subtitleLabel = new QLabel("Pick a brush: ridges become mountain crests, valleys carve rivers, "
+                                       "plateaus stay flat and water becomes sea");
     subtitleLabel->setObjectName("subtitle");
 
     // Toolbar
@@ -140,17 +166,48 @@ MainWindow::MainWindow(QWidget* parent)
     toolbar->setObjectName("toolbar");
     QHBoxLayout* toolbarLayout = new QHBoxLayout(toolbar);
     toolbarLayout->setContentsMargins(15, 10, 15, 10);
-    toolbarLayout->setSpacing(20);
+    toolbarLayout->setSpacing(10);
+
+    // Semantic brushes
+    auto* brushGroup = new QButtonGroup(this);
+    brushGroup->setExclusive(true);
+    const std::pair<terrain::BrushType, const char*> brushes[] = {
+        {terrain::BrushType::Ridge, "Ridge"},
+        {terrain::BrushType::Valley, "Valley / River"},
+        {terrain::BrushType::Plateau, "Plateau"},
+        {terrain::BrushType::Water, "Water"},
+        {terrain::BrushType::Eraser, "Eraser"},
+    };
+    for (const auto& [type, name] : brushes) {
+        auto* button = new QPushButton(name);
+        button->setObjectName("brushBtn");
+        button->setCheckable(true);
+        button->setChecked(type == terrain::BrushType::Ridge);
+        const QColor color = PaintWidget::brushColor(type);
+        button->setIcon(colorSwatch(color));
+        brushGroup->addButton(button, static_cast<int>(type));
+        toolbarLayout->addWidget(button);
+    }
+    connect(brushGroup, &QButtonGroup::idClicked, this, [this](int id) {
+        paintWidget->setBrush(static_cast<terrain::BrushType>(id));
+    });
 
     // Brush size
-    QLabel* brushIcon = new QLabel("Brush:");
+    QLabel* brushIcon = new QLabel("Size:");
     brushSlider = new QSlider(Qt::Horizontal);
-    brushSlider->setRange(1, 20);
+    brushSlider->setRange(1, 40);
     brushSlider->setValue(4);
     brushSlider->setFixedWidth(150);
 
     brushLabel = new QLabel("4px");
     brushLabel->setFixedWidth(40);
+
+    // Seed: same sketch + same seed = same terrain
+    seedLabel = new QLabel();
+    newSeedButton = new QPushButton("New Seed");
+    newSeedButton->setToolTip("Generate a different variation of the same sketch");
+    connect(newSeedButton, &QPushButton::clicked, this, &MainWindow::onNewSeed);
+    updateSeedLabel();
 
     // Clear button
     clearButton = new QPushButton("Clear");
@@ -161,6 +218,8 @@ MainWindow::MainWindow(QWidget* parent)
     toolbarLayout->addWidget(brushSlider);
     toolbarLayout->addWidget(brushLabel);
     toolbarLayout->addStretch();
+    toolbarLayout->addWidget(seedLabel);
+    toolbarLayout->addWidget(newSeedButton);
     toolbarLayout->addWidget(clearButton);
 
     // Drawing canvas
@@ -256,28 +315,40 @@ void MainWindow::onBrushSizeChanged(int size)
  */
 void MainWindow::onGenerateTerrain()
 {
-    const QImage img = paintWidget->getImage();
-    if (img.isNull()) return;
-
-    const QImage small = img.scaled(kTerrainSize, kTerrainSize,
-                                    Qt::IgnoreAspectRatio,
-                                    Qt::SmoothTransformation);
-
-    Eigen::MatrixXd darkness(small.height(), small.width());
-    for (int y = 0; y < small.height(); ++y) {
-        for (int x = 0; x < small.width(); ++x) {
-            const QColor c = small.pixelColor(x, y);
-            darkness(y, x) = 1.0 - (c.redF() * 0.299 + c.greenF() * 0.587 + c.blueF() * 0.114);
-        }
+    if (paintWidget->isEmpty()) {
+        QMessageBox::information(this, "Nothing to generate",
+                                 "Draw at least one stroke (e.g. a ridge) before generating.");
+        return;
     }
+
+    terrain::LayeredParams params;
+    params.seed = seed;
 
     try {
-        const Eigen::MatrixXd heightmap = terrain::generateHeightmap(darkness);
+        QApplication::setOverrideCursor(Qt::WaitCursor);
+        const Eigen::MatrixXd heightmap =
+            terrain::generateLayeredTerrain(paintWidget->layers(kTerrainSize), params);
+        QApplication::restoreOverrideCursor();
         stack->setCurrentIndex(1);
-        showTerrain(heightmap);
+        showTerrain(heightmap, params.seaLevel);
     } catch (const std::exception& e) {
+        QApplication::restoreOverrideCursor();
         QMessageBox::warning(this, "Terrain generation failed", e.what());
     }
+}
+
+/**
+ * @brief Picks a new random seed so the same sketch yields a new variation.
+ */
+void MainWindow::onNewSeed()
+{
+    seed = QRandomGenerator::global()->bounded(1u, 1000000u);
+    updateSeedLabel();
+}
+
+void MainWindow::updateSeedLabel()
+{
+    seedLabel->setText(QString("Seed: %1").arg(seed));
 }
 
 /**

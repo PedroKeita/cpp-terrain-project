@@ -9,6 +9,7 @@
 #include "../../include/terrain-generator/ShowTerrain.h"
 #include "../../external/libigl/include/igl/opengl/glfw/Viewer.h"
 #include <Eigen/Core>
+#include <algorithm>
 #include <cmath>
 
 /**
@@ -22,9 +23,36 @@
  *        Each element heights(y, x) represents elevation at point (x, y).
  *
  * @note The terrain is automatically scaled to fit the viewer.
+ * @param seaLevel Faces at or below this height are coloured as water.
+ *
  * @note Colors are interpolated based on the average height of each triangle.
  */
-void showTerrain(const Eigen::MatrixXd& heights)
+namespace {
+
+constexpr double kWaterEpsilon = 1e-6;
+
+Eigen::RowVector3d mixColor(const Eigen::RowVector3d& a, const Eigen::RowVector3d& b, double t) {
+    return a + (b - a) * std::clamp(t, 0.0, 1.0);
+}
+
+/// Colour by absolute height above sea level.
+Eigen::RowVector3d heightColor(double h, double seaLevel, double landRange) {
+    const Eigen::RowVector3d water(0.10, 0.30, 0.60), sand(0.80, 0.75, 0.50),
+        grass(0.20, 0.50, 0.18), forest(0.15, 0.35, 0.12), rock(0.42, 0.37, 0.32),
+        snow(0.95, 0.95, 0.97);
+    if (h <= seaLevel + kWaterEpsilon) return water;
+    const double t = (h - seaLevel) / landRange;
+    if (t < 0.03) return sand;
+    if (t < 0.08) return mixColor(sand, grass, (t - 0.03) / 0.05);
+    if (t < 0.35) return mixColor(grass, forest, (t - 0.08) / 0.27);
+    if (t < 0.55) return mixColor(forest, rock, (t - 0.35) / 0.20);
+    if (t < 0.75) return rock;
+    return mixColor(rock, snow, (t - 0.75) / 0.10);
+}
+
+} // namespace
+
+void showTerrain(const Eigen::MatrixXd& heights, double seaLevel)
 {
     int h = heights.rows(); ///< Grid height (number of rows)
     int w = heights.cols(); ///< Grid width (number of columns)
@@ -72,72 +100,18 @@ void showTerrain(const Eigen::MatrixXd& heights)
     viewer.data().set_face_based(true);
 
     // -------------------------------------------------------------------------
-    // Triangle coloring based on height
+    // Triangle coloring: flat water at sea level, then sand -> grass -> rock -> snow
     // -------------------------------------------------------------------------
 
     Eigen::MatrixXd C(F.rows(), 3); ///< Colors assigned to each face
+    const double maxH = heights.maxCoeff();
+    const double landRange = std::max(maxH - seaLevel, 1e-6);
 
-    double minH = heights.minCoeff();
-    double maxH = heights.maxCoeff();
-    double range = maxH - minH;
-
-    /// Avoid division by zero if all points have the same height
-    if (range < 1e-6) range = 1.0;
-
-    // Calculate triangle average height
     for (int i = 0; i < F.rows(); ++i) {
         double avgH = 0;
-        for (int j = 0; j < 3; ++j) {
-            int vidx = F(i, j);
-            int vy = vidx / w;
-            int vx = vidx % w;
-            avgH += heights(vy, vx);
-        }
+        for (int j = 0; j < 3; ++j) avgH += heights(F(i, j) / w, F(i, j) % w);
         avgH /= 3.0;
-
-        double t = (avgH - minH) / range; ///< Normalization (0 to 1)
-
-        // Color gradient (earth → green → rock → snow)
-        if (t < 0.1) {
-            C(i, 0) = 0.1;
-            C(i, 1) = 0.3;
-            C(i, 2) = 0.6;
-        }
-
-        else if (t < 0.2) {
-            double s = (t - 0.1) / 0.1;
-            C(i, 0) = 0.1 + s * 0.7;
-            C(i, 1) = 0.3 + s * 0.5;
-            C(i, 2) = 0.6 - s * 0.3;
-        }
-
-        else if (t < 0.5) {
-            double s = (t - 0.2) / 0.3;
-            C(i, 0) = 0.2 - s * 0.05;
-            C(i, 1) = 0.55 + s * 0.15;
-            C(i, 2) = 0.15 + s * 0.05;
-        }
-
-        else if (t < 0.7) {
-            double s = (t - 0.5) / 0.2;
-            C(i, 0) = 0.15 + s * 0.25;
-            C(i, 1) = 0.7 - s * 0.35;
-            C(i, 2) = 0.2 - s * 0.05;
-        }
-
-        else if (t < 0.85) {
-            double s = (t - 0.7) / 0.15;
-            C(i, 0) = 0.4 + s * 0.15;
-            C(i, 1) = 0.35 + s * 0.15;
-            C(i, 2) = 0.15 + s * 0.35;
-        }
-
-        else {
-            double s = (t - 0.85) / 0.15;
-            C(i, 0) = 0.55 + s * 0.4;
-            C(i, 1) = 0.5 + s * 0.45;
-            C(i, 2) = 0.5 + s * 0.45;
-        }
+        C.row(i) = heightColor(avgH, seaLevel, landRange);
     }
     viewer.data().set_colors(C);
 

@@ -50,14 +50,13 @@ if(WIN32)
 endif()
 
 # -----------------------------------------------------------------------------
-# Desktop application (Qt5 or Qt6 + OpenCV + libigl viewer)
+# Desktop application (Qt5 or Qt6 + libigl viewer)
 # -----------------------------------------------------------------------------
 if(TERRAIN_BUILD_APP)
     set(CMAKE_AUTOMOC ON)
 
     find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
     find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
-    find_package(OpenCV REQUIRED)
     find_package(glad CONFIG REQUIRED)
     find_package(glfw3 CONFIG REQUIRED)
 
@@ -66,18 +65,15 @@ if(TERRAIN_BUILD_APP)
         src/gui/MainWindow.cpp
         src/gui/PaintWidget.cpp
         src/gui/ShowTerrain.cpp
-        src/core/ImageToGradient.cpp
         include/terrain-generator/MainWindow.h
         include/terrain-generator/PaintWidget.h
         include/terrain-generator/ShowTerrain.h
     )
     target_include_directories(cpp-terrain-project PRIVATE
-        ${OpenCV_INCLUDE_DIRS}
         ${CMAKE_CURRENT_SOURCE_DIR}/external/libigl/include)
     target_link_libraries(cpp-terrain-project PRIVATE
         terrain_core
         Qt${QT_VERSION_MAJOR}::Widgets
-        ${OpenCV_LIBS}
         glad::glad
         glfw)
 endif()

@@ -25,3 +25,9 @@ TEST(PerlinNoise, OctaveNoiseStaysBounded) {
         EXPECT_LE(v, 1.5);
     }
 }
+
+TEST(PerlinNoise, CopiesProduceIdenticalNoise) {
+    const PerlinNoise original(11);
+    const PerlinNoise copy = original;
+    EXPECT_DOUBLE_EQ(original.noise(1.3, 2.7), copy.noise(1.3, 2.7));
+}

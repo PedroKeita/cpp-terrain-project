@@ -31,7 +31,7 @@ struct Constraints {
 };
 
 /// Later layers win where strokes overlap: ridge < plateau < valley < water.
-Constraints buildConstraints(const SketchLayers& l, PerlinNoise& noise, const LayeredParams& p) {
+Constraints buildConstraints(const SketchLayers& l, const PerlinNoise& noise, const LayeredParams& p) {
     const int h = l.rows(), w = l.cols();
     Constraints c{Eigen::MatrixXd::Zero(h, w), Eigen::MatrixXd::Zero(h, w)};
 
@@ -81,7 +81,7 @@ Eigen::MatrixXd enforceLowFeatures(Eigen::MatrixXd hm, const SketchLayers& l, co
     return hm;
 }
 
-Eigen::MatrixXd addDetail(Eigen::MatrixXd hm, const SketchLayers& l, PerlinNoise& noise,
+Eigen::MatrixXd addDetail(Eigen::MatrixXd hm, const SketchLayers& l, const PerlinNoise& noise,
                           const LayeredParams& p) {
     for (int y = 0; y < hm.rows(); ++y) {
         for (int x = 0; x < hm.cols(); ++x) {

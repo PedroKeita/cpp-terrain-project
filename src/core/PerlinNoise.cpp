@@ -83,7 +83,7 @@ PerlinNoise::PerlinNoise(unsigned int seed) {
  * provides C2 smoothness (second derivative continuity),
  * essential for eliminating artifacts.
  */
-double PerlinNoise::fade(double t) {
+double PerlinNoise::fade(double t) const {
     return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
@@ -95,7 +95,7 @@ double PerlinNoise::fade(double t) {
  * @param a Start value
  * @param b End value
  */
-double PerlinNoise::lerp(double t, double a, double b) {
+double PerlinNoise::lerp(double t, double a, double b) const {
     return a + t * (b - a);
 }
 
@@ -109,7 +109,7 @@ double PerlinNoise::lerp(double t, double a, double b) {
  *
  * Gradient selection depends on the lower 4 bits of the hash.
  */
-double PerlinNoise::grad(int hash, double x, double y, double z) {
+double PerlinNoise::grad(int hash, double x, double y, double z) const {
     int h = hash & 15;
     double u = h < 8 ? x : y;
     double v = h < 4 ? y : (h == 12 || h == 14 ? x : z);
@@ -130,7 +130,7 @@ double PerlinNoise::grad(int hash, double x, double y, double z) {
  *
  * @return Noise value between [-1, 1]
  */
-double PerlinNoise::noise(double x, double y, double z) {
+double PerlinNoise::noise(double x, double y, double z) const {
 
     // Locates grid cells
     int X = (int)floor(x) & 255;
@@ -180,7 +180,7 @@ double PerlinNoise::noise(double x, double y, double z) {
  *
  * @return Normalized noise value in [-1, 1]
  */
-double PerlinNoise::octaveNoise(double x, double y, int octaves, double persistence) {
+double PerlinNoise::octaveNoise(double x, double y, int octaves, double persistence) const {
     double total = 0.0;
     double frequency = 1.0;
     double amplitude = 1.0;

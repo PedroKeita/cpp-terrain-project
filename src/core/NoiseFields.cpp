@@ -18,7 +18,7 @@ constexpr double kWarpOffsetY = 53.79;
 
 } // namespace
 
-double fbm(PerlinNoise& noise, double x, double y, int octaves, double lacunarity, double gain) {
+double fbm(const PerlinNoise& noise, double x, double y, int octaves, double lacunarity, double gain) {
     double sum = 0.0, amp = 1.0, freq = 1.0, norm = 0.0;
     for (int i = 0; i < octaves; ++i) {
         sum += amp * noise.noise(x * freq, y * freq);
@@ -29,7 +29,7 @@ double fbm(PerlinNoise& noise, double x, double y, int octaves, double lacunarit
     return norm > 0.0 ? sum / norm : 0.0;
 }
 
-double ridgedFbm(PerlinNoise& noise, double x, double y, int octaves, double lacunarity, double gain) {
+double ridgedFbm(const PerlinNoise& noise, double x, double y, int octaves, double lacunarity, double gain) {
     double sum = 0.0, amp = 1.0, freq = 1.0, norm = 0.0, weight = 1.0;
     for (int i = 0; i < octaves; ++i) {
         double r = 1.0 - std::abs(noise.noise(x * freq, y * freq));
@@ -57,7 +57,7 @@ double sampleBilinear(const Eigen::MatrixXd& g, double x, double y) {
     return top * (1 - fy) + bottom * fy;
 }
 
-Eigen::MatrixXd domainWarp(const Eigen::MatrixXd& grid, PerlinNoise& noise,
+Eigen::MatrixXd domainWarp(const Eigen::MatrixXd& grid, const PerlinNoise& noise,
                            double amplitude, double frequency) {
     Eigen::MatrixXd out(grid.rows(), grid.cols());
     for (int y = 0; y < grid.rows(); ++y) {

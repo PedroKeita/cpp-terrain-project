@@ -29,23 +29,19 @@ public:
      * @brief 3D Perlin noise value
      * @return Value in range [-1.0, 1.0], periodic every 256 units
      */
-    double noise(double x, double y, double z = 0.0);
+    double noise(double x, double y, double z = 0.0) const;
 
     /**
      * @brief Multi-octave fractal noise
      * @param octaves Number of layers (4-8 typical)
      * @param persistence Amplitude multiplier per octave (0.0-1.0)
      */
-    double octaveNoise(double x, double y, int octaves, double persistence);
+    double octaveNoise(double x, double y, int octaves, double persistence) const;
 
 private:
-    double fade(double t);                       ///< 6t⁵-15t⁴+10t³ smoothing
-    double lerp(double t, double a, double b);   ///< Linear interpolation
-    double grad(int hash, double x, double y, double z); ///< Gradient dot product
-
-    // Non-copyable
-    PerlinNoise(const PerlinNoise&) = delete;
-    PerlinNoise& operator=(const PerlinNoise&) = delete;
+    double fade(double t) const;                       ///< 6t⁵-15t⁴+10t³ smoothing
+    double lerp(double t, double a, double b) const;   ///< Linear interpolation
+    double grad(int hash, double x, double y, double z) const; ///< Gradient dot product
 };
 
 #endif

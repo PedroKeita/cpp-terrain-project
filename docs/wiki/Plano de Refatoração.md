@@ -10,7 +10,7 @@ Voltar: [[00 - Index]] · Ver: [[Arquitetura]], [[Ferramentas e Qualidade]]
 Prioridade: 🔴 alta · 🟡 média · 🟢 baixa. Cada item diz **o problema**, **onde está** e **o que fazer**.
 
 ## R1 — Independência de resolução
-**Prioridade:** 🔴 · ✅ **Feito** (`0d36aaf`): comprimentos em "células de referência" (mapa de 256), teste `ShapeIsIndependentOfResolution`.
+**Prioridade:** 🔴 · ✅ **Feito** (`b4d359b`): comprimentos em "células de referência" (mapa de 256), teste `ShapeIsIndependentOfResolution`.
 **Problema:** `mountainSpread`, `warpAmplitude`, `kDetailFrequency`, `kWarpFrequency`, `kRidgeProfileFreq`
 e o raio da erosão estão **em células**. Gerar em 512² ou 1024² muda o visual (montanhas 2–4× mais estreitas, ruído mais fino).
 **Onde:** `src/core/LayeredTerrain.cpp`, `HydraulicErosion.h`.
@@ -19,7 +19,7 @@ dentro do pipeline (`cells = worldUnits × size`). Teste: gerar em 128² e 256²
 **Desbloqueia:** exportação em alta resolução ([[Roadmap#Fase 4 — Exportação e produtividade]]).
 
 ## R2 — `PerlinNoise` const e thread-safe
-**Prioridade:** 🟡 · ✅ **Const + copiável feito** (`595fdf7`). Falta: paralelizar os laços.
+**Prioridade:** 🟡 · ✅ **Const + copiável feito** (`40025e6`). Falta: paralelizar os laços.
 **Problema:** `noise()`/`octaveNoise()` não são `const` e a classe não é copiável → impede paralelizar (`#pragma omp parallel for`) e obriga passar `PerlinNoise&` mutável.
 **Fazer:** marcar métodos `const` (eles só leem `p`), permitir cópia/move. Depois paralelizar os laços por pixel de `addDetail`, `domainWarp`, `buildConstraints`.
 
@@ -40,7 +40,7 @@ dentro do pipeline (`cells = worldUnits × size`). Teste: gerar em 128² e 256²
 Só precisa onde `ridge > 0`. Ganho pequeno, mas trivial.
 
 ## R6 — Solver: reaproveitar fatoração / multigrid
-**Prioridade:** 🟡 · ✅ **Parcial** (`27e5ec0`): solver cascádico acima de 320² (ver [[Decisões#D9 — Solver cascádico para mapas grandes]]). Multigrid completo continua opção.
+**Prioridade:** 🟡 · ✅ **Parcial** (`5b08769`): solver cascádico acima de 320² (ver [[Decisões#D9 — Solver cascádico para mapas grandes]]). Multigrid completo continua opção.
 Hoje cada geração refatora a matriz (~0,15 s). A estrutura de `−L + εI` não muda; só a diagonal `W` muda.
 **Opções:** (a) `analyzePattern` uma vez + `factorize` por geração; (b) **multigrid V-cycle** (escala para 1024², ver [[Referências de Pesquisa#Solvers]]); (c) solver em GPU (compute shader).
 
@@ -58,7 +58,7 @@ O stylesheet (~120 linhas) está numa string em `MainWindow.cpp`. Mover para `re
 `TerrainShaders.h` usa raw strings. Mover para `shaders/*.glsl` em `.qrc` → edição com syntax highlight e validação por `glslangValidator` na CI.
 
 ## R10 — Higiene do repositório
-**Prioridade:** 🟢 · ✅ **Parcial**: `.gitattributes` e `.idea` fora do git (`f236ed8`); CI criada (`87d9708`). Falta: fixar o Doxyfile, prints novos.
+**Prioridade:** 🟢 · ✅ **Parcial**: `.gitattributes` e `.idea` fora do git (`2940954`); CI criada (`061fa4a`). Falta: fixar o Doxyfile, prints novos.
 - Adicionar `.gitattributes` (`* text=auto eol=lf`) → acaba com os warnings LF/CRLF.
 - `.idea/.gitignore` está versionado — remover `.idea/` do git.
 - `docs.yml` roda em `develop` e faz `sed` no `Doxyfile` em tempo de CI → fixar o Doxyfile no repo.

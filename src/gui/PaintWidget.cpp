@@ -85,6 +85,7 @@ void PaintWidget::clear() {
     for (QImage& mask : m_masks) mask.fill(Qt::black);
     rebuildDisplay();
     update();
+    emit sketchChanged();
 }
 
 void PaintWidget::setBrushSize(int size) { m_brushSize = size; }
@@ -173,7 +174,9 @@ void PaintWidget::mouseMoveEvent(QMouseEvent* e) {
 }
 
 void PaintWidget::mouseReleaseEvent(QMouseEvent*) {
+    if (!m_drawing) return;
     m_drawing = false;
     rebuildDisplay();  // restore correct layer ordering after the stroke
     update();
+    emit sketchChanged();
 }

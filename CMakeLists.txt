@@ -52,32 +52,32 @@ if(WIN32)
 endif()
 
 # -----------------------------------------------------------------------------
-# Desktop application (Qt5 or Qt6 + libigl viewer)
+# Desktop application (Qt5 or Qt6, embedded OpenGL 3.3 view)
 # -----------------------------------------------------------------------------
 if(TERRAIN_BUILD_APP)
     set(CMAKE_AUTOMOC ON)
 
     find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
-    find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
-    find_package(glad CONFIG REQUIRED)
-    find_package(glfw3 CONFIG REQUIRED)
+    if(QT_VERSION_MAJOR EQUAL 6)
+        # Qt6 moved QOpenGLWidget/QOpenGLShaderProgram out of Widgets/Gui
+        find_package(Qt6 REQUIRED COMPONENTS Widgets OpenGL OpenGLWidgets)
+        set(TERRAIN_QT_LIBS Qt6::Widgets Qt6::OpenGL Qt6::OpenGLWidgets)
+    else()
+        find_package(Qt5 5.15 REQUIRED COMPONENTS Widgets)
+        set(TERRAIN_QT_LIBS Qt5::Widgets)
+    endif()
 
     add_executable(cpp-terrain-project
         main.cpp
         src/gui/MainWindow.cpp
         src/gui/PaintWidget.cpp
-        src/gui/ShowTerrain.cpp
+        src/gui/TerrainView.cpp
+        src/gui/TerrainShaders.h
         include/terrain-generator/MainWindow.h
         include/terrain-generator/PaintWidget.h
-        include/terrain-generator/ShowTerrain.h
+        include/terrain-generator/TerrainView.h
     )
-    target_include_directories(cpp-terrain-project PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/external/libigl/include)
-    target_link_libraries(cpp-terrain-project PRIVATE
-        terrain_core
-        Qt${QT_VERSION_MAJOR}::Widgets
-        glad::glad
-        glfw)
+    target_link_libraries(cpp-terrain-project PRIVATE terrain_core ${TERRAIN_QT_LIBS})
 endif()
 
 # -----------------------------------------------------------------------------

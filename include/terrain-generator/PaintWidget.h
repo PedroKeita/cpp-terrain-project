@@ -32,6 +32,10 @@ public:
     /// Display colour used for a brush (also used by toolbar buttons).
     static QColor brushColor(terrain::BrushType brush);
 
+signals:
+    /// Emitted when a stroke is finished or the canvas is cleared.
+    void sketchChanged();
+
 protected:
     void resizeEvent(QResizeEvent* e) override;
     void paintEvent(QPaintEvent* e) override;

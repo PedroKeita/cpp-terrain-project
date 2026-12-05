@@ -1,43 +1,48 @@
 /**
  * @file MainWindow.cpp
- * @brief Implementation of the main window for 3D terrain generation application.
+ * @brief Main window: semantic sketch canvas and embedded live 3D view.
  *
  * This class manages:
- * - User graphical interface
- * - Drawing page
- * - 3D visualization page
- * - Semantic brush selection and noise seed
- * - Conversion of sketch layers to heightmap (terrain::generateLayeredTerrain)
- * - Sending heightmap to 3D renderer
+ * - Brush, size, erosion and seed controls
+ * - Background terrain generation (terrain::generateLayeredTerrain)
+ * - Debounced live preview after each stroke
+ * - Sending the heightmap to the embedded TerrainView
  */
 
 #include "../../include/terrain-generator/MainWindow.h"
+#include "../../include/terrain-generator/LayeredTerrain.h"
 #include "../../include/terrain-generator/PaintWidget.h"
-#include "../../include/terrain-generator/ShowTerrain.h"
-#include <QHBoxLayout>
-#include <QPushButton>
-#include <QStackedWidget>
-#include <QLabel>
-#include <QSlider>
-#include <QFrame>
-#include <QApplication>
+#include "../../include/terrain-generator/TerrainView.h"
+
 #include <QButtonGroup>
+#include <QCheckBox>
+#include <QFrame>
+#include <QHBoxLayout>
+#include <QLabel>
 #include <QMessageBox>
 #include <QPainter>
 #include <QPixmap>
-#include <QPointer>
-#include <QProgressDialog>
-#include <QThread>
-#include <memory>
+#include <QProgressBar>
+#include <QPushButton>
 #include <QRandomGenerator>
-#include "../../include/terrain-generator/LayeredTerrain.h"
+#include <QSlider>
+#include <QSplitter>
+#include <QThread>
+#include <QTimer>
+#include <QVBoxLayout>
+#include <memory>
 
 namespace {
-constexpr int kTerrainSize = 256; ///< Heightmap resolution (pixels per side)
-constexpr int kSwatchSize = 12;   ///< Brush colour icon size in pixels
-constexpr int kErosionSteps = 10; ///< Slider steps per 1.0 erosion density
-constexpr int kErosionMax = 30;   ///< Slider max (3.0 droplets per cell)
+
+constexpr int kTerrainSize = 256;       ///< Heightmap resolution (cells per side)
+constexpr int kSwatchSize = 12;         ///< Brush colour icon size in pixels
+constexpr int kErosionSteps = 10;       ///< Slider steps per 1.0 erosion density
+constexpr int kErosionMax = 30;         ///< Slider max (3.0 droplets per cell)
 constexpr int kErosionDefault = 10;
+constexpr int kDefaultBrushSize = 4;
+constexpr int kMaxBrushSize = 40;
+constexpr int kLiveDelayMs = 300;       ///< Debounce between stroke end and regeneration
+constexpr int kDefaultSunAzimuth = 135;
 
 QIcon colorSwatch(const QColor& color) {
     QPixmap pixmap(kSwatchSize, kSwatchSize);
@@ -49,17 +54,192 @@ QIcon colorSwatch(const QColor& color) {
     p.drawEllipse(1, 1, kSwatchSize - 2, kSwatchSize - 2);
     return QIcon(pixmap);
 }
+
+/// Shared state between the worker thread and the UI thread for one generation.
+struct GenerationResult {
+    Eigen::MatrixXd heights;
+    double seaLevel = 0.0;
+    QString error;
+};
+
+} // namespace
+
+MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
+    applyStyle();
+
+    auto* page = new QWidget();
+    auto* layout = new QVBoxLayout(page);
+    layout->setContentsMargins(20, 20, 20, 20);
+    layout->setSpacing(14);
+
+    auto* title = new QLabel("3D Terrain Generator");
+    title->setObjectName("title");
+    auto* subtitle = new QLabel("Ridges become mountain crests, valleys carve rivers, plateaus stay flat "
+                                "and water becomes sea. The 3D view updates as you draw.");
+    subtitle->setObjectName("subtitle");
+    subtitle->setWordWrap(true);
+
+    // Canvas (left) and 3D view (right)
+    auto* canvasFrame = new QFrame();
+    canvasFrame->setObjectName("canvas");
+    auto* canvasLayout = new QVBoxLayout(canvasFrame);
+    canvasLayout->setContentsMargins(0, 0, 0, 0);
+    paintWidget = new PaintWidget();
+    canvasLayout->addWidget(paintWidget);
+
+    auto* viewFrame = new QFrame();
+    viewFrame->setObjectName("viewFrame");
+    auto* viewLayout = new QVBoxLayout(viewFrame);
+    viewLayout->setContentsMargins(0, 0, 0, 0);
+    terrainView = new TerrainView();
+    terrainView->setSunAzimuth(kDefaultSunAzimuth);
+    viewLayout->addWidget(terrainView);
+
+    auto* splitter = new QSplitter(Qt::Horizontal);
+    splitter->addWidget(canvasFrame);
+    splitter->addWidget(viewFrame);
+    splitter->setStretchFactor(0, 1);
+    splitter->setStretchFactor(1, 1);
+    splitter->setChildrenCollapsible(false);
+
+    layout->addWidget(title);
+    layout->addWidget(subtitle);
+    layout->addWidget(buildToolbar());
+    layout->addWidget(splitter, 1);
+    layout->addWidget(buildBottomBar());
+    setCentralWidget(page);
+
+    liveTimer = new QTimer(this);
+    liveTimer->setSingleShot(true);
+    liveTimer->setInterval(kLiveDelayMs);
+    connect(liveTimer, &QTimer::timeout, this, &MainWindow::onGenerateTerrain);
+    connect(paintWidget, &PaintWidget::sketchChanged, this, &MainWindow::onSketchChanged);
+
+    resize(1400, 820);
 }
 
-/**
- * @brief Constructs the main window and initializes the entire graphical interface.
- * @param parent Parent widget of the main window.
- */
-MainWindow::MainWindow(QWidget* parent)
-    : QMainWindow(parent)
-{
-    // Global dark and modern style
-    QString style = R"(
+MainWindow::~MainWindow() {
+    // The worker captures this window; let it finish before members are destroyed.
+    if (worker) worker->wait();
+}
+
+QWidget* MainWindow::buildToolbar() {
+    auto* toolbar = new QFrame();
+    toolbar->setObjectName("toolbar");
+    auto* bar = new QHBoxLayout(toolbar);
+    bar->setContentsMargins(15, 10, 15, 10);
+    bar->setSpacing(10);
+
+    // Semantic brushes
+    auto* brushGroup = new QButtonGroup(this);
+    brushGroup->setExclusive(true);
+    const std::pair<terrain::BrushType, const char*> brushes[] = {
+        {terrain::BrushType::Ridge, "Ridge"},
+        {terrain::BrushType::Valley, "Valley / River"},
+        {terrain::BrushType::Plateau, "Plateau"},
+        {terrain::BrushType::Water, "Water"},
+        {terrain::BrushType::Eraser, "Eraser"},
+    };
+    for (const auto& [type, name] : brushes) {
+        auto* button = new QPushButton(name);
+        button->setObjectName("brushBtn");
+        button->setCheckable(true);
+        button->setChecked(type == terrain::BrushType::Ridge);
+        button->setIcon(colorSwatch(PaintWidget::brushColor(type)));
+        brushGroup->addButton(button, static_cast<int>(type));
+        bar->addWidget(button);
+    }
+    connect(brushGroup, &QButtonGroup::idClicked, this, [this](int id) {
+        paintWidget->setBrush(static_cast<terrain::BrushType>(id));
+    });
+
+    // Brush size
+    brushSlider = new QSlider(Qt::Horizontal);
+    brushSlider->setRange(1, kMaxBrushSize);
+    brushSlider->setValue(kDefaultBrushSize);
+    brushSlider->setFixedWidth(110);
+    brushLabel = new QLabel();
+    brushLabel->setFixedWidth(40);
+    connect(brushSlider, &QSlider::valueChanged, this, &MainWindow::onBrushSizeChanged);
+    onBrushSizeChanged(kDefaultBrushSize);
+
+    // Erosion ("terrain age"): hydraulic erosion droplets per cell
+    erosionSlider = new QSlider(Qt::Horizontal);
+    erosionSlider->setRange(0, kErosionMax);
+    erosionSlider->setValue(kErosionDefault);
+    erosionSlider->setFixedWidth(110);
+    erosionSlider->setToolTip("Terrain age: more rain droplets carve deeper gullies (0 = off)");
+    erosionLabel = new QLabel();
+    erosionLabel->setFixedWidth(40);
+    connect(erosionSlider, &QSlider::valueChanged, this, &MainWindow::onErosionChanged);
+    connect(erosionSlider, &QSlider::sliderReleased, this, &MainWindow::onSketchChanged);
+    onErosionChanged(kErosionDefault);
+
+    // Seed: same sketch + same seed = same terrain
+    seedLabel = new QLabel();
+    auto* newSeedButton = new QPushButton("New Seed");
+    newSeedButton->setToolTip("Generate a different variation of the same sketch");
+    connect(newSeedButton, &QPushButton::clicked, this, &MainWindow::onNewSeed);
+    updateSeedLabel();
+
+    auto* clearButton = new QPushButton("Clear");
+    clearButton->setObjectName("clearBtn");
+    connect(clearButton, &QPushButton::clicked, paintWidget, &PaintWidget::clear);
+
+    bar->addWidget(new QLabel("Size:"));
+    bar->addWidget(brushSlider);
+    bar->addWidget(brushLabel);
+    bar->addWidget(new QLabel("Erosion:"));
+    bar->addWidget(erosionSlider);
+    bar->addWidget(erosionLabel);
+    bar->addStretch();
+    bar->addWidget(seedLabel);
+    bar->addWidget(newSeedButton);
+    bar->addWidget(clearButton);
+    return toolbar;
+}
+
+QWidget* MainWindow::buildBottomBar() {
+    auto* panel = new QWidget();
+    auto* bar = new QHBoxLayout(panel);
+    bar->setContentsMargins(0, 0, 0, 0);
+    bar->setSpacing(14);
+
+    livePreviewBox = new QCheckBox("Live preview");
+    livePreviewBox->setChecked(true);
+    livePreviewBox->setToolTip("Regenerate the 3D terrain automatically after each stroke");
+
+    generateButton = new QPushButton("Generate 3D Terrain");
+    generateButton->setObjectName("generateBtn");
+    generateButton->setCursor(Qt::PointingHandCursor);
+    connect(generateButton, &QPushButton::clicked, this, &MainWindow::onGenerateTerrain);
+
+    progressBar = new QProgressBar();
+    progressBar->setRange(0, 100);
+    progressBar->setTextVisible(false);
+    progressBar->setFixedWidth(160);
+    progressBar->setVisible(false);
+    statusLabel = new QLabel("Draw something to start");
+
+    auto* sunSlider = new QSlider(Qt::Horizontal);
+    sunSlider->setRange(0, 359);
+    sunSlider->setValue(kDefaultSunAzimuth);
+    sunSlider->setFixedWidth(160);
+    sunSlider->setToolTip("Sun direction");
+    connect(sunSlider, &QSlider::valueChanged, terrainView, &TerrainView::setSunAzimuth);
+
+    bar->addWidget(livePreviewBox);
+    bar->addWidget(generateButton);
+    bar->addWidget(progressBar);
+    bar->addWidget(statusLabel);
+    bar->addStretch();
+    bar->addWidget(new QLabel("Sun:"));
+    bar->addWidget(sunSlider);
+    return panel;
+}
+
+void MainWindow::applyStyle() {
+    const QString style = R"(
         * {
             font-family: 'Segoe UI', Arial, sans-serif;
         }
@@ -105,11 +285,24 @@ MainWindow::MainWindow(QWidget* parent)
             border: 2px solid #1a73e8;
             background-color: #263850;
         }
-        QPushButton#backBtn {
-            background-color: #424242;
+        QFrame#viewFrame {
+            background-color: #000000;
+            border-radius: 8px;
         }
-        QPushButton#backBtn:hover {
-            background-color: #616161;
+        QProgressBar {
+            background: #2d2d2d;
+            border: none;
+            border-radius: 4px;
+            height: 8px;
+            text-align: center;
+        }
+        QProgressBar::chunk {
+            background: #1a73e8;
+            border-radius: 4px;
+        }
+        QCheckBox {
+            color: #e0e0e0;
+            font-size: 13px;
         }
         QLabel {
             color: #b0b0b0;
@@ -151,195 +344,38 @@ MainWindow::MainWindow(QWidget* parent)
         }
     )";
     setStyleSheet(style);
-
-    stack = new QStackedWidget(this);
-
-    // ========== PAGE 1 - DRAWING ==========
-    page1 = new QWidget();
-    QVBoxLayout* mainLayout = new QVBoxLayout(page1);
-    mainLayout->setContentsMargins(30, 30, 30, 30);
-    mainLayout->setSpacing(20);
-
-    // Header
-    QLabel* titleLabel = new QLabel("3D Terrain Generator");
-    titleLabel->setObjectName("title");
-
-    QLabel* subtitleLabel = new QLabel("Pick a brush: ridges become mountain crests, valleys carve rivers, "
-                                       "plateaus stay flat and water becomes sea");
-    subtitleLabel->setObjectName("subtitle");
-
-    // Toolbar
-    QFrame* toolbar = new QFrame();
-    toolbar->setObjectName("toolbar");
-    QHBoxLayout* toolbarLayout = new QHBoxLayout(toolbar);
-    toolbarLayout->setContentsMargins(15, 10, 15, 10);
-    toolbarLayout->setSpacing(10);
-
-    // Semantic brushes
-    auto* brushGroup = new QButtonGroup(this);
-    brushGroup->setExclusive(true);
-    const std::pair<terrain::BrushType, const char*> brushes[] = {
-        {terrain::BrushType::Ridge, "Ridge"},
-        {terrain::BrushType::Valley, "Valley / River"},
-        {terrain::BrushType::Plateau, "Plateau"},
-        {terrain::BrushType::Water, "Water"},
-        {terrain::BrushType::Eraser, "Eraser"},
-    };
-    for (const auto& [type, name] : brushes) {
-        auto* button = new QPushButton(name);
-        button->setObjectName("brushBtn");
-        button->setCheckable(true);
-        button->setChecked(type == terrain::BrushType::Ridge);
-        const QColor color = PaintWidget::brushColor(type);
-        button->setIcon(colorSwatch(color));
-        brushGroup->addButton(button, static_cast<int>(type));
-        toolbarLayout->addWidget(button);
-    }
-    connect(brushGroup, &QButtonGroup::idClicked, this, [this](int id) {
-        paintWidget->setBrush(static_cast<terrain::BrushType>(id));
-    });
-
-    // Brush size
-    QLabel* brushIcon = new QLabel("Size:");
-    brushSlider = new QSlider(Qt::Horizontal);
-    brushSlider->setRange(1, 40);
-    brushSlider->setValue(4);
-    brushSlider->setFixedWidth(150);
-
-    brushLabel = new QLabel("4px");
-    brushLabel->setFixedWidth(40);
-
-    // Erosion ("terrain age"): hydraulic erosion droplets per cell
-    QLabel* erosionIcon = new QLabel("Erosion:");
-    erosionSlider = new QSlider(Qt::Horizontal);
-    erosionSlider->setRange(0, kErosionMax);
-    erosionSlider->setValue(kErosionDefault);
-    erosionSlider->setFixedWidth(110);
-    erosionSlider->setToolTip("Terrain age: more rain droplets carve deeper gullies (0 = off)");
-    erosionLabel = new QLabel();
-    erosionLabel->setFixedWidth(40);
-    connect(erosionSlider, &QSlider::valueChanged, this, &MainWindow::onErosionChanged);
-    onErosionChanged(kErosionDefault);
-
-    // Seed: same sketch + same seed = same terrain
-    seedLabel = new QLabel();
-    newSeedButton = new QPushButton("New Seed");
-    newSeedButton->setToolTip("Generate a different variation of the same sketch");
-    connect(newSeedButton, &QPushButton::clicked, this, &MainWindow::onNewSeed);
-    updateSeedLabel();
-
-    // Clear button
-    clearButton = new QPushButton("Clear");
-    clearButton->setObjectName("clearBtn");
-    clearButton->setFixedWidth(100);
-
-    toolbarLayout->addWidget(brushIcon);
-    toolbarLayout->addWidget(brushSlider);
-    toolbarLayout->addWidget(brushLabel);
-    toolbarLayout->addWidget(erosionIcon);
-    toolbarLayout->addWidget(erosionSlider);
-    toolbarLayout->addWidget(erosionLabel);
-    toolbarLayout->addStretch();
-    toolbarLayout->addWidget(seedLabel);
-    toolbarLayout->addWidget(newSeedButton);
-    toolbarLayout->addWidget(clearButton);
-
-    // Drawing canvas
-    QFrame* canvasFrame = new QFrame();
-    canvasFrame->setObjectName("canvas");
-    QVBoxLayout* canvasLayout = new QVBoxLayout(canvasFrame);
-    canvasLayout->setContentsMargins(0, 0, 0, 0);
-
-    paintWidget = new PaintWidget(this);
-    paintWidget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    canvasLayout->addWidget(paintWidget);
-
-    // Generate button
-    generateButton = new QPushButton("Generate 3D Terrain");
-    generateButton->setObjectName("generateBtn");
-    generateButton->setCursor(Qt::PointingHandCursor);
-
-    // Layout
-    mainLayout->addWidget(titleLabel);
-    mainLayout->addWidget(subtitleLabel);
-    mainLayout->addWidget(toolbar);
-    mainLayout->addWidget(canvasFrame, 1);
-    mainLayout->addWidget(generateButton, 0, Qt::AlignCenter);
-
-    // ========== PAGE 2 - VISUALIZER ==========
-    page2 = new QWidget();
-    QVBoxLayout* layout2 = new QVBoxLayout(page2);
-    layout2->setContentsMargins(30, 30, 30, 30);
-    layout2->setSpacing(20);
-
-    // Page 2 header
-    backButton = new QPushButton("<-  Back to Drawing");
-    backButton->setObjectName("backBtn");
-    backButton->setCursor(Qt::PointingHandCursor);
-    backButton->setFixedWidth(200);
-
-    QLabel* viewerTitle = new QLabel("3D Visualizer");
-    viewerTitle->setObjectName("title");
-
-    QLabel* viewerInfo = new QLabel("The terrain has been generated in a separate window.\n\nControls:\n- Drag mouse: Rotate\n- Scroll: Zoom\n- Shift + Drag: Move\n- L: Wireframe\n- O: Orthographic/Perspective\n- ESC: Close");
-    viewerInfo->setStyleSheet("color: #888888; font-size: 14px; line-height: 1.6;");
-    viewerInfo->setAlignment(Qt::AlignCenter);
-
-    layout2->addWidget(backButton, 0, Qt::AlignLeft);
-    layout2->addStretch();
-    layout2->addWidget(viewerTitle, 0, Qt::AlignCenter);
-    layout2->addWidget(viewerInfo, 0, Qt::AlignCenter);
-    layout2->addStretch();
-
-    // Stack
-    stack->addWidget(page1);
-    stack->addWidget(page2);
-    setCentralWidget(stack);
-
-    // Connections
-    connect(generateButton, &QPushButton::clicked, this, &MainWindow::onGenerateTerrain);
-    connect(backButton, &QPushButton::clicked, this, &MainWindow::onBackToDrawing);
-    connect(clearButton, &QPushButton::clicked, [this]() {
-        paintWidget->clear();
-    });
-    connect(brushSlider, &QSlider::valueChanged, this, &MainWindow::onBrushSizeChanged);
-
-    // Initial size
-    resize(1000, 750);
 }
 
-/**
- * @brief Updates brush size when slider is moved.
- * @param size Brush size in pixels.
- *
- * Slot connected to QSlider::valueChanged signal.
- */
-void MainWindow::onBrushSizeChanged(int size)
-{
+void MainWindow::onBrushSizeChanged(int size) {
     paintWidget->setBrushSize(size);
     brushLabel->setText(QString::number(size) + "px");
 }
 
-/**
- * @brief Processes drawing and generates 3D terrain.
- *
- * Steps executed:
- * - Captures user drawing
- * - Resizes image
- * - Extracts gradient with Sobel
- * - Calculates distance to drawn points
- * - Forms mountain base
- * - Applies multi-scale Perlin noise
- * - Smooths and applies light erosion
- * - Sends heightmap to 3D renderer
- *
- * Slot connected to "Generate 3D Terrain" button.
- */
-void MainWindow::onGenerateTerrain()
-{
+void MainWindow::onErosionChanged(int value) {
+    erosionLabel->setText(QString::number(value / static_cast<double>(kErosionSteps), 'f', 1) + "x");
+}
+
+void MainWindow::onNewSeed() {
+    seed = QRandomGenerator::global()->bounded(1u, 1000000u);
+    updateSeedLabel();
+    onSketchChanged();
+}
+
+void MainWindow::updateSeedLabel() {
+    seedLabel->setText(QString("Seed: %1").arg(seed));
+}
+
+void MainWindow::onSketchChanged() {
+    if (livePreviewBox->isChecked()) liveTimer->start();  // restarts the debounce window
+}
+
+void MainWindow::onGenerateTerrain() {
+    if (worker) {  // coalesce: run once more after the current generation
+        regenerateQueued = true;
+        return;
+    }
     if (paintWidget->isEmpty()) {
-        QMessageBox::information(this, "Nothing to generate",
-                                 "Draw at least one stroke (e.g. a ridge) before generating.");
+        statusLabel->setText("Draw at least one stroke (e.g. a ridge)");
         return;
     }
 
@@ -348,75 +384,45 @@ void MainWindow::onGenerateTerrain()
     params.erosionDensity = erosionSlider->value() / static_cast<double>(kErosionSteps);
     const terrain::SketchLayers layers = paintWidget->layers(kTerrainSize);
 
-    auto* progress = new QProgressDialog("Generating terrain (solving + eroding)...", QString(), 0, 100, this);
-    progress->setCancelButton(nullptr);
-    progress->setWindowModality(Qt::WindowModal);
-    progress->setMinimumDuration(0);
-    progress->setValue(0);
-    generateButton->setEnabled(false);
+    progressBar->setValue(0);
+    progressBar->setVisible(true);
+    statusLabel->setText("Generating...");
 
-    // Generation is pure, so it can run off the UI thread; results come back via shared state.
-    auto result = std::make_shared<Eigen::MatrixXd>();
-    auto error = std::make_shared<QString>();
-    const QPointer<QProgressDialog> dialog(progress);
+    auto result = std::make_shared<GenerationResult>();
+    result->seaLevel = params.seaLevel;
 
-    QThread* worker = QThread::create([this, layers, params, result, error, dialog]() {
-        auto report = [this, dialog](double fraction) {
-            QMetaObject::invokeMethod(this, [dialog, fraction]() {
-                if (dialog) dialog->setValue(static_cast<int>(fraction * 100));
+    worker = QThread::create([this, layers, params, result]() {
+        auto report = [this](double fraction) {
+            QMetaObject::invokeMethod(this, [this, fraction]() {
+                progressBar->setValue(static_cast<int>(fraction * 100));
             }, Qt::QueuedConnection);
         };
         try {
-            *result = terrain::generateLayeredTerrain(layers, params, report);
+            result->heights = terrain::generateLayeredTerrain(layers, params, report);
         } catch (const std::exception& e) {
-            *error = QString::fromUtf8(e.what());
+            result->error = QString::fromUtf8(e.what());
         }
     });
 
-    connect(worker, &QThread::finished, this, [this, worker, progress, result, error, params]() {
-        worker->deleteLater();
-        progress->close();
-        progress->deleteLater();
-        generateButton->setEnabled(true);
-        if (!error->isEmpty()) {
-            QMessageBox::warning(this, "Terrain generation failed", *error);
-            return;
+    connect(worker, &QThread::finished, this, [this, result]() {
+        if (result->error.isEmpty()) {
+            terrainView->setTerrain(result->heights, result->seaLevel);
+            statusLabel->setText(QString("Seed %1 - drag to orbit, wheel to zoom").arg(seed));
+        } else {
+            statusLabel->setText("Generation failed");
+            QMessageBox::warning(this, "Terrain generation failed", result->error);
         }
-        stack->setCurrentIndex(1);
-        showTerrain(*result, params.seaLevel);
+        finishGeneration();
     });
     worker->start();
 }
 
-/**
- * @brief Updates the erosion label when the slider moves.
- * @param value Slider value (kErosionSteps = 1.0 droplet per cell).
- */
-void MainWindow::onErosionChanged(int value)
-{
-    erosionLabel->setText(QString::number(value / static_cast<double>(kErosionSteps), 'f', 1) + "x");
-}
-
-/**
- * @brief Picks a new random seed so the same sketch yields a new variation.
- */
-void MainWindow::onNewSeed()
-{
-    seed = QRandomGenerator::global()->bounded(1u, 1000000u);
-    updateSeedLabel();
-}
-
-void MainWindow::updateSeedLabel()
-{
-    seedLabel->setText(QString("Seed: %1").arg(seed));
-}
-
-/**
- * @brief Returns from 3D visualization page to drawing page.
- *
- * Slot connected to back button.
- */
-void MainWindow::onBackToDrawing()
-{
-    stack->setCurrentIndex(0);
+void MainWindow::finishGeneration() {
+    worker->deleteLater();
+    worker = nullptr;
+    progressBar->setVisible(false);
+    if (regenerateQueued) {
+        regenerateQueued = false;
+        onGenerateTerrain();
+    }
 }

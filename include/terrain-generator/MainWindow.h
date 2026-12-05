@@ -19,7 +19,6 @@
 // Forward declarations to reduce compilation dependencies
 class PaintWidget;
 class QPushButton;
-class GradientField;
 
 /**
  * @class MainWindow
@@ -92,9 +91,6 @@ private:
     QSlider* brushSlider;           ///< Slider for adjusting brush size
     QLabel* brushLabel;             ///< Label displaying current brush size
     /// @}
-
-    GradientField* sharedGradient = nullptr;
-    void applySoftErosion(Eigen::MatrixXd& heightmap, int iterations);
 
     // Prevent copying to enforce singleton-like behavior
     MainWindow(const MainWindow&) = delete;             ///< Copy constructor disabled

@@ -21,8 +21,12 @@
 #include <QSlider>
 #include <QFrame>
 #include <QApplication>
-#include "../../include/terrain-generator/PerlinNoise.h"
-#include "../../include/terrain-generator/ImageToGradient.h"
+
+namespace {
+constexpr int kTerrainSize = 256; ///< Heightmap resolution (pixels per side)
+}
+#include "../../include/terrain-generator/TerrainPipeline.h"
+#include <QMessageBox>
 
 /**
  * @brief Constructs the main window and initializes the entire graphical interface.
@@ -252,224 +256,28 @@ void MainWindow::onBrushSizeChanged(int size)
  */
 void MainWindow::onGenerateTerrain()
 {
-    QImage img = paintWidget->getImage();
+    const QImage img = paintWidget->getImage();
     if (img.isNull()) return;
 
-    int terrainSize = 256;
-    QImage smallImg = img.scaled(terrainSize, terrainSize,
-                                 Qt::IgnoreAspectRatio,
-                                 Qt::SmoothTransformation);
+    const QImage small = img.scaled(kTerrainSize, kTerrainSize,
+                                    Qt::IgnoreAspectRatio,
+                                    Qt::SmoothTransformation);
 
-    int w = smallImg.width();
-    int h = smallImg.height();
-
-    Eigen::MatrixXd heightmap(h, w);
-    heightmap.setZero();
-
-    // ==== SOBEL ===
-    Eigen::MatrixXd Gx, Gy;
-    ImageToGradient::convert(smallImg, Gx, Gy);
-
-    // Calculate gradient magnitude
-    Eigen::MatrixXd gradientMagnitude(h, w);
-    for (int y = 0; y < h; ++y) {
-        for (int x = 0; x < w; ++x) {
-            // Formula: |∇I| = √(Gx² + Gy²)
-            gradientMagnitude(y, x) = sqrt(Gx(y,x)*Gx(y,x) + Gy(y,x)*Gy(y,x));
+    Eigen::MatrixXd darkness(small.height(), small.width());
+    for (int y = 0; y < small.height(); ++y) {
+        for (int x = 0; x < small.width(); ++x) {
+            const QColor c = small.pixelColor(x, y);
+            darkness(y, x) = 1.0 - (c.redF() * 0.299 + c.greenF() * 0.587 + c.blueF() * 0.114);
         }
     }
 
-    std::vector<std::tuple<int, int, double>> blackPoints;
-
-    for (int y = 0; y < h; ++y) {
-        for (int x = 0; x < w; ++x) {
-            QColor c = smallImg.pixelColor(x, y);
-            double intensity = 1.0 - (c.redF() * 0.299 + c.greenF() * 0.587 + c.blueF() * 0.114);
-
-            if (intensity > 0.1) {
-                blackPoints.push_back({x, y, std::min(1.0, intensity * 2.0)});
-                heightmap(y, x) = intensity * 100.0;
-            }
-        }
-    }
-
-    if (blackPoints.empty()) {
-        double maxGrad = gradientMagnitude.maxCoeff();
-        if (maxGrad > 0) {
-            heightmap = gradientMagnitude * (80.0 / maxGrad);
-        }
-
+    try {
+        const Eigen::MatrixXd heightmap = terrain::generateHeightmap(darkness);
         stack->setCurrentIndex(1);
         showTerrain(heightmap);
-        return;
+    } catch (const std::exception& e) {
+        QMessageBox::warning(this, "Terrain generation failed", e.what());
     }
-
-
-    Eigen::MatrixXd minDistanceToBlack(h, w);
-    minDistanceToBlack.setConstant(std::numeric_limits<double>::max());
-
-    for (const auto& blackPoint : blackPoints) {
-        int px = std::get<0>(blackPoint);
-        int py = std::get<1>(blackPoint);
-
-        for (int y = 0; y < h; ++y) {
-            for (int x = 0; x < w; ++x) {
-                double dx = x - px;
-                double dy = y - py;
-                double distance = sqrt(dx*dx + dy*dy);
-
-                if (distance < minDistanceToBlack(y, x)) {
-                    minDistanceToBlack(y, x) = distance;
-                }
-            }
-        }
-    }
-
-    double maxDistance = 0;
-    for (int y = 0; y < h; ++y) {
-        for (int x = 0; x < w; ++x) {
-            if (minDistanceToBlack(y, x) > maxDistance) {
-                maxDistance = minDistanceToBlack(y, x);
-            }
-        }
-    }
-
-
-    double falloffEnd = maxDistance * 0.8;
-    double baseTerrainHeight = 5.0;
-
-
-    double maxGrad = gradientMagnitude.maxCoeff();
-    if (maxGrad > 0) {
-        gradientMagnitude = gradientMagnitude / maxGrad;
-    }
-
-    for (int y = 0; y < h; ++y) {
-        for (int x = 0; x < w; ++x) {
-            double distance = minDistanceToBlack(y, x);
-
-            if (distance <= falloffEnd) {
-                double normalizedDist = (falloffEnd > 0) ? distance / falloffEnd : 0;
-
-
-                double decayFactor;
-                if (distance == 0) {
-                    decayFactor = 1.0;
-                } else {
-                    double t = 1.0 - normalizedDist;
-                    decayFactor = t * t * (3.0 - 2.0 * t);
-                    decayFactor = pow(decayFactor, 0.7);
-                }
-
-                double baseHeight = 80.0 * decayFactor;
-
-
-                double gradientInfluence = gradientMagnitude(y, x) * 20.0; // Scale
-                double combinedHeight = baseHeight + gradientInfluence;
-
-                // If original black point, keep high
-                for (const auto& blackPoint : blackPoints) {
-                    int px = std::get<0>(blackPoint);
-                    int py = std::get<1>(blackPoint);
-                    if (x == px && y == py) {
-                        double intensity = std::get<2>(blackPoint);
-                        combinedHeight = std::max(combinedHeight, intensity * 100.0);
-                        break;
-                    }
-                }
-
-                heightmap(y, x) = combinedHeight;
-            } else {
-                heightmap(y, x) = baseTerrainHeight;
-            }
-        }
-    }
-
-    for (int y = 1; y < h - 1; ++y) {
-        for (int x = 1; x < w - 1; ++x) {
-            // Gradient angle (direction of greatest variation)
-            double angle = atan2(Gy(y, x), Gx(y, x));
-
-            // Apply light slope based on angle
-            double slopeEffect = sin(angle) * 2.0; // Small effect
-            heightmap(y, x) += slopeEffect;
-        }
-    }
-
-
-
-    double transitionWidth = maxDistance * 0.2;
-    double transitionStart = falloffEnd - transitionWidth;
-    if (transitionStart < 0) transitionStart = 0;
-
-    PerlinNoise noiseGen(12345);
-
-    for (int y = 0; y < h; ++y) {
-        for (int x = 0; x < w; ++x) {
-            double distance = minDistanceToBlack(y, x);
-
-            if (distance > transitionStart && distance <= falloffEnd) {
-                double blendFactor = (distance - transitionStart) / transitionWidth;
-                double mountainHeight = heightmap(y, x);
-                double baseNoise = noiseGen.octaveNoise(x * 0.01, y * 0.01, 1, 0.5);
-                double terrainHeight = baseTerrainHeight + baseNoise * 3.0;
-                heightmap(y, x) = mountainHeight * (1.0 - blendFactor) +
-                                 terrainHeight * blendFactor;
-            } else if (distance > falloffEnd) {
-                double baseNoise = noiseGen.octaveNoise(x * 0.01, y * 0.01, 1, 0.5);
-                heightmap(y, x) = baseTerrainHeight + baseNoise * 3.0;
-            }
-        }
-    }
-
-    // Perlin Noise
-    for (int y = 0; y < h; ++y) {
-        for (int x = 0; x < w; ++x) {
-            double currentHeight = heightmap(y, x);
-            double normalizedHeight = currentHeight / 80.0;
-
-            if (normalizedHeight > 0.1) {
-                double noiseLow = noiseGen.octaveNoise(x * 0.03, y * 0.03, 1, 0.5);
-                double noiseMid = noiseGen.octaveNoise(x * 0.08, y * 0.08, 2, 0.7);
-                double noiseHigh = noiseGen.octaveNoise(x * 0.2, y * 0.2, 3, 0.8);
-
-                double totalNoise = (noiseLow * 0.2 + noiseMid * 0.5 + noiseHigh * 0.3) *
-                                   normalizedHeight * 25.0;
-
-                heightmap(y, x) += totalNoise;
-            }
-        }
-    }
-
-    // Smoothing
-    for (int iter = 0; iter < 3; ++iter) {
-        Eigen::MatrixXd smoothed = heightmap;
-
-        for (int y = 1; y < h - 1; ++y) {
-            for (int x = 1; x < w - 1; ++x) {
-                double current = heightmap(y, x);
-                double neighbors[4] = {
-                    heightmap(y-1, x), heightmap(y+1, x),
-                    heightmap(y, x-1), heightmap(y, x+1)
-                };
-                double avgNeighbors = (neighbors[0] + neighbors[1] +
-                                      neighbors[2] + neighbors[3]) / 4.0;
-                double gradient = 0;
-                for (int i = 0; i < 4; i++) {
-                    gradient += std::abs(current - neighbors[i]);
-                }
-                gradient /= 4.0;
-                double smoothFactor = std::min(1.0, gradient / 30.0);
-                smoothed(y, x) = current * (1.0 - smoothFactor) +
-                                avgNeighbors * smoothFactor;
-            }
-        }
-        heightmap = smoothed;
-    }
-
-    applySoftErosion(heightmap, 2);
-    stack->setCurrentIndex(1);
-    showTerrain(heightmap);
 }
 
 /**
@@ -480,74 +288,4 @@ void MainWindow::onGenerateTerrain()
 void MainWindow::onBackToDrawing()
 {
     stack->setCurrentIndex(0);
-}
-
-/**
- * @brief Applies soft erosion to heightmap to reduce sharp angles.
- *
- * Erosion works by reducing heights where there is significant
- * difference compared to lower neighbors, simulating
- * sand/soil collapse.
- *
- * @param heightmap Height matrix to be modified.
- * @param iterations Number of erosion iterations to apply.
- */
-void MainWindow::applySoftErosion(Eigen::MatrixXd& heightmap, int iterations) {
-    int h = heightmap.rows();
-    int w = heightmap.cols();
-
-    for (int iter = 0; iter < iterations; ++iter) {
-        Eigen::MatrixXd eroded = heightmap;
-
-        for (int y = 1; y < h - 1; ++y) {
-            for (int x = 1; x < w - 1; ++x) {
-                double current = heightmap(y, x);
-
-                // Find lowest neighbor
-                double minNeighbor = current;
-                for (int dy = -1; dy <= 1; dy++) {
-                    for (int dx = -1; dx <= 1; dx++) {
-                        if (dx == 0 && dy == 0) continue;
-                        double neighbor = heightmap(y + dy, x + dx);
-                        if (neighbor < minNeighbor) {
-                            minNeighbor = neighbor;
-                        }
-                    }
-                }
-
-                // Smoothing with erosion
-                double diff = current - minNeighbor;
-                if (diff > 10.0) { // Threshold for erosion
-                    // Transfer some material downwards
-                    double transfer = diff * 0.05;
-                    eroded(y, x) -= transfer;
-
-                    // Distribute to lower neighbors
-                    int lowCount = 0;
-                    for (int dy = -1; dy <= 1; dy++) {
-                        for (int dx = -1; dx <= 1; dx++) {
-                            if (dx == 0 && dy == 0) continue;
-                            if (heightmap(y + dy, x + dx) < current - 1.0) {
-                                lowCount++;
-                            }
-                        }
-                    }
-
-                    if (lowCount > 0) {
-                        double perNeighbor = transfer / lowCount;
-                        for (int dy = -1; dy <= 1; dy++) {
-                            for (int dx = -1; dx <= 1; dx++) {
-                                if (dx == 0 && dy == 0) continue;
-                                if (heightmap(y + dy, x + dx) < current - 1.0) {
-                                    eroded(y + dy, x + dx) += perNeighbor;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        heightmap = eroded;
-    }
 }

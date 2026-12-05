@@ -1,0 +1,7 @@
+<map id="include/terrain&#45;generator/TerrainFilters.h" name="include/terrain&#45;generator/TerrainFilters.h">
+<area shape="rect" id="Node000001" title="Heightmap post&#45;processing filters (smoothing and soft erosion)." alt="" coords="121,5,305,50"/>
+<area shape="rect" id="Node000002" href="$_layered_terrain_8cpp.html" title="Semantic sketch layers &#45;&gt; heightmap (see LayeredTerrain.h)." alt="" coords="5,98,205,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,59,124,100,121,95,170,60"/>
+<area shape="rect" id="Node000003" href="$_terrain_filters_8cpp.html" title="Heightmap smoothing and soft erosion filters." alt="" coords="229,98,416,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="255,57,307,98,302,97,253,62"/>
+</map>

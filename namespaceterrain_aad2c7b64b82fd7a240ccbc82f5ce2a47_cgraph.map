@@ -1,0 +1,21 @@
+<map id="terrain::generateLayeredTerrain" name="terrain::generateLayeredTerrain">
+<area shape="rect" id="Node000001" title="Generates a heightmap from semantic sketch layers." alt="" coords="5,148,188,192"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#a7f3ba3d88fdb805cbc6a2c3efd89a157" title="Soft thermal&#45;like erosion: moves material from steep cells to lower neighbours (mass&#45;conserving)." alt="" coords="238,5,419,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,145,165,93,198,66,234,42,249,37,245,41,237,47,202,70,169,97,119,149"/>
+<area shape="rect" id="Node000003" href="$structterrain_1_1_sketch_layers.html#a87c70d4b4c0be008a07b14a9836af4c7" title=" " alt="" coords="249,57,408,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="152,145,235,111,254,106,250,109,237,116,155,149"/>
+<area shape="rect" id="Node000004" href="$namespaceterrain.html#acc6c2be8e36ffef7a15ddc47025d8865" title="Domain&#45;warps a grid: output(y,x) = grid(y + dy, x + dx) with dx, dy from noise." alt="" coords="251,125,406,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="187,155,238,150,233,153,189,160"/>
+<area shape="rect" id="Node000008" href="$structterrain_1_1_sketch_layers.html#a010d811a906c6a19c77b264155db33c7" title="True when every layer has the same, non&#45;empty size." alt="" coords="249,177,408,222"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="187,179,236,186,231,188,188,184"/>
+<area shape="rect" id="Node000009" href="$structterrain_1_1_sketch_layers.html#ab52d555660fb9e11dbfb55e686d85454" title=" " alt="" coords="249,246,408,291"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="145,190,237,231,254,240,248,240,235,236,144,195"/>
+<area shape="rect" id="Node000010" href="$namespaceterrain.html#a1abc729feecc421b3c75308f28bf7f8b" title="Finds the smoothest surface that honours weighted height constraints." alt="" coords="236,316,421,360"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="117,190,169,245,201,275,237,301,247,309,242,308,234,305,198,279,165,249,115,195"/>
+<area shape="rect" id="Node000005" href="$namespaceterrain.html#ab2fa7737a1706816f3c0f8920fabe67e" title="Fractional Brownian motion in roughly [&#45;1, 1]." alt="" coords="505,100,603,128"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="405,128,492,120,487,122,407,133"/>
+<area shape="rect" id="Node000007" href="$namespaceterrain.html#a9ce61db787051cd217ce56efdbaaba27" title="Bilinear sample with clamped borders at fractional coordinates." alt="" coords="469,152,639,180"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="405,146,456,153,451,155,406,151"/>
+<area shape="rect" id="Node000006" href="$class_perlin_noise.html#a25f38a1beac0a7c350d43a06264deb98" title="3D Perlin noise value" alt="" coords="687,100,826,128"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="603,111,675,113,669,114,604,116"/>
+</map>

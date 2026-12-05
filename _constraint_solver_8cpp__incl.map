@@ -1,0 +1,20 @@
+<map id="src/core/ConstraintSolver.cpp" name="src/core/ConstraintSolver.cpp">
+<area shape="rect" id="Node000001" title="Screened Poisson constraint interpolation (see ConstraintSolver.h)." alt="" coords="650,5,861,33"/>
+<area shape="rect" id="Node000002" href="$_constraint_solver_8h.html" title="Screened Poisson interpolation of sparse height constraints." alt="" coords="5,81,218,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="647,31,460,54,234,83,233,78,460,49,652,30"/>
+<area shape="rect" id="Node000004" href="$_noise_fields_8h.html" title="Fractal noise variants and grid resampling used to add natural detail." alt="" coords="241,81,422,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="681,34,437,83,436,78,686,33"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="445,90,650,117"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="725,33,596,86,594,81,720,34"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="673,90,838,117"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="757,32,758,76,753,72,754,36"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="861,90,946,117"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="780,31,869,82,864,81,779,36"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="970,90,1056,117"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="804,31,959,78,968,84,963,83,957,84,803,36"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="1079,90,1141,117"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="860,31,962,50,1068,78,1075,83,1070,82,1067,84,961,55,860,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="175,174,266,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="141,124,194,163,188,164,139,129"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="305,125,252,167,249,162,300,127"/>
+</map>

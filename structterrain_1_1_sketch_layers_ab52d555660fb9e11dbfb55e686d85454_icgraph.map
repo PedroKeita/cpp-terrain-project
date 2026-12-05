@@ -1,0 +1,7 @@
+<map id="terrain::SketchLayers::rows" name="terrain::SketchLayers::rows">
+<area shape="rect" id="Node000001" title=" " alt="" coords="236,40,394,85"/>
+<area shape="rect" id="Node000002" href="$structterrain_1_1_sketch_layers.html#a4e61486540c84e11d44f8358247b4a07" title="Creates empty layers of the given size." alt="" coords="17,5,176,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,48,176,43,176,38,223,47"/>
+<area shape="rect" id="Node000003" href="$namespaceterrain.html#aad2c7b64b82fd7a240ccbc82f5ce2a47" title="Generates a heightmap from semantic sketch layers." alt="" coords="5,75,188,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="218,78,189,85,188,80,223,77"/>
+</map>

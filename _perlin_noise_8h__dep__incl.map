@@ -1,7 +1,9 @@
 <map id="include/terrain&#45;generator/PerlinNoise.h" name="include/terrain&#45;generator/PerlinNoise.h">
-<area shape="rect" id="Node000001" title="Ken Perlin&#39;s improved noise algorithm implementation." alt="" coords="104,5,288,45"/>
-<area shape="rect" id="Node000002" href="$_perlin_noise_8cpp.html" title="Implementation of PerlinNoise class for 3D smooth noise generation." alt="" coords="5,93,184,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,56,111,95,108,91,159,52"/>
-<area shape="rect" id="Node000003" href="$_main_window_8cpp.html" title="Implementation of the main window for 3D terrain generation application." alt="" coords="208,93,387,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="233,52,284,91,281,95,230,56"/>
+<area shape="rect" id="Node000001" title="Ken Perlin&#39;s improved noise algorithm implementation." alt="" coords="227,5,410,50"/>
+<area shape="rect" id="Node000002" href="$_layered_terrain_8cpp.html" title="Semantic sketch layers &#45;&gt; heightmap (see LayeredTerrain.h)." alt="" coords="5,98,205,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="250,56,140,100,138,95,245,56"/>
+<area shape="rect" id="Node000003" href="$_noise_fields_8cpp.html" title="Fractal noise variants and domain warping." alt="" coords="229,98,408,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="320,64,320,99,316,96,316,68"/>
+<area shape="rect" id="Node000004" href="$_perlin_noise_8cpp.html" title="Implementation of PerlinNoise class for 3D smooth noise generation." alt="" coords="431,98,608,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="386,54,490,97,485,97,385,59"/>
 </map>

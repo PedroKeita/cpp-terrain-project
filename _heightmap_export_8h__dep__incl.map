@@ -1,0 +1,7 @@
+<map id="include/terrain&#45;generator/HeightmapExport.h" name="include/terrain&#45;generator/HeightmapExport.h">
+<area shape="rect" id="Node000001" title="Writes heightmaps/meshes in formats game engines and DCC tools import." alt="" coords="133,5,316,50"/>
+<area shape="rect" id="Node000002" href="$_heightmap_export_8cpp.html" title="RAW16 / PGM16 / OBJ writers (see HeightmapExport.h)." alt="" coords="5,98,223,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,59,133,100,130,95,181,60"/>
+<area shape="rect" id="Node000003" href="$_main_window_8cpp.html" title="Main window: semantic sketch canvas and embedded live 3D view." alt="" coords="246,98,424,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="267,57,320,98,315,97,265,62"/>
+</map>

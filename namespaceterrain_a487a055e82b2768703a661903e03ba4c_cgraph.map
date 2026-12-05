@@ -1,0 +1,5 @@
+<map id="terrain::writeRaw16" name="terrain::writeRaw16">
+<area shape="rect" id="Node000001" title="Raw 16&#45;bit little&#45;endian, row&#45;major, no header (Unity &quot;Import Raw&quot;, Windows byte order)." alt="" coords="5,5,155,33"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#aa4bf11d6867fa2de31fb4bd158aaf027" title="Linearly maps heights to the full 16&#45;bit range (min &#45;&gt; 0, max &#45;&gt; 65535)." alt="" coords="203,5,331,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,17,190,19,184,19,155,22"/>
+</map>

@@ -1,6 +1,9 @@
 var searchData=
 [
-  ['generate_0',['generate',['../class_terrain_generator.html#a4111ab9c3a8c7703adaa75f62860a4f6',1,'TerrainGenerator']]],
-  ['getbrushsize_1',['getBrushSize',['../class_paint_widget.html#ab303a34d63cb56673ab02fd51c35b590',1,'PaintWidget']]],
-  ['getimage_2',['getImage',['../class_paint_widget.html#a8da576a5a97d08cd5424593a9076176a',1,'PaintWidget']]]
+  ['baselevel_0',['baseLevel',['../structterrain_1_1_layered_params.html#a72b0165097f0a6a7cb73d770674d5bd1',1,'terrain::LayeredParams']]],
+  ['brush_1',['brush',['../class_paint_widget.html#a07f05cb746a748a77c4f250dea6e55ec',1,'PaintWidget']]],
+  ['brushcolor_2',['brushColor',['../class_paint_widget.html#ae18273fea6cc50e1c0f254f5b7c4d4bb',1,'PaintWidget']]],
+  ['brushsize_3',['brushSize',['../class_paint_widget.html#a6b9ffedb15009a89d9f66c34bd1470bf',1,'PaintWidget']]],
+  ['brushtype_4',['BrushType',['../namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5feca',1,'terrain::BrushType'],['../_paint_widget_8cpp.html#af71fd9326bbce338368bc1a9b3a5feca',1,'BrushType:&#160;SketchLayers.h']]],
+  ['buildterrainmesh_5',['buildTerrainMesh',['../namespaceterrain.html#a1fc754ef3c2c934d81cc67d143e95c67',1,'terrain']]]
 ];

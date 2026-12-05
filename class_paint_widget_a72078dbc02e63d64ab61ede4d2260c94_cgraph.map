@@ -1,0 +1,7 @@
+<map id="PaintWidget::mouseReleaseEvent" name="PaintWidget::mouseReleaseEvent">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,209,50"/>
+<area shape="rect" id="Node000002" href="$class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f" title="Emitted when a stroke is finished or the canvas is cleared." alt="" coords="257,14,463,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,25,244,27,239,28,209,30"/>
+<area shape="rect" id="Node000003" href="$class_paint_widget.html#ae6ed268c13602d1fd15d28bbf91f7786" title=" " alt="" coords="511,14,696,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="463,25,498,28,493,28,464,30"/>
+</map>

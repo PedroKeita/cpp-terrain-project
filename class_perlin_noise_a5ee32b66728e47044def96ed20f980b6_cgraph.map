@@ -1,0 +1,5 @@
+<map id="PerlinNoise::octaveNoise" name="PerlinNoise::octaveNoise">
+<area shape="rect" id="Node000001" title="Multi&#45;octave fractal noise." alt="" coords="5,5,190,33"/>
+<area shape="rect" id="Node000002" href="$class_perlin_noise.html#a25f38a1beac0a7c350d43a06264deb98" title="3D Perlin noise value" alt="" coords="238,5,376,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,17,225,19,219,19,190,22"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="terrain::writePgm16" name="terrain::writePgm16">
+<area shape="rect" id="Node000001" title="Binary 16&#45;bit PGM (P5, maxval 65535, big&#45;endian as the format requires)." alt="" coords="5,5,156,33"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#aa4bf11d6867fa2de31fb4bd158aaf027" title="Linearly maps heights to the full 16&#45;bit range (min &#45;&gt; 0, max &#45;&gt; 65535)." alt="" coords="204,5,332,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,17,191,19,185,19,156,22"/>
+</map>

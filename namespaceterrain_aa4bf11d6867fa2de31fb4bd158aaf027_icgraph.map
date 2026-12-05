@@ -1,0 +1,7 @@
+<map id="terrain::toUint16" name="terrain::toUint16">
+<area shape="rect" id="Node000001" title="Linearly maps heights to the full 16&#45;bit range (min &#45;&gt; 0, max &#45;&gt; 65535)." alt="" coords="204,32,332,60"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#a5ab6232320f9ab1082892ac71eea7856" title="Binary 16&#45;bit PGM (P5, maxval 65535, big&#45;endian as the format requires)." alt="" coords="5,5,156,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,35,156,33,156,27,191,34"/>
+<area shape="rect" id="Node000003" href="$namespaceterrain.html#a487a055e82b2768703a661903e03ba4c" title="Raw 16&#45;bit little&#45;endian, row&#45;major, no header (Unity &quot;Import Raw&quot;, Windows byte order)." alt="" coords="6,57,155,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="186,57,156,64,155,58,191,56"/>
+</map>

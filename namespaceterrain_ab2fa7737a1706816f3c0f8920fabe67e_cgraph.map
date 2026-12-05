@@ -1,0 +1,5 @@
+<map id="terrain::fbm" name="terrain::fbm">
+<area shape="rect" id="Node000001" title="Fractional Brownian motion in roughly [&#45;1, 1]." alt="" coords="5,5,104,33"/>
+<area shape="rect" id="Node000002" href="$class_perlin_noise.html#a25f38a1beac0a7c350d43a06264deb98" title="3D Perlin noise value" alt="" coords="152,5,290,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,17,138,19,133,19,104,22"/>
+</map>

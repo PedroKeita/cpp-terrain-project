@@ -1,0 +1,5 @@
+<map id="terrain::buildTerrainMesh" name="terrain::buildTerrainMesh">
+<area shape="rect" id="Node000001" title="Builds a mesh with smooth per&#45;vertex normals (central differences)." alt="" coords="222,5,405,33"/>
+<area shape="rect" id="Node000002" href="$class_terrain_view.html#aa919dd5cca8d145a73e3d0b095c1c5c9" title="Replaces the displayed terrain. Faces at or below seaLevel get covered by water." alt="" coords="5,5,174,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,19,174,22,174,17,209,19"/>
+</map>

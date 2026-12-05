@@ -1,0 +1,9 @@
+<map id="include/terrain&#45;generator/NoiseFields.h" name="include/terrain&#45;generator/NoiseFields.h">
+<area shape="rect" id="Node000001" title="Fractal noise variants and grid resampling used to add natural detail." alt="" coords="248,5,432,50"/>
+<area shape="rect" id="Node000002" href="$_constraint_solver_8cpp.html" title="Screened Poisson constraint interpolation (see ConstraintSolver.h)." alt="" coords="5,98,216,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="267,56,148,100,146,95,262,55"/>
+<area shape="rect" id="Node000003" href="$_layered_terrain_8cpp.html" title="Semantic sketch layers &#45;&gt; heightmap (see LayeredTerrain.h)." alt="" coords="240,98,440,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="342,64,342,99,338,96,338,68"/>
+<area shape="rect" id="Node000004" href="$_noise_fields_8cpp.html" title="Fractal noise variants and domain warping." alt="" coords="464,98,642,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="411,53,522,97,516,97,410,59"/>
+</map>

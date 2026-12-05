@@ -1,0 +1,5 @@
+<map id="terrain::ridgedFbm" name="terrain::ridgedFbm">
+<area shape="rect" id="Node000001" title="Ridged multifractal noise in [0, 1]." alt="" coords="5,5,148,33"/>
+<area shape="rect" id="Node000002" href="$class_perlin_noise.html#a25f38a1beac0a7c350d43a06264deb98" title="3D Perlin noise value" alt="" coords="196,5,334,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,17,182,19,177,19,148,22"/>
+</map>

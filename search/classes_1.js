@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['mainwindow_0',['MainWindow',['../class_main_window.html',1,'']]]
+  ['layeredparams_0',['LayeredParams',['../structterrain_1_1_layered_params.html',1,'terrain']]]
 ];

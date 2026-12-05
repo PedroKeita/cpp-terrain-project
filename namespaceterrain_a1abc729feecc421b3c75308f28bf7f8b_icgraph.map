@@ -1,0 +1,5 @@
+<map id="terrain::solveConstrainedSurface" name="terrain::solveConstrainedSurface">
+<area shape="rect" id="Node000001" title="Finds the smoothest surface that honours weighted height constraints." alt="" coords="236,5,421,50"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#aad2c7b64b82fd7a240ccbc82f5ce2a47" title="Generates a heightmap from semantic sketch layers." alt="" coords="5,5,188,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,28,188,30,188,25,222,27"/>
+</map>

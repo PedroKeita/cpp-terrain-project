@@ -1,0 +1,5 @@
+<map id="terrain::resampleBilinear" name="terrain::resampleBilinear">
+<area shape="rect" id="Node000001" title="Resamples a grid to rows x cols with bilinear interpolation (corners aligned)." alt="" coords="5,5,189,33"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#a9ce61db787051cd217ce56efdbaaba27" title="Bilinear sample with clamped borders at fractional coordinates." alt="" coords="237,5,407,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,17,224,19,219,19,189,22"/>
+</map>

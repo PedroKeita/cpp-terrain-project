@@ -1,0 +1,7 @@
+<map id="include/terrain&#45;generator/HydraulicErosion.h" name="include/terrain&#45;generator/HydraulicErosion.h">
+<area shape="rect" id="Node000001" title="Particle&#45;based (droplet) hydraulic erosion." alt="" coords="15,5,199,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,97,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,49,71,87,66,83,90,52"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="121,98,208,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="123,48,149,85,144,85,121,53"/>
+</map>

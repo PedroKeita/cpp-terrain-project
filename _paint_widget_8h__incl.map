@@ -1,9 +1,15 @@
 <map id="include/terrain&#45;generator/PaintWidget.h" name="include/terrain&#45;generator/PaintWidget.h">
-<area shape="rect" id="Node000001" title="Canvas for drawing 2D terrain profiles." alt="" coords="53,5,237,45"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,84,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,48,72,87,69,82,119,43"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="108,93,181,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,46,147,79,142,79,142,46"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="205,93,271,119"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="169,44,215,82,212,86,166,48"/>
+<area shape="rect" id="Node000001" title="Drawing canvas with one mask per semantic brush (ridge, valley, ...)." alt="" coords="185,5,369,50"/>
+<area shape="rect" id="Node000002" href="$_sketch_layers_8h.html" title="Semantic sketch layers: each brush type paints its own mask." alt="" coords="5,98,125,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,53,114,94,112,90,222,48"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="149,98,221,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="255,49,213,90,209,85,251,52"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="245,98,309,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="279,48,279,84,275,81,275,53"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="333,98,410,126"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="303,48,348,88,342,87,301,53"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="435,98,490,126"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="327,48,423,92,418,93,326,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="19,174,111,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="67,124,68,159,62,157,63,128"/>
 </map>

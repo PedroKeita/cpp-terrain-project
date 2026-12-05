@@ -1,0 +1,9 @@
+<map id="terrain::sampleBilinear" name="terrain::sampleBilinear">
+<area shape="rect" id="Node000001" title="Bilinear sample with clamped borders at fractional coordinates." alt="" coords="467,40,637,68"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#acc6c2be8e36ffef7a15ddc47025d8865" title="Domain&#45;warps a grid: output(y,x) = grid(y + dy, x + dx) with dx, dy from noise." alt="" coords="250,14,404,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="449,43,405,40,405,34,455,42"/>
+<area shape="rect" id="Node000004" href="$namespaceterrain.html#a269887689175a7815e132002809c48ca" title="Resamples a grid to rows x cols with bilinear interpolation (corners aligned)." alt="" coords="236,66,419,94"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="454,65,420,72,419,67,449,66"/>
+<area shape="rect" id="Node000003" href="$namespaceterrain.html#aad2c7b64b82fd7a240ccbc82f5ce2a47" title="Generates a heightmap from semantic sketch layers." alt="" coords="5,5,188,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="232,28,188,30,188,25,237,27"/>
+</map>

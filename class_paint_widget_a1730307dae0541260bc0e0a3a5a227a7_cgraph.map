@@ -1,0 +1,5 @@
+<map id="PaintWidget::setBrush" name="PaintWidget::setBrush">
+<area shape="rect" id="Node000001" title="Select the active brush." alt="" coords="5,5,170,33"/>
+<area shape="rect" id="Node000002" href="$class_paint_widget.html#a07f05cb746a748a77c4f250dea6e55ec" title=" " alt="" coords="218,5,361,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,17,205,19,200,19,170,22"/>
+</map>

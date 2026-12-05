@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['terraingenerator_0',['TerrainGenerator',['../class_terrain_generator.html',1,'']]]
+  ['paintwidget_0',['PaintWidget',['../class_paint_widget.html',1,'']]],
+  ['perlinnoise_1',['PerlinNoise',['../class_perlin_noise.html',1,'']]]
 ];

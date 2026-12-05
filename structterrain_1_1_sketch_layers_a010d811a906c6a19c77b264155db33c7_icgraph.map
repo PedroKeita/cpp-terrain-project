@@ -1,0 +1,5 @@
+<map id="terrain::SketchLayers::isConsistent" name="terrain::SketchLayers::isConsistent">
+<area shape="rect" id="Node000001" title="True when every layer has the same, non&#45;empty size." alt="" coords="236,5,394,50"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#aad2c7b64b82fd7a240ccbc82f5ce2a47" title="Generates a heightmap from semantic sketch layers." alt="" coords="5,5,188,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,28,188,30,188,25,223,27"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="TerrainView" name="TerrainView">
+<area shape="rect" id="Node000001" title="Renders a heightmap with slope/height texturing, sun lighting, fog and water." alt="" coords="108,81,206,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,133,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,41,144,80,139,81,95,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="157,5,336,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,42,174,83,171,78,216,44"/>
+</map>

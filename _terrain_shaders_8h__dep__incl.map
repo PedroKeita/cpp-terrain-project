@@ -1,0 +1,5 @@
+<map id="src/gui/TerrainShaders.h" name="src/gui/TerrainShaders.h">
+<area shape="rect" id="Node000001" title="GLSL 3.3 sources for the terrain and water passes." alt="" coords="5,5,182,33"/>
+<area shape="rect" id="Node000002" href="$_terrain_view_8cpp.html" title="OpenGL terrain viewport (see TerrainView.h)." alt="" coords="8,81,179,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,47,96,82,91,80,92,51"/>
+</map>

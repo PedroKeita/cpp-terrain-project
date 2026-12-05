@@ -44,7 +44,7 @@ O sistema combina processamento de imagens, reconstrução baseada em gradientes
 | ---------- | ------------- | ----------------------------------------- | -------------------------------- |
 | Eigen3     | 3.4+          | Álgebra linear e solvers esparsos         | `sudo apt install libeigen3-dev` |
 | OpenCV     | 4.5+          | Processamento de imagem e gradientes      | `sudo apt install libopencv-dev` |
-| Qt6        | 6.0+          | Interface gráfica                         | `sudo apt install qt6-base-dev`  |
+| Qt5 / Qt6  | 5.15+ / 6.0+  | Interface gráfica (qualquer um funciona)  | `sudo apt install qt6-base-dev`  |
 | Libigl     | Submódulo Git | Processamento e visualização de malhas 3D | Incluído via submódulo           |
 | CMake      | 3.16+         | Sistema de build                          | `sudo apt install cmake`         |
 
@@ -159,6 +159,15 @@ make -j$(nproc)
 
 ```bash
 ./cpp-terrain-project
+```
+
+### 🧪 Rodando os Testes
+A biblioteca do núcleo (`terrain_core`) depende apenas do Eigen, então os testes compilam sem Qt/OpenCV.
+Eigen e GoogleTest são baixados automaticamente se não estiverem instalados.
+```bash
+cmake -S . -B build -DTERRAIN_BUILD_APP=OFF
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
 ---

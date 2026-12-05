@@ -35,7 +35,7 @@
 | ------- | --------------- | -------------------------------------- | -------------------------------- |
 | Eigen3  | 3.4+            | Linear algebra & sparse solvers        | `sudo apt install libeigen3-dev` |
 | OpenCV  | 4.5+            | Image processing & gradient extraction | `sudo apt install libopencv-dev` |
-| Qt6     | 6.0+            | Graphical user interface               | `sudo apt install qt6-base-dev`  |
+| Qt5 / Qt6 | 5.15+ / 6.0+  | Graphical user interface (either works) | `sudo apt install qt6-base-dev`  |
 | Libigl  | Git submodule   | 3D mesh processing & visualization     | Included via Git submodule       |
 | CMake   | 3.16+           | Build system                           | `sudo apt install cmake`         |
 
@@ -138,6 +138,15 @@ make -j$(nproc)
 #### **4️⃣ Run Application**
 ```bash
 ./cpp-terrain-project
+```
+
+### 🧪 Running Tests
+The core library (`terrain_core`) depends only on Eigen, so tests build without Qt/OpenCV.
+Eigen and GoogleTest are fetched automatically if not installed.
+```bash
+cmake -S . -B build -DTERRAIN_BUILD_APP=OFF
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
 ## 📓 Documentation

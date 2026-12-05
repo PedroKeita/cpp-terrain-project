@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <stdexcept>
 
 namespace terrain {
 namespace {
@@ -55,6 +56,17 @@ double sampleBilinear(const Eigen::MatrixXd& g, double x, double y) {
     const double top = g(y0, x0) * (1 - fx) + g(y0, x1) * fx;
     const double bottom = g(y1, x0) * (1 - fx) + g(y1, x1) * fx;
     return top * (1 - fy) + bottom * fy;
+}
+
+Eigen::MatrixXd resampleBilinear(const Eigen::MatrixXd& grid, int rows, int cols) {
+    if (grid.size() == 0 || rows < 1 || cols < 1)
+        throw std::invalid_argument("resampleBilinear: invalid sizes");
+    const double sy = rows > 1 ? (grid.rows() - 1.0) / (rows - 1.0) : 0.0;
+    const double sx = cols > 1 ? (grid.cols() - 1.0) / (cols - 1.0) : 0.0;
+    Eigen::MatrixXd out(rows, cols);
+    for (int y = 0; y < rows; ++y)
+        for (int x = 0; x < cols; ++x) out(y, x) = sampleBilinear(grid, x * sx, y * sy);
+    return out;
 }
 
 Eigen::MatrixXd domainWarp(const Eigen::MatrixXd& grid, const PerlinNoise& noise,

@@ -72,6 +72,35 @@ Eigen::MatrixXd sharpenPeaks(Eigen::MatrixXd hm, const SketchLayers& l, const La
     return hm;
 }
 
+/**
+ * Droplet erosion. Its cost grows ~size^4 with resolution (droplets x lifetime x brush),
+ * so maps larger than maxErosionSize erode on a resampled grid and only the height
+ * *change* is upsampled back, keeping full-resolution detail from earlier stages.
+ */
+Eigen::MatrixXd erode(const Eigen::MatrixXd& hm, const LayeredParams& p, double cellScale,
+                      const ProgressCallback& progress) {
+    const int fullSize = static_cast<int>(std::max(hm.rows(), hm.cols()));
+    const bool capped = fullSize > p.maxErosionSize;
+    const double shrink = capped ? static_cast<double>(p.maxErosionSize) / fullSize : 1.0;
+    const int rows = std::max(3, static_cast<int>(std::lround(hm.rows() * shrink)));
+    const int cols = std::max(3, static_cast<int>(std::lround(hm.cols() * shrink)));
+    const Eigen::MatrixXd grid = capped ? resampleBilinear(hm, rows, cols) : hm;
+    const double gridScale = cellScale * shrink;
+
+    HydraulicParams hp;
+    hp.droplets = static_cast<int>(p.erosionDensity * static_cast<double>(grid.size()));
+    hp.seed = p.seed;
+    hp.heightScale = p.peakHeight;
+    hp.stopBelow = p.seaLevel;
+    hp.erosionRadius = std::max(1, static_cast<int>(std::lround(hp.erosionRadius * gridScale)));
+    hp.maxLifetime = std::max(1, static_cast<int>(std::lround(hp.maxLifetime * gridScale)));
+    auto scaled = [&](double f) { if (progress) progress(kSolveProgress + (1.0 - kSolveProgress) * f); };
+
+    const Eigen::MatrixXd eroded = hydraulicErosion(grid, hp, scaled);
+    if (!capped) return eroded;
+    return hm + resampleBilinear(eroded - grid, static_cast<int>(hm.rows()), static_cast<int>(hm.cols()));
+}
+
 /// Re-imposes valleys and water after erosion so drawn rivers are never silted up.
 Eigen::MatrixXd enforceLowFeatures(Eigen::MatrixXd hm, const SketchLayers& l, const LayeredParams& p) {
     for (int y = 0; y < hm.rows(); ++y) {
@@ -110,6 +139,8 @@ Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers, const Layered
         throw std::invalid_argument("generateLayeredTerrain: sketch must be at least 3x3");
     if (p.mountainSpread <= 0.0)
         throw std::invalid_argument("generateLayeredTerrain: mountainSpread must be > 0");
+    if (p.maxErosionSize < 3)
+        throw std::invalid_argument("generateLayeredTerrain: maxErosionSize must be >= 3");
     if (p.erosionDensity < 0.0)
         throw std::invalid_argument("generateLayeredTerrain: erosionDensity must be >= 0");
     if (p.peakSharpness <= 0.0 || p.peakHeight <= p.baseLevel)
@@ -129,19 +160,11 @@ Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers, const Layered
     hm = addDetail(std::move(hm), layers, noise, p, cellScale);
     if (progress) progress(kSolveProgress);
 
-    const int droplets = static_cast<int>(p.erosionDensity * static_cast<double>(hm.size()));
-    if (droplets > 0) {
-        HydraulicParams hp;
-        hp.droplets = droplets;
-        hp.seed = p.seed;
-        hp.heightScale = p.peakHeight;
-        hp.stopBelow = p.seaLevel;
-        hp.erosionRadius = std::max(1, static_cast<int>(std::lround(hp.erosionRadius * cellScale)));
-        hp.maxLifetime = std::max(1, static_cast<int>(std::lround(hp.maxLifetime * cellScale)));
-        auto scaled = [&](double f) { if (progress) progress(kSolveProgress + (1.0 - kSolveProgress) * f); };
-        hm = hydraulicErosion(hm, hp, scaled);
+    if (p.erosionDensity > 0.0) {
+        hm = erode(hm, p, cellScale, progress);
     }
     hm = applySoftErosion(hm, p.erosionIterations);
+
     hm = enforceLowFeatures(std::move(hm), layers, p);
     if (progress) progress(1.0);
     return hm.cwiseMax(p.seaLevel);

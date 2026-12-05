@@ -30,6 +30,12 @@ double ridgedFbm(const PerlinNoise& noise, double x, double y, int octaves,
 double sampleBilinear(const Eigen::MatrixXd& grid, double x, double y);
 
 /**
+ * @brief Resamples a grid to rows x cols with bilinear interpolation (corners aligned).
+ * @throws std::invalid_argument for empty input or target sizes < 1.
+ */
+Eigen::MatrixXd resampleBilinear(const Eigen::MatrixXd& grid, int rows, int cols);
+
+/**
  * @brief Domain-warps a grid: output(y,x) = grid(y + dy, x + dx) with dx, dy from noise.
  * @param amplitude Maximum displacement in cells.
  * @param frequency Noise frequency in cycles per cell.

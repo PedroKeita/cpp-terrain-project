@@ -43,3 +43,16 @@ TEST(NoiseFields, ZeroAmplitudeWarpIsIdentity) {
     const Eigen::MatrixXd g = Eigen::MatrixXd::Random(10, 13);
     EXPECT_TRUE(domainWarp(g, n, 0.0, 0.05).isApprox(g));
 }
+
+TEST(NoiseFields, ResampleKeepsCornersAndIdentity) {
+    Eigen::MatrixXd g(2, 2);
+    g << 0, 10,
+         20, 30;
+    const Eigen::MatrixXd up = resampleBilinear(g, 5, 5);
+    EXPECT_DOUBLE_EQ(up(0, 0), 0.0);
+    EXPECT_DOUBLE_EQ(up(0, 4), 10.0);
+    EXPECT_DOUBLE_EQ(up(4, 0), 20.0);
+    EXPECT_DOUBLE_EQ(up(4, 4), 30.0);
+    EXPECT_DOUBLE_EQ(up(2, 2), 15.0);
+    EXPECT_TRUE(resampleBilinear(g, 2, 2).isApprox(g));
+}

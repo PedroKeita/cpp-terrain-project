@@ -123,3 +123,14 @@ TEST(LayeredTerrain, ShapeIsIndependentOfResolution) {
     const double rms = std::sqrt((low - high).array().square().mean());
     EXPECT_LT(rms, 0.05 * p.peakHeight) << "RMS difference " << rms;
 }
+
+TEST(LayeredTerrain, LargeMapsErodeOnCappedGrid) {
+    LayeredParams capped;
+    capped.maxErosionSize = 32;  // force the downsample -> erode -> upsample path
+    const Eigen::MatrixXd hm = generateLayeredTerrain(sketchAt(96), capped);
+    EXPECT_TRUE(hm.allFinite());
+
+    LayeredParams none = capped;
+    none.erosionDensity = 0.0;
+    EXPECT_FALSE(hm.isApprox(generateLayeredTerrain(sketchAt(96), none)));
+}

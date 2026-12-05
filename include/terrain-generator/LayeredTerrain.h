@@ -34,6 +34,7 @@ struct LayeredParams {
     double detailAmplitude = 28.0; ///< Ridged-noise detail amplitude at peak height
     double plainsAmplitude = 3.0;  ///< Gentle noise amplitude on low land
     int erosionIterations = 2;     ///< Soft (thermal-like) erosion passes
+    int maxErosionSize = 512;      ///< Larger maps erode on a grid this big; the change is upsampled
     double erosionDensity = 1.0;   ///< Erosion droplets per cell, i.e. terrain age (0 = off)
 };
 

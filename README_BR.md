@@ -34,7 +34,8 @@ Cada pincel tem um significado (cume, vale, planalto, água); os traços viram r
 | **🏔️ Modelagem de Picos**      | Perfis côncavos, com picos e selas variando ao longo de cada cume |
 | **🌊 Detalhe Fractal**         | Ruído ridged multifractal e domain warping removem o "traço de caneta" |
 | **🎲 Sementes e Variações**    | Mesmo esboço + nova semente = um terreno diferente |
-| **⚙️ Erosão e Nível do Mar**   | Erosão suave e mar plano que inunda tudo abaixo do nível do mar |
+| **💧 Erosão Hidráulica**       | Milhares de gotas de chuva simuladas cavam ravinas e depositam sedimentos; o slider "Erosion" controla a idade do terreno |
+| **⚙️ Nível do Mar**            | Rios e água desenhados continuam escavados; um mar plano inunda tudo abaixo do nível do mar |
 | **🎭 Visualização 3D**         | Renderização OpenGL com o viewer do Libigl |
 
 ---
@@ -57,6 +58,7 @@ cpp-terrain-project/
 ├── include/terrain-generator/
 │   ├── ConstraintSolver.h
 │   ├── DistanceTransform.h
+│   ├── HydraulicErosion.h
 │   ├── LayeredTerrain.h
 │   ├── MainWindow.h
 │   ├── NoiseFields.h
@@ -70,6 +72,7 @@ cpp-terrain-project/
 │   ├── core/
 │   │   ├── ConstraintSolver.cpp    # screened Poisson with height constraints
 │   │   ├── DistanceTransform.cpp   # exact linear-time EDT
+│   │   ├── HydraulicErosion.cpp    # droplet-based erosion
 │   │   ├── LayeredTerrain.cpp      # sketch layers -> heightmap
 │   │   ├── NoiseFields.cpp         # fBm, ridged noise, domain warp
 │   │   ├── PerlinNoise.cpp

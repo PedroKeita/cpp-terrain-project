@@ -28,7 +28,8 @@
 | **🏔️ Peak Shaping** | Concave mountain profiles with peaks and saddles varying along each ridge |
 | **🌊 Fractal Detail** | Ridged multifractal noise and domain warping remove the "pen stroke" look |
 | **🎲 Seeds & Variations** | Same sketch + new seed = a different terrain |
-| **⚙️ Erosion & Sea Level** | Soft erosion plus a flat sea that floods everything below sea level |
+| **💧 Hydraulic Erosion** | Thousands of simulated raindrops carve gullies and deposit sediment; an "Erosion" slider controls terrain age |
+| **⚙️ Sea Level** | Drawn rivers and water stay carved; a flat sea floods everything below sea level |
 | **🎭 3D Visualization** | OpenGL rendering with the Libigl viewer |
 
 ### 📦 Required Libraries
@@ -48,6 +49,7 @@ cpp-terrain-project/
 ├── include/terrain-generator/
 │   ├── ConstraintSolver.h
 │   ├── DistanceTransform.h
+│   ├── HydraulicErosion.h
 │   ├── LayeredTerrain.h
 │   ├── MainWindow.h
 │   ├── NoiseFields.h
@@ -61,6 +63,7 @@ cpp-terrain-project/
 │   ├── core/
 │   │   ├── ConstraintSolver.cpp    # screened Poisson with height constraints
 │   │   ├── DistanceTransform.cpp   # exact linear-time EDT
+│   │   ├── HydraulicErosion.cpp    # droplet-based erosion
 │   │   ├── LayeredTerrain.cpp      # sketch layers -> heightmap
 │   │   ├── NoiseFields.cpp         # fBm, ridged noise, domain warp
 │   │   ├── PerlinNoise.cpp

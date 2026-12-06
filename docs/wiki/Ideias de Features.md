@@ -51,3 +51,24 @@ Esforço: S (horas) · M (1–2 dias) · L (semana+). Impacto: ⭐ a ⭐⭐⭐.
 - Exportar para **Unity** (RAW 16-bit) e **Unreal** (PNG 16-bit / r16) + OBJ/GLB para Blender.
 - **CLI/headless**: `terrain-cli sketch.json -o out.png --size 1024` (o núcleo já é independente de Qt).
 - Biblioteca de projetos com miniaturas.
+
+## Sandbox de materiais: interações que ficaram de fora
+Da lista de interações naturais pedida em 2026-12-06. O mundo é um **heightmap** (uma altura por ponto, 2,5D) com materiais em camadas, e isso limita o que dá para mostrar.
+
+**Fora (escala planetária ou química, sem efeito visível num terreno de brinquedo):**
+- Biolixiviação (bactérias extraindo metais).
+- Ozônio (UV + O₂ na alta atmosfera).
+- Acidificação dos oceanos e aquecimento global; aerossóis vulcânicos resfriando o planeta (Pinatubo 1991).
+- Oxigênio dissolvido em água fria; ressurgência (upwelling).
+- Chuva ácida (SO₂/NOₓ corroendo calcário): só se um dia houver poluição como material.
+- Gases do magma (CO₂, SO₂) gerando erupções explosivas: a explosão por lava + água cobre o efeito visível.
+
+**Fora (precisam de 3D de verdade, com volume embaixo da superfície):**
+- Cavernas, estalactites e estalagmites (carste). O calcário pode **dissolver e afundar o chão** (dolina), mas não formar caverna.
+- Lagos subglaciais e tuyas (vulcão sob gelo com topo plano). Lava + gelo fica como "derrete e forma lago".
+- Termoclinas e haloclinas (camadas de água por temperatura/sal). Só a cunha salina simples, com a salgada no fundo, entra.
+
+**Só como enfeite visual, se sobrar tempo:**
+- Ferrugem (rocha com ferro avermelha perto da água).
+- Fulgurito (raio que vitrifica a areia).
+- Neblina e orvalho (efeito de tela à noite, sem física).

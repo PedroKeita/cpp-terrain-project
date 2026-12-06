@@ -65,6 +65,12 @@ void MaterialSimulation::publish() {
     snap->sand = m_world.layer(Material::Sand);
     snap->water = m_world.layer(Material::Water);
     snap->lava = m_world.layer(Material::Lava);
+    snap->ice = m_world.layer(Material::Ice);
+    snap->glass = m_world.layer(Material::Glass);
+    snap->ash = m_world.layer(Material::Ash);
+    snap->fire = m_world.layer(Material::Fire);
+    snap->steam = m_world.layer(Material::Steam);
+    snap->explosions = m_world.explosions();
     std::lock_guard<std::mutex> lock(m_mutex);
     snap->frame = ++m_frame;
     m_latest = std::move(snap);

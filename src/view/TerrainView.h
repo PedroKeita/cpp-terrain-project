@@ -8,7 +8,7 @@
 
 #include "terrain-generator/life/Decorations.h"
 #include "terrain-generator/life/FirstPerson.h"
-#include "terrain-generator/sandbox/MaterialWorld.h"
+#include "terrain-generator/sandbox/MaterialSimulation.h"
 #include "terrain-generator/sandbox/Sculpt.h"
 #include "terrain-generator/output/TerrainMesh.h"
 
@@ -63,8 +63,9 @@ public:
     void setSculptTool(terrain::SculptTool tool) { m_sculptTool = tool; }
     /// While set, sculpt-mode strokes pour this material instead of sculpting (Shift removes it).
     void setMaterialBrush(std::optional<terrain::Material> material) { m_materialBrush = material; }
-    /// Material thickness per cell, drawn on top of the terrain. Empty grids hide them.
-    void setMaterialLayers(const Eigen::ArrayXXf& sand, const Eigen::ArrayXXf& water, const Eigen::ArrayXXf& lava);
+    /// Materials drawn on top of the terrain (sand, water, lava, ice, glass, ash, fire, steam).
+    void setMaterialLayers(const terrain::MaterialSimulation::Snapshot& frame);
+    void clearMaterialLayers();
     /// Brush radius in grid cells.
     void setSculptRadius(double cells);
     bool hasTerrain() const { return m_hasMesh || m_meshDirty; }
@@ -157,10 +158,11 @@ private:
     QTimer m_sculptTimer;
     std::optional<terrain::Material> m_materialBrush;
     bool m_removeMaterial = false;
-    std::vector<float> m_materialTexels;  ///< Pending RGB upload (sand, water, lava)
+    std::vector<float> m_materialTexels[2];  ///< Pending RGBA uploads: (sand water lava ice), (glass ash fire steam)
     int m_materialCols = 0, m_materialRows = 0;
     bool m_materialsDirty = false;
-    std::unique_ptr<QOpenGLTexture> m_materialTexture;
+    std::unique_ptr<QOpenGLTexture> m_materialTextures[2];
+    QElapsedTimer m_clock;  ///< Animates fire and lava
 
     // Walk mode
     bool m_walking = false;

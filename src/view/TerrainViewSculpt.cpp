@@ -46,38 +46,49 @@ void TerrainView::setSculptMode(bool on) {
     update();
 }
 
-void TerrainView::setMaterialLayers(const Eigen::ArrayXXf& sand, const Eigen::ArrayXXf& water,
-                                    const Eigen::ArrayXXf& lava) {
-    m_materialRows = static_cast<int>(sand.rows());
-    m_materialCols = static_cast<int>(sand.cols());
-    m_materialTexels.resize(static_cast<std::size_t>(m_materialRows) * m_materialCols * 3);
-    for (int r = 0; r < m_materialRows; ++r)
-        for (int c = 0; c < m_materialCols; ++c) {
-            float* t = &m_materialTexels[(static_cast<std::size_t>(r) * m_materialCols + c) * 3];
-            t[0] = sand(r, c);
-            t[1] = water(r, c);
-            t[2] = lava(r, c);
-        }
+void TerrainView::setMaterialLayers(const terrain::MaterialSimulation::Snapshot& frame) {
+    m_materialRows = static_cast<int>(frame.sand.rows());
+    m_materialCols = static_cast<int>(frame.sand.cols());
+    const std::size_t cells = static_cast<std::size_t>(m_materialRows) * m_materialCols;
+    const Eigen::ArrayXXf* packs[2][4] = {{&frame.sand, &frame.water, &frame.lava, &frame.ice},
+                                          {&frame.glass, &frame.ash, &frame.fire, &frame.steam}};
+    for (int t = 0; t < 2; ++t) {
+        std::vector<float>& texels = m_materialTexels[t];
+        texels.resize(cells * 4);
+        for (int r = 0; r < m_materialRows; ++r)
+            for (int c = 0; c < m_materialCols; ++c) {
+                float* px = &texels[(static_cast<std::size_t>(r) * m_materialCols + c) * 4];
+                for (int k = 0; k < 4; ++k) px[k] = (*packs[t][k])(r, c);
+            }
+    }
+    m_materialsDirty = true;
+    update();
+}
+
+void TerrainView::clearMaterialLayers() {
+    m_materialRows = m_materialCols = 0;
     m_materialsDirty = true;
     update();
 }
 
 void TerrainView::uploadMaterials() {
     m_materialsDirty = false;
-    if (m_materialRows == 0) {
-        m_materialTexture.reset();
-        return;
+    for (int t = 0; t < 2; ++t) {
+        std::unique_ptr<QOpenGLTexture>& tex = m_materialTextures[t];
+        if (m_materialRows == 0) {
+            tex.reset();
+            continue;
+        }
+        if (!tex || tex->width() != m_materialCols || tex->height() != m_materialRows) {
+            tex = std::make_unique<QOpenGLTexture>(QOpenGLTexture::Target2D);
+            tex->setFormat(QOpenGLTexture::RGBA32F);
+            tex->setSize(m_materialCols, m_materialRows);
+            tex->allocateStorage(QOpenGLTexture::RGBA, QOpenGLTexture::Float32);
+            tex->setMinMagFilters(QOpenGLTexture::Linear, QOpenGLTexture::Linear);
+            tex->setWrapMode(QOpenGLTexture::ClampToEdge);
+        }
+        tex->setData(QOpenGLTexture::RGBA, QOpenGLTexture::Float32, m_materialTexels[t].data());
     }
-    if (!m_materialTexture || m_materialTexture->width() != m_materialCols ||
-        m_materialTexture->height() != m_materialRows) {
-        m_materialTexture = std::make_unique<QOpenGLTexture>(QOpenGLTexture::Target2D);
-        m_materialTexture->setFormat(QOpenGLTexture::RGB32F);
-        m_materialTexture->setSize(m_materialCols, m_materialRows);
-        m_materialTexture->allocateStorage(QOpenGLTexture::RGB, QOpenGLTexture::Float32);
-        m_materialTexture->setMinMagFilters(QOpenGLTexture::Linear, QOpenGLTexture::Linear);
-        m_materialTexture->setWrapMode(QOpenGLTexture::ClampToEdge);
-    }
-    m_materialTexture->setData(QOpenGLTexture::RGB, QOpenGLTexture::Float32, m_materialTexels.data());
 }
 
 void TerrainView::setSculptRadius(double cells) {

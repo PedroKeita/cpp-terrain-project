@@ -58,6 +58,7 @@ QLabel#section { color: @muted; font-size: 10px; font-weight: 600; letter-spacin
 #card { background: @surface; border: 1px solid @border; border-radius: 10px; }
 #cardHeader { background: transparent; border-bottom: 1px solid @border; }
 #lifeBox { background: transparent; }
+#palette { background: transparent; border-right: 1px solid @border; }
 #divider { background: @border; max-width: 1px; min-width: 1px; }
 #hDivider { background: @border; max-height: 1px; min-height: 1px; }
 

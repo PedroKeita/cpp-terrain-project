@@ -145,8 +145,10 @@ in vec3 vNormal;
 uniform float uSeaZ;
 uniform float uMaxZ;
 uniform vec3 uBrush;  // sculpt brush: centre xy, radius in world units (0 = hidden)
-uniform sampler2D uMaterials;  // r = sand, g = water, b = lava thickness (height units)
+uniform sampler2D uMatA;  // sand, water, lava, ice thickness (height units)
+uniform sampler2D uMatB;  // glass, ash thickness; fire intensity; steam amount
 uniform float uHasMaterials;
+uniform float uTime;
 out vec4 fragColor;
 
 // Thin bright ring with a faint fill: shows where the sculpt brush will act
@@ -221,12 +223,22 @@ void main() {
     albedo = mix(albedo, snow, snowCover);
 
     // Simulated materials on top of the terrain
-    vec3 mats = uHasMaterials > 0.5 ? texture(uMaterials, toUv(p)).rgb : vec3(0.0);
+    vec4 matA = uHasMaterials > 0.5 ? texture(uMatA, toUv(p)) : vec4(0.0);
+    vec4 matB = uHasMaterials > 0.5 ? texture(uMatB, toUv(p)) : vec4(0.0);
+    vec3 mats = matA.rgb;
     float sandCover = smoothstep(0.02, 0.4, mats.r);
     float lavaCover = smoothstep(0.02, 0.25, mats.b);
     float waterCover = smoothstep(0.01, 0.12, mats.g);
+    float iceCover = smoothstep(0.02, 0.3, matA.a);
+    float glassCover = smoothstep(0.02, 0.2, matB.r);
+    float ashCover = smoothstep(0.01, 0.15, matB.g);
+    float fire = matB.b;
     albedo = mix(albedo, mix(vec3(0.60, 0.47, 0.27), vec3(0.74, 0.62, 0.40), n3), sandCover * (1.0 - snowCover));
+    albedo = mix(albedo, mix(vec3(0.13, 0.12, 0.11), vec3(0.22, 0.21, 0.20), n2), ashCover);
+    albedo = mix(albedo, vec3(0.015, 0.014, 0.02), glassCover);  // obsidian
+    albedo = mix(albedo, mix(vec3(0.70, 0.82, 0.90), vec3(0.92, 0.96, 1.0), n3), iceCover);
     albedo = mix(albedo, vec3(0.04, 0.03, 0.025), lavaCover);  // dark crust between glowing cracks
+    albedo *= 1.0 - 0.7 * smoothstep(0.0, 0.6, fire);         // scorched while burning
     albedo *= mix(0.85, 1.1, n3) * mix(1.0, mix(0.7, 1.2, n4), near);
 
     float shadow = sunShadow(vWorld + vec3(0.0, 0.0, 0.002));
@@ -245,6 +257,14 @@ void main() {
         vec3 glow = mix(vec3(0.9, 0.08, 0.01), vec3(3.2, 0.75, 0.08), cracks);
         color += glow * lavaCover * mix(0.4, 1.0, smoothstep(0.05, 1.0, mats.b));
     }
+    float glassSpec = pow(max(dot(reflect(-uSunDir, n), viewDir), 0.0), 90.0) * shadow;
+    color += vec3(1.0, 0.95, 0.9) * glassSpec * 1.5 * glassCover;
+    color += sunColor * 0.25 * pow(max(dot(reflect(-uSunDir, n), viewDir), 0.0), 30.0) * iceCover * shadow;
+    if (fire > 0.01) {
+        float flicker = fbm(p * 220.0 + vec2(0.0, -uTime * 3.0));
+        float flames = smoothstep(0.35, 0.8, flicker + fire * 0.35);
+        color += mix(vec3(1.1, 0.16, 0.02), vec3(2.6, 0.85, 0.10), flames) * fire * (0.35 + 0.65 * flames);
+    }
     if (waterCover > 0.0) {
         float deep = 1.0 - exp(-mats.g * 0.4);
         vec3 body = mix(vec3(0.04, 0.26, 0.27), vec3(0.004, 0.035, 0.08), deep);
@@ -253,6 +273,8 @@ void main() {
         vec3 waterColor = body * (uZenithColor * 0.9 + sunColor * 0.25 * diffuse) + wSpec * sunColor * 0.6;
         color = mix(color, waterColor, waterCover * mix(0.75, 0.95, deep));
     }
+    float steam = smoothstep(0.0, 0.6, matB.a) * (0.75 + 0.25 * fbm(p * 60.0 + uTime * 0.3));
+    color = mix(color, vec3(0.9, 0.92, 0.95) * 1.4, steam * 0.85);
     color = brushOverlay(color, vWorld.xy);
     fragColor = vec4(finish(applyFog(color, vWorld)), 1.0);
 }

@@ -13,6 +13,7 @@
 #include <QButtonGroup>
 #include <QCheckBox>
 #include <QFrame>
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QProgressBar>
@@ -256,8 +257,15 @@ QWidget* MainWindow::buildSketchCard() {
 }
 
 QWidget* MainWindow::buildViewCard() {
+    sculptTools = buildSculptTools();
+    auto* body = new QWidget();
+    auto* bodyRow = new QHBoxLayout(body);
+    bodyRow->setContentsMargins(0, 0, 0, 0);
+    bodyRow->setSpacing(0);
+    bodyRow->addWidget(sculptTools);
+    bodyRow->addWidget(terrainView, 1);
     QHBoxLayout* header = nullptr;
-    QWidget* card = cardWithHeader("3D Preview", terrainView, header);
+    QWidget* card = cardWithHeader("3D Preview", body, header);
 
     erosionSlider = slider(0, ui::kErosionMax, ui::kErosionDefault, 90);
     erosionSlider->setToolTip("Terrain age: more rain droplets carve deeper gullies (0 = off)");
@@ -286,8 +294,6 @@ QWidget* MainWindow::buildViewCard() {
     sculptButton->setCheckable(true);
     connect(sculptButton, &QToolButton::clicked, terrainView, &TerrainView::setSculptMode);
 
-    sculptTools = buildSculptTools();
-
     connect(terrainView, &TerrainView::sculptModeChanged, this, [this](bool on) {
         sculptButton->setChecked(on);
         sculptTools->setVisible(on);
@@ -297,7 +303,6 @@ QWidget* MainWindow::buildViewCard() {
         else statusLabel->setText("Drag to orbit, wheel to zoom");
     });
 
-    header->addWidget(sculptTools);
     header->addWidget(sculptButton);
     header->addWidget(divider());
     header->addWidget(label("Erosion", "muted"));
@@ -316,23 +321,43 @@ constexpr int kMaterialIdBase = 100;  ///< Button ids for materials (sculpt tool
 }
 
 QWidget* MainWindow::buildSculptTools() {
-    auto* box = new QWidget();
-    auto* row = new QHBoxLayout(box);
-    row->setContentsMargins(0, 0, 0, 0);
-    row->setSpacing(2);
+    // Vertical palette beside the 3D view, shown in sculpt mode
+    auto* box = new QFrame();
+    box->setObjectName("palette");
+    auto* col = new QVBoxLayout(box);
+    col->setContentsMargins(6, 8, 6, 8);
+    col->setSpacing(4);
     sculptGroup = new QButtonGroup(box);
 
-    auto addTool = [this, row](int id, const char* icon, const char* tip) {
+    QGridLayout* grid = nullptr;
+    int slot = 0;
+    auto section = [&](const char* title) {
+        col->addSpacing(slot == 0 && !grid ? 0 : 6);
+        col->addWidget(label(title, "section"), 0, Qt::AlignHCenter);
+        grid = new QGridLayout();
+        grid->setSpacing(2);
+        col->addLayout(grid);
+        slot = 0;
+    };
+    auto place = [&](QWidget* w) {
+        grid->addWidget(w, slot / 2, slot % 2);
+        ++slot;
+    };
+    auto tool = [&](int id, const char* icon, const char* tip) {
         QToolButton* b = toolButton(icon, tip);
         b->setCheckable(true);
         sculptGroup->addButton(b, id);
-        row->addWidget(b);
+        place(b);
     };
-    addTool(static_cast<int>(terrain::SculptTool::Raise), "raise", "Raise terrain");
-    addTool(static_cast<int>(terrain::SculptTool::Lower), "lower", "Dig terrain (or hold Shift)");
-    addTool(static_cast<int>(terrain::SculptTool::Smooth), "smooth", "Smooth terrain (or hold Ctrl)");
-    addTool(static_cast<int>(terrain::SculptTool::Flatten), "flatten", "Flatten to the height where the stroke starts");
+    auto material = [&](terrain::Material m, const char* icon, const char* tip) {
+        tool(kMaterialIdBase + static_cast<int>(m), icon, tip);
+    };
 
+    section("SHAPE");
+    tool(static_cast<int>(terrain::SculptTool::Raise), "raise", "Raise terrain");
+    tool(static_cast<int>(terrain::SculptTool::Lower), "lower", "Dig terrain (or hold Shift)");
+    tool(static_cast<int>(terrain::SculptTool::Smooth), "smooth", "Smooth terrain (or hold Ctrl)");
+    tool(static_cast<int>(terrain::SculptTool::Flatten), "flatten", "Flatten to the height where the stroke starts");
     auto* clearSculpt = toolButton("trash", "Remove all sculpting (keeps the sketch)");
     connect(clearSculpt, &QToolButton::clicked, this, [this] {
         if (sculptOffset.size() == 0 || baseHeights.size() == 0) return;
@@ -344,13 +369,21 @@ QWidget* MainWindow::buildSculptTools() {
         showTerrain();
         onDecorChanged();
     });
-    row->addWidget(clearSculpt);
-    row->addWidget(divider());
+    place(clearSculpt);
 
-    addTool(kMaterialIdBase + static_cast<int>(terrain::Material::Sand), "sand", "Pour sand: piles up and slides (Shift removes)");
-    addTool(kMaterialIdBase + static_cast<int>(terrain::Material::Water), "water", "Pour water: runs downhill and fills holes (Shift removes)");
-    addTool(kMaterialIdBase + static_cast<int>(terrain::Material::Lava), "lava", "Pour lava: flows slowly, cools into rock, boils water (Shift removes)");
+    section("EARTH");
+    material(terrain::Material::Sand, "sand", "Sand: piles up and slides; lava melts it into glass (Shift removes)");
+    section("LIQUIDS");
+    material(terrain::Material::Water, "water", "Water: runs downhill, fills holes, boils near lava (Shift removes)");
+    material(terrain::Material::Lava, "lava", "Lava: flows slowly, cools into rock; flooded with water it explodes (Shift removes)");
+    section("COLD");
+    material(terrain::Material::Ice, "ice", "Ice: melts into water when heated (Shift removes)");
+    section("LIFE");
+    material(terrain::Material::Vegetation, "leaf", "Plants: burn when hot and spread fires (Shift clears)");
+    material(terrain::Material::Fire, "fire", "Fire: burns plants into ash; water puts it out (Shift removes)");
 
+    col->addStretch();
+    col->addWidget(divider("hDivider"));
     playButton = toolButton("play", "Play / pause the simulation (P)");
     playButton->setCheckable(true);
     connect(playButton, &QToolButton::clicked, this, [this](bool on) {
@@ -364,10 +397,13 @@ QWidget* MainWindow::buildSculptTools() {
         const ui::Theme theme = darkMode ? ui::darkTheme() : ui::lightTheme();
         playButton->setIcon(ui::icon(on ? "pause" : "play", theme.text));
     });
-    auto* clearMaterials = toolButton("reset", "Remove all sand, water and lava");
+    auto* clearMaterials = toolButton("reset", "Remove all materials, fires and steam");
     connect(clearMaterials, &QToolButton::clicked, this, &MainWindow::stopSimulation);
-    row->addWidget(playButton);
-    row->addWidget(clearMaterials);
+    auto* controls = new QGridLayout();
+    controls->setSpacing(2);
+    controls->addWidget(playButton, 0, 0);
+    controls->addWidget(clearMaterials, 0, 1);
+    col->addLayout(controls);
 
     sculptGroup->button(static_cast<int>(terrain::SculptTool::Raise))->setChecked(true);
     connect(sculptGroup, &QButtonGroup::idClicked, this, [this](int id) {

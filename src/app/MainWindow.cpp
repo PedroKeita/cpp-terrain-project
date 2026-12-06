@@ -51,6 +51,7 @@ constexpr std::size_t kSculptHistory = 30;  ///< Sculpt strokes kept for undo
 constexpr double kSculptRadiusPerBrushPx = 1.5;  ///< Sculpt radius (cells) per sketch brush px
 constexpr float kPourPerDab = 0.6f;     ///< Material height poured per dab at the brush centre
 constexpr float kRemovePerDab = 1.5f;
+constexpr float kCoverPerDab = 1.0f;    ///< Plants and fire are 0..1 covers, not heights
 constexpr int kFrameIntervalMs = 33;    ///< How often the view pulls simulated frames
 
 /// Shared state between the worker thread and the UI thread for one generation.
@@ -320,6 +321,7 @@ bool MainWindow::ensureSimulation() {
     simulation->setRunning(true);
     playButton->setChecked(true);
     shownFrame = 0;
+    shownExplosions = 0;
     simulationTimer->start();
     return true;
 }
@@ -329,14 +331,15 @@ void MainWindow::stopSimulation() {
     simulationTimer->stop();
     simulation.reset();
     playButton->setChecked(false);
-    const Eigen::ArrayXXf none;
-    terrainView->setMaterialLayers(none, none, none);
+    terrainView->clearMaterialLayers();
     terrainView->setTerrain(lastHeights, lastSeaLevel);
 }
 
 void MainWindow::onMaterialDab(terrain::Material material, double row, double col, double radius, bool remove) {
     if (!ensureSimulation()) return;
-    simulation->addMaterial(material, row, col, radius, remove ? -kRemovePerDab : kPourPerDab);
+    const bool cover = material == terrain::Material::Vegetation || material == terrain::Material::Fire;
+    const float amount = cover ? kCoverPerDab : (remove ? kRemovePerDab : kPourPerDab);
+    simulation->addMaterial(material, row, col, radius, remove ? -amount : amount);
 }
 
 void MainWindow::showSimulationFrame() {
@@ -345,7 +348,12 @@ void MainWindow::showSimulationFrame() {
     if (frame->frame == shownFrame) return;
     shownFrame = frame->frame;
     terrainView->setTerrain(frame->surface, lastSeaLevel);
-    terrainView->setMaterialLayers(frame->sand, frame->water, frame->lava);
+    terrainView->setMaterialLayers(*frame);
+    if (frame->explosions > shownExplosions) {
+        statusLabel->setText(frame->explosions - shownExplosions > 1 ? "Steam explosions! Lava met too much water"
+                                                                      : "Steam explosion! Lava met too much water");
+        shownExplosions = frame->explosions;
+    }
 }
 
 void MainWindow::selectMaterial(terrain::Material material) {

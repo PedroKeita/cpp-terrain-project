@@ -31,7 +31,8 @@ public:
     struct Snapshot {
         std::uint64_t frame = 0;   ///< Increases with every published change
         Eigen::MatrixXd surface;   ///< Rock + sand + lava + water
-        MaterialWorld::Grid sand, water, lava;
+        MaterialWorld::Grid sand, water, lava, ice, glass, ash, fire, steam;
+        int explosions = 0;        ///< Steam explosions since the start
     };
 
     explicit MaterialSimulation(const Eigen::MatrixXd& rock, const MaterialParams& params = {},

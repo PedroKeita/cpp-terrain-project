@@ -34,7 +34,7 @@ constexpr float kSkirtDepth = 0.08f;    ///< How far the block extends below the
 const QVector3D kFogLinear(0.62f, 0.70f, 0.80f);     ///< Horizon haze (linear RGB)
 const QVector3D kZenithLinear(0.22f, 0.38f, 0.66f);  ///< Sky overhead (linear RGB)
 constexpr int kHeightTextureUnit = 0;
-constexpr int kMaterialTextureUnit = 1;
+constexpr int kMaterialTextureUnit = 1;  ///< And the next unit for the second pack
 
 std::unique_ptr<QOpenGLShaderProgram> buildProgram(const char* vertex, const char* fragment) {
     auto program = std::make_unique<QOpenGLShaderProgram>();
@@ -55,6 +55,7 @@ TerrainView::TerrainView(QWidget* parent) : QOpenGLWidget(parent) {
     setToolTip("Left-drag: orbit | Right-drag: pan | Wheel: zoom | Double-click: reset view | F: walk");
     m_walkTimer.setInterval(16);
     connect(&m_walkTimer, &QTimer::timeout, this, &TerrainView::walkTick);
+    m_clock.start();
     m_sculptTimer.setInterval(33);
     connect(&m_sculptTimer, &QTimer::timeout, this, &TerrainView::sculptTick);
 }
@@ -69,7 +70,7 @@ TerrainView::~TerrainView() {
     m_waterVao.destroy();
     m_skyVao.destroy();
     m_heightTexture.reset();
-    m_materialTexture.reset();
+    for (auto& tex : m_materialTextures) tex.reset();
     m_terrainShader.reset();
     m_waterShader.reset();
     m_skyShader.reset();
@@ -327,9 +328,15 @@ void TerrainView::paintGL() {
     bindTerrainUniforms(*m_terrainShader, eye, sun);
     m_terrainShader->setUniformValue("uSeaZ", m_waterZ);
     m_terrainShader->setUniformValue("uMaxZ", m_mesh.maxZ);
-    m_terrainShader->setUniformValue("uMaterials", kMaterialTextureUnit);
-    m_terrainShader->setUniformValue("uHasMaterials", m_materialTexture ? 1.0f : 0.0f);
-    if (m_materialTexture) m_materialTexture->bind(kMaterialTextureUnit);
+    const bool materials = m_materialTextures[0] && m_materialTextures[1];
+    m_terrainShader->setUniformValue("uMatA", kMaterialTextureUnit);
+    m_terrainShader->setUniformValue("uMatB", kMaterialTextureUnit + 1);
+    m_terrainShader->setUniformValue("uHasMaterials", materials ? 1.0f : 0.0f);
+    m_terrainShader->setUniformValue("uTime", static_cast<float>(m_clock.elapsed() % 100000) / 1000.0f);
+    if (materials) {
+        m_materialTextures[0]->bind(kMaterialTextureUnit);
+        m_materialTextures[1]->bind(kMaterialTextureUnit + 1);
+    }
     const float brushRadius = m_sculpting && m_brushHit
         ? static_cast<float>(m_sculptRadius) * 2.0f * m_field.halfX / std::max(m_gridWidth - 1, 1) : 0.0f;
     m_terrainShader->setUniformValue("uBrush", m_brushHit ? QVector3D(m_brushHit->x(), m_brushHit->y(), brushRadius)
@@ -338,7 +345,10 @@ void TerrainView::paintGL() {
     glDrawElements(GL_TRIANGLES, m_indexCount, GL_UNSIGNED_INT, nullptr);
     m_terrainVao.release();
     m_terrainShader->release();
-    if (m_materialTexture) m_materialTexture->release(kMaterialTextureUnit);
+    if (materials) {
+        m_materialTextures[0]->release(kMaterialTextureUnit);
+        m_materialTextures[1]->release(kMaterialTextureUnit + 1);
+    }
 
     m_skirtShader->bind();
     m_skirtShader->setUniformValue("uViewProj", viewProj);

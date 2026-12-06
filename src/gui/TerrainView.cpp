@@ -30,7 +30,7 @@ constexpr float kPanSpeed = 0.002f;     ///< World units per pixel per unit dist
 constexpr float kZoomFactor = 0.0012f;  ///< Per wheel angle unit
 constexpr float kSunElevation = 32.0f;  ///< Degrees above the horizon
 constexpr float kWaterOffset = 0.0005f; ///< Lifts water slightly to avoid z-fighting
-constexpr float kWaterMargin = 0.02f;
+constexpr float kSkirtDepth = 0.08f;    ///< How far the block extends below the lowest point
 const QVector3D kFogLinear(0.62f, 0.70f, 0.80f);     ///< Horizon haze (linear RGB)
 const QVector3D kZenithLinear(0.22f, 0.38f, 0.66f);  ///< Sky overhead (linear RGB)
 constexpr int kHeightTextureUnit = 0;
@@ -70,6 +70,9 @@ TerrainView::~TerrainView() {
     m_waterShader.reset();
     m_skyShader.reset();
     m_decorShader.reset();
+    m_skirtShader.reset();
+    m_skirtVbo.destroy();
+    m_skirtVao.destroy();
     for (DecorBatch& batch : m_decor) {
         batch.shapeVbo.destroy();
         batch.instanceVbo.destroy();
@@ -148,7 +151,8 @@ void TerrainView::initializeGL() {
     m_waterShader = buildProgram(shaders::kWaterVertex, shaders::kWaterFragment);
     m_skyShader = buildProgram(shaders::kSkyVertex, shaders::kSkyFragment);
     m_decorShader = buildProgram(shaders::kDecorVertex, shaders::kDecorFragment);
-    if (!m_terrainShader || !m_waterShader || !m_skyShader || !m_decorShader) {
+    m_skirtShader = buildProgram(shaders::kTerrainVertex, shaders::kSkirtFragment);
+    if (!m_terrainShader || !m_waterShader || !m_skyShader || !m_decorShader || !m_skirtShader) {
         QMessageBox::critical(this, "OpenGL error",
                               "Could not compile the terrain shaders. OpenGL 3.3 is required.");
         return;
@@ -160,6 +164,8 @@ void TerrainView::initializeGL() {
     m_waterVao.create();
     m_waterVbo.create();
     m_skyVao.create();
+    m_skirtVao.create();
+    m_skirtVbo.create();
     for (int k = 0; k < kDecorKinds; ++k) {
         DecorBatch& batch = m_decor[k];
         const terrain::DecorShape shape = terrain::buildDecorShape(static_cast<terrain::DecorKind>(k));
@@ -208,7 +214,7 @@ void TerrainView::uploadMesh() {
 
     // Water: one quad covering the grid extents at sea level
     const float* last = &m_mesh.vertices[(m_mesh.vertexCount() - 1) * terrain::TerrainMesh::kFloatsPerVertex];
-    const float hx = std::abs(last[0]) + kWaterMargin, hy = std::abs(last[1]) + kWaterMargin, z = m_waterZ;
+    const float hx = std::abs(last[0]), hy = std::abs(last[1]), z = m_waterZ;  // ends flush with the walls
     const float quad[] = {-hx, -hy, z, hx, -hy, z, hx, hy, z, -hx, -hy, z, hx, hy, z, -hx, hy, z};
     m_waterVao.bind();
     m_waterVbo.bind();
@@ -225,6 +231,19 @@ void TerrainView::uploadMesh() {
     m_heightTexture->setData(QOpenGLTexture::Red, QOpenGLTexture::Float32, m_heightTexels.data());
     m_heightTexture->setMinMagFilters(QOpenGLTexture::Linear, QOpenGLTexture::Linear);
     m_heightTexture->setWrapMode(QOpenGLTexture::ClampToEdge);
+
+    // Side walls: the terrain reads as a solid block, water visible through the sides
+    const std::vector<float> skirt = terrain::buildTerrainSkirt(
+        m_mesh, m_gridWidth, m_gridHeight, m_mesh.minZ - kSkirtDepth, m_showWater ? m_waterZ : m_mesh.minZ);
+    m_skirtVao.bind();
+    m_skirtVbo.bind();
+    m_skirtVbo.allocate(skirt.data(), static_cast<int>(skirt.size() * sizeof(float)));
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, stride, nullptr);
+    glEnableVertexAttribArray(1);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, stride, reinterpret_cast<void*>(3 * sizeof(float)));
+    m_skirtVao.release();
+    m_skirtVertices = static_cast<int>(skirt.size() / terrain::TerrainMesh::kFloatsPerVertex);
 
     m_indexCount = static_cast<int>(m_mesh.indices.size());
     m_hasMesh = true;
@@ -313,6 +332,14 @@ void TerrainView::paintGL() {
     glDrawElements(GL_TRIANGLES, m_indexCount, GL_UNSIGNED_INT, nullptr);
     m_terrainVao.release();
     m_terrainShader->release();
+
+    m_skirtShader->bind();
+    m_skirtShader->setUniformValue("uViewProj", viewProj);
+    bindTerrainUniforms(*m_skirtShader, eye, sun);
+    m_skirtVao.bind();
+    glDrawArrays(GL_TRIANGLES, 0, m_skirtVertices);
+    m_skirtVao.release();
+    m_skirtShader->release();
     drawDecorations(viewProj, eye, sun);
 
     if (m_showWater) {

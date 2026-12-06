@@ -77,7 +77,7 @@ float ambientOcclusion(vec3 p) {
                              heightAt(p.xy + vec2(0, r)) + heightAt(p.xy - vec2(0, r)));
         occ += max(mean - p.z, 0.0) / r;
     }
-    return clamp(1.0 - 0.35 * occ, 0.35, 1.0);
+    return clamp(1.0 - 0.5 * occ, 0.3, 1.0);
 }
 
 vec3 applyFog(vec3 color, vec3 world) {
@@ -89,6 +89,7 @@ vec3 applyFog(vec3 color, vec3 world) {
 // Filmic tone map + gamma
 vec3 finish(vec3 c) {
     c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14);
+    c = mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 1.12);  // ACES desaturates: give a little back
     return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
 }
 )"
@@ -145,52 +146,78 @@ uniform float uSeaZ;
 uniform float uMaxZ;
 out vec4 fragColor;
 
+// Per-pixel normal from the heightmap: crisper relief than interpolated vertex normals
+vec3 surfaceNormal(vec2 p) {
+    float cell = 2.0 * uHalf.x / uGrid.x;
+    float hx = heightAt(p + vec2(cell, 0.0)) - heightAt(p - vec2(cell, 0.0));
+    float hy = heightAt(p + vec2(0.0, cell)) - heightAt(p - vec2(0.0, cell));
+    return normalize(vec3(-hx, -hy, 2.0 * cell));
+}
+
 void main() {
     vec2 p = vWorld.xy;
-    float t = clamp((vWorld.z - uSeaZ) / max(uMaxZ - uSeaZ, 1e-4), 0.0, 1.0);
-    float n1 = fbm(p * 18.0);          // large patches (meadows, scree fields)
-    float n2 = fbm(p * 140.0);         // fine grain
+    float above = vWorld.z - uSeaZ;  // world units above the water line
+    float t = clamp(above / max(uMaxZ - uSeaZ, 1e-4), 0.0, 1.0);
+    float n1 = fbm(p * 7.0);         // large patches
+    float n2 = fbm(p * 35.0);        // medium variation
+    float n3 = fbm(p * 160.0);       // fine grain
 
-    // Micro relief: perturb the normal with noise, stronger on steep rock
-    vec3 n = normalize(vNormal);
-    float slope0 = 1.0 - n.z;
-    float e = 0.002;
-    vec2 grad = vec2(fbm((p + vec2(e, 0)) * 90.0) - fbm((p - vec2(e, 0)) * 90.0),
-                     fbm((p + vec2(0, e)) * 90.0) - fbm((p - vec2(0, e)) * 90.0)) / (2.0 * e);
-    n = normalize(n - vec3(grad * mix(0.0006, 0.0025, smoothstep(0.1, 0.4, slope0)), 0.0));
+    vec3 n = surfaceNormal(p);
+    float rockiness = smoothstep(0.12, 0.35, 1.0 - n.z);
+    float e = 0.0015;
+    vec2 grad = vec2(fbm((p + vec2(e, 0)) * 110.0) - fbm((p - vec2(e, 0)) * 110.0),
+                     fbm((p + vec2(0, e)) * 110.0) - fbm((p - vec2(0, e)) * 110.0)) / (2.0 * e);
+    n = normalize(n - vec3(grad * mix(0.0008, 0.004, rockiness), 0.0));
+
+    // Close-up detail: only near the camera, where it is big enough not to alias
+    float camDist = length(uCamPos - vWorld);
+    float near = 1.0 - smoothstep(0.15, 0.9, camDist);
+    float n4 = 0.5;
+    if (near > 0.0) {
+        float d = 0.0004;
+        n4 = fbm(p * 700.0);
+        vec2 g = vec2(fbm((p + vec2(d, 0)) * 700.0) - n4, fbm((p + vec2(0, d)) * 700.0) - n4) / d;
+        n = normalize(n - vec3(g * 0.00035 * near, 0.0));
+    }
     float slope = 1.0 - n.z;
 
-    vec3 sand    = vec3(0.76, 0.70, 0.52);
-    vec3 wetSand = vec3(0.46, 0.42, 0.33);
-    vec3 grass   = mix(vec3(0.20, 0.40, 0.13), vec3(0.36, 0.48, 0.18), n1);
-    vec3 forest  = mix(vec3(0.09, 0.24, 0.10), vec3(0.15, 0.30, 0.12), n2);
-    vec3 rock    = mix(vec3(0.33, 0.30, 0.27), vec3(0.50, 0.46, 0.41), n1);
-    // Sedimentary strata on cliffs, wobbling with the noise
-    float strata = 0.5 + 0.5 * sin(vWorld.z * 140.0 + n1 * 6.0);
-    rock *= mix(0.82, 1.08, strata);
-    vec3 snow = vec3(0.95, 0.96, 1.0);
+    // Linear-space albedos (real terrain is darker than it looks)
+    vec3 sand   = vec3(0.52, 0.44, 0.30);
+    vec3 wet    = vec3(0.24, 0.21, 0.15);
+    vec3 seabed = vec3(0.26, 0.28, 0.20);
+    vec3 grass  = mix(vec3(0.06, 0.16, 0.03), vec3(0.15, 0.24, 0.05), n1);
+    grass = mix(grass, vec3(0.30, 0.28, 0.10), smoothstep(0.55, 0.80, n2) * 0.45);  // dry patches
+    vec3 forest = mix(vec3(0.03, 0.09, 0.03), vec3(0.06, 0.14, 0.04), n2);
+    vec3 rock   = mix(vec3(0.19, 0.17, 0.15), vec3(0.34, 0.31, 0.27), n1);
+    float strata = 0.5 + 0.5 * sin(vWorld.z * 160.0 + n1 * 7.0);
+    rock *= mix(0.75, 1.1, strata) * mix(0.85, 1.1, n3);
+    vec3 snow = vec3(0.90, 0.93, 0.98);
 
-    float jitter = (n1 - 0.5) * 0.12;
-    vec3 albedo = mix(wetSand, sand, smoothstep(0.0, 0.012, t));
-    albedo = mix(albedo, grass, smoothstep(0.02, 0.06, t + jitter * 0.3));
-    albedo = mix(albedo, forest, smoothstep(0.14, 0.36, t + jitter) * (1.0 - smoothstep(0.5, 0.62, t)));
-    albedo = mix(albedo, rock, smoothstep(0.48, 0.70, t + jitter));
-    albedo = mix(albedo, rock, smoothstep(0.16, 0.32, slope + jitter * 0.5));
-    float snowCover = smoothstep(0.60, 0.74, t + jitter) * (1.0 - smoothstep(0.22, 0.42, slope));
+    float jitter = (n1 - 0.5) * 0.15;
+    float beach = 1.0 - smoothstep(0.002, 0.007, above + (n2 - 0.5) * 0.004);
+    float forestMask = smoothstep(0.10, 0.25, t + jitter) * (1.0 - smoothstep(0.42, 0.55, t + jitter)) *
+                       smoothstep(0.45, 0.60, n1 + 0.15);
+    vec3 albedo = mix(grass, forest, forestMask);
+    albedo = mix(albedo, rock, smoothstep(0.45, 0.65, t + jitter));
+    albedo = mix(albedo, rock, rockiness);
+    albedo = mix(albedo, sand, beach);
+    albedo = mix(albedo, wet, smoothstep(0.0015, -0.0005, above));
+    albedo = mix(albedo, seabed, smoothstep(0.0, -0.01, above));
+    float snowLine = 0.68 + (n1 - 0.5) * 0.12;
+    float snowCover = smoothstep(snowLine, snowLine + 0.06, t) * (1.0 - smoothstep(0.30, 0.50, slope));
     albedo = mix(albedo, snow, snowCover);
-    albedo *= mix(0.88, 1.08, n2);
+    albedo *= mix(0.85, 1.1, n3) * mix(1.0, mix(0.7, 1.2, n4), near);
 
     float shadow = sunShadow(vWorld + vec3(0.0, 0.0, 0.002));
     float ao = ambientOcclusion(vWorld);
     float diffuse = max(dot(n, uSunDir), 0.0) * shadow;
     vec3 viewDir = normalize(uCamPos - vWorld);
-    float spec = pow(max(dot(reflect(-uSunDir, n), viewDir), 0.0), 40.0) * snowCover * shadow;
+    float spec = pow(max(dot(reflect(-uSunDir, n), viewDir), 0.0), 60.0) * snowCover * shadow;
 
-    vec3 sunColor = vec3(1.0, 0.93, 0.80) * 1.9;
-    vec3 skyColor = uZenithColor * (0.55 + 0.45 * n.z);
-    vec3 bounce = vec3(0.35, 0.30, 0.22) * (1.0 - n.z) * 0.25;
-    vec3 color = albedo * (diffuse * sunColor + (skyColor * 0.75 + bounce) * ao) + spec * 0.4;
-
+    vec3 sunColor = vec3(1.0, 0.90, 0.75) * 2.6;
+    vec3 sky = uZenithColor * (0.45 + 0.55 * n.z) * 0.55;
+    vec3 bounce = vec3(0.30, 0.26, 0.18) * (1.0 - n.z) * 0.2;
+    vec3 color = albedo * (diffuse * sunColor + (sky + bounce) * ao) + spec * 0.5;
     fragColor = vec4(finish(applyFog(color, vWorld)), 1.0);
 }
 )";
@@ -210,34 +237,37 @@ constexpr const char* kWaterFragment = "#version 330 core\n" TERRAIN_SHADER_COMM
 in vec3 vWorld;
 out vec4 fragColor;
 
+vec2 rippleSlope(vec2 p, float freq) {
+    float e = 0.002;
+    return vec2(fbm((p + vec2(e, 0)) * freq) - fbm((p - vec2(e, 0)) * freq),
+                fbm((p + vec2(0, e)) * freq) - fbm((p - vec2(0, e)) * freq)) / (2.0 * e);
+}
+
 void main() {
     vec2 p = vWorld.xy;
     float depth = max(vWorld.z - heightAt(p), 0.0);
-    float depthT = 1.0 - exp(-depth * 40.0);
+    float depthT = 1.0 - exp(-depth * 60.0);
 
-    // Ripples from noise slopes
-    float e = 0.003;
-    vec2 grad = vec2(fbm((p + vec2(e, 0)) * 60.0) - fbm((p - vec2(e, 0)) * 60.0),
-                     fbm((p + vec2(0, e)) * 60.0) - fbm((p - vec2(0, e)) * 60.0)) / (2.0 * e);
-    vec3 n = normalize(vec3(-grad * 0.004, 1.0));
+    vec2 grad = rippleSlope(p, 45.0) * 0.0025 + rippleSlope(p * 1.7 + 3.1, 140.0) * 0.0008;
+    vec3 n = normalize(vec3(-grad, 1.0));
 
     vec3 viewDir = normalize(uCamPos - vWorld);
     float fresnel = 0.02 + 0.98 * pow(1.0 - max(dot(viewDir, n), 0.0), 5.0);
-    vec3 shallow = vec3(0.10, 0.45, 0.48);
-    vec3 deep = vec3(0.01, 0.07, 0.17);
+    vec3 shallow = vec3(0.04, 0.26, 0.27);
+    vec3 deep = vec3(0.004, 0.035, 0.08);
     vec3 body = mix(shallow, deep, depthT);
-    vec3 reflected = mix(uFogColor, uZenithColor, 0.5);
-    vec3 color = mix(body, reflected, fresnel);
+    vec3 skyReflection = mix(uFogColor * 0.9, uZenithColor, 0.6);
+    vec3 color = mix(body, skyReflection, fresnel * 0.8);
 
     float shadow = sunShadow(vWorld + vec3(0.0, 0.0, 0.002));
-    float spec = pow(max(dot(reflect(-uSunDir, n), viewDir), 0.0), 250.0);
-    color += vec3(1.0, 0.92, 0.78) * spec * 3.0 * shadow;
+    float spec = pow(max(dot(reflect(-uSunDir, n), viewDir), 0.0), 400.0);
+    color += vec3(1.0, 0.92, 0.78) * spec * 4.0 * shadow;
 
-    // Foam where the water meets the shore
-    float foam = (1.0 - smoothstep(0.0, 0.006, depth)) * (0.6 + 0.4 * fbm(p * 200.0));
-    color = mix(color, vec3(0.92), foam * 0.8);
+    // Thin foam line where the water meets the shore
+    float foam = (1.0 - smoothstep(0.0, 0.0025, depth)) * (0.5 + 0.5 * fbm(p * 260.0));
+    color = mix(color, vec3(0.85), foam * 0.7);
 
-    float alpha = clamp(mix(0.35, 0.96, depthT) + fresnel * 0.3 + foam, 0.0, 1.0);
+    float alpha = clamp(mix(0.55, 0.97, depthT) + fresnel * 0.2 + foam * 0.5, 0.0, 1.0);
     fragColor = vec4(finish(applyFog(color, vWorld)), alpha);
 }
 )";
@@ -279,6 +309,34 @@ void main() {
     float diffuse = max(dot(n, uSunDir), 0.0) * shadow;
     vec3 sky = uZenithColor * (0.6 + 0.4 * n.z);
     vec3 color = vColor * (diffuse * vec3(1.0, 0.93, 0.80) * 1.9 + sky * 0.8);
+    fragColor = vec4(finish(applyFog(color, vWorld)), 1.0);
+}
+)";
+
+/// Side walls of the terrain block: soil and rock strata, water seen through the glass.
+constexpr const char* kSkirtFragment = "#version 330 core\n" TERRAIN_SHADER_COMMON R"(
+in vec3 vWorld;
+in vec3 vNormal;
+out vec4 fragColor;
+void main() {
+    vec3 n = normalize(vNormal);
+    float below = heightAt(vWorld.xy) - vWorld.z;  // depth under the ground surface
+    float light = max(dot(n, uSunDir), 0.0);
+    vec3 color;
+    if (below < 0.0) {
+        // Above the ground but under the water line: show the water body from the side
+        color = vec3(0.01, 0.10, 0.14) * (light * 1.5 + 0.6);
+    } else {
+        float noise = fbm(vec2(vWorld.x + vWorld.y, vWorld.z) * 90.0);
+        float strata = 0.5 + 0.5 * sin(vWorld.z * 220.0 + noise * 5.0);
+        vec3 soil = vec3(0.20, 0.13, 0.08);
+        vec3 rock = vec3(0.17, 0.16, 0.15);
+        vec3 albedo = mix(soil, rock, smoothstep(0.01, 0.04, below));
+        albedo *= mix(0.6, 1.2, strata) * mix(0.8, 1.15, noise);
+        albedo = mix(vec3(0.07, 0.16, 0.04), albedo, smoothstep(0.0008, 0.003, below));  // grass lip
+        color = albedo * (light * vec3(1.0, 0.9, 0.75) * 2.2 + uZenithColor * 1.1 + vec3(0.12, 0.09, 0.06));
+        color *= mix(1.0, 0.55, smoothstep(0.02, 0.12, below));  // darker towards the base
+    }
     fragColor = vec4(finish(applyFog(color, vWorld)), 1.0);
 }
 )";

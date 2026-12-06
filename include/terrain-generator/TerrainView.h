@@ -96,6 +96,10 @@ private:
     std::unique_ptr<QOpenGLTexture> m_heightTexture;  ///< World Z per cell, sampled by shaders
     QOpenGLVertexArrayObject m_skyVao;                ///< Empty VAO for the full-screen triangle
     std::unique_ptr<QOpenGLShaderProgram> m_decorShader;
+    std::unique_ptr<QOpenGLShaderProgram> m_skirtShader;
+    QOpenGLVertexArrayObject m_skirtVao;              ///< Side walls of the terrain block
+    QOpenGLBuffer m_skirtVbo{QOpenGLBuffer::VertexBuffer};
+    int m_skirtVertices = 0;
 
     /// One instanced model per decoration kind (flower, sheep, deer).
     struct DecorBatch {

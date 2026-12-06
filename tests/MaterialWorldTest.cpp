@@ -189,3 +189,21 @@ TEST(MaterialWorld, StepsA384MapFastEnoughForRealTime) {
     EXPECT_LT(ms, 33.0);  // one 30 Hz frame
 #endif
 }
+
+TEST(MaterialWorld, SetRockKeepsTheOtherLayers) {
+    MaterialWorld w = flatWorld(9);
+    w.add(Material::Sand, 4, 4, 2.0, 1.0f);
+    const float sand = w.totalMass(Material::Sand);
+    w.setRock(Eigen::MatrixXd::Constant(9, 9, 3.0));
+    EXPECT_FLOAT_EQ(w.layer(Material::Rock)(0, 0), 3.0f);
+    EXPECT_FLOAT_EQ(w.totalMass(Material::Sand), sand);
+    EXPECT_THROW(w.setRock(Eigen::MatrixXd::Zero(5, 5)), std::invalid_argument);
+}
+
+TEST(MaterialWorld, ClearMaterialsLeavesOnlyRock) {
+    MaterialWorld w = flatWorld(9);
+    w.add(Material::Water, 4, 4, 2.0, 1.0f);
+    w.add(Material::Lava, 4, 4, 2.0, 1.0f);
+    w.clearMaterials();
+    EXPECT_FLOAT_EQ(w.totalMass(Material::Water) + w.totalMass(Material::Lava), 0.0f);
+}

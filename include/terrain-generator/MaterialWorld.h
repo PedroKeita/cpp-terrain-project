@@ -62,6 +62,11 @@ public:
      */
     void add(Material m, double row, double col, double radius, float amount);
 
+    /// Replaces the rock layer (same size), keeping sand, water and lava. Throws on size mismatch.
+    void setRock(const Eigen::MatrixXd& rock);
+    /// Removes all sand, water and lava (and their motion).
+    void clearMaterials();
+
     /// Advances the simulation by dt seconds (split into stable substeps). Throws if dt <= 0.
     void step(float dt);
 

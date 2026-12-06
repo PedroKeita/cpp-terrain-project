@@ -42,6 +42,7 @@ add_library(terrain_core STATIC
     src/core/HeightmapExport.cpp
     src/core/HydraulicErosion.cpp
     src/core/LayeredTerrain.cpp
+    src/core/MaterialSimulation.cpp
     src/core/MaterialWorld.cpp
     src/core/NoiseFields.cpp
     src/core/PerlinNoise.cpp
@@ -114,6 +115,7 @@ if(TERRAIN_BUILD_TESTS)
         tests/HeightmapExportTest.cpp
         tests/HydraulicErosionTest.cpp
         tests/LayeredTerrainTest.cpp
+        tests/MaterialSimulationTest.cpp
         tests/MaterialWorldTest.cpp
         tests/NoiseFieldsTest.cpp
         tests/PerlinNoiseTest.cpp

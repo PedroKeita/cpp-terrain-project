@@ -85,6 +85,18 @@ void MaterialWorld::add(Material m, double row, double col, double radius, float
         }
 }
 
+void MaterialWorld::setRock(const Eigen::MatrixXd& rock) {
+    if (rock.rows() != rows() || rock.cols() != cols())
+        throw std::invalid_argument("MaterialWorld::setRock: size differs from the world");
+    m_rock = rock.cast<float>().array();
+}
+
+void MaterialWorld::clearMaterials() {
+    for (Grid* g : {&m_sand, &m_water, &m_lava}) g->setZero();
+    m_waterFlux.resize(rows(), cols());
+    m_lavaFlux.resize(rows(), cols());
+}
+
 void MaterialWorld::step(float dt) {
     if (!(dt > 0.0f)) throw std::invalid_argument("MaterialWorld::step: dt must be positive");
     const int substeps = std::max(1, static_cast<int>(std::ceil(dt / m_params.maxSubstep)));

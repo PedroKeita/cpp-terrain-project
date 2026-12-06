@@ -54,37 +54,19 @@ Cada pincel tem um significado (cume, vale, planalto, água); os traços viram r
 
 ```bash
 cpp-terrain-project/
-├── include/terrain-generator/
-│   ├── ConstraintSolver.h
-│   ├── DistanceTransform.h
-│   ├── HydraulicErosion.h
-│   ├── LayeredTerrain.h
-│   ├── MainWindow.h
-│   ├── NoiseFields.h
-│   ├── PaintWidget.h
-│   ├── PerlinNoise.h
-│   ├── SketchLayers.h
-│   ├── TerrainFilters.h
-│   ├── TerrainGenerator.h
-│   ├── TerrainMesh.h
-│   └── TerrainView.h
+├── include/terrain-generator/   # headers públicos da biblioteca core, por domínio
+│   ├── generation/   # desenho -> heightmap: solver de Poisson, ruído, erosão, filtros
+│   ├── sandbox/      # esculpir no 3D e simulação de areia/água/lava
+│   ├── life/         # flores, animais, primeira pessoa
+│   └── output/       # malha para a GPU e exportação de heightmap
 ├── src/
-│   ├── core/
-│   │   ├── ConstraintSolver.cpp    # screened Poisson with height constraints
-│   │   ├── DistanceTransform.cpp   # exact linear-time EDT
-│   │   ├── HydraulicErosion.cpp    # droplet-based erosion
-│   │   ├── LayeredTerrain.cpp      # sketch layers -> heightmap
-│   │   ├── NoiseFields.cpp         # fBm, ridged noise, domain warp
-│   │   ├── PerlinNoise.cpp
-│   │   ├── TerrainFilters.cpp      # smoothing & soft erosion
-│   │   ├── TerrainGenerator.cpp    # gradient-field Poisson reconstruction
-│   │   └── TerrainMesh.cpp         # heightmap -> GPU mesh
-│   └── gui/
-│       ├── MainWindow.cpp
-│       ├── PaintWidget.cpp
-│       ├── TerrainShaders.h        # GLSL 330 shaders
-│       └── TerrainView.cpp         # embedded OpenGL viewport
-├── tests/               # GoogleTest suite
+│   ├── generation/   # os .cpp seguem as mesmas pastas dos headers
+│   ├── sandbox/
+│   ├── life/
+│   ├── output/
+│   ├── app/          # janela Qt, canvas de desenho, tema, ícones
+│   └── view/         # vista 3D OpenGL, shaders GLSL, caminhar e esculpir
+├── tests/               # suíte GoogleTest, mesmas pastas do core
 ├── docs/doxygen/
 ├── .github/workflows/
 ├── CMakeLists.txt

@@ -1,6 +1,6 @@
 #include <QApplication>
 #include <QSurfaceFormat>
-#include "include/terrain-generator/MainWindow.h"
+#include "app/MainWindow.h"
 
 namespace {
 constexpr int kGlMajor = 3;

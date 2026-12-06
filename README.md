@@ -45,37 +45,19 @@
 
 ```bash
 cpp-terrain-project/
-├── include/terrain-generator/
-│   ├── ConstraintSolver.h
-│   ├── DistanceTransform.h
-│   ├── HydraulicErosion.h
-│   ├── LayeredTerrain.h
-│   ├── MainWindow.h
-│   ├── NoiseFields.h
-│   ├── PaintWidget.h
-│   ├── PerlinNoise.h
-│   ├── SketchLayers.h
-│   ├── TerrainFilters.h
-│   ├── TerrainGenerator.h
-│   ├── TerrainMesh.h
-│   └── TerrainView.h
+├── include/terrain-generator/   # public headers of the core library, by domain
+│   ├── generation/   # sketch -> heightmap: Poisson solver, noise, erosion, filters
+│   ├── sandbox/      # 3D sculpting and the sand/water/lava simulation
+│   ├── life/         # flowers, animals, first-person walking
+│   └── output/       # GPU mesh and heightmap export
 ├── src/
-│   ├── core/
-│   │   ├── ConstraintSolver.cpp    # screened Poisson with height constraints
-│   │   ├── DistanceTransform.cpp   # exact linear-time EDT
-│   │   ├── HydraulicErosion.cpp    # droplet-based erosion
-│   │   ├── LayeredTerrain.cpp      # sketch layers -> heightmap
-│   │   ├── NoiseFields.cpp         # fBm, ridged noise, domain warp
-│   │   ├── PerlinNoise.cpp
-│   │   ├── TerrainFilters.cpp      # smoothing & soft erosion
-│   │   ├── TerrainGenerator.cpp    # gradient-field Poisson reconstruction
-│   │   └── TerrainMesh.cpp         # heightmap -> GPU mesh
-│   └── gui/
-│       ├── MainWindow.cpp
-│       ├── PaintWidget.cpp
-│       ├── TerrainShaders.h        # GLSL 330 shaders
-│       └── TerrainView.cpp         # embedded OpenGL viewport
-├── tests/               # GoogleTest suite
+│   ├── generation/   # .cpp files mirror the header folders
+│   ├── sandbox/
+│   ├── life/
+│   ├── output/
+│   ├── app/          # Qt window, sketch canvas, theme, icons
+│   └── view/         # OpenGL 3D view, GLSL shaders, walk & sculpt input
+├── tests/               # GoogleTest suite, same folders as the core
 ├── docs/doxygen/        # document generated
 ├── .github/workflows/   # CI/CD (docs.yml)
 ├── CMakeLists.txt

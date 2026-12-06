@@ -35,21 +35,21 @@ endif()
 # Core library (GUI-independent, depends only on Eigen)
 # -----------------------------------------------------------------------------
 add_library(terrain_core STATIC
-    src/core/ConstraintSolver.cpp
-    src/core/Decorations.cpp
-    src/core/DistanceTransform.cpp
-    src/core/FirstPerson.cpp
-    src/core/HeightmapExport.cpp
-    src/core/HydraulicErosion.cpp
-    src/core/LayeredTerrain.cpp
-    src/core/MaterialSimulation.cpp
-    src/core/MaterialWorld.cpp
-    src/core/NoiseFields.cpp
-    src/core/PerlinNoise.cpp
-    src/core/Sculpt.cpp
-    src/core/TerrainFilters.cpp
-    src/core/TerrainGenerator.cpp
-    src/core/TerrainMesh.cpp
+    src/generation/ConstraintSolver.cpp
+    src/generation/DistanceTransform.cpp
+    src/generation/HydraulicErosion.cpp
+    src/generation/LayeredTerrain.cpp
+    src/generation/NoiseFields.cpp
+    src/generation/PerlinNoise.cpp
+    src/generation/TerrainFilters.cpp
+    src/generation/TerrainGenerator.cpp
+    src/life/Decorations.cpp
+    src/life/FirstPerson.cpp
+    src/output/HeightmapExport.cpp
+    src/output/TerrainMesh.cpp
+    src/sandbox/MaterialSimulation.cpp
+    src/sandbox/MaterialWorld.cpp
+    src/sandbox/Sculpt.cpp
 )
 target_include_directories(terrain_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(terrain_core PUBLIC Eigen3::Eigen)
@@ -75,22 +75,23 @@ if(TERRAIN_BUILD_APP)
 
     add_executable(cpp-terrain-project
         main.cpp
-        src/gui/Icons.cpp
-        src/gui/Icons.h
-        src/gui/MainWindow.cpp
-        src/gui/MainWindowUi.cpp
-        src/gui/PaintWidget.cpp
-        src/gui/TerrainView.cpp
-        src/gui/TerrainViewWalk.cpp
-        src/gui/TerrainViewSculpt.cpp
-        src/gui/TerrainShaders.h
-        src/gui/Theme.cpp
-        src/gui/Theme.h
-        src/gui/UiConstants.h
-        include/terrain-generator/MainWindow.h
-        include/terrain-generator/PaintWidget.h
-        include/terrain-generator/TerrainView.h
+        src/app/Icons.cpp
+        src/app/Icons.h
+        src/app/MainWindow.cpp
+        src/app/MainWindow.h
+        src/app/MainWindowUi.cpp
+        src/app/PaintWidget.cpp
+        src/app/PaintWidget.h
+        src/app/Theme.cpp
+        src/app/Theme.h
+        src/app/UiConstants.h
+        src/view/TerrainShaders.h
+        src/view/TerrainView.cpp
+        src/view/TerrainView.h
+        src/view/TerrainViewSculpt.cpp
+        src/view/TerrainViewWalk.cpp
     )
+    target_include_directories(cpp-terrain-project PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(cpp-terrain-project PRIVATE terrain_core ${TERRAIN_QT_LIBS})
 endif()
 
@@ -108,21 +109,21 @@ if(TERRAIN_BUILD_TESTS)
 
     enable_testing()
     add_executable(terrain_tests
-        tests/ConstraintSolverTest.cpp
-        tests/DecorationsTest.cpp
-    tests/DistanceTransformTest.cpp
-    tests/FirstPersonTest.cpp
-        tests/HeightmapExportTest.cpp
-        tests/HydraulicErosionTest.cpp
-        tests/LayeredTerrainTest.cpp
-        tests/MaterialSimulationTest.cpp
-        tests/MaterialWorldTest.cpp
-        tests/NoiseFieldsTest.cpp
-        tests/PerlinNoiseTest.cpp
-        tests/SculptTest.cpp
-        tests/TerrainFiltersTest.cpp
-        tests/TerrainGeneratorTest.cpp
-        tests/TerrainMeshTest.cpp
+        tests/generation/ConstraintSolverTest.cpp
+        tests/generation/DistanceTransformTest.cpp
+        tests/generation/HydraulicErosionTest.cpp
+        tests/generation/LayeredTerrainTest.cpp
+        tests/generation/NoiseFieldsTest.cpp
+        tests/generation/PerlinNoiseTest.cpp
+        tests/generation/TerrainFiltersTest.cpp
+        tests/generation/TerrainGeneratorTest.cpp
+        tests/life/DecorationsTest.cpp
+        tests/life/FirstPersonTest.cpp
+        tests/output/HeightmapExportTest.cpp
+        tests/output/TerrainMeshTest.cpp
+        tests/sandbox/MaterialSimulationTest.cpp
+        tests/sandbox/MaterialWorldTest.cpp
+        tests/sandbox/SculptTest.cpp
     )
     target_link_libraries(terrain_tests PRIVATE terrain_core GTest::gtest_main)
     if(MINGW)

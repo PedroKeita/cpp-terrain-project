@@ -144,7 +144,18 @@ in vec3 vWorld;
 in vec3 vNormal;
 uniform float uSeaZ;
 uniform float uMaxZ;
+uniform vec3 uBrush;  // sculpt brush: centre xy, radius in world units (0 = hidden)
 out vec4 fragColor;
+
+// Thin bright ring with a faint fill: shows where the sculpt brush will act
+vec3 brushOverlay(vec3 color, vec2 p) {
+    if (uBrush.z <= 0.0) return color;
+    float d = length(p - uBrush.xy);
+    float width = uBrush.z * 0.06;
+    float ring = 1.0 - smoothstep(0.0, width, abs(d - uBrush.z));
+    float fill = (1.0 - smoothstep(uBrush.z - width, uBrush.z, d)) * 0.12;
+    return mix(color, vec3(1.0, 0.95, 0.80), max(ring * 0.85, fill));
+}
 
 // Per-pixel normal from the heightmap: crisper relief than interpolated vertex normals
 vec3 surfaceNormal(vec2 p) {
@@ -218,6 +229,7 @@ void main() {
     vec3 sky = uZenithColor * (0.45 + 0.55 * n.z) * 0.55;
     vec3 bounce = vec3(0.30, 0.26, 0.18) * (1.0 - n.z) * 0.2;
     vec3 color = albedo * (diffuse * sunColor + (sky + bounce) * ao) + spec * 0.5;
+    color = brushOverlay(color, vWorld.xy);
     fragColor = vec4(finish(applyFog(color, vWorld)), 1.0);
 }
 )";

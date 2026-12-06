@@ -6,6 +6,8 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "Sculpt.h"
+
 #include <Eigen/Core>
 #include <QMainWindow>
 #include <QPointer>
@@ -50,6 +52,9 @@ public slots:
     void onSketchChanged();            ///< Schedules a live regeneration
     void onExport();                   ///< Generates at a chosen size and writes a file
     void onDecorChanged();             ///< Re-places flowers and animals on the current terrain
+    void onSculptDab(const terrain::SculptDab& dab);  ///< Applies one dab to the shown terrain
+    void undo();                       ///< Undoes a sculpt stroke in sculpt mode, else a sketch stroke
+    void redo();
 
 private:
     /// Extra work run on the worker thread after generation (may throw).
@@ -62,6 +67,10 @@ private:
     void selectBrush(int id);          ///< Checks the rail button and sets the brush
     void updateSeedLabel();
     void finishGeneration();
+    void showTerrain();                ///< Base terrain + sculpt layer -> 3D view
+    void beginSculptStroke();
+    void updateHistoryButtons();
+    void selectSculptTool(terrain::SculptTool tool);
 
     // Layout (MainWindowUi.cpp)
     void buildUi();
@@ -85,6 +94,9 @@ private:
     QPushButton* generateButton = nullptr;
     QPushButton* exportButton = nullptr;
     QToolButton* walkButton = nullptr;
+    QToolButton* sculptButton = nullptr;
+    QWidget* sculptTools = nullptr;     ///< Raise/Lower/Smooth/Flatten, shown in sculpt mode
+    QButtonGroup* sculptGroup = nullptr;
     QToolButton* undoButton = nullptr;
     QToolButton* redoButton = nullptr;
     QToolButton* themeButton = nullptr;
@@ -112,6 +124,9 @@ private:
     QPointer<QThread> worker;           ///< Running generation, if any
     bool regenerateQueued = false;      ///< A request arrived during a running generation
     unsigned int seed = 12345;          ///< Noise seed for terrain variation
+    Eigen::MatrixXd baseHeights;        ///< Last generated terrain, before sculpting
+    Eigen::MatrixXd sculptOffset;       ///< Sculpt layer added on top (empty = none)
+    std::vector<Eigen::MatrixXd> sculptUndo, sculptRedo;  ///< Offsets before/after each stroke
     Eigen::MatrixXd lastHeights;        ///< Terrain currently shown (empty before the first run)
     double lastSeaLevel = 0.0;
 

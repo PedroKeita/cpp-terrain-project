@@ -8,6 +8,7 @@
 
 #include "Decorations.h"
 #include "FirstPerson.h"
+#include "Sculpt.h"
 #include "TerrainMesh.h"
 
 #include <Eigen/Core>
@@ -22,8 +23,10 @@
 #include <QTimer>
 #include <QPoint>
 #include <QVector3D>
+#include <QMatrix4x4>
 #include <array>
 #include <memory>
+#include <optional>
 #include <vector>
 
 /**
@@ -34,6 +37,8 @@
  * Orbit controls: left-drag orbits, right-drag pans, wheel zooms, double-click resets.
  * Walk mode (first person): WASD move, mouse looks, Shift runs, Space jumps,
  * E picks flowers, Esc leaves. Animals flee from the player.
+ * Sculpt mode: left-drag sculpts (Shift lowers, Ctrl smooths), right-drag orbits,
+ * middle-drag pans. The view only emits dabs; the owner applies them to the terrain.
  */
 class TerrainView : public QOpenGLWidget, protected QOpenGLExtraFunctions {
     Q_OBJECT
@@ -52,6 +57,11 @@ public:
     void setSunAzimuth(int degrees);
 
     bool isWalking() const { return m_walking; }
+    bool isSculpting() const { return m_sculpting; }
+
+    void setSculptTool(terrain::SculptTool tool) { m_sculptTool = tool; }
+    /// Brush radius in grid cells.
+    void setSculptRadius(double cells);
     bool hasTerrain() const { return m_hasMesh || m_meshDirty; }
 
 public slots:
@@ -59,15 +69,23 @@ public slots:
     void setWalkMode(bool walking);
     /// Returns the orbit camera to its default framing.
     void resetView();
+    /// Turns sculpt mode on or off (leaves walk mode when turned on).
+    void setSculptMode(bool on);
 
 signals:
     void walkModeChanged(bool walking);
+    void sculptModeChanged(bool on);
+    void sculptStrokeStarted();
+    void sculptDab(const terrain::SculptDab& dab);  ///< Emitted ~30 times per second while held
+    void sculptStrokeFinished();
 
 protected:
     void initializeGL() override;
     void resizeGL(int w, int h) override;
     void paintGL() override;
     void mousePressEvent(QMouseEvent* e) override;
+    void mouseReleaseEvent(QMouseEvent* e) override;
+    void leaveEvent(QEvent* e) override;
     void mouseMoveEvent(QMouseEvent* e) override;
     void mouseDoubleClickEvent(QMouseEvent* e) override;
     void wheelEvent(QWheelEvent* e) override;
@@ -86,6 +104,11 @@ private:
     terrain::WalkInput walkInput() const;
     void drawDecorations(const QMatrix4x4& viewProj, const QVector3D& eye, const QVector3D& sun);
     void resetCamera();
+    QMatrix4x4 viewProjection() const;
+    void orbitAndPan(const QPoint& delta, bool orbit, bool pan);
+    std::optional<Eigen::Vector3f> pickTerrain(const QPoint& pos) const;
+    void updateBrushHover(const QPoint& pos);
+    void sculptTick();                    ///< Emits one dab at the brush position
     QVector3D eyePosition() const;
     QVector3D sunDirection() const;
     void bindTerrainUniforms(QOpenGLShaderProgram& program, const QVector3D& eye, const QVector3D& sun);
@@ -115,6 +138,16 @@ private:
     std::array<DecorBatch, kDecorKinds> m_decor;
     std::vector<terrain::DecorInstance> m_flowers;
     std::vector<terrain::DecorInstance> m_animals;
+
+    // Sculpt mode
+    bool m_sculpting = false;
+    bool m_sculptHeld = false;
+    terrain::SculptTool m_sculptTool = terrain::SculptTool::Raise;
+    terrain::SculptTool m_strokeTool = terrain::SculptTool::Raise;  ///< Tool after modifiers
+    double m_sculptRadius = 9.0;
+    double m_flattenTarget = 0.0;  ///< Height units, taken where the stroke started
+    std::optional<Eigen::Vector3f> m_brushHit;
+    QTimer m_sculptTimer;
 
     // Walk mode
     bool m_walking = false;

@@ -24,6 +24,7 @@ void TerrainView::setWalkMode(bool walking) {
         emit walkModeChanged(m_walking);
         return;
     }
+    if (walking && m_sculpting) setSculptMode(false);
     m_walking = walking;
     m_keys.clear();
     if (walking) {

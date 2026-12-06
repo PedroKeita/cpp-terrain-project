@@ -54,6 +54,8 @@ TerrainView::TerrainView(QWidget* parent) : QOpenGLWidget(parent) {
     setToolTip("Left-drag: orbit | Right-drag: pan | Wheel: zoom | Double-click: reset view | F: walk");
     m_walkTimer.setInterval(16);
     connect(&m_walkTimer, &QTimer::timeout, this, &TerrainView::walkTick);
+    m_sculptTimer.setInterval(33);
+    connect(&m_sculptTimer, &QTimer::timeout, this, &TerrainView::sculptTick);
 }
 
 TerrainView::~TerrainView() {
@@ -290,19 +292,12 @@ void TerrainView::paintGL() {
     if (m_meshDirty) uploadMesh();
     if (m_decorShader) uploadDecorations();
 
-    QMatrix4x4 projection, view;
-    projection.perspective(m_walking ? 70.0f : kFieldOfView, m_aspect,
-                           m_walking ? kWalkNearPlane : kNearPlane, kFarPlane);
+    const QMatrix4x4 viewProj = viewProjection();
     QVector3D eye = eyePosition();
-    QVector3D center = m_target;
     if (m_walking) {
         const Eigen::Vector3f e = m_walker.eye(terrain::WalkParams{});
-        const Eigen::Vector3f d = m_walker.lookDirection();
         eye = QVector3D(e.x(), e.y(), e.z());
-        center = eye + QVector3D(d.x(), d.y(), d.z());
     }
-    view.lookAt(eye, center, QVector3D(0, 0, 1));
-    const QMatrix4x4 viewProj = projection * view;
     const QVector3D sun = sunDirection();
 
     // Sky: full-screen triangle behind everything
@@ -328,6 +323,10 @@ void TerrainView::paintGL() {
     bindTerrainUniforms(*m_terrainShader, eye, sun);
     m_terrainShader->setUniformValue("uSeaZ", m_waterZ);
     m_terrainShader->setUniformValue("uMaxZ", m_mesh.maxZ);
+    const float brushRadius = m_sculpting && m_brushHit
+        ? static_cast<float>(m_sculptRadius) * 2.0f * m_field.halfX / std::max(m_gridWidth - 1, 1) : 0.0f;
+    m_terrainShader->setUniformValue("uBrush", m_brushHit ? QVector3D(m_brushHit->x(), m_brushHit->y(), brushRadius)
+                                                          : QVector3D());
     m_terrainVao.bind();
     glDrawElements(GL_TRIANGLES, m_indexCount, GL_UNSIGNED_INT, nullptr);
     m_terrainVao.release();
@@ -357,6 +356,22 @@ void TerrainView::paintGL() {
     if (m_walking) drawWalkHud();
 }
 
+QMatrix4x4 TerrainView::viewProjection() const {
+    QMatrix4x4 projection, view;
+    projection.perspective(m_walking ? 70.0f : kFieldOfView, m_aspect,
+                           m_walking ? kWalkNearPlane : kNearPlane, kFarPlane);
+    QVector3D eye = eyePosition();
+    QVector3D center = m_target;
+    if (m_walking) {
+        const Eigen::Vector3f e = m_walker.eye(terrain::WalkParams{});
+        const Eigen::Vector3f d = m_walker.lookDirection();
+        eye = QVector3D(e.x(), e.y(), e.z());
+        center = eye + QVector3D(d.x(), d.y(), d.z());
+    }
+    view.lookAt(eye, center, QVector3D(0, 0, 1));
+    return projection * view;
+}
+
 void TerrainView::resetCamera() {
     m_yaw = -90.0f;
     m_pitch = 35.0f;
@@ -370,7 +385,41 @@ void TerrainView::resetView() {
     update();
 }
 
-void TerrainView::mousePressEvent(QMouseEvent* e) { m_lastMouse = e->pos(); }
+void TerrainView::mousePressEvent(QMouseEvent* e) {
+    m_lastMouse = e->pos();
+    if (!m_sculpting || m_walking || e->button() != Qt::LeftButton) return;
+    updateBrushHover(e->pos());
+    if (!m_brushHit) return;
+    m_strokeTool = m_sculptTool;
+    if (e->modifiers() & Qt::ShiftModifier) m_strokeTool = terrain::SculptTool::Lower;
+    if (e->modifiers() & Qt::ControlModifier) m_strokeTool = terrain::SculptTool::Smooth;
+    m_flattenTarget = m_brushHit->z() / std::max(m_mesh.heightScale, 1e-6f);
+    m_sculptHeld = true;
+    emit sculptStrokeStarted();
+    sculptTick();
+    m_sculptTimer.start();
+}
+
+void TerrainView::mouseReleaseEvent(QMouseEvent* e) {
+    if (e->button() != Qt::LeftButton || !m_sculptHeld) return;
+    m_sculptHeld = false;
+    m_sculptTimer.stop();
+    emit sculptStrokeFinished();
+}
+
+void TerrainView::orbitAndPan(const QPoint& delta, bool orbit, bool pan) {
+    if (orbit) {
+        m_yaw -= delta.x() * kOrbitSpeed;
+        m_pitch = std::clamp(m_pitch + delta.y() * kOrbitSpeed, kMinPitch, kMaxPitch);
+    } else if (pan) {
+        // Pan along the ground plane, relative to the camera heading
+        const float yaw = qDegreesToRadians(m_yaw);
+        const QVector3D right(-std::sin(yaw), std::cos(yaw), 0.0f);
+        const QVector3D forward(-std::cos(yaw), -std::sin(yaw), 0.0f);
+        const float scale = kPanSpeed * m_distance;
+        m_target += (-delta.x() * right + delta.y() * forward) * scale;
+    }
+}
 
 void TerrainView::mouseMoveEvent(QMouseEvent* e) {
     if (m_walking) {
@@ -379,17 +428,14 @@ void TerrainView::mouseMoveEvent(QMouseEvent* e) {
     }
     const QPoint delta = e->pos() - m_lastMouse;
     m_lastMouse = e->pos();
+    const Qt::MouseButtons b = e->buttons();
 
-    if (e->buttons() & Qt::LeftButton) {
-        m_yaw -= delta.x() * kOrbitSpeed;
-        m_pitch = std::clamp(m_pitch + delta.y() * kOrbitSpeed, kMinPitch, kMaxPitch);
-    } else if (e->buttons() & Qt::RightButton) {
-        // Pan along the ground plane, relative to the camera heading
-        const float yaw = qDegreesToRadians(m_yaw);
-        const QVector3D right(-std::sin(yaw), std::cos(yaw), 0.0f);
-        const QVector3D forward(-std::cos(yaw), -std::sin(yaw), 0.0f);
-        const float scale = kPanSpeed * m_distance;
-        m_target += (-delta.x() * right + delta.y() * forward) * scale;
+    if (m_sculpting) {
+        // Left sculpts, right orbits, middle pans
+        orbitAndPan(delta, b & Qt::RightButton, b & Qt::MiddleButton);
+        updateBrushHover(e->pos());
+    } else if (b & (Qt::LeftButton | Qt::RightButton)) {
+        orbitAndPan(delta, b & Qt::LeftButton, b & Qt::RightButton);
     } else {
         return;
     }

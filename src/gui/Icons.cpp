@@ -35,6 +35,11 @@ const QHash<QString, QString>& iconPaths() {
         {"walk", R"(<circle cx="13.5" cy="4" r="2"/><path d="m9 21 2.5-7 2.5 2.5V21M8 11l3-4 3.5 2.5 3 1M11 7l-.5 6.5"/>)"},
         {"leaf", R"(<path d="M11 20A7 7 0 0 1 4 13c0-6.5 6-9.5 16-10-1 10.5-4 17-9 17z"/><path d="M4 21c3.5-6 7.5-9 12-11"/>)"},
         {"brush", R"(<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 2.5"/>)"},
+        {"sculpt", R"(<path d="M3 20c3-1 5-4 7.5-4S15 19 21 17"/><path d="m14.5 3.5 3 3-6.5 6.5-3.5.5.5-3.5Z"/>)"},
+        {"raise", R"(<path d="M3 20c3.5 0 5-6 9-6s5.5 6 9 6"/><path d="M12 11V3M8.5 6.5 12 3l3.5 3.5"/>)"},
+        {"lower", R"(<path d="M3 13c3.5 0 5 6 9 6s5.5-6 9-6"/><path d="M12 3v9M8.5 8.5 12 12l3.5-3.5"/>)"},
+        {"smooth", R"(<path d="M3 15c2-3 3-3 4.5-1S10 17 12 14s3-4 4.5-2 2.5 3 4.5 1"/><path d="M3 20h18" stroke-dasharray="2 2"/>)"},
+        {"flatten", R"(<path d="M3 17c2 0 2.5-3 4.5-3h9c2 0 2.5 3 4.5 3"/><path d="M7.5 14h9"/><path d="M12 4v6M9.5 7.5 12 10l2.5-2.5"/>)"},
         {"logo", R"(<path d="M2 20 9 7l4.2 6.8L16 9.5 22 20Z" fill="currentColor" stroke="none"/>)"},
     };
     return paths;

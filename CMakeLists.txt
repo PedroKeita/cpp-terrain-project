@@ -80,6 +80,7 @@ if(TERRAIN_BUILD_APP)
         src/gui/PaintWidget.cpp
         src/gui/TerrainView.cpp
         src/gui/TerrainViewWalk.cpp
+        src/gui/TerrainViewSculpt.cpp
         src/gui/TerrainShaders.h
         src/gui/Theme.cpp
         src/gui/Theme.h

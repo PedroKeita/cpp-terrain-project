@@ -47,6 +47,9 @@
 
 namespace {
 
+constexpr std::size_t kSculptHistory = 30;  ///< Sculpt strokes kept for undo
+constexpr double kSculptRadiusPerBrushPx = 1.5;  ///< Sculpt radius (cells) per sketch brush px
+
 /// Shared state between the worker thread and the UI thread for one generation.
 struct GenerationResult {
     Eigen::MatrixXd heights;
@@ -94,10 +97,10 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     connect(paintWidget, &PaintWidget::sketchChanged, this, &MainWindow::onSketchChanged);
     connect(paintWidget, &PaintWidget::decorChanged, this, &MainWindow::onDecorChanged);
     connect(paintWidget, &PaintWidget::brushSizeRequested, brushSlider, &QSlider::setValue);
-    connect(paintWidget, &PaintWidget::historyChanged, this, [this](bool canUndo, bool canRedo) {
-        undoButton->setEnabled(canUndo);
-        redoButton->setEnabled(canRedo);
-    });
+    connect(paintWidget, &PaintWidget::historyChanged, this, &MainWindow::updateHistoryButtons);
+    connect(terrainView, &TerrainView::sculptStrokeStarted, this, &MainWindow::beginSculptStroke);
+    connect(terrainView, &TerrainView::sculptDab, this, &MainWindow::onSculptDab);
+    connect(terrainView, &TerrainView::sculptStrokeFinished, this, &MainWindow::onDecorChanged);
     installShortcuts();
 
     setWindowTitle("Terrain Sketch");
@@ -122,9 +125,10 @@ void MainWindow::installShortcuts() {
     auto bind = [this](const QKeySequence& keys, auto slot) {
         connect(new QShortcut(keys, this), &QShortcut::activated, this, slot);
     };
-    bind(QKeySequence::Undo, [this] { paintWidget->undo(); });
-    bind(QKeySequence::Redo, [this] { paintWidget->redo(); });
-    bind(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Z), [this] { paintWidget->redo(); });
+    bind(QKeySequence::Undo, [this] { undo(); });
+    bind(QKeySequence::Redo, [this] { redo(); });
+    bind(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Z), [this] { redo(); });
+    bind(QKeySequence(Qt::Key_T), [this] { terrainView->setSculptMode(!terrainView->isSculpting()); });
     bind(QKeySequence(Qt::Key_BracketLeft), [this] { brushSlider->setValue(brushSlider->value() - 2); });
     bind(QKeySequence(Qt::Key_BracketRight), [this] { brushSlider->setValue(brushSlider->value() + 2); });
     bind(QKeySequence(Qt::Key_G), [this] { onGenerateTerrain(); });
@@ -143,6 +147,7 @@ void MainWindow::installShortcuts() {
 
 void MainWindow::onBrushSizeChanged(int size) {
     paintWidget->setBrushSize(size);
+    terrainView->setSculptRadius(size * kSculptRadiusPerBrushPx);
     brushLabel->setText(QString::number(size) + "px");
 }
 
@@ -181,9 +186,9 @@ void MainWindow::onGenerateTerrain() {
     }
     const unsigned int usedSeed = seed;
     runGeneration(ui::kTerrainSize, {}, [this, usedSeed](const Eigen::MatrixXd& heights, double seaLevel) {
-        terrainView->setTerrain(heights, seaLevel);
-        lastHeights = heights;
+        baseHeights = heights;
         lastSeaLevel = seaLevel;
+        showTerrain();
         onDecorChanged();
         statusLabel->setText(QString("Seed %1 - drag to orbit, wheel to zoom").arg(usedSeed));
     });
@@ -211,7 +216,9 @@ void MainWindow::onExport() {
         "Heightmap size in cells (Unity prefers 2^n + 1; larger takes longer):", sizes, 1, false, &ok);
     if (!ok) return;
 
-    auto writer = [path](const Eigen::MatrixXd& heights) { exportTerrain(path, heights); };
+    auto writer = [path, offset = sculptOffset](const Eigen::MatrixXd& heights) {
+        exportTerrain(path, terrain::withSculpt(heights, offset));
+    };
     runGeneration(choice.toInt(), writer, [this, path](const Eigen::MatrixXd&, double) {
         statusLabel->setText("Exported " + QFileInfo(path).fileName());
     });
@@ -268,4 +275,64 @@ void MainWindow::finishGeneration() {
         regenerateQueued = false;
         onGenerateTerrain();
     }
+}
+
+// --- Sculpting -----------------------------------------------------------------
+
+void MainWindow::showTerrain() {
+    lastHeights = terrain::withSculpt(baseHeights, sculptOffset);
+    terrainView->setTerrain(lastHeights, lastSeaLevel);
+}
+
+void MainWindow::beginSculptStroke() {
+    sculptUndo.push_back(sculptOffset);
+    if (sculptUndo.size() > kSculptHistory) sculptUndo.erase(sculptUndo.begin());
+    sculptRedo.clear();
+    updateHistoryButtons();
+}
+
+void MainWindow::onSculptDab(const terrain::SculptDab& dab) {
+    if (lastHeights.size() == 0) return;
+    lastHeights = terrain::applySculptDab(lastHeights, dab);
+    sculptOffset = lastHeights - baseHeights;  // same size: both come from the preview
+    terrainView->setTerrain(lastHeights, lastSeaLevel);
+}
+
+void MainWindow::undo() {
+    if (!terrainView->isSculpting()) {
+        paintWidget->undo();
+        return;
+    }
+    if (sculptUndo.empty()) return;
+    sculptRedo.push_back(sculptOffset);
+    sculptOffset = sculptUndo.back();
+    sculptUndo.pop_back();
+    showTerrain();
+    onDecorChanged();
+    updateHistoryButtons();
+}
+
+void MainWindow::redo() {
+    if (!terrainView->isSculpting()) {
+        paintWidget->redo();
+        return;
+    }
+    if (sculptRedo.empty()) return;
+    sculptUndo.push_back(sculptOffset);
+    sculptOffset = sculptRedo.back();
+    sculptRedo.pop_back();
+    showTerrain();
+    onDecorChanged();
+    updateHistoryButtons();
+}
+
+void MainWindow::updateHistoryButtons() {
+    const bool sculpting = terrainView->isSculpting();
+    undoButton->setEnabled(sculpting ? !sculptUndo.empty() : paintWidget->canUndo());
+    redoButton->setEnabled(sculpting ? !sculptRedo.empty() : paintWidget->canRedo());
+}
+
+void MainWindow::selectSculptTool(terrain::SculptTool tool) {
+    if (QAbstractButton* button = sculptGroup->button(static_cast<int>(tool))) button->setChecked(true);
+    terrainView->setSculptTool(tool);
 }

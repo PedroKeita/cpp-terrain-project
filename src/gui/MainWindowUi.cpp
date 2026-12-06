@@ -117,8 +117,8 @@ QWidget* MainWindow::buildTopBar() {
     redoButton = toolButton("redo", "Redo (Ctrl+Y)");
     undoButton->setEnabled(false);
     redoButton->setEnabled(false);
-    connect(undoButton, &QToolButton::clicked, paintWidget, &PaintWidget::undo);
-    connect(redoButton, &QToolButton::clicked, paintWidget, &PaintWidget::redo);
+    connect(undoButton, &QToolButton::clicked, this, &MainWindow::undo);
+    connect(redoButton, &QToolButton::clicked, this, &MainWindow::redo);
     row->addWidget(undoButton);
     row->addWidget(redoButton);
     row->addSpacing(6);
@@ -282,6 +282,53 @@ QWidget* MainWindow::buildViewCard() {
         else if (!terrainView->hasTerrain()) statusLabel->setText("Generate a terrain first, then walk on it");
     });
 
+    sculptButton = toolButton("sculpt", "Sculpt the 3D terrain (T): left-drag sculpts, Shift lowers, Ctrl smooths, right-drag orbits, middle-drag pans");
+    sculptButton->setCheckable(true);
+    connect(sculptButton, &QToolButton::clicked, terrainView, &TerrainView::setSculptMode);
+
+    sculptTools = new QWidget();
+    auto* toolsRow = new QHBoxLayout(sculptTools);
+    toolsRow->setContentsMargins(0, 0, 0, 0);
+    toolsRow->setSpacing(2);
+    sculptGroup = new QButtonGroup(sculptTools);
+    const std::pair<terrain::SculptTool, std::pair<const char*, const char*>> tools[] = {
+        {terrain::SculptTool::Raise, {"raise", "Raise terrain"}},
+        {terrain::SculptTool::Lower, {"lower", "Dig terrain (or hold Shift)"}},
+        {terrain::SculptTool::Smooth, {"smooth", "Smooth terrain (or hold Ctrl)"}},
+        {terrain::SculptTool::Flatten, {"flatten", "Flatten to the height where the stroke starts"}},
+    };
+    for (const auto& [tool, info] : tools) {
+        QToolButton* b = toolButton(info.first, info.second);
+        b->setCheckable(true);
+        sculptGroup->addButton(b, static_cast<int>(tool));
+        toolsRow->addWidget(b);
+    }
+    sculptGroup->button(static_cast<int>(terrain::SculptTool::Raise))->setChecked(true);
+    connect(sculptGroup, &QButtonGroup::idClicked, this,
+            [this](int id) { selectSculptTool(static_cast<terrain::SculptTool>(id)); });
+    auto* clearSculpt = toolButton("trash", "Remove all sculpting (keeps the sketch)");
+    connect(clearSculpt, &QToolButton::clicked, this, [this] {
+        if (sculptOffset.size() == 0 || baseHeights.size() == 0) return;
+        beginSculptStroke();  // undoable
+        sculptOffset.resize(0, 0);
+        showTerrain();
+        onDecorChanged();
+    });
+    toolsRow->addWidget(clearSculpt);
+    sculptTools->setVisible(false);
+
+    connect(terrainView, &TerrainView::sculptModeChanged, this, [this](bool on) {
+        sculptButton->setChecked(on);
+        sculptTools->setVisible(on);
+        updateHistoryButtons();
+        if (on) statusLabel->setText("Sculpting - left-drag shapes the terrain, right-drag orbits, T to stop");
+        else if (!terrainView->hasTerrain()) statusLabel->setText("Generate a terrain first, then sculpt it");
+        else statusLabel->setText("Drag to orbit, wheel to zoom");
+    });
+
+    header->addWidget(sculptTools);
+    header->addWidget(sculptButton);
+    header->addWidget(divider());
     header->addWidget(label("Erosion", "muted"));
     header->addWidget(erosionSlider);
     header->addWidget(erosionLabel);
@@ -310,7 +357,7 @@ QWidget* MainWindow::buildStatusBar() {
     row->addWidget(progressBar);
     row->addWidget(statusLabel);
     row->addStretch();
-    row->addWidget(label("1-8 tools   [ ] size   Ctrl+Z undo   G generate   F walk", "muted"));
+    row->addWidget(label("1-8 tools   [ ] size   Ctrl+Z undo   G generate   T sculpt   F walk", "muted"));
     return bar;
 }
 

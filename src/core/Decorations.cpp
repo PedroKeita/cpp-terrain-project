@@ -76,7 +76,7 @@ void scatterFlowers(const Eigen::MatrixXd& heights, double seaLevel, const Decor
                 f.y = frame.worldY(fr);
                 f.z = static_cast<float>(h * frame.zScale);
                 f.yaw = static_cast<float>(unit(rng) * 2.0 * kPi);
-                f.scale = static_cast<float>(0.75 + 0.6 * unit(rng));
+                f.scale = static_cast<float>(0.5 + 0.35 * unit(rng));
                 f.color = kFlowerColors[static_cast<std::size_t>(unit(rng) * std::size(kFlowerColors)) %
                                         std::size(kFlowerColors)];
                 out.push_back(f);

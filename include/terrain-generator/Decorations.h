@@ -40,7 +40,7 @@ struct DecorInstance {
 struct DecorWorld {
     double worldSize = 2.0;
     double verticalExaggeration = 0.5;
-    double flowersPerCell = 0.5;      ///< Expected flowers per cell at full density
+    double flowersPerCell = 0.3;      ///< Expected flowers per cell at full density
     double maxFlowerSlope = 0.9;      ///< Height change per cell above which no flowers grow
     std::size_t maxFlowers = 60000;
 };

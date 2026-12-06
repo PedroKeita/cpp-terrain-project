@@ -44,6 +44,7 @@ add_library(terrain_core STATIC
     src/core/LayeredTerrain.cpp
     src/core/NoiseFields.cpp
     src/core/PerlinNoise.cpp
+    src/core/Sculpt.cpp
     src/core/TerrainFilters.cpp
     src/core/TerrainGenerator.cpp
     src/core/TerrainMesh.cpp
@@ -113,6 +114,7 @@ if(TERRAIN_BUILD_TESTS)
         tests/LayeredTerrainTest.cpp
         tests/NoiseFieldsTest.cpp
         tests/PerlinNoiseTest.cpp
+        tests/SculptTest.cpp
         tests/TerrainFiltersTest.cpp
         tests/TerrainGeneratorTest.cpp
         tests/TerrainMeshTest.cpp

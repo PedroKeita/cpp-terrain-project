@@ -15,6 +15,7 @@ namespace {
 
 constexpr double kPi = 3.14159265358979323846;
 constexpr float kDiagonal = 1.41421356f;
+constexpr float kYieldSlope = 6.0f;  ///< How fast the lava yield thickness drops with slope
 
 /// 8 neighbours with their distance (sand uses all of them: rounder piles).
 struct Offset {
@@ -126,7 +127,7 @@ void MaterialWorld::substep(float dt) {
     slidePowder(m_sand, ground, m_params.sandRepose);
     slidePowder(m_ash, ground + m_sand, m_params.ashRepose);
     const Grid bed = ground + m_sand + m_ash;
-    flowFluid(m_lava, bed, m_lavaFlux, m_params.lavaFlow, m_params.lavaDamping, dt);
+    flowFluid(m_lava, bed, m_lavaFlux, m_params.lavaFlow, m_params.lavaDamping, dt, m_params.lavaYield);
     flowFluid(m_water, bed + m_lava, m_waterFlux, m_params.waterFlow, m_params.waterDamping, dt);
     updateHeat(dt);
     react(dt);
@@ -169,7 +170,7 @@ void MaterialWorld::slidePowder(Grid& powder, const Grid& below, float repose) {
 }
 
 void MaterialWorld::flowFluid(Grid& depth, const Grid& base, Flux& f, float conductance, float damping,
-                              float dt) {
+                              float dt, float yield) {
     const int R = rows(), C = cols();
     const Grid level = base + depth;
     const float keep = std::exp(-damping * dt);  // damping is per second: same feel at any step size
@@ -186,10 +187,20 @@ void MaterialWorld::flowFluid(Grid& depth, const Grid& base, Flux& f, float cond
             fr = c < C - 1 ? std::max(0.0f, fr * keep + gain * (h - level(r, c + 1))) : 0.0f;
             fu = r > 0 ? std::max(0.0f, fu * keep + gain * (h - level(r - 1, c))) : 0.0f;
             fd = r < R - 1 ? std::max(0.0f, fd * keep + gain * (h - level(r + 1, c))) : 0.0f;
-            // Never send more than the cell holds
+            // Never send more than the cell holds above the yield thickness
             const float out = (fl + fr + fu + fd) * dt;
-            if (out > depth(r, c)) {
-                const float scale = out > 0.0f ? depth(r, c) / out : 0.0f;
+            float movable = depth(r, c);
+            if (yield > 0.0f) {
+                // Bingham-like: the thickness needed to flow shrinks on steep ground
+                float drop = 0.0f;
+                if (c > 0) drop = std::max(drop, base(r, c) - base(r, c - 1));
+                if (c < C - 1) drop = std::max(drop, base(r, c) - base(r, c + 1));
+                if (r > 0) drop = std::max(drop, base(r, c) - base(r - 1, c));
+                if (r < R - 1) drop = std::max(drop, base(r, c) - base(r + 1, c));
+                movable = std::max(0.0f, movable - yield / (1.0f + kYieldSlope * drop));
+            }
+            if (out > movable) {
+                const float scale = out > 0.0f ? movable / out : 0.0f;
                 fl *= scale;
                 fr *= scale;
                 fu *= scale;

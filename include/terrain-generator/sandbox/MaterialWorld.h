@@ -47,6 +47,7 @@ struct MaterialParams {
     float filmSoak = 0.01f;       ///< ...at this many height units per second (0 = off)
     float lavaFlow = 15.0f;
     float lavaDamping = 2.5f;     ///< Higher than water: lava is viscous
+    float lavaYield = 0.25f;      ///< Lava thinner than this stops flowing (forms thick lobes)
     float lavaCooling = 0.25f;    ///< Lava height per second that crusts into rock (thin flows freeze first)
     float quenchRate = 3.0f;      ///< Lava height per second turned to glass by water
 
@@ -137,7 +138,8 @@ private:
     Grid solids() const { return m_rock + m_glass + m_ice; }
     void substep(float dt);
     void slidePowder(Grid& powder, const Grid& below, float repose);
-    void flowFluid(Grid& depth, const Grid& base, Flux& flux, float conductance, float damping, float dt);
+    void flowFluid(Grid& depth, const Grid& base, Flux& flux, float conductance, float damping, float dt,
+                   float yield = 0.0f);
 
     // MaterialReactions.cpp
     void seedVegetation();

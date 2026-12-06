@@ -19,6 +19,8 @@ int main(int argc, char *argv[])
     QSurfaceFormat::setDefaultFormat(format);
 
     QApplication app(argc, argv);
+    QApplication::setOrganizationName("cpp-terrain-project");
+    QApplication::setApplicationName("Terrain Sketch");
 
     MainWindow window;
     window.show();

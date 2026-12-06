@@ -63,20 +63,26 @@ if(TERRAIN_BUILD_APP)
     find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
     if(QT_VERSION_MAJOR EQUAL 6)
         # Qt6 moved QOpenGLWidget/QOpenGLShaderProgram out of Widgets/Gui
-        find_package(Qt6 REQUIRED COMPONENTS Widgets OpenGL OpenGLWidgets)
-        set(TERRAIN_QT_LIBS Qt6::Widgets Qt6::OpenGL Qt6::OpenGLWidgets)
+        find_package(Qt6 REQUIRED COMPONENTS Widgets OpenGL OpenGLWidgets Svg)
+        set(TERRAIN_QT_LIBS Qt6::Widgets Qt6::OpenGL Qt6::OpenGLWidgets Qt6::Svg)
     else()
-        find_package(Qt5 5.15 REQUIRED COMPONENTS Widgets)
-        set(TERRAIN_QT_LIBS Qt5::Widgets)
+        find_package(Qt5 5.15 REQUIRED COMPONENTS Widgets Svg)
+        set(TERRAIN_QT_LIBS Qt5::Widgets Qt5::Svg)
     endif()
 
     add_executable(cpp-terrain-project
         main.cpp
+        src/gui/Icons.cpp
+        src/gui/Icons.h
         src/gui/MainWindow.cpp
+        src/gui/MainWindowUi.cpp
         src/gui/PaintWidget.cpp
         src/gui/TerrainView.cpp
         src/gui/TerrainViewWalk.cpp
         src/gui/TerrainShaders.h
+        src/gui/Theme.cpp
+        src/gui/Theme.h
+        src/gui/UiConstants.h
         include/terrain-generator/MainWindow.h
         include/terrain-generator/PaintWidget.h
         include/terrain-generator/TerrainView.h

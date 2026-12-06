@@ -134,3 +134,12 @@ void TerrainView::drawWalkHud() {
     p.setPen(Qt::white);
     p.drawText(box.adjusted(10, 4, -10, -4), Qt::AlignVCenter | Qt::AlignLeft, text);
 }
+
+void TerrainView::drawEmptyHint() {
+    QPainter p(this);
+    QFont f = font();
+    f.setPixelSize(15);
+    p.setFont(f);
+    p.setPen(QColor(40, 55, 80, 170));
+    p.drawText(rect(), Qt::AlignCenter, "Your terrain appears here\nas you draw on the sketch");
+}

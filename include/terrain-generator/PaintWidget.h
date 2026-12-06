@@ -33,6 +33,8 @@ public:
     bool canUndo() const { return !m_undoStack.empty(); }
     bool canRedo() const { return !m_redoStack.empty(); }
     void setBrushSize(int size);                ///< Brush radius in pixels
+    /// Theme colours for the empty canvas, its guide grid and hint text.
+    void setCanvasColors(const QColor& paper, const QColor& grid, const QColor& hint);
     int brushSize() const { return m_brushSize; }
     void setBrush(terrain::BrushType brush);    ///< Select the active brush
     terrain::BrushType brush() const { return m_brush; }
@@ -86,6 +88,9 @@ private:
     QPoint m_cursor;                          ///< Last hover position for the brush outline
     bool m_cursorVisible = false;
     bool m_empty = true;
+    QColor m_paper{Qt::white};
+    QColor m_gridColor{236, 239, 243};
+    QColor m_hintColor{150, 158, 170};
     QImage m_display;                         ///< Composited coloured view
     QPoint m_lastPoint;
     bool m_drawing = false;

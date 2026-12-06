@@ -10,10 +10,15 @@
 #include <QMainWindow>
 #include <QPointer>
 #include <functional>
+#include <utility>
+#include <vector>
 
 class PaintWidget;
 class TerrainView;
+class QAbstractButton;
 class QButtonGroup;
+class QHBoxLayout;
+class QToolButton;
 class QCheckBox;
 class QLabel;
 class QProgressBar;
@@ -53,31 +58,56 @@ private:
     using DoneCallback = std::function<void(const Eigen::MatrixXd& heights, double seaLevel)>;
 
     void runGeneration(int size, const WorkerStep& inWorker, const DoneCallback& onDone);
-    QWidget* buildToolbar();
-    QWidget* buildBottomBar();
-    void applyStyle();
     void installShortcuts();           ///< Keyboard shortcuts for drawing
-    void selectBrush(int id);          ///< Checks the toolbar button and sets the brush
+    void selectBrush(int id);          ///< Checks the rail button and sets the brush
     void updateSeedLabel();
     void finishGeneration();
+
+    // Layout (MainWindowUi.cpp)
+    void buildUi();
+    QWidget* buildTopBar();
+    QWidget* buildToolRail();
+    QWidget* buildSketchCard();
+    QWidget* buildViewCard();
+    QWidget* buildStatusBar();
+    QWidget* cardWithHeader(const QString& title, QWidget* content, QHBoxLayout*& headerRow);
+    QToolButton* toolButton(const QString& iconName, const QString& tip);
+    void applyTheme(bool dark);        ///< Restyles everything and remembers the choice
+
+    struct BrushIcon {
+        QAbstractButton* button;
+        QString icon;
+        int type;
+    };
 
     PaintWidget* paintWidget = nullptr;
     TerrainView* terrainView = nullptr;
     QPushButton* generateButton = nullptr;
     QPushButton* exportButton = nullptr;
-    QPushButton* walkButton = nullptr;
-    QPushButton* undoButton = nullptr;
-    QPushButton* redoButton = nullptr;
+    QToolButton* walkButton = nullptr;
+    QToolButton* undoButton = nullptr;
+    QToolButton* redoButton = nullptr;
+    QToolButton* themeButton = nullptr;
+    QToolButton* lifeToggle = nullptr;
+    QWidget* lifeBox = nullptr;
     QButtonGroup* brushGroup = nullptr;
     QCheckBox* livePreviewBox = nullptr;
     QSlider* brushSlider = nullptr;
     QLabel* brushLabel = nullptr;
+    QLabel* brushSizeIcon = nullptr;
     QSlider* erosionSlider = nullptr;
     QLabel* erosionLabel = nullptr;
+    QSlider* sunSlider = nullptr;
+    QLabel* sunIcon = nullptr;
+    QLabel* logoLabel = nullptr;
     QLabel* seedLabel = nullptr;
     QLabel* statusLabel = nullptr;
     QProgressBar* progressBar = nullptr;
     QTimer* liveTimer = nullptr;
+
+    bool darkMode = true;
+    std::vector<std::pair<QAbstractButton*, QString>> themedIcons;  ///< Recoloured on theme change
+    std::vector<BrushIcon> brushIcons;
 
     QPointer<QThread> worker;           ///< Running generation, if any
     bool regenerateQueued = false;      ///< A request arrived during a running generation

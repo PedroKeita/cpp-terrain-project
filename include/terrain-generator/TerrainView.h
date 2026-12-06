@@ -57,6 +57,8 @@ public:
 public slots:
     /// Enters or leaves first-person walk mode (ignored until a terrain exists).
     void setWalkMode(bool walking);
+    /// Returns the orbit camera to its default framing.
+    void resetView();
 
 signals:
     void walkModeChanged(bool walking);
@@ -80,6 +82,7 @@ private:
     void walkTick();                      ///< Physics + wildlife step (walk mode timer)
     void walkLook(const QPoint& pos);     ///< Mouse-look with cursor re-centring
     void drawWalkHud();
+    void drawEmptyHint();                 ///< Shown before the first terrain arrives
     terrain::WalkInput walkInput() const;
     void drawDecorations(const QMatrix4x4& viewProj, const QVector3D& eye, const QVector3D& sun);
     void resetCamera();

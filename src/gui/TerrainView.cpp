@@ -298,7 +298,10 @@ void TerrainView::paintGL() {
     m_skyVao.release();
     m_skyShader->release();
     glEnable(GL_DEPTH_TEST);
-    if (!m_hasMesh) return;
+    if (!m_hasMesh) {
+        drawEmptyHint();
+        return;
+    }
 
     m_heightTexture->bind(kHeightTextureUnit);
     m_terrainShader->bind();
@@ -332,6 +335,12 @@ void TerrainView::resetCamera() {
     m_pitch = 35.0f;
     m_distance = 3.2f;
     m_target = QVector3D();
+}
+
+void TerrainView::resetView() {
+    if (m_walking) return;
+    resetCamera();
+    update();
 }
 
 void TerrainView::mousePressEvent(QMouseEvent* e) { m_lastMouse = e->pos(); }

@@ -22,8 +22,6 @@ constexpr int kGridSpacing = 40;          ///< Canvas guide grid in pixels
 constexpr int kMaxBrush = 40;
 constexpr int kAnimalIconPx = 22;
 constexpr int kFlowerAlpha = 150;         ///< Flowers are an overlay: terrain stays visible
-const QColor kGridColor(236, 239, 243);
-const QColor kHintColor(150, 158, 170);
 
 /// Draw order on screen. Terrain layers no longer overlap (last stroke wins).
 constexpr std::array<BrushType, 5> kLayerOrder = {
@@ -81,7 +79,7 @@ PaintWidget::PaintWidget(QWidget* parent) : QWidget(parent) {
 
 QColor PaintWidget::brushColor(BrushType b) {
     switch (b) {
-    case BrushType::Ridge:   return QColor("#5d4037");
+    case BrushType::Ridge:   return QColor("#a1785c");
     case BrushType::Valley:  return QColor("#29b6f6");
     case BrushType::Plateau: return QColor("#ffb74d");
     case BrushType::Water:   return QColor("#1565c0");
@@ -155,6 +153,14 @@ void PaintWidget::finishChange(bool terrain, bool decor) {
     if (decor) emit decorChanged();
 }
 
+void PaintWidget::setCanvasColors(const QColor& paper, const QColor& grid, const QColor& hint) {
+    m_paper = paper;
+    m_gridColor = grid;
+    m_hintColor = hint;
+    rebuildDisplay();
+    update();
+}
+
 void PaintWidget::setBrushSize(int size) {
     m_brushSize = size;
     update();
@@ -181,10 +187,10 @@ void PaintWidget::resizeEvent(QResizeEvent* e) {
 void PaintWidget::rebuildDisplay() {
     if (m_sketch.masks[0].isNull()) return;
     m_display = QImage(m_sketch.masks[0].size(), QImage::Format_RGB32);
-    m_display.fill(Qt::white);
+    m_display.fill(m_paper);
     {
         QPainter grid(&m_display);
-        grid.setPen(kGridColor);
+        grid.setPen(m_gridColor);
         for (int x = kGridSpacing; x < m_display.width(); x += kGridSpacing)
             grid.drawLine(x, 0, x, m_display.height());
         for (int y = kGridSpacing; y < m_display.height(); y += kGridSpacing)
@@ -269,7 +275,7 @@ void PaintWidget::drawAnimals(QPainter& p) const {
     QFont f = font();
     f.setPixelSize(kAnimalIconPx);
     p.setFont(f);
-    p.setPen(Qt::black);
+    p.setPen(m_hintColor);
     for (const terrain::AnimalStamp& a : m_sketch.animals) {
         const QPointF c(a.u * width(), a.v * height());
         p.drawText(QRectF(c.x() - kAnimalIconPx, c.y() - kAnimalIconPx, 2 * kAnimalIconPx, 2 * kAnimalIconPx),
@@ -284,9 +290,9 @@ void PaintWidget::paintEvent(QPaintEvent*) {
     drawAnimals(p);
 
     if (m_empty && !m_drawing) {
-        p.setPen(kHintColor);
+        p.setPen(m_hintColor);
         QFont f = font();
-        f.setPointSize(f.pointSize() + 2);
+        f.setPixelSize(14);  // the style sheet sizes fonts in pixels: pointSize() would be -1
         p.setFont(f);
         p.drawText(rect(), Qt::AlignCenter,
                    "Draw ridges, rivers, plateaus and lakes, then add flowers and animals\n"
@@ -303,7 +309,7 @@ void PaintWidget::paintEvent(QPaintEvent*) {
                    animalIcon(m_brush == BrushType::Deer ? DecorKind::Deer : DecorKind::Sheep));
         return;
     }
-    const QColor c = m_brush == BrushType::Eraser ? QColor(Qt::black) : brushColor(m_brush);
+    const QColor c = m_brush == BrushType::Eraser ? m_hintColor : brushColor(m_brush);
     p.setBrush(Qt::NoBrush);
     p.setPen(QPen(QColor(255, 255, 255, 200), 3));
     p.drawEllipse(QPointF(m_cursor), m_brushSize, m_brushSize);

@@ -40,14 +40,16 @@ TEST(LayeredTerrain, RidgeRisesAboveSurroundings) {
     EXPECT_GT(crest, hm(kSize / 2, 2) + 40.0);
 }
 
-TEST(LayeredTerrain, WaterIsFlatAtSeaLevel) {
+TEST(LayeredTerrain, WaterHasASeabedBelowSeaLevel) {
     SketchLayers l = SketchLayers::empty(kSize, kSize);
     l.water.block(0, 0, kSize, 16).setOnes();
     LayeredParams p;
     p.warpAmplitude = 0.0;
     const Eigen::MatrixXd hm = generateLayeredTerrain(l, p);
-    EXPECT_DOUBLE_EQ(hm.block(10, 2, 40, 6).maxCoeff(), p.seaLevel);
-    EXPECT_GE(hm.minCoeff(), p.seaLevel);
+    const Eigen::MatrixXd sea = hm.block(10, 2, 40, 6);
+    EXPECT_LT(sea.maxCoeff(), p.seaLevel);                     // all of it is under water
+    EXPECT_LT(sea.minCoeff(), p.seaLevel + p.waterDepth / 2);  // with real depth, not a flat sheet
+    EXPECT_GT(hm.block(10, 40, 40, 20).minCoeff(), p.seaLevel); // land away from it stays dry
 }
 
 TEST(LayeredTerrain, PlateauIsFlatterThanRidge) {

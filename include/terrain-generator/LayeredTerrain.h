@@ -26,7 +26,7 @@ struct LayeredParams {
     double valleyHeight = -4.0;    ///< Target height of valley/river beds
     double waterDepth = -15.0;     ///< Target height of water areas (below sea level)
     double baseLevel = 8.0;        ///< Height of open plains far from any stroke
-    double seaLevel = 0.0;         ///< Everything below is flattened into water
+    double seaLevel = 0.0;         ///< Water surface; terrain below it is seabed
     double mountainSpread = 18.0;  ///< Approx. distance (cells) over which ridges fall off
     double peakSharpness = 1.8;    ///< >1 gives concave slopes and sharp peaks (1 = off)
     double ridgeVariation = 0.35;  ///< Fraction of peak height varied along a ridge
@@ -51,7 +51,7 @@ struct LayeredParams {
  *     (suppressed on plateaus), plus gentle plains noise.
  *  5. Hydraulic (droplet) erosion carves gullies and deposits sediment.
  *  6. Soft erosion; drawn valleys/water are re-imposed so sediment cannot
- *     fill them, then everything below sea level is flattened into water.
+ *     fill them. Terrain below sea level is kept as seabed (lakes and seas have depth).
  *
  * @throws std::invalid_argument if layers are inconsistent or smaller than 3x3.
  */

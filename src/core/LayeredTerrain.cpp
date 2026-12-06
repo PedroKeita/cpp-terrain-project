@@ -167,7 +167,7 @@ Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers, const Layered
 
     hm = enforceLowFeatures(std::move(hm), layers, p);
     if (progress) progress(1.0);
-    return hm.cwiseMax(p.seaLevel);
+    return hm;  // below seaLevel is seabed: the renderer and exporters need real depth
 }
 
 } // namespace terrain

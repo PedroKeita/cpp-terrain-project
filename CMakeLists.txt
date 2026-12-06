@@ -47,6 +47,7 @@ add_library(terrain_core STATIC
     src/life/FirstPerson.cpp
     src/output/HeightmapExport.cpp
     src/output/TerrainMesh.cpp
+    src/sandbox/MaterialReactions.cpp
     src/sandbox/MaterialSimulation.cpp
     src/sandbox/MaterialWorld.cpp
     src/sandbox/Sculpt.cpp
@@ -121,6 +122,7 @@ if(TERRAIN_BUILD_TESTS)
         tests/life/FirstPersonTest.cpp
         tests/output/HeightmapExportTest.cpp
         tests/output/TerrainMeshTest.cpp
+        tests/sandbox/MaterialReactionsTest.cpp
         tests/sandbox/MaterialSimulationTest.cpp
         tests/sandbox/MaterialWorldTest.cpp
         tests/sandbox/SculptTest.cpp

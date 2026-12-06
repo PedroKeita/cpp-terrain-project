@@ -1,6 +1,7 @@
 /**
  * @file MaterialWorld.cpp
- * @brief Sand, water and lava simulation on a heightfield (see MaterialWorld.h).
+ * @brief Material layers, powders and fluids (see MaterialWorld.h).
+ *        Heat and reactions live in MaterialReactions.cpp.
  */
 
 #include "terrain-generator/sandbox/MaterialWorld.h"
@@ -40,9 +41,13 @@ MaterialWorld::MaterialWorld(const Eigen::MatrixXd& rock, const MaterialParams& 
     if (rock.rows() < 2 || rock.cols() < 2) throw std::invalid_argument("MaterialWorld: map must be at least 2x2");
     m_rock = rock.cast<float>().array();
     const int r = rows(), c = cols();
-    for (Grid* g : {&m_sand, &m_water, &m_lava, &m_scratch}) g->setZero(r, c);
+    for (Grid* g : {&m_glass, &m_ice, &m_sand, &m_ash, &m_lava, &m_water, &m_vegetation, &m_fire, &m_steam,
+                    &m_pressure, &m_scratch})
+        g->setZero(r, c);
+    m_temperature.setConstant(r, c, m_params.ambientTemperature);
     m_waterFlux.resize(r, c);
     m_lavaFlux.resize(r, c);
+    seedVegetation();
 }
 
 const MaterialWorld::Grid& MaterialWorld::layer(Material m) const {
@@ -51,6 +56,12 @@ const MaterialWorld::Grid& MaterialWorld::layer(Material m) const {
     case Material::Sand:  return m_sand;
     case Material::Water: return m_water;
     case Material::Lava:  return m_lava;
+    case Material::Ice:   return m_ice;
+    case Material::Glass: return m_glass;
+    case Material::Ash:   return m_ash;
+    case Material::Vegetation: return m_vegetation;
+    case Material::Fire:  return m_fire;
+    case Material::Steam: return m_steam;
     }
     return m_rock;
 }
@@ -60,7 +71,8 @@ MaterialWorld::Grid& MaterialWorld::mutableLayer(Material m) {
 }
 
 float MaterialWorld::surface(int row, int col) const {
-    return m_rock(row, col) + m_sand(row, col) + m_lava(row, col) + m_water(row, col);
+    return m_rock(row, col) + m_glass(row, col) + m_ice(row, col) + m_sand(row, col) + m_ash(row, col) +
+           m_lava(row, col) + m_water(row, col);
 }
 
 float MaterialWorld::totalMass(Material m) const {
@@ -68,7 +80,7 @@ float MaterialWorld::totalMass(Material m) const {
 }
 
 Eigen::MatrixXd MaterialWorld::surfaceHeights() const {
-    return (m_rock + m_sand + m_lava + m_water).cast<double>().matrix();
+    return (solids() + m_sand + m_ash + m_lava + m_water).cast<double>().matrix();
 }
 
 void MaterialWorld::add(Material m, double row, double col, double radius, float amount) {
@@ -81,7 +93,11 @@ void MaterialWorld::add(Material m, double row, double col, double radius, float
     for (int r = r0; r <= r1; ++r)
         for (int c = c0; c <= c1; ++c) {
             const float w = brushWeight(std::hypot(r - row, c - col), radius);
-            if (w > 0.0f) g(r, c) = m == Material::Rock ? g(r, c) + amount * w : std::max(0.0f, g(r, c) + amount * w);
+            if (w <= 0.0f) continue;
+            float v = g(r, c) + amount * w;
+            if (m != Material::Rock) v = std::max(0.0f, v);
+            if (m == Material::Vegetation || m == Material::Fire) v = std::min(1.0f, v);
+            g(r, c) = v;
         }
 }
 
@@ -92,7 +108,9 @@ void MaterialWorld::setRock(const Eigen::MatrixXd& rock) {
 }
 
 void MaterialWorld::clearMaterials() {
-    for (Grid* g : {&m_sand, &m_water, &m_lava}) g->setZero();
+    for (Grid* g : {&m_glass, &m_ice, &m_sand, &m_ash, &m_water, &m_lava, &m_fire, &m_steam, &m_pressure})
+        g->setZero();
+    m_temperature.setConstant(m_params.ambientTemperature);
     m_waterFlux.resize(rows(), cols());
     m_lavaFlux.resize(rows(), cols());
 }
@@ -104,45 +122,50 @@ void MaterialWorld::step(float dt) {
 }
 
 void MaterialWorld::substep(float dt) {
-    slideSand();
-    flowFluid(m_lava, m_rock + m_sand, m_lavaFlux, m_params.lavaFlow, m_params.lavaDamping, dt);
-    flowFluid(m_water, m_rock + m_sand + m_lava, m_waterFlux, m_params.waterFlow, m_params.waterDamping, dt);
-    coolLava(dt);
+    const Grid ground = solids();
+    slidePowder(m_sand, ground, m_params.sandRepose);
+    slidePowder(m_ash, ground + m_sand, m_params.ashRepose);
+    const Grid bed = ground + m_sand + m_ash;
+    flowFluid(m_lava, bed, m_lavaFlux, m_params.lavaFlow, m_params.lavaDamping, dt);
+    flowFluid(m_water, bed + m_lava, m_waterFlux, m_params.waterFlow, m_params.waterDamping, dt);
+    updateHeat(dt);
+    react(dt);
+    updateSteam(dt);
     if (m_params.filmSoak > 0.0f) {
         const float soak = m_params.filmSoak * dt;
         m_water = (m_water < m_params.filmDepth).select((m_water - soak).max(0.0f), m_water);
     }
 }
 
-void MaterialWorld::slideSand() {
-    // Each cell sends sand to lower neighbours whose slope exceeds the repose angle.
+void MaterialWorld::slidePowder(Grid& powder, const Grid& below, float repose) {
+    // Each cell sends powder to lower neighbours whose slope exceeds the repose angle.
     // Transfers are gathered first (order independent), then applied: mass is conserved.
     const int R = rows(), C = cols();
-    const Grid top = m_rock + m_sand;
+    const Grid top = below + powder;
     m_scratch.setZero();
     for (int r = 0; r < R; ++r) {
         for (int c = 0; c < C; ++c) {
-            const float sand = m_sand(r, c);
-            if (sand <= 0.0f) continue;
+            const float amount = powder(r, c);
+            if (amount <= 0.0f) continue;
             float excess[8] = {};
             float sum = 0.0f, worst = 0.0f;
             for (int i = 0; i < 8; ++i) {
                 const int nr = r + kNeighbours[i].dr, nc = c + kNeighbours[i].dc;
                 if (nr < 0 || nr >= R || nc < 0 || nc >= C) continue;
-                const float drop = top(r, c) - top(nr, nc) - m_params.sandRepose * kNeighbours[i].distance;
+                const float drop = top(r, c) - top(nr, nc) - repose * kNeighbours[i].distance;
                 if (drop <= 0.0f) continue;
                 excess[i] = drop;
                 sum += drop;
                 worst = std::max(worst, drop);
             }
             if (sum <= 0.0f) continue;
-            const float move = std::min(sand, m_params.sandRate * worst * 0.5f);
+            const float move = std::min(amount, m_params.sandRate * worst * 0.5f);
             m_scratch(r, c) -= move;
             for (int i = 0; i < 8; ++i)
                 if (excess[i] > 0.0f) m_scratch(r + kNeighbours[i].dr, c + kNeighbours[i].dc) += move * excess[i] / sum;
         }
     }
-    m_sand = (m_sand + m_scratch).max(0.0f);
+    powder = (powder + m_scratch).max(0.0f);
 }
 
 void MaterialWorld::flowFluid(Grid& depth, const Grid& base, Flux& f, float conductance, float damping,
@@ -183,25 +206,6 @@ void MaterialWorld::flowFluid(Grid& depth, const Grid& base, Flux& f, float cond
             if (r < R - 1) in += f.up(r + 1, c);
             const float out = f.left(r, c) + f.right(r, c) + f.up(r, c) + f.down(r, c);
             depth(r, c) = std::max(0.0f, depth(r, c) + dt * (in - out));
-        }
-    }
-}
-
-void MaterialWorld::coolLava(float dt) {
-    const float cooled = m_params.lavaCooling * dt;
-    const float quench = m_params.quenchRate * dt;
-    for (int r = 0; r < rows(); ++r) {
-        for (int c = 0; c < cols(); ++c) {
-            float& lava = m_lava(r, c);
-            if (lava <= 0.0f) continue;
-            // Water on top quenches lava into stone and boils away as steam
-            const float q = std::min({lava, m_water(r, c), quench});
-            lava -= q;
-            m_water(r, c) -= q;
-            m_steam += q;
-            const float solid = std::min(lava, cooled);
-            lava -= solid;
-            m_rock(r, c) += q + solid;
         }
     }
 }

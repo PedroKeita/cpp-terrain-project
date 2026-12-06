@@ -173,7 +173,7 @@ TEST(Lava, MeetingWaterTurnsIntoStoneAndSteam) {
 
     EXPECT_LT(quenched.totalMass(Material::Lava), 0.5f * alone.totalMass(Material::Lava));
     EXPECT_GT(quenched.steamReleased(), 0.0f);
-    EXPECT_GT(quenched.totalMass(Material::Rock), alone.totalMass(Material::Rock));
+    EXPECT_GT(quenched.totalMass(Material::Glass), 0.0f);  // quenched lava is glass, not rock
 }
 
 TEST(MaterialWorld, StepsA384MapFastEnoughForRealTime) {

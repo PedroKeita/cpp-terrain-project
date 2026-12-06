@@ -137,3 +137,55 @@ TEST(LayeredTerrain, LargeMapsErodeOnCappedGrid) {
     none.erosionDensity = 0.0;
     EXPECT_FALSE(hm.isApprox(generateLayeredTerrain(sketchAt(96), none)));
 }
+
+namespace {
+
+int wetCellsInRow(const Eigen::MatrixXd& hm, int row, double seaLevel) {
+    int wet = 0;
+    for (int x = 0; x < hm.cols(); ++x) wet += hm(row, x) < seaLevel ? 1 : 0;
+    return wet;
+}
+
+} // namespace
+
+TEST(LayeredTerrain, ThinRiverStaysNarrow) {
+    // A two-cell-wide river at the reference resolution: water about as wide as the stroke
+    constexpr int kRef = 256;
+    SketchLayers l = SketchLayers::empty(kRef, kRef);
+    l.valley.block(kRef / 4, kRef / 2, kRef / 2, 2).setOnes();
+    LayeredParams p;
+    p.warpAmplitude = 0.0;
+    p.erosionDensity = 0.0;
+    const Eigen::MatrixXd hm = generateLayeredTerrain(l, p);
+    const int wet = wetCellsInRow(hm, kRef / 2, p.seaLevel);
+    EXPECT_GE(wet, 2);  // the river is really there
+    EXPECT_LE(wet, 5);  // and not a wide lake
+}
+
+TEST(LayeredTerrain, LakeShoreFollowsTheDrawnArea) {
+    SketchLayers l = SketchLayers::empty(kSize, kSize);
+    l.water.block(20, 20, 24, 24).setOnes();
+    LayeredParams p;
+    p.warpAmplitude = 0.0;
+    const Eigen::MatrixXd hm = generateLayeredTerrain(l, p);
+    EXPECT_LT(hm(32, 32), p.seaLevel);  // the lake itself
+    for (int y = 0; y < kSize; ++y)
+        for (int x = 0; x < kSize; ++x) {
+            const bool nearLake = y >= 18 && y < 46 && x >= 18 && x < 46;
+            if (!nearLake) EXPECT_GE(hm(y, x), p.seaLevel) << "flooded at " << y << "," << x;
+        }
+}
+
+TEST(LayeredTerrain, LakeIsShallowAtTheShoreAndDeepInTheMiddle) {
+    constexpr int kRef = 256;
+    SketchLayers l = SketchLayers::empty(kRef, kRef);
+    l.water.block(80, 80, 96, 96).setOnes();
+    LayeredParams p;
+    p.warpAmplitude = 0.0;
+    p.erosionDensity = 0.0;
+    const Eigen::MatrixXd hm = generateLayeredTerrain(l, p);
+    const double edge = hm(128, 81), middle = hm(128, 128);
+    EXPECT_LT(edge, p.seaLevel);
+    EXPECT_GT(edge, p.seaLevel + p.waterDepth / 3);  // shallow shelf near the shore
+    EXPECT_LT(middle, edge - 5.0);                    // deep basin in the middle
+}

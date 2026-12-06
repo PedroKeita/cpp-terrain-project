@@ -23,8 +23,9 @@ struct LayeredParams {
     unsigned int seed = 12345;     ///< Noise seed (same seed + sketch = same terrain)
     double peakHeight = 100.0;     ///< Nominal ridge height
     double plateauHeight = 45.0;   ///< Height of plateau areas
-    double valleyHeight = -4.0;    ///< Target height of valley/river beds
-    double waterDepth = -15.0;     ///< Target height of water areas (below sea level)
+    double valleyHeight = 1.5;     ///< Valley floor around a river (dry, just above sea level)
+    double riverBedHeight = -1.5;  ///< River bed, carved only where the river was drawn
+    double waterDepth = -15.0;     ///< Deepest point of lakes and seas (reached away from the shore)
     double baseLevel = 8.0;        ///< Height of open plains far from any stroke
     double seaLevel = 0.0;         ///< Water surface; terrain below it is seabed
     double mountainSpread = 18.0;  ///< Approx. distance (cells) over which ridges fall off

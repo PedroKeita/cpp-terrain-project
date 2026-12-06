@@ -4,6 +4,7 @@
  */
 
 #include "../../include/terrain-generator/LayeredTerrain.h"
+#include "../../include/terrain-generator/DistanceTransform.h"
 #include "../../include/terrain-generator/ConstraintSolver.h"
 #include "../../include/terrain-generator/NoiseFields.h"
 #include "../../include/terrain-generator/PerlinNoise.h"
@@ -25,6 +26,11 @@ constexpr double kPlainsFrequency = 0.012;
 constexpr int kDetailOctaves = 5;
 constexpr double kPlateauDetailDamping = 0.85;
 constexpr double kSolveProgress = 0.2;      ///< Share of progress before erosion starts
+constexpr double kRiverCoverage = 0.35;     ///< Stroke coverage that counts as fully river/lake
+constexpr double kBankSoftness = 0.6;       ///< Partial carve of the cells next to a channel
+constexpr double kShoreLift = 0.5;          ///< Undrawn land is kept at least this far above the sea
+constexpr double kLakeEdgeDepth = 1.0;      ///< Lake depth at the shore (also the solve target)
+constexpr double kLakeShelf = 6.0;          ///< Reference cells over which a lake reaches full depth
 
 struct Constraints {
     Eigen::MatrixXd target;
@@ -51,7 +57,7 @@ Constraints buildConstraints(const SketchLayers& l, const PerlinNoise& noise, co
             apply(y, x, l.ridge(y, x), ridgeHeight);
             apply(y, x, l.plateau(y, x), p.plateauHeight);
             apply(y, x, l.valley(y, x), p.valleyHeight);
-            apply(y, x, l.water(y, x), p.waterDepth);
+            apply(y, x, l.water(y, x), p.seaLevel - kLakeEdgeDepth);  // shallow: must not drown the shore
         }
     }
     return c;
@@ -101,13 +107,58 @@ Eigen::MatrixXd erode(const Eigen::MatrixXd& hm, const LayeredParams& p, double 
     return hm + resampleBilinear(eroded - grid, static_cast<int>(hm.rows()), static_cast<int>(hm.cols()));
 }
 
-/// Re-imposes valleys and water after erosion so drawn rivers are never silted up.
-Eigen::MatrixXd enforceLowFeatures(Eigen::MatrixXd hm, const SketchLayers& l, const LayeredParams& p) {
+/// 3x3 neighbourhood: max (dilate = true) or mean of a grid.
+Eigen::MatrixXd neighbourhood(const Eigen::MatrixXd& g, bool dilate) {
+    const int h = static_cast<int>(g.rows()), w = static_cast<int>(g.cols());
+    Eigen::MatrixXd out(h, w);
+    for (int y = 0; y < h; ++y)
+        for (int x = 0; x < w; ++x) {
+            double acc = 0.0;
+            for (int dy = -1; dy <= 1; ++dy)
+                for (int dx = -1; dx <= 1; ++dx) {
+                    const double v = g(std::clamp(y + dy, 0, h - 1), std::clamp(x + dx, 0, w - 1));
+                    acc = dilate ? std::max(acc, v) : acc + v / 9.0;
+                }
+            out(y, x) = acc;
+        }
+    return out;
+}
+
+/// Stroke coverage -> channel mask: widened by one cell so even a hairline stroke
+/// holds visible water, plus a soft bank. Downsampled thin strokes have partial
+/// coverage; anything above kRiverCoverage counts as fully drawn.
+Eigen::MatrixXd channelMask(const Eigen::MatrixXd& coverage) {
+    const Eigen::MatrixXd solid = neighbourhood((coverage / kRiverCoverage).cwiseMin(1.0), true);
+    return solid.cwiseMax(kBankSoftness * neighbourhood(solid, false));
+}
+
+/**
+ * Carves drawn rivers and lakes after erosion (so they are never silted up) and keeps
+ * everything else dry: only what was painted as water may lie below sea level.
+ */
+/// Lake floor: kLakeEdgeDepth at the shore, sinking smoothly to waterDepth away from it.
+Eigen::MatrixXd lakeFloor(const Eigen::MatrixXd& water, const LayeredParams& p, double cellScale) {
+    const MaskGrid shore = (water.array() < 0.5);
+    const Eigen::MatrixXd distance = euclideanDistanceTransform(shore);
+    const double edge = p.seaLevel - kLakeEdgeDepth;
+    const double shelf = kLakeShelf * cellScale;
+    return distance.unaryExpr([&](double d) { return edge + (p.waterDepth - edge) * (1.0 - std::exp(-d / shelf)); });
+}
+
+Eigen::MatrixXd enforceLowFeatures(Eigen::MatrixXd hm, const SketchLayers& l, const LayeredParams& p,
+                                   double cellScale) {
+    const Eigen::MatrixXd river = channelMask(l.valley);
+    const Eigen::MatrixXd lake = channelMask(l.water);
+    const Eigen::MatrixXd floor = lakeFloor(l.water, p, cellScale);
+    const double shore = p.seaLevel + kShoreLift;
     for (int y = 0; y < hm.rows(); ++y) {
         for (int x = 0; x < hm.cols(); ++x) {
-            const double v = l.valley(y, x), w = l.water(y, x);
-            if (v > 0.0) hm(y, x) = hm(y, x) * (1.0 - v) + std::min(hm(y, x), p.valleyHeight) * v;
-            if (w > 0.0) hm(y, x) = hm(y, x) * (1.0 - w) + std::min(hm(y, x), p.waterDepth) * w;
+            const double v = river(y, x), w = lake(y, x);
+            double& z = hm(y, x);
+            if (v > 0.0) z += (std::min(z, p.riverBedHeight) - z) * v;
+            if (w > 0.0) z += (std::min(z, floor(y, x)) - z) * w;
+            const double dry = 1.0 - std::min(1.0, std::max(v, w));
+            if (z < shore) z += (shore - z) * dry;
         }
     }
     return hm;
@@ -165,7 +216,7 @@ Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers, const Layered
     }
     hm = applySoftErosion(hm, p.erosionIterations);
 
-    hm = enforceLowFeatures(std::move(hm), layers, p);
+    hm = enforceLowFeatures(std::move(hm), layers, p, cellScale);
     if (progress) progress(1.0);
     return hm;  // below seaLevel is seabed: the renderer and exporters need real depth
 }

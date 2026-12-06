@@ -54,7 +54,7 @@ struct MaterialParams {
     // Heat (degrees Celsius)
     float ambientTemperature = 15.0f;
     float lavaTemperature = 1100.0f;
-    float fireTemperature = 800.0f;
+    float fireTemperature = 650.0f;
     float heatDiffusion = 3.0f;   ///< Cells^2 per second
     float heatLoss = 0.25f;       ///< Per second, towards ambient: keeps heat local
 
@@ -76,7 +76,8 @@ struct MaterialParams {
     float vegetationMaxHeight = 60.0f;///< ...below the bare rock of high mountains
     float vegetationMaxSlope = 1.5f;  ///< Height per cell
     float seaLevel = 0.0f;
-    float igniteTemperature = 250.0f;
+    float igniteTemperature = 300.0f;
+    float flammabilitySpread = 0.6f;  ///< Per-cell variation of the ignition point (patchy, ragged fronts)
     float burnRate = 0.4f;            ///< Vegetation burned per second
     float ashPerVegetation = 0.4f;    ///< Ash height left by fully burned cover
     float fireDecay = 1.0f;           ///< Per second once there is nothing left to burn
@@ -154,6 +155,7 @@ private:
     MaterialParams m_params;
     Grid m_rock, m_glass, m_ice, m_sand, m_ash, m_lava, m_water;
     Grid m_vegetation, m_fire, m_steam, m_temperature, m_pressure;
+    Grid m_ignitionPoint;  ///< Per-cell ignition temperature (fixed noise: dry and damp patches)
     Flux m_waterFlux, m_lavaFlux;
     Grid m_scratch;  ///< Reused buffer (powder transfers, diffusion)
     float m_steamReleased = 0.0f;

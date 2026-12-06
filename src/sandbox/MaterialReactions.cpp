@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 
 namespace terrain {
 namespace {
@@ -19,6 +20,23 @@ constexpr float kBoilLatent = 300.0f;      ///< Degrees absorbed per unit of wat
 constexpr float kBlastTemperature = 600.0f;
 constexpr float kMinFuel = 0.001f;
 constexpr float kIgnitionFuel = 0.05f;
+
+/// Deterministic value noise in [0, 1] (no RNG state: the same map always burns the same way).
+float hash01(int x, int y) {
+    std::uint32_t h = static_cast<std::uint32_t>(x) * 374761393u + static_cast<std::uint32_t>(y) * 668265263u;
+    h = (h ^ (h >> 13)) * 1274126177u;
+    return static_cast<float>((h ^ (h >> 16)) & 0xFFFFFF) / static_cast<float>(0xFFFFFF);
+}
+
+/// Smooth patches about `cell` cells wide.
+float patchNoise(int r, int c, int cell) {
+    const int r0 = r / cell, c0 = c / cell;
+    const float fr = static_cast<float>(r % cell) / cell, fc = static_cast<float>(c % cell) / cell;
+    const float sr = fr * fr * (3.0f - 2.0f * fr), sc = fc * fc * (3.0f - 2.0f * fc);
+    const float top = hash01(c0, r0) + (hash01(c0 + 1, r0) - hash01(c0, r0)) * sc;
+    const float bottom = hash01(c0, r0 + 1) + (hash01(c0 + 1, r0 + 1) - hash01(c0, r0 + 1)) * sc;
+    return top + (bottom - top) * sr;
+}
 
 } // namespace
 
@@ -36,6 +54,8 @@ void MaterialWorld::seedVegetation() {
             if (r < R - 1) slope = std::max(slope, std::abs(h - m_rock(r + 1, c)));
             const bool fertile = h > low && h < high && slope <= m_params.vegetationMaxSlope;
             m_vegetation(r, c) = fertile ? 1.0f : 0.0f;
+            const float patchy = 0.6f * patchNoise(r, c, 6) + 0.4f * hash01(c, r);
+            m_ignitionPoint(r, c) = m_params.igniteTemperature * (1.0f + m_params.flammabilitySpread * (patchy - 0.5f) * 2.0f);
         }
     }
 }
@@ -132,7 +152,7 @@ void MaterialWorld::reactCell(int r, int c, float dt) {
         fuel -= burned;
         m_ash(r, c) += burned * m_params.ashPerVegetation;
         if (fuel <= kMinFuel) fire = std::max(0.0f, fire - m_params.fireDecay * dt);
-    } else if (fuel > kIgnitionFuel && T > m_params.igniteTemperature) {
+    } else if (fuel > kIgnitionFuel && T > m_ignitionPoint(r, c)) {
         fire = 1.0f;
     }
 }

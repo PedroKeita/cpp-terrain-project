@@ -43,7 +43,7 @@ MaterialWorld::MaterialWorld(const Eigen::MatrixXd& rock, const MaterialParams& 
     m_rock = rock.cast<float>().array();
     const int r = rows(), c = cols();
     for (Grid* g : {&m_glass, &m_ice, &m_sand, &m_ash, &m_lava, &m_water, &m_vegetation, &m_fire, &m_steam,
-                    &m_pressure, &m_scratch})
+                    &m_pressure, &m_scratch, &m_ignitionPoint})
         g->setZero(r, c);
     m_temperature.setConstant(r, c, m_params.ambientTemperature);
     m_waterFlux.resize(r, c);

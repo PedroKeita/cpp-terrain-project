@@ -8,6 +8,7 @@
 
 #include "Decorations.h"
 #include "FirstPerson.h"
+#include "MaterialWorld.h"
 #include "Sculpt.h"
 #include "TerrainMesh.h"
 
@@ -60,6 +61,10 @@ public:
     bool isSculpting() const { return m_sculpting; }
 
     void setSculptTool(terrain::SculptTool tool) { m_sculptTool = tool; }
+    /// While set, sculpt-mode strokes pour this material instead of sculpting (Shift removes it).
+    void setMaterialBrush(std::optional<terrain::Material> material) { m_materialBrush = material; }
+    /// Material thickness per cell, drawn on top of the terrain. Empty grids hide them.
+    void setMaterialLayers(const Eigen::ArrayXXf& sand, const Eigen::ArrayXXf& water, const Eigen::ArrayXXf& lava);
     /// Brush radius in grid cells.
     void setSculptRadius(double cells);
     bool hasTerrain() const { return m_hasMesh || m_meshDirty; }
@@ -78,6 +83,7 @@ signals:
     void sculptStrokeStarted();
     void sculptDab(const terrain::SculptDab& dab);  ///< Emitted ~30 times per second while held
     void sculptStrokeFinished();
+    void materialDab(terrain::Material material, double row, double col, double radius, bool remove);
 
 protected:
     void initializeGL() override;
@@ -96,6 +102,7 @@ protected:
 private:
     void uploadMesh();
     void uploadDecorations();
+    void uploadMaterials();
     void fillDecorBatch(terrain::DecorKind kind);
     void walkTick();                      ///< Physics + wildlife step (walk mode timer)
     void walkLook(const QPoint& pos);     ///< Mouse-look with cursor re-centring
@@ -148,6 +155,12 @@ private:
     double m_flattenTarget = 0.0;  ///< Height units, taken where the stroke started
     std::optional<Eigen::Vector3f> m_brushHit;
     QTimer m_sculptTimer;
+    std::optional<terrain::Material> m_materialBrush;
+    bool m_removeMaterial = false;
+    std::vector<float> m_materialTexels;  ///< Pending RGB upload (sand, water, lava)
+    int m_materialCols = 0, m_materialRows = 0;
+    bool m_materialsDirty = false;
+    std::unique_ptr<QOpenGLTexture> m_materialTexture;
 
     // Walk mode
     bool m_walking = false;

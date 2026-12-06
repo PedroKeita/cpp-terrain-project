@@ -40,8 +40,44 @@ void TerrainView::setSculptMode(bool on) {
     m_brushHit.reset();
     setMouseTracking(on);
     setCursor(on ? Qt::CrossCursor : Qt::ArrowCursor);
+    setToolTip(on ? "Left-drag: sculpt or pour | Shift: dig / remove | Ctrl: smooth | Right-drag: orbit | Middle-drag: pan"
+                  : "Left-drag: orbit | Right-drag: pan | Wheel: zoom | Double-click: reset view | F: walk");
     emit sculptModeChanged(on);
     update();
+}
+
+void TerrainView::setMaterialLayers(const Eigen::ArrayXXf& sand, const Eigen::ArrayXXf& water,
+                                    const Eigen::ArrayXXf& lava) {
+    m_materialRows = static_cast<int>(sand.rows());
+    m_materialCols = static_cast<int>(sand.cols());
+    m_materialTexels.resize(static_cast<std::size_t>(m_materialRows) * m_materialCols * 3);
+    for (int r = 0; r < m_materialRows; ++r)
+        for (int c = 0; c < m_materialCols; ++c) {
+            float* t = &m_materialTexels[(static_cast<std::size_t>(r) * m_materialCols + c) * 3];
+            t[0] = sand(r, c);
+            t[1] = water(r, c);
+            t[2] = lava(r, c);
+        }
+    m_materialsDirty = true;
+    update();
+}
+
+void TerrainView::uploadMaterials() {
+    m_materialsDirty = false;
+    if (m_materialRows == 0) {
+        m_materialTexture.reset();
+        return;
+    }
+    if (!m_materialTexture || m_materialTexture->width() != m_materialCols ||
+        m_materialTexture->height() != m_materialRows) {
+        m_materialTexture = std::make_unique<QOpenGLTexture>(QOpenGLTexture::Target2D);
+        m_materialTexture->setFormat(QOpenGLTexture::RGB32F);
+        m_materialTexture->setSize(m_materialCols, m_materialRows);
+        m_materialTexture->allocateStorage(QOpenGLTexture::RGB, QOpenGLTexture::Float32);
+        m_materialTexture->setMinMagFilters(QOpenGLTexture::Linear, QOpenGLTexture::Linear);
+        m_materialTexture->setWrapMode(QOpenGLTexture::ClampToEdge);
+    }
+    m_materialTexture->setData(QOpenGLTexture::RGB, QOpenGLTexture::Float32, m_materialTexels.data());
 }
 
 void TerrainView::setSculptRadius(double cells) {
@@ -79,6 +115,10 @@ void TerrainView::sculptTick() {
     m_brushHit = pickTerrain(m_lastMouse);
     if (!m_brushHit) return;
     const Eigen::Vector2d cell = terrain::worldToGrid(m_field, m_brushHit->x(), m_brushHit->y());
+    if (m_materialBrush) {
+        emit materialDab(*m_materialBrush, cell.y(), cell.x(), m_sculptRadius, m_removeMaterial);
+        return;
+    }
     terrain::SculptDab dab;
     dab.tool = m_strokeTool;
     dab.col = cell.x();

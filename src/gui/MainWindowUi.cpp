@@ -286,36 +286,7 @@ QWidget* MainWindow::buildViewCard() {
     sculptButton->setCheckable(true);
     connect(sculptButton, &QToolButton::clicked, terrainView, &TerrainView::setSculptMode);
 
-    sculptTools = new QWidget();
-    auto* toolsRow = new QHBoxLayout(sculptTools);
-    toolsRow->setContentsMargins(0, 0, 0, 0);
-    toolsRow->setSpacing(2);
-    sculptGroup = new QButtonGroup(sculptTools);
-    const std::pair<terrain::SculptTool, std::pair<const char*, const char*>> tools[] = {
-        {terrain::SculptTool::Raise, {"raise", "Raise terrain"}},
-        {terrain::SculptTool::Lower, {"lower", "Dig terrain (or hold Shift)"}},
-        {terrain::SculptTool::Smooth, {"smooth", "Smooth terrain (or hold Ctrl)"}},
-        {terrain::SculptTool::Flatten, {"flatten", "Flatten to the height where the stroke starts"}},
-    };
-    for (const auto& [tool, info] : tools) {
-        QToolButton* b = toolButton(info.first, info.second);
-        b->setCheckable(true);
-        sculptGroup->addButton(b, static_cast<int>(tool));
-        toolsRow->addWidget(b);
-    }
-    sculptGroup->button(static_cast<int>(terrain::SculptTool::Raise))->setChecked(true);
-    connect(sculptGroup, &QButtonGroup::idClicked, this,
-            [this](int id) { selectSculptTool(static_cast<terrain::SculptTool>(id)); });
-    auto* clearSculpt = toolButton("trash", "Remove all sculpting (keeps the sketch)");
-    connect(clearSculpt, &QToolButton::clicked, this, [this] {
-        if (sculptOffset.size() == 0 || baseHeights.size() == 0) return;
-        beginSculptStroke();  // undoable
-        sculptOffset.resize(0, 0);
-        showTerrain();
-        onDecorChanged();
-    });
-    toolsRow->addWidget(clearSculpt);
-    sculptTools->setVisible(false);
+    sculptTools = buildSculptTools();
 
     connect(terrainView, &TerrainView::sculptModeChanged, this, [this](bool on) {
         sculptButton->setChecked(on);
@@ -340,6 +311,73 @@ QWidget* MainWindow::buildViewCard() {
     return card;
 }
 
+namespace {
+constexpr int kMaterialIdBase = 100;  ///< Button ids for materials (sculpt tools use 0..3)
+}
+
+QWidget* MainWindow::buildSculptTools() {
+    auto* box = new QWidget();
+    auto* row = new QHBoxLayout(box);
+    row->setContentsMargins(0, 0, 0, 0);
+    row->setSpacing(2);
+    sculptGroup = new QButtonGroup(box);
+
+    auto addTool = [this, row](int id, const char* icon, const char* tip) {
+        QToolButton* b = toolButton(icon, tip);
+        b->setCheckable(true);
+        sculptGroup->addButton(b, id);
+        row->addWidget(b);
+    };
+    addTool(static_cast<int>(terrain::SculptTool::Raise), "raise", "Raise terrain");
+    addTool(static_cast<int>(terrain::SculptTool::Lower), "lower", "Dig terrain (or hold Shift)");
+    addTool(static_cast<int>(terrain::SculptTool::Smooth), "smooth", "Smooth terrain (or hold Ctrl)");
+    addTool(static_cast<int>(terrain::SculptTool::Flatten), "flatten", "Flatten to the height where the stroke starts");
+
+    auto* clearSculpt = toolButton("trash", "Remove all sculpting (keeps the sketch)");
+    connect(clearSculpt, &QToolButton::clicked, this, [this] {
+        if (sculptOffset.size() == 0 || baseHeights.size() == 0) return;
+        const bool pouring = materialBrushActive;
+        materialBrushActive = false;  // record it as an undoable sculpt step
+        beginSculptStroke();
+        materialBrushActive = pouring;
+        sculptOffset.resize(0, 0);
+        showTerrain();
+        onDecorChanged();
+    });
+    row->addWidget(clearSculpt);
+    row->addWidget(divider());
+
+    addTool(kMaterialIdBase + static_cast<int>(terrain::Material::Sand), "sand", "Pour sand: piles up and slides (Shift removes)");
+    addTool(kMaterialIdBase + static_cast<int>(terrain::Material::Water), "water", "Pour water: runs downhill and fills holes (Shift removes)");
+    addTool(kMaterialIdBase + static_cast<int>(terrain::Material::Lava), "lava", "Pour lava: flows slowly, cools into rock, boils water (Shift removes)");
+
+    playButton = toolButton("play", "Play / pause the simulation (P)");
+    playButton->setCheckable(true);
+    connect(playButton, &QToolButton::clicked, this, [this](bool on) {
+        if (on && !ensureSimulation()) {
+            playButton->setChecked(false);
+            return;
+        }
+        if (simulation) simulation->setRunning(on);
+    });
+    connect(playButton, &QToolButton::toggled, this, [this](bool on) {
+        const ui::Theme theme = darkMode ? ui::darkTheme() : ui::lightTheme();
+        playButton->setIcon(ui::icon(on ? "pause" : "play", theme.text));
+    });
+    auto* clearMaterials = toolButton("reset", "Remove all sand, water and lava");
+    connect(clearMaterials, &QToolButton::clicked, this, &MainWindow::stopSimulation);
+    row->addWidget(playButton);
+    row->addWidget(clearMaterials);
+
+    sculptGroup->button(static_cast<int>(terrain::SculptTool::Raise))->setChecked(true);
+    connect(sculptGroup, &QButtonGroup::idClicked, this, [this](int id) {
+        if (id >= kMaterialIdBase) selectMaterial(static_cast<terrain::Material>(id - kMaterialIdBase));
+        else selectSculptTool(static_cast<terrain::SculptTool>(id));
+    });
+    box->setVisible(false);
+    return box;
+}
+
 QWidget* MainWindow::buildStatusBar() {
     auto* bar = new QFrame();
     bar->setObjectName("statusBar");
@@ -357,7 +395,7 @@ QWidget* MainWindow::buildStatusBar() {
     row->addWidget(progressBar);
     row->addWidget(statusLabel);
     row->addStretch();
-    row->addWidget(label("1-8 tools   [ ] size   Ctrl+Z undo   G generate   T sculpt   F walk", "muted"));
+    row->addWidget(label("1-8 tools   [ ] size   Ctrl+Z undo   G generate   T sculpt   P play   F walk", "muted"));
     return bar;
 }
 
@@ -369,6 +407,7 @@ void MainWindow::applyTheme(bool dark) {
 
     for (const auto& [button, name] : themedIcons) button->setIcon(ui::icon(name, theme.text));
     themeButton->setIcon(ui::icon(dark ? "sun" : "moon", theme.text));
+    if (playButton) playButton->setIcon(ui::icon(playButton->isChecked() ? "pause" : "play", theme.text));
     for (const BrushIcon& b : brushIcons) {
         const auto type = static_cast<BrushType>(b.type);
         const bool neutral = type == BrushType::Eraser || type == BrushType::Sheep;

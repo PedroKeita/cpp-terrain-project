@@ -49,6 +49,9 @@ namespace {
 
 constexpr std::size_t kSculptHistory = 30;  ///< Sculpt strokes kept for undo
 constexpr double kSculptRadiusPerBrushPx = 1.5;  ///< Sculpt radius (cells) per sketch brush px
+constexpr float kPourPerDab = 0.6f;     ///< Material height poured per dab at the brush centre
+constexpr float kRemovePerDab = 1.5f;
+constexpr int kFrameIntervalMs = 33;    ///< How often the view pulls simulated frames
 
 /// Shared state between the worker thread and the UI thread for one generation.
 struct GenerationResult {
@@ -100,7 +103,13 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     connect(paintWidget, &PaintWidget::historyChanged, this, &MainWindow::updateHistoryButtons);
     connect(terrainView, &TerrainView::sculptStrokeStarted, this, &MainWindow::beginSculptStroke);
     connect(terrainView, &TerrainView::sculptDab, this, &MainWindow::onSculptDab);
-    connect(terrainView, &TerrainView::sculptStrokeFinished, this, &MainWindow::onDecorChanged);
+    connect(terrainView, &TerrainView::sculptStrokeFinished, this, [this] {
+        if (!materialBrushActive) onDecorChanged();
+    });
+    connect(terrainView, &TerrainView::materialDab, this, &MainWindow::onMaterialDab);
+    simulationTimer = new QTimer(this);
+    simulationTimer->setInterval(kFrameIntervalMs);
+    connect(simulationTimer, &QTimer::timeout, this, &MainWindow::showSimulationFrame);
     installShortcuts();
 
     setWindowTitle("Terrain Sketch");
@@ -129,6 +138,7 @@ void MainWindow::installShortcuts() {
     bind(QKeySequence::Redo, [this] { redo(); });
     bind(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Z), [this] { redo(); });
     bind(QKeySequence(Qt::Key_T), [this] { terrainView->setSculptMode(!terrainView->isSculpting()); });
+    bind(QKeySequence(Qt::Key_P), [this] { playButton->click(); });
     bind(QKeySequence(Qt::Key_BracketLeft), [this] { brushSlider->setValue(brushSlider->value() - 2); });
     bind(QKeySequence(Qt::Key_BracketRight), [this] { brushSlider->setValue(brushSlider->value() + 2); });
     bind(QKeySequence(Qt::Key_G), [this] { onGenerateTerrain(); });
@@ -281,10 +291,12 @@ void MainWindow::finishGeneration() {
 
 void MainWindow::showTerrain() {
     lastHeights = terrain::withSculpt(baseHeights, sculptOffset);
-    terrainView->setTerrain(lastHeights, lastSeaLevel);
+    if (simulation) simulation->setRock(lastHeights);  // materials stay; the next frame shows it
+    else terrainView->setTerrain(lastHeights, lastSeaLevel);
 }
 
 void MainWindow::beginSculptStroke() {
+    if (materialBrushActive) return;  // pouring is not a sculpt stroke
     sculptUndo.push_back(sculptOffset);
     if (sculptUndo.size() > kSculptHistory) sculptUndo.erase(sculptUndo.begin());
     sculptRedo.clear();
@@ -295,7 +307,50 @@ void MainWindow::onSculptDab(const terrain::SculptDab& dab) {
     if (lastHeights.size() == 0) return;
     lastHeights = terrain::applySculptDab(lastHeights, dab);
     sculptOffset = lastHeights - baseHeights;  // same size: both come from the preview
+    if (simulation) simulation->sculpt(dab);
+    else terrainView->setTerrain(lastHeights, lastSeaLevel);
+}
+
+// --- Material sandbox ----------------------------------------------------------
+
+bool MainWindow::ensureSimulation() {
+    if (simulation) return true;
+    if (lastHeights.size() == 0) return false;
+    simulation = std::make_unique<terrain::MaterialSimulation>(lastHeights);
+    simulation->setRunning(true);
+    playButton->setChecked(true);
+    shownFrame = 0;
+    simulationTimer->start();
+    return true;
+}
+
+void MainWindow::stopSimulation() {
+    if (!simulation) return;
+    simulationTimer->stop();
+    simulation.reset();
+    playButton->setChecked(false);
+    const Eigen::ArrayXXf none;
+    terrainView->setMaterialLayers(none, none, none);
     terrainView->setTerrain(lastHeights, lastSeaLevel);
+}
+
+void MainWindow::onMaterialDab(terrain::Material material, double row, double col, double radius, bool remove) {
+    if (!ensureSimulation()) return;
+    simulation->addMaterial(material, row, col, radius, remove ? -kRemovePerDab : kPourPerDab);
+}
+
+void MainWindow::showSimulationFrame() {
+    if (!simulation) return;
+    const auto frame = simulation->latest();
+    if (frame->frame == shownFrame) return;
+    shownFrame = frame->frame;
+    terrainView->setTerrain(frame->surface, lastSeaLevel);
+    terrainView->setMaterialLayers(frame->sand, frame->water, frame->lava);
+}
+
+void MainWindow::selectMaterial(terrain::Material material) {
+    materialBrushActive = true;
+    terrainView->setMaterialBrush(material);
 }
 
 void MainWindow::undo() {
@@ -334,5 +389,7 @@ void MainWindow::updateHistoryButtons() {
 
 void MainWindow::selectSculptTool(terrain::SculptTool tool) {
     if (QAbstractButton* button = sculptGroup->button(static_cast<int>(tool))) button->setChecked(true);
+    materialBrushActive = false;
+    terrainView->setMaterialBrush(std::nullopt);
     terrainView->setSculptTool(tool);
 }

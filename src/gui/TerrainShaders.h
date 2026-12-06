@@ -145,6 +145,8 @@ in vec3 vNormal;
 uniform float uSeaZ;
 uniform float uMaxZ;
 uniform vec3 uBrush;  // sculpt brush: centre xy, radius in world units (0 = hidden)
+uniform sampler2D uMaterials;  // r = sand, g = water, b = lava thickness (height units)
+uniform float uHasMaterials;
 out vec4 fragColor;
 
 // Thin bright ring with a faint fill: shows where the sculpt brush will act
@@ -217,6 +219,14 @@ void main() {
     float snowLine = 0.68 + (n1 - 0.5) * 0.12;
     float snowCover = smoothstep(snowLine, snowLine + 0.06, t) * (1.0 - smoothstep(0.30, 0.50, slope));
     albedo = mix(albedo, snow, snowCover);
+
+    // Simulated materials on top of the terrain
+    vec3 mats = uHasMaterials > 0.5 ? texture(uMaterials, toUv(p)).rgb : vec3(0.0);
+    float sandCover = smoothstep(0.02, 0.4, mats.r);
+    float lavaCover = smoothstep(0.02, 0.25, mats.b);
+    float waterCover = smoothstep(0.01, 0.12, mats.g);
+    albedo = mix(albedo, mix(vec3(0.60, 0.47, 0.27), vec3(0.74, 0.62, 0.40), n3), sandCover * (1.0 - snowCover));
+    albedo = mix(albedo, vec3(0.04, 0.03, 0.025), lavaCover);  // dark crust between glowing cracks
     albedo *= mix(0.85, 1.1, n3) * mix(1.0, mix(0.7, 1.2, n4), near);
 
     float shadow = sunShadow(vWorld + vec3(0.0, 0.0, 0.002));
@@ -229,6 +239,20 @@ void main() {
     vec3 sky = uZenithColor * (0.45 + 0.55 * n.z) * 0.55;
     vec3 bounce = vec3(0.30, 0.26, 0.18) * (1.0 - n.z) * 0.2;
     vec3 color = albedo * (diffuse * sunColor + (sky + bounce) * ao) + spec * 0.5;
+
+    if (lavaCover > 0.0) {
+        float cracks = smoothstep(0.45, 0.80, fbm(p * 140.0 + n2 * 4.0));
+        vec3 glow = mix(vec3(0.9, 0.08, 0.01), vec3(3.2, 0.75, 0.08), cracks);
+        color += glow * lavaCover * mix(0.4, 1.0, smoothstep(0.05, 1.0, mats.b));
+    }
+    if (waterCover > 0.0) {
+        float deep = 1.0 - exp(-mats.g * 0.4);
+        vec3 body = mix(vec3(0.04, 0.26, 0.27), vec3(0.004, 0.035, 0.08), deep);
+        vec3 wn = normalize(vec3(n.xy * 0.15, 1.0));  // water lies nearly flat
+        float wSpec = pow(max(dot(reflect(-uSunDir, wn), viewDir), 0.0), 120.0) * shadow;
+        vec3 waterColor = body * (uZenithColor * 0.9 + sunColor * 0.25 * diffuse) + wSpec * sunColor * 0.6;
+        color = mix(color, waterColor, waterCover * mix(0.75, 0.95, deep));
+    }
     color = brushOverlay(color, vWorld.xy);
     fragColor = vec4(finish(applyFog(color, vWorld)), 1.0);
 }

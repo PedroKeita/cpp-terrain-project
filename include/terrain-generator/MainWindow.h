@@ -6,12 +6,14 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "MaterialSimulation.h"
 #include "Sculpt.h"
 
 #include <Eigen/Core>
 #include <QMainWindow>
 #include <QPointer>
 #include <functional>
+#include <memory>
 #include <utility>
 #include <vector>
 
@@ -53,6 +55,7 @@ public slots:
     void onExport();                   ///< Generates at a chosen size and writes a file
     void onDecorChanged();             ///< Re-places flowers and animals on the current terrain
     void onSculptDab(const terrain::SculptDab& dab);  ///< Applies one dab to the shown terrain
+    void onMaterialDab(terrain::Material material, double row, double col, double radius, bool remove);
     void undo();                       ///< Undoes a sculpt stroke in sculpt mode, else a sketch stroke
     void redo();
 
@@ -71,6 +74,11 @@ private:
     void beginSculptStroke();
     void updateHistoryButtons();
     void selectSculptTool(terrain::SculptTool tool);
+    void selectMaterial(terrain::Material material);
+    bool ensureSimulation();           ///< Starts the material world on the current terrain
+    void stopSimulation();             ///< Drops all materials, back to the plain terrain
+    void showSimulationFrame();        ///< Pulls the newest simulated frame into the view
+    QWidget* buildSculptTools();
 
     // Layout (MainWindowUi.cpp)
     void buildUi();
@@ -97,6 +105,8 @@ private:
     QToolButton* sculptButton = nullptr;
     QWidget* sculptTools = nullptr;     ///< Raise/Lower/Smooth/Flatten, shown in sculpt mode
     QButtonGroup* sculptGroup = nullptr;
+    QToolButton* playButton = nullptr;
+    bool materialBrushActive = false;
     QToolButton* undoButton = nullptr;
     QToolButton* redoButton = nullptr;
     QToolButton* themeButton = nullptr;
@@ -129,6 +139,9 @@ private:
     std::vector<Eigen::MatrixXd> sculptUndo, sculptRedo;  ///< Offsets before/after each stroke
     Eigen::MatrixXd lastHeights;        ///< Terrain currently shown (empty before the first run)
     double lastSeaLevel = 0.0;
+    std::unique_ptr<terrain::MaterialSimulation> simulation;  ///< Null until material is poured
+    QTimer* simulationTimer = nullptr;  ///< Pulls simulated frames into the view
+    std::uint64_t shownFrame = 0;
 
     MainWindow(const MainWindow&) = delete;
     MainWindow& operator=(const MainWindow&) = delete;

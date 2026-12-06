@@ -34,6 +34,7 @@ constexpr float kSkirtDepth = 0.08f;    ///< How far the block extends below the
 const QVector3D kFogLinear(0.62f, 0.70f, 0.80f);     ///< Horizon haze (linear RGB)
 const QVector3D kZenithLinear(0.22f, 0.38f, 0.66f);  ///< Sky overhead (linear RGB)
 constexpr int kHeightTextureUnit = 0;
+constexpr int kMaterialTextureUnit = 1;
 
 std::unique_ptr<QOpenGLShaderProgram> buildProgram(const char* vertex, const char* fragment) {
     auto program = std::make_unique<QOpenGLShaderProgram>();
@@ -68,6 +69,7 @@ TerrainView::~TerrainView() {
     m_waterVao.destroy();
     m_skyVao.destroy();
     m_heightTexture.reset();
+    m_materialTexture.reset();
     m_terrainShader.reset();
     m_waterShader.reset();
     m_skyShader.reset();
@@ -198,6 +200,7 @@ void TerrainView::initializeGL() {
     glEnable(GL_MULTISAMPLE);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     if (m_hasMesh) m_meshDirty = true;  // context was recreated: re-upload
+    m_materialsDirty = m_materialRows > 0;
 }
 
 void TerrainView::uploadMesh() {
@@ -290,6 +293,7 @@ void TerrainView::paintGL() {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     if (!m_terrainShader || !m_waterShader || !m_skyShader) return;
     if (m_meshDirty) uploadMesh();
+    if (m_materialsDirty) uploadMaterials();
     if (m_decorShader) uploadDecorations();
 
     const QMatrix4x4 viewProj = viewProjection();
@@ -323,6 +327,9 @@ void TerrainView::paintGL() {
     bindTerrainUniforms(*m_terrainShader, eye, sun);
     m_terrainShader->setUniformValue("uSeaZ", m_waterZ);
     m_terrainShader->setUniformValue("uMaxZ", m_mesh.maxZ);
+    m_terrainShader->setUniformValue("uMaterials", kMaterialTextureUnit);
+    m_terrainShader->setUniformValue("uHasMaterials", m_materialTexture ? 1.0f : 0.0f);
+    if (m_materialTexture) m_materialTexture->bind(kMaterialTextureUnit);
     const float brushRadius = m_sculpting && m_brushHit
         ? static_cast<float>(m_sculptRadius) * 2.0f * m_field.halfX / std::max(m_gridWidth - 1, 1) : 0.0f;
     m_terrainShader->setUniformValue("uBrush", m_brushHit ? QVector3D(m_brushHit->x(), m_brushHit->y(), brushRadius)
@@ -331,6 +338,7 @@ void TerrainView::paintGL() {
     glDrawElements(GL_TRIANGLES, m_indexCount, GL_UNSIGNED_INT, nullptr);
     m_terrainVao.release();
     m_terrainShader->release();
+    if (m_materialTexture) m_materialTexture->release(kMaterialTextureUnit);
 
     m_skirtShader->bind();
     m_skirtShader->setUniformValue("uViewProj", viewProj);
@@ -391,6 +399,7 @@ void TerrainView::mousePressEvent(QMouseEvent* e) {
     updateBrushHover(e->pos());
     if (!m_brushHit) return;
     m_strokeTool = m_sculptTool;
+    m_removeMaterial = (e->modifiers() & Qt::ShiftModifier) != 0;
     if (e->modifiers() & Qt::ShiftModifier) m_strokeTool = terrain::SculptTool::Lower;
     if (e->modifiers() & Qt::ControlModifier) m_strokeTool = terrain::SculptTool::Smooth;
     m_flattenTarget = m_brushHit->z() / std::max(m_mesh.heightScale, 1e-6f);

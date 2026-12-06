@@ -40,6 +40,10 @@ const QHash<QString, QString>& iconPaths() {
         {"lower", R"(<path d="M3 13c3.5 0 5 6 9 6s5.5-6 9-6"/><path d="M12 3v9M8.5 8.5 12 12l3.5-3.5"/>)"},
         {"smooth", R"(<path d="M3 15c2-3 3-3 4.5-1S10 17 12 14s3-4 4.5-2 2.5 3 4.5 1"/><path d="M3 20h18" stroke-dasharray="2 2"/>)"},
         {"flatten", R"(<path d="M3 17c2 0 2.5-3 4.5-3h9c2 0 2.5 3 4.5 3"/><path d="M7.5 14h9"/><path d="M12 4v6M9.5 7.5 12 10l2.5-2.5"/>)"},
+        {"sand", R"(<path d="M3 20c2-5 4.5-8 9-8s7 3 9 8Z"/><circle cx="12" cy="5" r=".9" fill="currentColor"/><circle cx="9" cy="8" r=".9" fill="currentColor"/><circle cx="15" cy="8" r=".9" fill="currentColor"/>)"},
+        {"lava", R"(<path d="M12 2.5c1.5 3 4.5 4.5 4.5 8.5a4.5 4.5 0 0 1-9 0c0-1.8.8-3 1.8-4 .2 1.5 1 2.3 1.8 2.5-.5-2.5.2-5 .9-7z"/><path d="M3 21c2.5-1.5 4-1.5 6 0s4 1.5 6 0 3.5-1.5 6 0"/>)"},
+        {"pause", R"(<path d="M8 5v14M16 5v14" stroke-width="3"/>)"},
+        {"reset", R"(<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 3.5v5h5"/>)"},
         {"logo", R"(<path d="M2 20 9 7l4.2 6.8L16 9.5 22 20Z" fill="currentColor" stroke="none"/>)"},
     };
     return paths;

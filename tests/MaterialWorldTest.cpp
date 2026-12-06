@@ -207,3 +207,24 @@ TEST(MaterialWorld, ClearMaterialsLeavesOnlyRock) {
     w.clearMaterials();
     EXPECT_FLOAT_EQ(w.totalMass(Material::Water) + w.totalMass(Material::Lava), 0.0f);
 }
+
+TEST(Lava, RunsDownASlope) {
+    // Ramp falling 1 unit per cell towards +column, like a mountain flank
+    Eigen::MatrixXd ramp(41, 61);
+    for (int r = 0; r < 41; ++r)
+        for (int c = 0; c < 61; ++c) ramp(r, c) = 60.0 - c;
+    MaterialWorld w(ramp);
+    w.add(Material::Lava, 20, 10, 4.0, 3.0f);
+    run(w, 3.0f);
+
+    // Centre of mass of the lava, liquid or already crusted into new rock, moved down the slope
+    double mass = 0.0, column = 0.0;
+    for (int r = 0; r < w.rows(); ++r)
+        for (int c = 0; c < w.cols(); ++c) {
+            const double m = w.layer(Material::Lava)(r, c) + (w.layer(Material::Rock)(r, c) - ramp(r, c));
+            mass += m;
+            column += m * c;
+        }
+    ASSERT_GT(mass, 0.0);
+    EXPECT_GT(column / mass, 18.0);
+}

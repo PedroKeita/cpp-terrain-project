@@ -149,7 +149,7 @@ void MaterialWorld::flowFluid(Grid& depth, const Grid& base, Flux& f, float cond
                               float dt) {
     const int R = rows(), C = cols();
     const Grid level = base + depth;
-    const float keep = 1.0f - damping;
+    const float keep = std::exp(-damping * dt);  // damping is per second: same feel at any step size
     const float gain = dt * conductance;
 
     for (int r = 0; r < R; ++r) {
@@ -188,7 +188,7 @@ void MaterialWorld::flowFluid(Grid& depth, const Grid& base, Flux& f, float cond
 }
 
 void MaterialWorld::coolLava(float dt) {
-    const float cooled = 1.0f - std::exp(-m_params.lavaCooling * dt);
+    const float cooled = m_params.lavaCooling * dt;
     const float quench = m_params.quenchRate * dt;
     for (int r = 0; r < rows(); ++r) {
         for (int c = 0; c < cols(); ++c) {
@@ -199,7 +199,7 @@ void MaterialWorld::coolLava(float dt) {
             lava -= q;
             m_water(r, c) -= q;
             m_steam += q;
-            const float solid = lava * cooled;
+            const float solid = std::min(lava, cooled);
             lava -= solid;
             m_rock(r, c) += q + solid;
         }

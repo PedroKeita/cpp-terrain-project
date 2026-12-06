@@ -27,13 +27,13 @@ enum class Material { Rock, Sand, Water, Lava };
 struct MaterialParams {
     float sandRepose = 0.8f;      ///< Steepest stable sand slope (height per cell)
     float sandRate = 0.5f;        ///< Fraction of the excess slope removed per substep
-    float waterFlow = 9.81f;      ///< Pipe conductance: gravity * pipe area / length
-    float waterDamping = 0.02f;   ///< Flux lost per substep (lets the water settle)
+    float waterFlow = 40.0f;      ///< Pipe conductance: gravity * pipe area / length
+    float waterDamping = 1.2f;    ///< Fraction of flux lost per second (lets the water settle)
     float filmDepth = 0.01f;      ///< Water thinner than this soaks into the ground...
     float filmSoak = 0.01f;       ///< ...at this many height units per second (0 = off)
-    float lavaFlow = 0.6f;
-    float lavaDamping = 0.15f;
-    float lavaCooling = 0.08f;    ///< Fraction of lava turning to rock per second
+    float lavaFlow = 15.0f;
+    float lavaDamping = 2.5f;     ///< Higher than water: lava is viscous
+    float lavaCooling = 0.25f;    ///< Lava height per second that crusts into rock (thin flows freeze first)
     float quenchRate = 3.0f;      ///< Lava height per second turned to rock by water
     float maxSubstep = 1.0f / 60.0f;
 };

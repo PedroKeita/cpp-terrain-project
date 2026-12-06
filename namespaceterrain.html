@@ -196,6 +196,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a7f3ba3d88fdb805cbc6a2c3efd89a157"><td class="mdescLeft">&#160;</td><td class="mdescRight">Soft thermal-like erosion: moves material from steep cells to lower neighbours (mass-conserving).  <br /></td></tr>
 <tr class="memitem:a1fc754ef3c2c934d81cc67d143e95c67" id="r_a1fc754ef3c2c934d81cc67d143e95c67"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structterrain_1_1_terrain_mesh.html">TerrainMesh</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fc754ef3c2c934d81cc67d143e95c67">buildTerrainMesh</a> (const Eigen::MatrixXd &amp;heights, double worldSize=2.0, double verticalExaggeration=0.5)</td></tr>
 <tr class="memdesc:a1fc754ef3c2c934d81cc67d143e95c67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a mesh with smooth per-vertex normals (central differences).  <br /></td></tr>
+<tr class="memitem:a46eb8a4cda43ce363495fca38bf0790c" id="r_a46eb8a4cda43ce363495fca38bf0790c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46eb8a4cda43ce363495fca38bf0790c">buildTerrainSkirt</a> (const <a class="el" href="structterrain_1_1_terrain_mesh.html">TerrainMesh</a> &amp;mesh, int cols, int rows, float baseZ, float minTop=-std::numeric_limits&lt; float &gt;::infinity())</td></tr>
+<tr class="memdesc:a46eb8a4cda43ce363495fca38bf0790c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Side walls hanging from the mesh border down to baseZ, so the terrain reads as a solid block (diorama look).  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="a1c707bdb561ac081575b549a98caa1af" name="a1c707bdb561ac081575b549a98caa1af"></a>
@@ -411,7 +413,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="_decorations_8h_source.html#l00015">Deer</a>, <a class="el" href="_decorations_8h_source.html#l00015">Flower</a>, and <a class="el" href="_decorations_8h_source.html#l00015">Sheep</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00148">TerrainView::initializeGL()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -462,13 +464,73 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_terrain_mesh_8cpp_source.html#l00014">14</a> of file <a class="el" href="_terrain_mesh_8cpp_source.html">TerrainMesh.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_terrain_mesh_8h_source.html#l00025">terrain::TerrainMesh::heightScale</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00024">terrain::TerrainMesh::indices</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00021">terrain::TerrainMesh::kFloatsPerVertex</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00027">terrain::TerrainMesh::maxZ</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00026">terrain::TerrainMesh::minZ</a>, and <a class="el" href="_terrain_mesh_8h_source.html#l00023">terrain::TerrainMesh::vertices</a>.</p>
+<p class="reference">References <a class="el" href="_terrain_mesh_8h_source.html#l00026">terrain::TerrainMesh::heightScale</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00025">terrain::TerrainMesh::indices</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00022">terrain::TerrainMesh::kFloatsPerVertex</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00028">terrain::TerrainMesh::maxZ</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00027">terrain::TerrainMesh::minZ</a>, and <a class="el" href="_terrain_mesh_8h_source.html#l00024">terrain::TerrainMesh::vertices</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00081">TerrainView::setTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00084">TerrainView::setTerrain()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespaceterrain_a1fc754ef3c2c934d81cc67d143e95c67_icgraph.svg" width="411" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a46eb8a4cda43ce363495fca38bf0790c" name="a46eb8a4cda43ce363495fca38bf0790c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46eb8a4cda43ce363495fca38bf0790c">&#9670;&#160;</a></span>buildTerrainSkirt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; float &gt; terrain::buildTerrainSkirt </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structterrain_1_1_terrain_mesh.html">TerrainMesh</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>cols</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>rows</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>baseZ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>minTop</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-std::numeric_limits&lt;float&gt;::infinity()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Side walls hanging from the mesh border down to baseZ, so the terrain reads as a solid block (diorama look). </p>
+<p>Returns a flat triangle list with the same vertex layout as <a class="el" href="structterrain_1_1_terrain_mesh.html" title="Interleaved vertex data (px, py, pz, nx, ny, nz) plus triangle indices.">TerrainMesh</a> (position + outward horizontal normal). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cols,rows</td><td>Grid size the mesh was built from. </td></tr>
+    <tr><td class="paramname">minTop</td><td>Walls reach at least this height (e.g. the water surface). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>if the mesh does not match cols x rows. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_terrain_mesh_8cpp_source.html#l00066">66</a> of file <a class="el" href="_terrain_mesh_8cpp_source.html">TerrainMesh.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_terrain_mesh_8h_source.html#l00022">terrain::TerrainMesh::kFloatsPerVertex</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00030">terrain::TerrainMesh::vertexCount()</a>, and <a class="el" href="_terrain_mesh_8h_source.html#l00024">terrain::TerrainMesh::vertices</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespaceterrain_a46eb8a4cda43ce363495fca38bf0790c_cgraph.svg" width="388" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -648,7 +710,7 @@ Here is the caller graph for this function:</div>
 <li>Domain warping removes the "drawn with a pen" look.</li>
 <li>Ridged multifractal detail is added proportionally to height (suppressed on plateaus), plus gentle plains noise.</li>
 <li>Hydraulic (droplet) erosion carves gullies and deposits sediment.</li>
-<li>Soft erosion; drawn valleys/water are re-imposed so sediment cannot fill them, then everything below sea level is flattened into water.</li>
+<li>Soft erosion; drawn valleys/water are re-imposed so sediment cannot fill them. Terrain below sea level is kept as seabed (lakes and seas have depth).</li>
 </ol>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -659,7 +721,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_layered_terrain_8cpp_source.html#l00134">134</a> of file <a class="el" href="_layered_terrain_8cpp_source.html">LayeredTerrain.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_terrain_filters_8cpp_source.html#l00042">applySoftErosion()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00028">terrain::LayeredParams::baseLevel</a>, <a class="el" href="_sketch_layers_8h_source.html#l00037">terrain::SketchLayers::cols()</a>, <a class="el" href="_noise_fields_8cpp_source.html#l00072">domainWarp()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00038">terrain::LayeredParams::erosionDensity</a>, <a class="el" href="_layered_terrain_8h_source.html#l00036">terrain::LayeredParams::erosionIterations</a>, <a class="el" href="_sketch_layers_8h_source.html#l00040">terrain::SketchLayers::isConsistent()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00037">terrain::LayeredParams::maxErosionSize</a>, <a class="el" href="_layered_terrain_8h_source.html#l00030">terrain::LayeredParams::mountainSpread</a>, <a class="el" href="_layered_terrain_8h_source.html#l00024">terrain::LayeredParams::peakHeight</a>, <a class="el" href="_layered_terrain_8h_source.html#l00031">terrain::LayeredParams::peakSharpness</a>, <a class="el" href="_sketch_layers_8h_source.html#l00036">terrain::SketchLayers::rows()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00029">terrain::LayeredParams::seaLevel</a>, <a class="el" href="_layered_terrain_8h_source.html#l00023">terrain::LayeredParams::seed</a>, <a class="el" href="_constraint_solver_8cpp_source.html#l00107">solveConstrainedSurface()</a>, and <a class="el" href="_layered_terrain_8h_source.html#l00033">terrain::LayeredParams::warpAmplitude</a>.</p>
+<p class="reference">References <a class="el" href="_terrain_filters_8cpp_source.html#l00042">applySoftErosion()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00028">terrain::LayeredParams::baseLevel</a>, <a class="el" href="_sketch_layers_8h_source.html#l00037">terrain::SketchLayers::cols()</a>, <a class="el" href="_noise_fields_8cpp_source.html#l00072">domainWarp()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00038">terrain::LayeredParams::erosionDensity</a>, <a class="el" href="_layered_terrain_8h_source.html#l00036">terrain::LayeredParams::erosionIterations</a>, <a class="el" href="_sketch_layers_8h_source.html#l00040">terrain::SketchLayers::isConsistent()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00037">terrain::LayeredParams::maxErosionSize</a>, <a class="el" href="_layered_terrain_8h_source.html#l00030">terrain::LayeredParams::mountainSpread</a>, <a class="el" href="_layered_terrain_8h_source.html#l00024">terrain::LayeredParams::peakHeight</a>, <a class="el" href="_layered_terrain_8h_source.html#l00031">terrain::LayeredParams::peakSharpness</a>, <a class="el" href="_sketch_layers_8h_source.html#l00036">terrain::SketchLayers::rows()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00023">terrain::LayeredParams::seed</a>, <a class="el" href="_constraint_solver_8cpp_source.html#l00107">solveConstrainedSurface()</a>, and <a class="el" href="_layered_terrain_8h_source.html#l00033">terrain::LayeredParams::warpAmplitude</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1198,7 +1260,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_heightmap_export_8cpp_source.html#l00068">68</a> of file <a class="el" href="_heightmap_export_8cpp_source.html">HeightmapExport.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_terrain_mesh_8h_source.html#l00024">terrain::TerrainMesh::indices</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00021">terrain::TerrainMesh::kFloatsPerVertex</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00029">terrain::TerrainMesh::vertexCount()</a>, and <a class="el" href="_terrain_mesh_8h_source.html#l00023">terrain::TerrainMesh::vertices</a>.</p>
+<p class="reference">References <a class="el" href="_terrain_mesh_8h_source.html#l00025">terrain::TerrainMesh::indices</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00022">terrain::TerrainMesh::kFloatsPerVertex</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00030">terrain::TerrainMesh::vertexCount()</a>, and <a class="el" href="_terrain_mesh_8h_source.html#l00024">terrain::TerrainMesh::vertices</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

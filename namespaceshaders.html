@@ -103,6 +103,8 @@ Variables</h2></td></tr>
 <tr class="memitem:a1758a3a09f93f4cf98c939008dfd2968" id="r_a1758a3a09f93f4cf98c939008dfd2968"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1758a3a09f93f4cf98c939008dfd2968">kWaterFragment</a></td></tr>
 <tr class="memitem:a3df5ec86dc66cd9dd934e171ec067dda" id="r_a3df5ec86dc66cd9dd934e171ec067dda"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3df5ec86dc66cd9dd934e171ec067dda">kDecorVertex</a></td></tr>
 <tr class="memitem:a93ff1d694b9d1ffffb9e1031fab5639d" id="r_a93ff1d694b9d1ffffb9e1031fab5639d"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93ff1d694b9d1ffffb9e1031fab5639d">kDecorFragment</a></td></tr>
+<tr class="memitem:ad52f1bd316f298561d867e5592a68b6b" id="r_ad52f1bd316f298561d867e5592a68b6b"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad52f1bd316f298561d867e5592a68b6b">kSkirtFragment</a></td></tr>
+<tr class="memdesc:ad52f1bd316f298561d867e5592a68b6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Side walls of the terrain block: soil and rock strata, water seen through the glass.  <br /></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="a93ff1d694b9d1ffffb9e1031fab5639d" name="a93ff1d694b9d1ffffb9e1031fab5639d"></a>
@@ -140,9 +142,9 @@ Variables</h2></td></tr>
 <div class="line"><span class="stringliteral">)&quot;</span></div>
 <div class="ttc" id="a_terrain_shaders_8h_html_aecbd6c7f557c147e88d5c391478be37d"><div class="ttname"><a href="_terrain_shaders_8h.html#aecbd6c7f557c147e88d5c391478be37d">TERRAIN_SHADER_COMMON</a></div><div class="ttdeci">#define TERRAIN_SHADER_COMMON</div><div class="ttdoc">Helpers shared by the terrain and water fragment shaders.</div><div class="ttdef"><b>Definition</b> <a href="_terrain_shaders_8h_source.html#l00016">TerrainShaders.h:16</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00271">271</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00301">301</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00148">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>
@@ -191,9 +193,63 @@ Variables</h2></td></tr>
 <div class="line"><span class="stringliteral">}</span></div>
 <div class="line"><span class="stringliteral">)&quot;</span></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00245">245</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00275">275</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00148">TerrainView::initializeGL()</a>.</p>
+
+</div>
+</div>
+<a id="ad52f1bd316f298561d867e5592a68b6b" name="ad52f1bd316f298561d867e5592a68b6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad52f1bd316f298561d867e5592a68b6b">&#9670;&#160;</a></span>kSkirtFragment</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* shaders::kSkirtFragment</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">= <span class="stringliteral">&quot;#version 330 core\n&quot;</span> <a class="code hl_define" href="_terrain_shaders_8h.html#aecbd6c7f557c147e88d5c391478be37d">TERRAIN_SHADER_COMMON</a> R<span class="stringliteral">&quot;(</span></div>
+<div class="line"><span class="stringliteral">in vec3 vWorld;</span></div>
+<div class="line"><span class="stringliteral">in vec3 vNormal;</span></div>
+<div class="line"><span class="stringliteral">out vec4 fragColor;</span></div>
+<div class="line"><span class="stringliteral">void main() {</span></div>
+<div class="line"><span class="stringliteral">    vec3 n = normalize(vNormal);</span></div>
+<div class="line"><span class="stringliteral">    float below = heightAt(vWorld.xy) - vWorld.z;  // depth under the ground surface</span></div>
+<div class="line"><span class="stringliteral">    float light = max(dot(n, uSunDir), 0.0);</span></div>
+<div class="line"><span class="stringliteral">    vec3 color;</span></div>
+<div class="line"><span class="stringliteral">    if (below &lt; 0.0) {</span></div>
+<div class="line"><span class="stringliteral">        // Above the ground but under the water line: show the water body from the side</span></div>
+<div class="line"><span class="stringliteral">        color = vec3(0.01, 0.10, 0.14) * (light * 1.5 + 0.6);</span></div>
+<div class="line"><span class="stringliteral">    } else {</span></div>
+<div class="line"><span class="stringliteral">        float noise = fbm(vec2(vWorld.x + vWorld.y, vWorld.z) * 90.0);</span></div>
+<div class="line"><span class="stringliteral">        float strata = 0.5 + 0.5 * sin(vWorld.z * 220.0 + noise * 5.0);</span></div>
+<div class="line"><span class="stringliteral">        vec3 soil = vec3(0.20, 0.13, 0.08);</span></div>
+<div class="line"><span class="stringliteral">        vec3 rock = vec3(0.17, 0.16, 0.15);</span></div>
+<div class="line"><span class="stringliteral">        vec3 albedo = mix(soil, rock, smoothstep(0.01, 0.04, below));</span></div>
+<div class="line"><span class="stringliteral">        albedo *= mix(0.6, 1.2, strata) * mix(0.8, 1.15, noise);</span></div>
+<div class="line"><span class="stringliteral">        albedo = mix(vec3(0.07, 0.16, 0.04), albedo, smoothstep(0.0008, 0.003, below));  // grass lip</span></div>
+<div class="line"><span class="stringliteral">        color = albedo * (light * vec3(1.0, 0.9, 0.75) * 2.2 + uZenithColor * 1.1 + vec3(0.12, 0.09, 0.06));</span></div>
+<div class="line"><span class="stringliteral">        color *= mix(1.0, 0.55, smoothstep(0.02, 0.12, below));  // darker towards the base</span></div>
+<div class="line"><span class="stringliteral">    }</span></div>
+<div class="line"><span class="stringliteral">    fragColor = vec4(finish(applyFog(color, vWorld)), 1.0);</span></div>
+<div class="line"><span class="stringliteral">}</span></div>
+<div class="line"><span class="stringliteral">)&quot;</span></div>
+</div><!-- fragment -->
+<p>Side walls of the terrain block: soil and rock strata, water seen through the glass. </p>
+
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00317">317</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00148">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>
@@ -236,9 +292,9 @@ Variables</h2></td></tr>
 <div class="line"><span class="stringliteral">}</span></div>
 <div class="line"><span class="stringliteral">)&quot;</span></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00107">107</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00108">108</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00148">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>
@@ -272,9 +328,9 @@ Variables</h2></td></tr>
 <div class="line"><span class="stringliteral">}</span></div>
 <div class="line"><span class="stringliteral">)&quot;</span></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00096">96</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00097">97</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00148">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>
@@ -298,9 +354,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00141">141</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00142">142</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00148">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>
@@ -337,9 +393,9 @@ Variables</h2></td></tr>
 <div class="line"><span class="stringliteral">}</span></div>
 <div class="line"><span class="stringliteral">)&quot;</span></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00127">127</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00128">128</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00148">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>
@@ -363,9 +419,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00209">209</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00236">236</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00148">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>
@@ -399,9 +455,9 @@ Variables</h2></td></tr>
 <div class="line"><span class="stringliteral">}</span></div>
 <div class="line"><span class="stringliteral">)&quot;</span></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00198">198</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00225">225</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00148">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>

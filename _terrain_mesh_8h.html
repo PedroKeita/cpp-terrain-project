@@ -97,11 +97,12 @@ $(function(){initNavTree('_terrain_mesh_8h.html','',''); });
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Eigen/Core&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for TerrainMesh.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_terrain_mesh_8h__incl.svg" width="279" height="131"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_terrain_mesh_8h__incl.svg" width="360" height="131"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
@@ -124,6 +125,8 @@ Namespaces</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a1fc754ef3c2c934d81cc67d143e95c67" id="r_a1fc754ef3c2c934d81cc67d143e95c67"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structterrain_1_1_terrain_mesh.html">TerrainMesh</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceterrain.html#a1fc754ef3c2c934d81cc67d143e95c67">terrain::buildTerrainMesh</a> (const Eigen::MatrixXd &amp;heights, double worldSize=2.0, double verticalExaggeration=0.5)</td></tr>
 <tr class="memdesc:a1fc754ef3c2c934d81cc67d143e95c67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a mesh with smooth per-vertex normals (central differences).  <br /></td></tr>
+<tr class="memitem:a46eb8a4cda43ce363495fca38bf0790c" id="r_a46eb8a4cda43ce363495fca38bf0790c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceterrain.html#a46eb8a4cda43ce363495fca38bf0790c">terrain::buildTerrainSkirt</a> (const <a class="el" href="structterrain_1_1_terrain_mesh.html">TerrainMesh</a> &amp;mesh, int cols, int rows, float baseZ, float minTop=-std::numeric_limits&lt; float &gt;::infinity())</td></tr>
+<tr class="memdesc:a46eb8a4cda43ce363495fca38bf0790c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Side walls hanging from the mesh border down to baseZ, so the terrain reads as a solid block (diorama look).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Converts a heightmap into a GPU-ready indexed triangle mesh. </p>

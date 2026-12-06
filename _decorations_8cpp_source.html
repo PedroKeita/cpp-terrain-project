@@ -166,7 +166,7 @@ $(function(){initNavTree('_decorations_8cpp_source.html','',''); });
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                f.y = frame.worldY(fr);</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                f.z = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(h * frame.zScale);</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                f.yaw = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(unit(rng) * 2.0 * kPi);</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                f.scale = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(0.75 + 0.6 * unit(rng));</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                f.scale = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(0.5 + 0.35 * unit(rng));</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                f.color = kFlowerColors[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(unit(rng) * std::size(kFlowerColors)) %</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                                        std::size(kFlowerColors)];</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                out.push_back(f);</div>

@@ -39,6 +39,7 @@ var namespaceterrain =
     [ "applySoftErosion", "namespaceterrain.html#a7f3ba3d88fdb805cbc6a2c3efd89a157", null ],
     [ "buildDecorShape", "namespaceterrain.html#a26642a895fb31e0fcbea407c123208f7", null ],
     [ "buildTerrainMesh", "namespaceterrain.html#a1fc754ef3c2c934d81cc67d143e95c67", null ],
+    [ "buildTerrainSkirt", "namespaceterrain.html#a46eb8a4cda43ce363495fca38bf0790c", null ],
     [ "domainWarp", "namespaceterrain.html#acc6c2be8e36ffef7a15ddc47025d8865", null ],
     [ "euclideanDistanceTransform", "namespaceterrain.html#a3a5382a01a24f1ff107def081a7f6d27", null ],
     [ "fbm", "namespaceterrain.html#ab2fa7737a1706816f3c0f8920fabe67e", null ],

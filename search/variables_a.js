@@ -13,11 +13,12 @@ var searchData=
   ['klivedelayms_10',['kLiveDelayMs',['../namespaceui.html#a5cc87980446a46fb50a7e08097e02f9d',1,'ui']]],
   ['kmaxbrushsize_11',['kMaxBrushSize',['../namespaceui.html#a3882af49c0b940e60ae0af6b177fbae7',1,'ui']]],
   ['krailiconsize_12',['kRailIconSize',['../namespaceui.html#aea3244b89b1a8bae58628882bf7694ae',1,'ui']]],
-  ['kskyfragment_13',['kSkyFragment',['../namespaceshaders.html#ab13fec3567e664292c2a6e8bc4eebfec',1,'shaders']]],
-  ['kskyvertex_14',['kSkyVertex',['../namespaceshaders.html#a653b28e8b9577d361aaa4ae5c1b249e6',1,'shaders']]],
-  ['kterrainfragment_15',['kTerrainFragment',['../namespaceshaders.html#a2a006ce45de160ee4bb4c982788a09fd',1,'shaders']]],
-  ['kterrainsize_16',['kTerrainSize',['../namespaceui.html#acb6786d6f432178609f32e95080c651a',1,'ui']]],
-  ['kterrainvertex_17',['kTerrainVertex',['../namespaceshaders.html#ac0c14d34df8a9d7f6c6927022dbe4911',1,'shaders']]],
-  ['kwaterfragment_18',['kWaterFragment',['../namespaceshaders.html#a1758a3a09f93f4cf98c939008dfd2968',1,'shaders']]],
-  ['kwatervertex_19',['kWaterVertex',['../namespaceshaders.html#adab86d246951aa8a0f4ee2d05223a686',1,'shaders']]]
+  ['kskirtfragment_13',['kSkirtFragment',['../namespaceshaders.html#ad52f1bd316f298561d867e5592a68b6b',1,'shaders']]],
+  ['kskyfragment_14',['kSkyFragment',['../namespaceshaders.html#ab13fec3567e664292c2a6e8bc4eebfec',1,'shaders']]],
+  ['kskyvertex_15',['kSkyVertex',['../namespaceshaders.html#a653b28e8b9577d361aaa4ae5c1b249e6',1,'shaders']]],
+  ['kterrainfragment_16',['kTerrainFragment',['../namespaceshaders.html#a2a006ce45de160ee4bb4c982788a09fd',1,'shaders']]],
+  ['kterrainsize_17',['kTerrainSize',['../namespaceui.html#acb6786d6f432178609f32e95080c651a',1,'ui']]],
+  ['kterrainvertex_18',['kTerrainVertex',['../namespaceshaders.html#ac0c14d34df8a9d7f6c6927022dbe4911',1,'shaders']]],
+  ['kwaterfragment_19',['kWaterFragment',['../namespaceshaders.html#a1758a3a09f93f4cf98c939008dfd2968',1,'shaders']]],
+  ['kwatervertex_20',['kWaterVertex',['../namespaceshaders.html#adab86d246951aa8a0f4ee2d05223a686',1,'shaders']]]
 ];

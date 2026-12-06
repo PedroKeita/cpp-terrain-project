@@ -1,0 +1,5 @@
+<map id="terrain::buildTerrainSkirt" name="terrain::buildTerrainSkirt">
+<area shape="rect" id="Node000001" title="Side walls hanging from the mesh border down to baseZ, so the terrain reads as a solid block (diorama..." alt="" coords="5,14,184,42"/>
+<area shape="rect" id="Node000002" href="$structterrain_1_1_terrain_mesh.html#aad317147eae8e26c9b6c57de1cbbd03c" title=" " alt="" coords="232,5,383,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,25,218,27,213,28,184,30"/>
+</map>

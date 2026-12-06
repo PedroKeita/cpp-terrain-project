@@ -1,5 +1,7 @@
 var NAVTREEINDEX1 =
 {
+"structterrain_1_1_decor_instance.html#a3d049b9a1216a006a4eb3d5c6b48c61f":[1,0,0,2,3],
+"structterrain_1_1_decor_instance.html#a61411fe9defff76011c7f48c9c423250":[0,0,1,2,5],
 "structterrain_1_1_decor_instance.html#a61411fe9defff76011c7f48c9c423250":[1,0,0,2,5],
 "structterrain_1_1_decor_instance.html#a7534acf78898a60b3e57fd628ed7f87d":[0,0,1,2,6],
 "structterrain_1_1_decor_instance.html#a7534acf78898a60b3e57fd628ed7f87d":[1,0,0,2,6],

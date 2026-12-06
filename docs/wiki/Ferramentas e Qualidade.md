@@ -39,7 +39,7 @@ Proposta `.github/workflows/ci.yml`:
 ```bash
 cmake -S . -B build-cov -DTERRAIN_BUILD_APP=OFF -DCMAKE_CXX_FLAGS="--coverage"
 cmake --build build-cov && ctest --test-dir build-cov
-gcovr -r . --filter src/core   # meta: ≥ 80% no núcleo
+gcovr -r . --filter "src/(generation|sandbox|life|output)"   # meta: ≥ 80% no núcleo
 ```
 
 ## Testes que faltam

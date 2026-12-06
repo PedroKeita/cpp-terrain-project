@@ -39,15 +39,15 @@ flowchart LR
 | Módulo | Arquivo | Responsabilidade | Em uso? |
 |---|---|---|---|
 | SketchLayers | `include/.../SketchLayers.h` | Máscaras por pincel (`ridge`, `valley`, `plateau`, `water`) | ✅ |
-| ConstraintSolver | `src/core/ConstraintSolver.cpp` | Screened Poisson com restrições ponderadas (LDLT) | ✅ |
-| NoiseFields | `src/core/NoiseFields.cpp` | fBm, ridged multifractal, domain warp, bilinear | ✅ |
-| PerlinNoise | `src/core/PerlinNoise.cpp` | Ruído de Perlin com semente | ✅ |
-| HydraulicErosion | `src/core/HydraulicErosion.cpp` | Erosão por gotas (Beyer 2015) | ✅ |
-| TerrainFilters | `src/core/TerrainFilters.cpp` | `applySoftErosion` (✅), `adaptiveSmooth` (⚠️ sem uso) | parcial |
-| LayeredTerrain | `src/core/LayeredTerrain.cpp` | Orquestra o pipeline inteiro | ✅ |
-| TerrainMesh | `src/core/TerrainMesh.cpp` | Heightmap → vértices/normais/índices | ✅ |
-| DistanceTransform | `src/core/DistanceTransform.cpp` | EDT exata O(n) | ⚠️ sem uso desde a Fase 1 |
-| TerrainGenerator | `src/core/TerrainGenerator.cpp` | Reconstrução de Poisson a partir de gradientes | ⚠️ sem uso |
+| ConstraintSolver | `src/generation/ConstraintSolver.cpp` | Screened Poisson com restrições ponderadas (LDLT) | ✅ |
+| NoiseFields | `src/generation/NoiseFields.cpp` | fBm, ridged multifractal, domain warp, bilinear | ✅ |
+| PerlinNoise | `src/generation/PerlinNoise.cpp` | Ruído de Perlin com semente | ✅ |
+| HydraulicErosion | `src/generation/HydraulicErosion.cpp` | Erosão por gotas (Beyer 2015) | ✅ |
+| TerrainFilters | `src/generation/TerrainFilters.cpp` | `applySoftErosion` (✅), `adaptiveSmooth` (⚠️ sem uso) | parcial |
+| LayeredTerrain | `src/generation/LayeredTerrain.cpp` | Orquestra o pipeline inteiro | ✅ |
+| TerrainMesh | `src/output/TerrainMesh.cpp` | Heightmap → vértices/normais/índices | ✅ |
+| DistanceTransform | `src/generation/DistanceTransform.cpp` | EDT exata O(n) | ✅ fundo dos lagos (distância até a margem) |
+| TerrainGenerator | `src/generation/TerrainGenerator.cpp` | Reconstrução de Poisson a partir de gradientes | ⚠️ sem uso |
 
 > Os ⚠️ estão discutidos em [[Plano de Refatoração#R3 — Código sem uso]].
 

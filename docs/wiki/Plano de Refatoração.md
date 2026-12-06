@@ -13,7 +13,7 @@ Prioridade: 🔴 alta · 🟡 média · 🟢 baixa. Cada item diz **o problema**
 **Prioridade:** 🔴 · ✅ **Feito** (`b4d359b`): comprimentos em "células de referência" (mapa de 256), teste `ShapeIsIndependentOfResolution`.
 **Problema:** `mountainSpread`, `warpAmplitude`, `kDetailFrequency`, `kWarpFrequency`, `kRidgeProfileFreq`
 e o raio da erosão estão **em células**. Gerar em 512² ou 1024² muda o visual (montanhas 2–4× mais estreitas, ruído mais fino).
-**Onde:** `src/core/LayeredTerrain.cpp`, `HydraulicErosion.h`.
+**Onde:** `src/generation/LayeredTerrain.cpp`, `HydraulicErosion.h`.
 **Fazer:** expressar tudo em **unidades de mundo** (fração do lado do mapa) e converter para células
 dentro do pipeline (`cells = worldUnits × size`). Teste: gerar em 128² e 256², reduzir o maior para 128² e comparar (erro baixo).
 **Desbloqueia:** exportação em alta resolução ([[Roadmap#Fase 4 — Exportação e produtividade]]).

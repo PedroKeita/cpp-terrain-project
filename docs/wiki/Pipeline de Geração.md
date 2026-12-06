@@ -5,7 +5,7 @@ updated: 2026-12-05
 
 # Pipeline de Geração
 
-Voltar: [[00 - Index]] · Código: `src/core/LayeredTerrain.cpp` · Ver: [[Arquitetura]], [[Referências de Pesquisa]]
+Voltar: [[00 - Index]] · Código: `src/generation/LayeredTerrain.cpp` · Ver: [[Arquitetura]], [[Referências de Pesquisa]]
 
 ```mermaid
 flowchart TD

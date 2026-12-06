@@ -8,6 +8,7 @@
 
 #include <Eigen/Core>
 #include <cstdint>
+#include <limits>
 #include <vector>
 
 namespace terrain {
@@ -39,6 +40,19 @@ struct TerrainMesh {
 TerrainMesh buildTerrainMesh(const Eigen::MatrixXd& heights,
                              double worldSize = 2.0,
                              double verticalExaggeration = 0.5);
+
+/**
+ * @brief Side walls hanging from the mesh border down to baseZ, so the terrain
+ *        reads as a solid block (diorama look).
+ *
+ * Returns a flat triangle list with the same vertex layout as TerrainMesh
+ * (position + outward horizontal normal).
+ * @param cols, rows Grid size the mesh was built from.
+ * @param minTop Walls reach at least this height (e.g. the water surface).
+ * @throws std::invalid_argument if the mesh does not match cols x rows.
+ */
+std::vector<float> buildTerrainSkirt(const TerrainMesh& mesh, int cols, int rows, float baseZ,
+                                     float minTop = -std::numeric_limits<float>::infinity());
 
 } // namespace terrain
 

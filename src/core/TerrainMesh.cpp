@@ -63,4 +63,29 @@ TerrainMesh buildTerrainMesh(const Eigen::MatrixXd& heights, double worldSize,
     return mesh;
 }
 
+std::vector<float> buildTerrainSkirt(const TerrainMesh& mesh, int cols, int rows, float baseZ,
+                                     float minTop) {
+    if (cols < 2 || rows < 2 || mesh.vertexCount() != static_cast<std::size_t>(cols) * rows)
+        throw std::invalid_argument("buildTerrainSkirt: mesh does not match the grid size");
+
+    std::vector<float> out;
+    auto vertex = [&](std::size_t index, bool bottom, float nx, float ny) {
+        const float* v = &mesh.vertices[index * TerrainMesh::kFloatsPerVertex];
+        out.insert(out.end(), {v[0], v[1], bottom ? baseZ : std::max(v[2], minTop), nx, ny, 0.0f});
+    };
+    auto wall = [&](auto indexAt, int count, float nx, float ny) {
+        for (int i = 0; i + 1 < count; ++i) {
+            const std::size_t a = indexAt(i), b = indexAt(i + 1);
+            vertex(a, false, nx, ny); vertex(b, false, nx, ny); vertex(b, true, nx, ny);
+            vertex(a, false, nx, ny); vertex(b, true, nx, ny); vertex(a, true, nx, ny);
+        }
+    };
+    const auto c = static_cast<std::size_t>(cols);
+    wall([&](int x) { return static_cast<std::size_t>(x); }, cols, 0.0f, 1.0f);                   // top row: +Y
+    wall([&](int x) { return (rows - 1) * c + x; }, cols, 0.0f, -1.0f);                           // bottom row: -Y
+    wall([&](int y) { return y * c; }, rows, -1.0f, 0.0f);                                        // left: -X
+    wall([&](int y) { return y * c + (cols - 1); }, rows, 1.0f, 0.0f);                            // right: +X
+    return out;
+}
+
 } // namespace terrain

@@ -1,6 +1,7 @@
 #include "terrain-generator/TerrainMesh.h"
 
 #include <gtest/gtest.h>
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 
@@ -71,4 +72,33 @@ TEST(TerrainMesh, NormalFacesAwayFromHigherRows) {
     const Eigen::Vector3d n = normalAt(m, 2 * 5 + 2);
     EXPECT_GT(n.y(), 0.0);  // surface rises toward -Y, so it faces +Y
     EXPECT_NEAR(n.x(), 0.0, 1e-6);
+}
+
+TEST(TerrainSkirt, WrapsTheBorderDownToTheBase) {
+    const TerrainMesh m = buildTerrainMesh(Eigen::MatrixXd::Constant(4, 5, 3.0));
+    const std::vector<float> skirt = buildTerrainSkirt(m, 5, 4, -1.0f);
+    // 2 * (4 + 3) border segments, 2 triangles each, 6 floats per vertex
+    EXPECT_EQ(skirt.size(), 2u * (4 + 3) * 6 * TerrainMesh::kFloatsPerVertex);
+    float minZ = 1e9f, maxZ = -1e9f;
+    for (std::size_t i = 0; i < skirt.size(); i += TerrainMesh::kFloatsPerVertex) {
+        minZ = std::min(minZ, skirt[i + 2]);
+        maxZ = std::max(maxZ, skirt[i + 2]);
+        EXPECT_FLOAT_EQ(skirt[i + 5], 0.0f);  // walls face sideways
+        EXPECT_NEAR(std::hypot(skirt[i + 3], skirt[i + 4]), 1.0f, 1e-6);
+    }
+    EXPECT_FLOAT_EQ(minZ, -1.0f);
+    EXPECT_FLOAT_EQ(maxZ, m.maxZ);
+}
+
+TEST(TerrainSkirt, RejectsMismatchedGrid) {
+    const TerrainMesh m = buildTerrainMesh(Eigen::MatrixXd::Zero(4, 5));
+    EXPECT_THROW(buildTerrainSkirt(m, 4, 4, -1.0f), std::invalid_argument);
+}
+
+TEST(TerrainSkirt, RisesToTheWaterSurface) {
+    const TerrainMesh m = buildTerrainMesh(Eigen::MatrixXd::Constant(3, 3, -2.0));
+    const std::vector<float> skirt = buildTerrainSkirt(m, 3, 3, -1.0f, 0.25f);
+    float maxZ = -1e9f;
+    for (std::size_t i = 0; i < skirt.size(); i += TerrainMesh::kFloatsPerVertex) maxZ = std::max(maxZ, skirt[i + 2]);
+    EXPECT_FLOAT_EQ(maxZ, 0.25f);
 }

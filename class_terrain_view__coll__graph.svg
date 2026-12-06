@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Renders a heightmap with slope/height texturing, sun lighting, fog and water.">
+<g id="a_Node000001"><a xlink:title="Renders a heightmap with procedural texturing, ray&#45;marched sun shadows, ambient occlusion,...">
 <polygon fill="#999999" stroke="#666666" points="150.25,-20.75 77.25,-20.75 77.25,0 150.25,0 150.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="113.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">TerrainView</text>
 </a>

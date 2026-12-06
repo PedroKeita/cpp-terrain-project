@@ -1,10 +1,20 @@
 var searchData=
 [
-  ['depositspeed_0',['depositSpeed',['../structterrain_1_1_hydraulic_params.html#a489b6b0bf6d1ec1ef4863f6bb905edb5',1,'terrain::HydraulicParams']]],
-  ['detailamplitude_1',['detailAmplitude',['../structterrain_1_1_layered_params.html#ad36f6f4a6c40449adae2e0e6d68758be',1,'terrain::LayeredParams']]],
-  ['direct_2',['Direct',['../namespaceterrain.html#adf9a6b0038b0e865fce0de22d7d612ddafd1dd0c603be8170f9eae0be9f2f6afb',1,'terrain']]],
-  ['distancetransform_2ecpp_3',['DistanceTransform.cpp',['../_distance_transform_8cpp.html',1,'']]],
-  ['distancetransform_2eh_4',['DistanceTransform.h',['../_distance_transform_8h.html',1,'']]],
-  ['domainwarp_5',['domainWarp',['../namespaceterrain.html#acc6c2be8e36ffef7a15ddc47025d8865',1,'terrain']]],
-  ['droplets_6',['droplets',['../structterrain_1_1_hydraulic_params.html#ad508048040b9317b4f05d8fe63610d8d',1,'terrain::HydraulicParams']]]
+  ['decorations_0',['decorations',['../class_paint_widget.html#a5c9e8f222e5e22cfd95b59f9820a0fcf',1,'PaintWidget']]],
+  ['decorations_2ecpp_1',['Decorations.cpp',['../_decorations_8cpp.html',1,'']]],
+  ['decorations_2eh_2',['Decorations.h',['../_decorations_8h.html',1,'']]],
+  ['decorchanged_3',['decorChanged',['../class_paint_widget.html#ad1b6e4304ad1a8273bc6a15daea54c53',1,'PaintWidget']]],
+  ['decorinstance_4',['DecorInstance',['../structterrain_1_1_decor_instance.html',1,'terrain']]],
+  ['decorkind_5',['DecorKind',['../namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abee',1,'terrain::DecorKind'],['../_paint_widget_8cpp.html#a2af7549786bdb5f9510b09c09b02abee',1,'DecorKind:&#160;Decorations.h']]],
+  ['decorrequest_6',['DecorRequest',['../structterrain_1_1_decor_request.html',1,'terrain']]],
+  ['decorshape_7',['DecorShape',['../structterrain_1_1_decor_shape.html',1,'terrain']]],
+  ['decorworld_8',['DecorWorld',['../structterrain_1_1_decor_world.html',1,'terrain']]],
+  ['deer_9',['Deer',['../namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea529ab9b63ee5a372145f878078cddfee',1,'terrain::Deer'],['../namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa529ab9b63ee5a372145f878078cddfee',1,'terrain::Deer']]],
+  ['depositspeed_10',['depositSpeed',['../structterrain_1_1_hydraulic_params.html#a489b6b0bf6d1ec1ef4863f6bb905edb5',1,'terrain::HydraulicParams']]],
+  ['detailamplitude_11',['detailAmplitude',['../structterrain_1_1_layered_params.html#ad36f6f4a6c40449adae2e0e6d68758be',1,'terrain::LayeredParams']]],
+  ['direct_12',['Direct',['../namespaceterrain.html#adf9a6b0038b0e865fce0de22d7d612ddafd1dd0c603be8170f9eae0be9f2f6afb',1,'terrain']]],
+  ['distancetransform_2ecpp_13',['DistanceTransform.cpp',['../_distance_transform_8cpp.html',1,'']]],
+  ['distancetransform_2eh_14',['DistanceTransform.h',['../_distance_transform_8h.html',1,'']]],
+  ['domainwarp_15',['domainWarp',['../namespaceterrain.html#acc6c2be8e36ffef7a15ddc47025d8865',1,'terrain']]],
+  ['droplets_16',['droplets',['../structterrain_1_1_hydraulic_params.html#ad508048040b9317b4f05d8fe63610d8d',1,'terrain::HydraulicParams']]]
 ];

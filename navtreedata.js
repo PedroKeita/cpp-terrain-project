@@ -49,7 +49,8 @@ var NAVTREE =
       [ "File List", "files.html", "files_dup" ],
       [ "File Members", "globals.html", [
         [ "All", "globals.html", null ],
-        [ "Enumerations", "globals_enum.html", null ]
+        [ "Enumerations", "globals_enum.html", null ],
+        [ "Macros", "globals_defs.html", null ]
       ] ]
     ] ]
   ] ]
@@ -58,7 +59,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_constraint_solver_8cpp.html",
-"structterrain_1_1_terrain_mesh.html#ab3179a561f98117c0ce030255aa86ce1"
+"structterrain_1_1_decor_world.html#a4e95c89a355650504e3fd123545ba590"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

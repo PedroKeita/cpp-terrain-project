@@ -1,0 +1,5 @@
+<map id="terrain::stepWildlife" name="terrain::stepWildlife">
+<area shape="rect" id="Node000001" title="Animals within fleeRadius run away from the player, staying on land and on the map." alt="" coords="5,5,156,33"/>
+<area shape="rect" id="Node000002" href="$structterrain_1_1_height_field.html#abb20cfe05a0795c8ca94c1cb225af717" title="Clamped to the grid edges." alt="" coords="204,5,371,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,17,191,19,185,19,156,22"/>
+</map>

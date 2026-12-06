@@ -1,0 +1,5 @@
+<map id="terrain::pickFlowers" name="terrain::pickFlowers">
+<area shape="rect" id="Node000001" title="Removes flowers within reach in front of the walker." alt="" coords="253,5,403,33"/>
+<area shape="rect" id="Node000002" href="$class_terrain_view.html#aa078f4372740966366fc6167c2f00741" title=" " alt="" coords="5,5,205,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,19,205,22,205,17,240,19"/>
+</map>

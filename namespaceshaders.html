@@ -95,12 +95,189 @@ $(function(){initNavTree('namespaceshaders.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:a653b28e8b9577d361aaa4ae5c1b249e6" id="r_a653b28e8b9577d361aaa4ae5c1b249e6"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a653b28e8b9577d361aaa4ae5c1b249e6">kSkyVertex</a></td></tr>
+<tr class="memitem:ab13fec3567e664292c2a6e8bc4eebfec" id="r_ab13fec3567e664292c2a6e8bc4eebfec"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab13fec3567e664292c2a6e8bc4eebfec">kSkyFragment</a></td></tr>
 <tr class="memitem:ac0c14d34df8a9d7f6c6927022dbe4911" id="r_ac0c14d34df8a9d7f6c6927022dbe4911"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0c14d34df8a9d7f6c6927022dbe4911">kTerrainVertex</a></td></tr>
 <tr class="memitem:a2a006ce45de160ee4bb4c982788a09fd" id="r_a2a006ce45de160ee4bb4c982788a09fd"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a006ce45de160ee4bb4c982788a09fd">kTerrainFragment</a></td></tr>
 <tr class="memitem:adab86d246951aa8a0f4ee2d05223a686" id="r_adab86d246951aa8a0f4ee2d05223a686"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adab86d246951aa8a0f4ee2d05223a686">kWaterVertex</a></td></tr>
 <tr class="memitem:a1758a3a09f93f4cf98c939008dfd2968" id="r_a1758a3a09f93f4cf98c939008dfd2968"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1758a3a09f93f4cf98c939008dfd2968">kWaterFragment</a></td></tr>
+<tr class="memitem:a3df5ec86dc66cd9dd934e171ec067dda" id="r_a3df5ec86dc66cd9dd934e171ec067dda"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3df5ec86dc66cd9dd934e171ec067dda">kDecorVertex</a></td></tr>
+<tr class="memitem:a93ff1d694b9d1ffffb9e1031fab5639d" id="r_a93ff1d694b9d1ffffb9e1031fab5639d"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93ff1d694b9d1ffffb9e1031fab5639d">kDecorFragment</a></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a93ff1d694b9d1ffffb9e1031fab5639d" name="a93ff1d694b9d1ffffb9e1031fab5639d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93ff1d694b9d1ffffb9e1031fab5639d">&#9670;&#160;</a></span>kDecorFragment</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* shaders::kDecorFragment</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">= <span class="stringliteral">&quot;#version 330 core\n&quot;</span> <a class="code hl_define" href="_terrain_shaders_8h.html#aecbd6c7f557c147e88d5c391478be37d">TERRAIN_SHADER_COMMON</a> R<span class="stringliteral">&quot;(</span></div>
+<div class="line"><span class="stringliteral">in vec3 vWorld;</span></div>
+<div class="line"><span class="stringliteral">in vec3 vNormal;</span></div>
+<div class="line"><span class="stringliteral">in vec3 vColor;</span></div>
+<div class="line"><span class="stringliteral">out vec4 fragColor;</span></div>
+<div class="line"><span class="stringliteral">void main() {</span></div>
+<div class="line"><span class="stringliteral">    vec3 n = normalize(vNormal);</span></div>
+<div class="line"><span class="stringliteral">    float shadow = sunShadow(vWorld + vec3(0.0, 0.0, 0.003));</span></div>
+<div class="line"><span class="stringliteral">    float diffuse = max(dot(n, uSunDir), 0.0) * shadow;</span></div>
+<div class="line"><span class="stringliteral">    vec3 sky = uZenithColor * (0.6 + 0.4 * n.z);</span></div>
+<div class="line"><span class="stringliteral">    vec3 color = vColor * (diffuse * vec3(1.0, 0.93, 0.80) * 1.9 + sky * 0.8);</span></div>
+<div class="line"><span class="stringliteral">    fragColor = vec4(finish(applyFog(color, vWorld)), 1.0);</span></div>
+<div class="line"><span class="stringliteral">}</span></div>
+<div class="line"><span class="stringliteral">)&quot;</span></div>
+<div class="ttc" id="a_terrain_shaders_8h_html_aecbd6c7f557c147e88d5c391478be37d"><div class="ttname"><a href="_terrain_shaders_8h.html#aecbd6c7f557c147e88d5c391478be37d">TERRAIN_SHADER_COMMON</a></div><div class="ttdeci">#define TERRAIN_SHADER_COMMON</div><div class="ttdoc">Helpers shared by the terrain and water fragment shaders.</div><div class="ttdef"><b>Definition</b> <a href="_terrain_shaders_8h_source.html#l00016">TerrainShaders.h:16</a></div></div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00271">271</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+
+</div>
+</div>
+<a id="a3df5ec86dc66cd9dd934e171ec067dda" name="a3df5ec86dc66cd9dd934e171ec067dda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3df5ec86dc66cd9dd934e171ec067dda">&#9670;&#160;</a></span>kDecorVertex</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* shaders::kDecorVertex</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">= R<span class="stringliteral">&quot;(</span></div>
+<div class="line"><span class="stringliteral">#version 330 core</span></div>
+<div class="line"><span class="stringliteral">layout(location = 0) in vec3 aPos;</span></div>
+<div class="line"><span class="stringliteral">layout(location = 1) in vec3 aNormal;</span></div>
+<div class="line"><span class="stringliteral">layout(location = 2) in vec3 aColor;</span></div>
+<div class="line"><span class="stringliteral">layout(location = 3) in float aTint;</span></div>
+<div class="line"><span class="stringliteral">layout(location = 4) in vec4 iPosYaw;      // per instance: x, y, z, yaw</span></div>
+<div class="line"><span class="stringliteral">layout(location = 5) in vec4 iScaleColor;  // per instance: scale, r, g, b</span></div>
+<div class="line"><span class="stringliteral">uniform mat4 uViewProj;</span></div>
+<div class="line"><span class="stringliteral">out vec3 vWorld;</span></div>
+<div class="line"><span class="stringliteral">out vec3 vNormal;</span></div>
+<div class="line"><span class="stringliteral">out vec3 vColor;</span></div>
+<div class="line"><span class="stringliteral">void main() {</span></div>
+<div class="line"><span class="stringliteral">    float c = cos(iPosYaw.w), s = sin(iPosYaw.w);</span></div>
+<div class="line"><span class="stringliteral">    mat2 rot = mat2(c, s, -s, c);</span></div>
+<div class="line"><span class="stringliteral">    vec3 p = aPos * iScaleColor.x;</span></div>
+<div class="line"><span class="stringliteral">    p.xy = rot * p.xy;</span></div>
+<div class="line"><span class="stringliteral">    vec3 n = aNormal;</span></div>
+<div class="line"><span class="stringliteral">    n.xy = rot * n.xy;</span></div>
+<div class="line"><span class="stringliteral">    vWorld = p + iPosYaw.xyz - vec3(0.0, 0.0, 0.0008);  // sink slightly so slopes don&#39;t show gaps</span></div>
+<div class="line"><span class="stringliteral">    vNormal = n;</span></div>
+<div class="line"><span class="stringliteral">    vColor = mix(aColor, iScaleColor.yzw, aTint);</span></div>
+<div class="line"><span class="stringliteral">    gl_Position = uViewProj * vec4(vWorld, 1.0);</span></div>
+<div class="line"><span class="stringliteral">}</span></div>
+<div class="line"><span class="stringliteral">)&quot;</span></div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00245">245</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+
+</div>
+</div>
+<a id="ab13fec3567e664292c2a6e8bc4eebfec" name="ab13fec3567e664292c2a6e8bc4eebfec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab13fec3567e664292c2a6e8bc4eebfec">&#9670;&#160;</a></span>kSkyFragment</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* shaders::kSkyFragment</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">= R<span class="stringliteral">&quot;(</span></div>
+<div class="line"><span class="stringliteral">#version 330 core</span></div>
+<div class="line"><span class="stringliteral">in vec2 vNdc;</span></div>
+<div class="line"><span class="stringliteral">uniform mat4 uInvViewProj;</span></div>
+<div class="line"><span class="stringliteral">uniform vec3 uSunDir;</span></div>
+<div class="line"><span class="stringliteral">uniform vec3 uFogColor;</span></div>
+<div class="line"><span class="stringliteral">uniform vec3 uZenithColor;</span></div>
+<div class="line"><span class="stringliteral">out vec4 fragColor;</span></div>
+<div class="line"><span class="stringliteral">void main() {</span></div>
+<div class="line"><span class="stringliteral">    vec4 a = uInvViewProj * vec4(vNdc, -1.0, 1.0);</span></div>
+<div class="line"><span class="stringliteral">    vec4 b = uInvViewProj * vec4(vNdc, 1.0, 1.0);</span></div>
+<div class="line"><span class="stringliteral">    vec3 dir = normalize(b.xyz / b.w - a.xyz / a.w);</span></div>
+<div class="line"><span class="stringliteral">    float up = clamp(dir.z, 0.0, 1.0);</span></div>
+<div class="line"><span class="stringliteral">    vec3 color = mix(uFogColor, uZenithColor, pow(up, 0.5));</span></div>
+<div class="line"><span class="stringliteral">    float sun = max(dot(dir, uSunDir), 0.0);</span></div>
+<div class="line"><span class="stringliteral">    color += vec3(1.0, 0.85, 0.6) * (pow(sun, 8.0) * 0.25 + pow(sun, 600.0) * 4.0);</span></div>
+<div class="line"><span class="stringliteral">    fragColor = vec4(pow(color, vec3(1.0 / 2.2)), 1.0);</span></div>
+<div class="line"><span class="stringliteral">}</span></div>
+<div class="line"><span class="stringliteral">)&quot;</span></div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00107">107</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+
+</div>
+</div>
+<a id="a653b28e8b9577d361aaa4ae5c1b249e6" name="a653b28e8b9577d361aaa4ae5c1b249e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a653b28e8b9577d361aaa4ae5c1b249e6">&#9670;&#160;</a></span>kSkyVertex</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* shaders::kSkyVertex</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">= R<span class="stringliteral">&quot;(</span></div>
+<div class="line"><span class="stringliteral">#version 330 core</span></div>
+<div class="line"><span class="stringliteral">out vec2 vNdc;</span></div>
+<div class="line"><span class="stringliteral">void main() {</span></div>
+<div class="line"><span class="stringliteral">    // Full-screen triangle without vertex buffers</span></div>
+<div class="line"><span class="stringliteral">    vec2 p = vec2((gl_VertexID &lt;&lt; 1) &amp; 2, gl_VertexID &amp; 2) * 2.0 - 1.0;</span></div>
+<div class="line"><span class="stringliteral">    vNdc = p;</span></div>
+<div class="line"><span class="stringliteral">    gl_Position = vec4(p, 1.0, 1.0);</span></div>
+<div class="line"><span class="stringliteral">}</span></div>
+<div class="line"><span class="stringliteral">)&quot;</span></div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00096">96</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+
+</div>
+</div>
 <a id="a2a006ce45de160ee4bb4c982788a09fd" name="a2a006ce45de160ee4bb4c982788a09fd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2a006ce45de160ee4bb4c982788a09fd">&#9670;&#160;</a></span>kTerrainFragment</h2>
 
@@ -121,9 +298,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00025">25</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00141">141</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00079">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>
@@ -160,9 +337,9 @@ Variables</h2></td></tr>
 <div class="line"><span class="stringliteral">}</span></div>
 <div class="line"><span class="stringliteral">)&quot;</span></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00011">11</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00127">127</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00079">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>
@@ -185,33 +362,10 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line">= R<span class="stringliteral">&quot;(</span></div>
-<div class="line"><span class="stringliteral">#version 330 core</span></div>
-<div class="line"><span class="stringliteral">in vec3 vWorld;</span></div>
-<div class="line"><span class="stringliteral">uniform vec3 uSunDir;</span></div>
-<div class="line"><span class="stringliteral">uniform vec3 uCamPos;</span></div>
-<div class="line"><span class="stringliteral">uniform vec3 uFogColor;</span></div>
-<div class="line"><span class="stringliteral">out vec4 fragColor;</span></div>
-<div class="line"><span class="stringliteral"></span> </div>
-<div class="line"><span class="stringliteral">void main() {</span></div>
-<div class="line"><span class="stringliteral">    vec3 n = vec3(0.0, 0.0, 1.0);</span></div>
-<div class="line"><span class="stringliteral">    vec3 viewDir = normalize(uCamPos - vWorld);</span></div>
-<div class="line"><span class="stringliteral">    float fresnel = pow(1.0 - max(dot(viewDir, n), 0.0), 3.0);</span></div>
-<div class="line"><span class="stringliteral">    vec3 deep = vec3(0.03, 0.15, 0.30);</span></div>
-<div class="line"><span class="stringliteral">    vec3 sky = vec3(0.55, 0.70, 0.90);</span></div>
-<div class="line"><span class="stringliteral">    vec3 color = mix(deep, sky, fresnel);</span></div>
-<div class="line"><span class="stringliteral">    float spec = pow(max(dot(reflect(-uSunDir, n), viewDir), 0.0), 120.0);</span></div>
-<div class="line"><span class="stringliteral">    color += vec3(1.0, 0.95, 0.85) * spec;</span></div>
-<div class="line"><span class="stringliteral"></span> </div>
-<div class="line"><span class="stringliteral">    float dist = length(vWorld - uCamPos);</span></div>
-<div class="line"><span class="stringliteral">    color = mix(color, uFogColor, clamp(1.0 - exp(-0.035 * dist * dist), 0.0, 1.0));</span></div>
-<div class="line"><span class="stringliteral">    fragColor = vec4(pow(color, vec3(1.0 / 2.2)), mix(0.78, 0.95, fresnel));</span></div>
-<div class="line"><span class="stringliteral">}</span></div>
-<div class="line"><span class="stringliteral">)&quot;</span></div>
-</div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00076">76</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00079">TerrainView::initializeGL()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00209">209</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>
@@ -245,9 +399,9 @@ Variables</h2></td></tr>
 <div class="line"><span class="stringliteral">}</span></div>
 <div class="line"><span class="stringliteral">)&quot;</span></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00065">65</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_shaders_8h_source.html#l00198">198</a> of file <a class="el" href="_terrain_shaders_8h_source.html">TerrainShaders.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00079">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
 
 </div>
 </div>

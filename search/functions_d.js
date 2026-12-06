@@ -1,7 +1,11 @@
 var searchData=
 [
-  ['paintevent_0',['paintEvent',['../class_paint_widget.html#ab7bc7774acbfa6d0e513da12e795da4a',1,'PaintWidget']]],
-  ['paintgl_1',['paintGL',['../class_terrain_view.html#abedffeecbbfe68d83d28646637c33fe3',1,'TerrainView']]],
-  ['paintwidget_2',['PaintWidget',['../class_paint_widget.html#ae6ed268c13602d1fd15d28bbf91f7786',1,'PaintWidget']]],
-  ['perlinnoise_3',['PerlinNoise',['../class_perlin_noise.html#a1219657e8f3731aed347ba67d7b3cdcd',1,'PerlinNoise::PerlinNoise()'],['../class_perlin_noise.html#a05b0e255613e36444271c38d24c6aa01',1,'PerlinNoise::PerlinNoise(unsigned int seed)']]]
+  ['octavenoise_0',['octaveNoise',['../class_perlin_noise.html#a5ee32b66728e47044def96ed20f980b6',1,'PerlinNoise']]],
+  ['onbrushsizechanged_1',['onBrushSizeChanged',['../class_main_window.html#a655858da1524804a26d80fef56969c48',1,'MainWindow']]],
+  ['ondecorchanged_2',['onDecorChanged',['../class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411',1,'MainWindow']]],
+  ['onerosionchanged_3',['onErosionChanged',['../class_main_window.html#a6a3e159010041727a2a4e85a121ad735',1,'MainWindow']]],
+  ['onexport_4',['onExport',['../class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3',1,'MainWindow']]],
+  ['ongenerateterrain_5',['onGenerateTerrain',['../class_main_window.html#a31b83022363eacb1151439489d2dbd00',1,'MainWindow']]],
+  ['onnewseed_6',['onNewSeed',['../class_main_window.html#acba68ff2dc5459f40102e6421ed5a098',1,'MainWindow']]],
+  ['onsketchchanged_7',['onSketchChanged',['../class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2',1,'MainWindow']]]
 ];

@@ -93,13 +93,15 @@ $(function(){initNavTree('_paint_widget_8cpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Layered sketch canvas: each brush writes into its own mask.  
+<p>Layered sketch canvas: each brush writes into its own mask; animals are stamps.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="_paint_widget_8h_source.html">../../include/terrain-generator/PaintWidget.h</a>&quot;</code><br />
 <code>#include &lt;QMouseEvent&gt;</code><br />
 <code>#include &lt;QPainter&gt;</code><br />
 <code>#include &lt;QPen&gt;</code><br />
 <code>#include &lt;QResizeEvent&gt;</code><br />
+<code>#include &lt;QWheelEvent&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for PaintWidget.cpp:</div>
 <div class="dyncontent">
@@ -112,9 +114,10 @@ Include dependency graph for PaintWidget.cpp:</div>
 Enumerations</h2></td></tr>
 <tr class="memitem:af71fd9326bbce338368bc1a9b3a5feca" id="r_af71fd9326bbce338368bc1a9b3a5feca"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af71fd9326bbce338368bc1a9b3a5feca">BrushType</a> </td></tr>
 <tr class="memdesc:af71fd9326bbce338368bc1a9b3a5feca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kind of terrain feature a brush stroke represents.  <a href="#af71fd9326bbce338368bc1a9b3a5feca">More...</a><br /></td></tr>
+<tr class="memitem:a2af7549786bdb5f9510b09c09b02abee" id="r_a2af7549786bdb5f9510b09c09b02abee"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2af7549786bdb5f9510b09c09b02abee">DecorKind</a> </td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Layered sketch canvas: each brush writes into its own mask. </p>
+<div class="textblock"><p>Layered sketch canvas: each brush writes into its own mask; animals are stamps. </p>
 
 <p class="definition">Definition in file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
@@ -141,6 +144,30 @@ Enumerations</h2></td></tr>
 <p>Kind of terrain feature a brush stroke represents. </p>
 
 <p class="definition">Definition at line <a class="el" href="_sketch_layers_8h_source.html#l00014">14</a> of file <a class="el" href="_sketch_layers_8h_source.html">SketchLayers.h</a>.</p>
+
+</div>
+</div>
+<a id="a2af7549786bdb5f9510b09c09b02abee" name="a2af7549786bdb5f9510b09c09b02abee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2af7549786bdb5f9510b09c09b02abee">&#9670;&#160;</a></span>DecorKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abee">terrain::DecorKind</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_decorations_8h_source.html#l00015">15</a> of file <a class="el" href="_decorations_8h_source.html">Decorations.h</a>.</p>
 
 </div>
 </div>

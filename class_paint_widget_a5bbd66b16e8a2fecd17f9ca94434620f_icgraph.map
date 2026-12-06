@@ -1,9 +1,5 @@
 <map id="PaintWidget::sketchChanged" name="PaintWidget::sketchChanged">
-<area shape="rect" id="Node000001" title="Emitted when a stroke is finished or the canvas is cleared." alt="" coords="257,57,463,85"/>
-<area shape="rect" id="Node000002" href="$class_paint_widget.html#a5c09b82b096ecdeeea045ae2fea18ed3" title="Erase all layers." alt="" coords="37,5,177,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="272,55,177,36,177,31,277,53"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#a996c5a2b6f77944776856f08ec30858d" title=" " alt="" coords="9,57,205,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="238,72,206,74,205,69,243,71"/>
-<area shape="rect" id="Node000004" href="$class_paint_widget.html#a72078dbc02e63d64ab61ede4d2260c94" title=" " alt="" coords="5,109,209,154"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="286,88,205,111,203,106,281,90"/>
+<area shape="rect" id="Node000001" title="Emitted when a terrain&#45;shaping change is finished (stroke, clear, undo)." alt="" coords="250,5,456,33"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a996c5a2b6f77944776856f08ec30858d" title=" " alt="" coords="5,5,202,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,19,202,22,202,17,237,19"/>
 </map>

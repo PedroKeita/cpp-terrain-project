@@ -1,6 +1,15 @@
 var annotated_dup =
 [
     [ "terrain", "namespaceterrain.html", [
+      [ "AnimalStamp", "structterrain_1_1_animal_stamp.html", "structterrain_1_1_animal_stamp" ],
+      [ "DecorRequest", "structterrain_1_1_decor_request.html", "structterrain_1_1_decor_request" ],
+      [ "DecorInstance", "structterrain_1_1_decor_instance.html", "structterrain_1_1_decor_instance" ],
+      [ "DecorWorld", "structterrain_1_1_decor_world.html", "structterrain_1_1_decor_world" ],
+      [ "DecorShape", "structterrain_1_1_decor_shape.html", "structterrain_1_1_decor_shape" ],
+      [ "HeightField", "structterrain_1_1_height_field.html", "structterrain_1_1_height_field" ],
+      [ "WalkParams", "structterrain_1_1_walk_params.html", "structterrain_1_1_walk_params" ],
+      [ "WalkInput", "structterrain_1_1_walk_input.html", "structterrain_1_1_walk_input" ],
+      [ "Walker", "structterrain_1_1_walker.html", "structterrain_1_1_walker" ],
       [ "HydraulicParams", "structterrain_1_1_hydraulic_params.html", "structterrain_1_1_hydraulic_params" ],
       [ "LayeredParams", "structterrain_1_1_layered_params.html", "structterrain_1_1_layered_params" ],
       [ "SketchLayers", "structterrain_1_1_sketch_layers.html", "structterrain_1_1_sketch_layers" ],

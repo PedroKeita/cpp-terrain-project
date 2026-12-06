@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['_7emainwindow_0',['~MainWindow',['../class_main_window.html#a1f7d2c56410fc1bfa135bb907d43313f',1,'MainWindow']]],
-  ['_7eterrainview_1',['~TerrainView',['../class_terrain_view.html#a8ae21237a9c860510004712bbd89a516',1,'TerrainView']]]
+  ['vertexcount_0',['vertexCount',['../structterrain_1_1_decor_shape.html#a06d29232f6060aa0aa12e07045a34343',1,'terrain::DecorShape::vertexCount()'],['../structterrain_1_1_terrain_mesh.html#aad317147eae8e26c9b6c57de1cbbd03c',1,'terrain::TerrainMesh::vertexCount()']]]
 ];

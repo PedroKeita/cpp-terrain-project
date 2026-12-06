@@ -1,5 +1,11 @@
 var hierarchy =
 [
+    [ "terrain::AnimalStamp", "structterrain_1_1_animal_stamp.html", null ],
+    [ "terrain::DecorInstance", "structterrain_1_1_decor_instance.html", null ],
+    [ "terrain::DecorRequest", "structterrain_1_1_decor_request.html", null ],
+    [ "terrain::DecorShape", "structterrain_1_1_decor_shape.html", null ],
+    [ "terrain::DecorWorld", "structterrain_1_1_decor_world.html", null ],
+    [ "terrain::HeightField", "structterrain_1_1_height_field.html", null ],
     [ "terrain::HydraulicParams", "structterrain_1_1_hydraulic_params.html", null ],
     [ "terrain::LayeredParams", "structterrain_1_1_layered_params.html", null ],
     [ "PerlinNoise", "class_perlin_noise.html", null ],
@@ -17,5 +23,8 @@ var hierarchy =
     ] ],
     [ "terrain::SketchLayers", "structterrain_1_1_sketch_layers.html", null ],
     [ "TerrainGenerator", "class_terrain_generator.html", null ],
-    [ "terrain::TerrainMesh", "structterrain_1_1_terrain_mesh.html", null ]
+    [ "terrain::TerrainMesh", "structterrain_1_1_terrain_mesh.html", null ],
+    [ "terrain::Walker", "structterrain_1_1_walker.html", null ],
+    [ "terrain::WalkInput", "structterrain_1_1_walk_input.html", null ],
+    [ "terrain::WalkParams", "structterrain_1_1_walk_params.html", null ]
 ];

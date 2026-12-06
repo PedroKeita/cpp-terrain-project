@@ -1,0 +1,5 @@
+<map id="terrain::buildDecorShape" name="terrain::buildDecorShape">
+<area shape="rect" id="Node000001" title=" " alt="" coords="231,5,413,33"/>
+<area shape="rect" id="Node000002" href="$class_terrain_view.html#a37ee45b76a228022ec3679dd8d17219d" title=" " alt="" coords="5,5,183,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,19,183,22,183,17,218,19"/>
+</map>

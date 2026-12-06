@@ -1,11 +1,21 @@
 <map id="MainWindow::MainWindow" name="MainWindow::MainWindow">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,57,202,85"/>
-<area shape="rect" id="Node000002" href="$class_main_window.html#a31b83022363eacb1151439489d2dbd00" title="Starts (or queues) a terrain generation." alt="" coords="250,5,482,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,54,280,35,275,38,178,59"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2" title="Schedules a live regeneration." alt="" coords="252,57,480,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="202,69,239,71,234,72,203,74"/>
-<area shape="rect" id="Node000004" href="$class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f" title="Emitted when a stroke is finished or the canvas is cleared." alt="" coords="263,109,469,137"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="177,83,280,105,275,107,177,88"/>
-<area shape="rect" id="Node000005" href="$class_paint_widget.html#ae6ed268c13602d1fd15d28bbf91f7786" title=" " alt="" coords="530,109,715,137"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="469,121,517,123,512,123,469,126"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,161,202,189"/>
+<area shape="rect" id="Node000002" href="$class_paint_widget.html#ab3e792506a6f943adfe8d3389e44c788" title="Emitted when the brush size is changed from the canvas (Ctrl + wheel)." alt="" coords="250,5,489,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,159,168,103,206,70,248,43,268,37,264,40,251,48,209,75,172,106,118,163"/>
+<area shape="rect" id="Node000003" href="$class_paint_widget.html#ad1b6e4304ad1a8273bc6a15daea54c53" title="Emitted when flowers or animals change; the terrain itself is unchanged." alt="" coords="269,57,470,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="125,159,180,127,249,95,278,88,273,91,251,100,183,132,129,163"/>
+<area shape="rect" id="Node000004" href="$class_paint_widget.html#a6a4720ae374c7bee66bc9e88a010cd96" title="Emitted whenever undo/redo availability may have changed." alt="" coords="265,109,474,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="177,158,282,139,278,142,179,163"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411" title="Re&#45;places flowers and animals on the current terrain." alt="" coords="258,161,481,189"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="201,173,245,174,240,176,203,178"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a31b83022363eacb1151439489d2dbd00" title="Starts (or queues) a terrain generation." alt="" coords="253,213,486,241"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="178,187,282,208,277,211,178,192"/>
+<area shape="rect" id="Node000009" href="$class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2" title="Schedules a live regeneration." alt="" coords="255,265,484,293"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="127,187,183,219,251,250,278,261,273,261,249,255,180,223,127,192"/>
+<area shape="rect" id="Node000010" href="$class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f" title="Emitted when a terrain&#45;shaping change is finished (stroke, clear, undo)." alt="" coords="266,317,472,345"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="117,187,172,244,209,276,251,302,269,312,263,311,248,307,206,280,168,248,116,192"/>
+<area shape="rect" id="Node000005" href="$class_paint_widget.html#a3906ae93c00e81b51a7d014eebb2bdc2" title=" " alt="" coords="538,84,701,112"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="474,110,524,107,519,108,475,115"/>
+<area shape="rect" id="Node000006" href="$class_paint_widget.html#a2b12d5da9077bbf0aba514f2f22d17a9" title=" " alt="" coords="537,136,701,164"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="474,132,524,139,519,140,475,137"/>
 </map>

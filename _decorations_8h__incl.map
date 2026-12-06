@@ -1,0 +1,9 @@
+<map id="include/terrain&#45;generator/Decorations.h" name="include/terrain&#45;generator/Decorations.h">
+<area shape="rect" id="Node000001" title="Places flowers and animals on a generated terrain, plus their low&#45;poly shapes." alt="" coords="57,5,240,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,97,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,49,80,90,76,86,120,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="121,98,176,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="150,48,151,84,146,81,147,52"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="200,98,262,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="171,48,210,87,204,87,169,53"/>
+</map>

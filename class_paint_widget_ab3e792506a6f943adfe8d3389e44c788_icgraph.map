@@ -1,0 +1,7 @@
+<map id="PaintWidget::brushSizeRequested" name="PaintWidget::brushSizeRequested">
+<area shape="rect" id="Node000001" title="Emitted when the brush size is changed from the canvas (Ctrl + wheel)." alt="" coords="250,32,489,60"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a996c5a2b6f77944776856f08ec30858d" title=" " alt="" coords="5,5,202,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,33,202,32,202,26,237,32"/>
+<area shape="rect" id="Node000003" href="$class_paint_widget.html#a04779ad9785de5c1cd27ec20d3f95d95" title=" " alt="" coords="12,57,195,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,59,196,65,195,60,237,58"/>
+</map>

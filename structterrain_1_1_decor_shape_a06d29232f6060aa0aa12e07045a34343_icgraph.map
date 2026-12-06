@@ -1,0 +1,5 @@
+<map id="terrain::DecorShape::vertexCount" name="terrain::DecorShape::vertexCount">
+<area shape="rect" id="Node000001" title=" " alt="" coords="231,5,381,50"/>
+<area shape="rect" id="Node000002" href="$class_terrain_view.html#a37ee45b76a228022ec3679dd8d17219d" title=" " alt="" coords="5,14,183,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,28,183,30,183,25,218,27"/>
+</map>

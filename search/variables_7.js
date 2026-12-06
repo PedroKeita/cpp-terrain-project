@@ -1,9 +1,6 @@
 var searchData=
 [
-  ['maxerosionsize_0',['maxErosionSize',['../structterrain_1_1_layered_params.html#a4f753fc16188baca4c5c00c23cae4d35',1,'terrain::LayeredParams']]],
-  ['maxlifetime_1',['maxLifetime',['../structterrain_1_1_hydraulic_params.html#ab114cc8be19a95ac171483e09bdb441e',1,'terrain::HydraulicParams']]],
-  ['maxz_2',['maxZ',['../structterrain_1_1_terrain_mesh.html#ab3179a561f98117c0ce030255aa86ce1',1,'terrain::TerrainMesh']]],
-  ['mincapacity_3',['minCapacity',['../structterrain_1_1_hydraulic_params.html#a8ab86e004b890e118ebc9add1bf18887',1,'terrain::HydraulicParams']]],
-  ['minz_4',['minZ',['../structterrain_1_1_terrain_mesh.html#af4df54d572cb8edc1f36daedb356b116',1,'terrain::TerrainMesh']]],
-  ['mountainspread_5',['mountainSpread',['../structterrain_1_1_layered_params.html#a41724029e3cebcd4175dee561b403499',1,'terrain::LayeredParams']]]
+  ['halfx_0',['halfX',['../structterrain_1_1_height_field.html#a853352930dff947c077eebd2de129f41',1,'terrain::HeightField']]],
+  ['halfy_1',['halfY',['../structterrain_1_1_height_field.html#a950a1c5762a6b2f4ff36ee28b0f56c0f',1,'terrain::HeightField']]],
+  ['heightscale_2',['heightScale',['../structterrain_1_1_hydraulic_params.html#aea2f1d1d45b37c41f5f2a45ae3240c79',1,'terrain::HydraulicParams::heightScale'],['../structterrain_1_1_terrain_mesh.html#a66fa9b6d5cc320b9bd048a02f8bd1d9c',1,'terrain::TerrainMesh::heightScale']]]
 ];

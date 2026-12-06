@@ -1,6 +1,6 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
 <area shape="rect" id="Node000000" title=" " alt="" coords="5,5,184,33"/>
-<area shape="rect" id="Node000001" href="$class_terrain_view.html" title="Renders a heightmap with slope/height texturing, sun lighting, fog and water." alt="" coords="232,32,329,60"/>
+<area shape="rect" id="Node000001" href="$class_terrain_view.html" title="Renders a heightmap with procedural texturing, ray&#45;marched sun shadows, ambient occlusion,..." alt="" coords="232,32,329,60"/>
 <area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="199,32,234,39,229,39,199,37"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="31,57,158,85"/>
 <area shape="poly" id="edge3_Node000002_Node000001" title=" " alt="" coords="173,58,234,52,229,53,174,63"/>

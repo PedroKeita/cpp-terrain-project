@@ -95,6 +95,21 @@ $(function(){initNavTree('namespaceterrain.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:AnimalStamp" id="r_AnimalStamp"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_animal_stamp.html">AnimalStamp</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An animal stamped on the sketch; u, v in [0, 1] (v = 0 is the top row).  <a href="structterrain_1_1_animal_stamp.html#details">More...</a><br /></td></tr>
+<tr class="memitem:DecorRequest" id="r_DecorRequest"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_decor_request.html">DecorRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the user asked for: a flower density mask and individual animals.  <a href="structterrain_1_1_decor_request.html#details">More...</a><br /></td></tr>
+<tr class="memitem:DecorInstance" id="r_DecorInstance"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_decor_instance.html">DecorInstance</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One placed object in world space (same frame as buildTerrainMesh).  <a href="structterrain_1_1_decor_instance.html#details">More...</a><br /></td></tr>
+<tr class="memitem:DecorWorld" id="r_DecorWorld"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_decor_world.html">DecorWorld</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">World-space mapping, must match the parameters given to buildTerrainMesh.  <a href="structterrain_1_1_decor_world.html#details">More...</a><br /></td></tr>
+<tr class="memitem:DecorShape" id="r_DecorShape"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_decor_shape.html">DecorShape</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Low-poly model as a flat triangle list: (px, py, pz, nx, ny, nz, r, g, b, tint).  <a href="structterrain_1_1_decor_shape.html#details">More...</a><br /></td></tr>
+<tr class="memitem:HeightField" id="r_HeightField"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_height_field.html">HeightField</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">World-space heights on a regular grid, queried with bilinear interpolation.  <a href="structterrain_1_1_height_field.html#details">More...</a><br /></td></tr>
+<tr class="memitem:WalkParams" id="r_WalkParams"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_walk_params.html">WalkParams</a></td></tr>
+<tr class="memitem:WalkInput" id="r_WalkInput"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_walk_input.html">WalkInput</a></td></tr>
+<tr class="memitem:Walker" id="r_Walker"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_walker.html">Walker</a></td></tr>
 <tr class="memitem:HydraulicParams" id="r_HydraulicParams"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_hydraulic_params.html">HydraulicParams</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parameters for droplet erosion. Defaults assume heights normalised by heightScale.  <a href="structterrain_1_1_hydraulic_params.html#details">More...</a><br /></td></tr>
 <tr class="memitem:LayeredParams" id="r_LayeredParams"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_layered_params.html">LayeredParams</a></td></tr>
@@ -118,6 +133,10 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#adf9a6b0038b0e865fce0de22d7d612dda8ee6300ab9c27517730d92bf5528be99">Cascadic</a>
  }</td></tr>
 <tr class="memdesc:adf9a6b0038b0e865fce0de22d7d612dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the sparse system is solved.  <a href="#adf9a6b0038b0e865fce0de22d7d612dd">More...</a><br /></td></tr>
+<tr class="memitem:a2af7549786bdb5f9510b09c09b02abee" id="r_a2af7549786bdb5f9510b09c09b02abee"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2af7549786bdb5f9510b09c09b02abee">DecorKind</a> { <a class="el" href="#a2af7549786bdb5f9510b09c09b02abeea338d1f8007f0c84287d9963d5ea36aeb">Flower</a>
+, <a class="el" href="#a2af7549786bdb5f9510b09c09b02abeea572b2541c97aec9d07ca45dad125559b">Sheep</a>
+, <a class="el" href="#a2af7549786bdb5f9510b09c09b02abeea529ab9b63ee5a372145f878078cddfee">Deer</a>
+ }</td></tr>
 <tr class="memitem:af71fd9326bbce338368bc1a9b3a5feca" id="r_af71fd9326bbce338368bc1a9b3a5feca"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af71fd9326bbce338368bc1a9b3a5feca">BrushType</a> { <br />
 &#160;&#160;<a class="el" href="#af71fd9326bbce338368bc1a9b3a5fecaae9eeca48aa5cccacde08760c6ec9dd5a">Ridge</a>
 , <a class="el" href="#af71fd9326bbce338368bc1a9b3a5fecaa6c92ef33cb2e34237d16fdf3d1a907ee">Valley</a>
@@ -125,6 +144,9 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#af71fd9326bbce338368bc1a9b3a5fecaa27634ff8002b12e75d98e07ccd005d18">Water</a>
 , <br />
 &#160;&#160;<a class="el" href="#af71fd9326bbce338368bc1a9b3a5fecaa1432aab1d005218c17376fbee5b3c894">Eraser</a>
+, <a class="el" href="#af71fd9326bbce338368bc1a9b3a5fecaa472a15a57fdecd29c72a0224f2069582">Flowers</a>
+, <a class="el" href="#af71fd9326bbce338368bc1a9b3a5fecaa572b2541c97aec9d07ca45dad125559b">Sheep</a>
+, <a class="el" href="#af71fd9326bbce338368bc1a9b3a5fecaa529ab9b63ee5a372145f878078cddfee">Deer</a>
 <br />
  }</td></tr>
 <tr class="memdesc:af71fd9326bbce338368bc1a9b3a5feca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kind of terrain feature a brush stroke represents.  <a href="#af71fd9326bbce338368bc1a9b3a5feca">More...</a><br /></td></tr>
@@ -133,8 +155,19 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a1abc729feecc421b3c75308f28bf7f8b" id="r_a1abc729feecc421b3c75308f28bf7f8b"><td class="memItemLeft" align="right" valign="top">Eigen::MatrixXd&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1abc729feecc421b3c75308f28bf7f8b">solveConstrainedSurface</a> (const Eigen::MatrixXd &amp;target, const Eigen::MatrixXd &amp;weight, double screening, double baseLevel, <a class="el" href="#adf9a6b0038b0e865fce0de22d7d612dd">SolverMethod</a> method=<a class="el" href="#adf9a6b0038b0e865fce0de22d7d612dda06b9281e396db002010bde1de57262eb">SolverMethod::Auto</a>)</td></tr>
 <tr class="memdesc:a1abc729feecc421b3c75308f28bf7f8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the smoothest surface that honours weighted height constraints.  <br /></td></tr>
+<tr class="memitem:a72dc85af4c710204415ec43b09bdff9c" id="r_a72dc85af4c710204415ec43b09bdff9c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structterrain_1_1_decor_instance.html">DecorInstance</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72dc85af4c710204415ec43b09bdff9c">placeDecorations</a> (const Eigen::MatrixXd &amp;heights, double seaLevel, const <a class="el" href="structterrain_1_1_decor_request.html">DecorRequest</a> &amp;request, unsigned int seed, const <a class="el" href="structterrain_1_1_decor_world.html">DecorWorld</a> &amp;world={})</td></tr>
+<tr class="memdesc:a72dc85af4c710204415ec43b09bdff9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scatters flowers by density and drops animals onto the terrain.  <br /></td></tr>
+<tr class="memitem:a26642a895fb31e0fcbea407c123208f7" id="r_a26642a895fb31e0fcbea407c123208f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structterrain_1_1_decor_shape.html">DecorShape</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26642a895fb31e0fcbea407c123208f7">buildDecorShape</a> (<a class="el" href="#a2af7549786bdb5f9510b09c09b02abee">DecorKind</a> kind)</td></tr>
 <tr class="memitem:a3a5382a01a24f1ff107def081a7f6d27" id="r_a3a5382a01a24f1ff107def081a7f6d27"><td class="memItemLeft" align="right" valign="top">Eigen::MatrixXd&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a5382a01a24f1ff107def081a7f6d27">euclideanDistanceTransform</a> (const <a class="el" href="#a1c707bdb561ac081575b549a98caa1af">MaskGrid</a> &amp;features)</td></tr>
 <tr class="memdesc:a3a5382a01a24f1ff107def081a7f6d27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes, for every cell, the Euclidean distance to the nearest feature cell.  <br /></td></tr>
+<tr class="memitem:a2d06edc6cfee873b4ab3cc0dd590dacc" id="r_a2d06edc6cfee873b4ab3cc0dd590dacc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structterrain_1_1_walker.html">Walker</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d06edc6cfee873b4ab3cc0dd590dacc">spawnWalker</a> (const <a class="el" href="structterrain_1_1_height_field.html">HeightField</a> &amp;field, float waterZ)</td></tr>
+<tr class="memdesc:a2d06edc6cfee873b4ab3cc0dd590dacc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Places the walker on the land cell closest to the map centre (centre if all water).  <br /></td></tr>
+<tr class="memitem:a79ba9417561077eb9dfcf86a03d9c162" id="r_a79ba9417561077eb9dfcf86a03d9c162"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79ba9417561077eb9dfcf86a03d9c162">stepWalker</a> (<a class="el" href="structterrain_1_1_walker.html">Walker</a> &amp;walker, const <a class="el" href="structterrain_1_1_walk_input.html">WalkInput</a> &amp;input, float dt, const <a class="el" href="structterrain_1_1_height_field.html">HeightField</a> &amp;field, float waterZ, const <a class="el" href="structterrain_1_1_walk_params.html">WalkParams</a> &amp;params={})</td></tr>
+<tr class="memdesc:a79ba9417561077eb9dfcf86a03d9c162"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances the walker by dt seconds: movement, gravity, jumping, swimming, map bounds.  <br /></td></tr>
+<tr class="memitem:aad57aacff0b73c4763936b3090be6c43" id="r_aad57aacff0b73c4763936b3090be6c43"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad57aacff0b73c4763936b3090be6c43">stepWildlife</a> (std::vector&lt; <a class="el" href="structterrain_1_1_decor_instance.html">DecorInstance</a> &gt; &amp;animals, const Eigen::Vector2f &amp;player, float dt, const <a class="el" href="structterrain_1_1_height_field.html">HeightField</a> &amp;field, float waterZ, float fleeRadius=0.15f)</td></tr>
+<tr class="memdesc:aad57aacff0b73c4763936b3090be6c43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Animals within fleeRadius run away from the player, staying on land and on the map.  <br /></td></tr>
+<tr class="memitem:ac7e02b2428389736dc18ef7976c04d13" id="r_ac7e02b2428389736dc18ef7976c04d13"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7e02b2428389736dc18ef7976c04d13">pickFlowers</a> (std::vector&lt; <a class="el" href="structterrain_1_1_decor_instance.html">DecorInstance</a> &gt; &amp;flowers, const <a class="el" href="structterrain_1_1_walker.html">Walker</a> &amp;walker, float reach=0.05f)</td></tr>
+<tr class="memdesc:ac7e02b2428389736dc18ef7976c04d13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes flowers within reach in front of the walker.  <br /></td></tr>
 <tr class="memitem:aa4bf11d6867fa2de31fb4bd158aaf027" id="r_aa4bf11d6867fa2de31fb4bd158aaf027"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::uint16_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4bf11d6867fa2de31fb4bd158aaf027">toUint16</a> (const Eigen::MatrixXd &amp;heights)</td></tr>
 <tr class="memdesc:aa4bf11d6867fa2de31fb4bd158aaf027"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linearly maps heights to the full 16-bit range (min -&gt; 0, max -&gt; 65535).  <br /></td></tr>
 <tr class="memitem:a487a055e82b2768703a661903e03ba4c" id="r_a487a055e82b2768703a661903e03ba4c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a487a055e82b2768703a661903e03ba4c">writeRaw16</a> (const std::string &amp;path, const Eigen::MatrixXd &amp;heights)</td></tr>
@@ -229,9 +262,41 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="af71fd9326bbce338368bc1a9b3a5fecaa5cf2a054cb658beb406d3e4c02ae3c4e" name="af71fd9326bbce338368bc1a9b3a5fecaa5cf2a054cb658beb406d3e4c02ae3c4e"></a>Plateau&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="af71fd9326bbce338368bc1a9b3a5fecaa27634ff8002b12e75d98e07ccd005d18" name="af71fd9326bbce338368bc1a9b3a5fecaa27634ff8002b12e75d98e07ccd005d18"></a>Water&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="af71fd9326bbce338368bc1a9b3a5fecaa1432aab1d005218c17376fbee5b3c894" name="af71fd9326bbce338368bc1a9b3a5fecaa1432aab1d005218c17376fbee5b3c894"></a>Eraser&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="af71fd9326bbce338368bc1a9b3a5fecaa472a15a57fdecd29c72a0224f2069582" name="af71fd9326bbce338368bc1a9b3a5fecaa472a15a57fdecd29c72a0224f2069582"></a>Flowers&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="af71fd9326bbce338368bc1a9b3a5fecaa572b2541c97aec9d07ca45dad125559b" name="af71fd9326bbce338368bc1a9b3a5fecaa572b2541c97aec9d07ca45dad125559b"></a>Sheep&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="af71fd9326bbce338368bc1a9b3a5fecaa529ab9b63ee5a372145f878078cddfee" name="af71fd9326bbce338368bc1a9b3a5fecaa529ab9b63ee5a372145f878078cddfee"></a>Deer&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 <p class="definition">Definition at line <a class="el" href="_sketch_layers_8h_source.html#l00014">14</a> of file <a class="el" href="_sketch_layers_8h_source.html">SketchLayers.h</a>.</p>
+
+</div>
+</div>
+<a id="a2af7549786bdb5f9510b09c09b02abee" name="a2af7549786bdb5f9510b09c09b02abee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2af7549786bdb5f9510b09c09b02abee">&#9670;&#160;</a></span>DecorKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2af7549786bdb5f9510b09c09b02abee">terrain::DecorKind</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a2af7549786bdb5f9510b09c09b02abeea338d1f8007f0c84287d9963d5ea36aeb" name="a2af7549786bdb5f9510b09c09b02abeea338d1f8007f0c84287d9963d5ea36aeb"></a>Flower&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2af7549786bdb5f9510b09c09b02abeea572b2541c97aec9d07ca45dad125559b" name="a2af7549786bdb5f9510b09c09b02abeea572b2541c97aec9d07ca45dad125559b"></a>Sheep&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2af7549786bdb5f9510b09c09b02abeea529ab9b63ee5a372145f878078cddfee" name="a2af7549786bdb5f9510b09c09b02abeea529ab9b63ee5a372145f878078cddfee"></a>Deer&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="_decorations_8h_source.html#l00015">15</a> of file <a class="el" href="_decorations_8h_source.html">Decorations.h</a>.</p>
 
 </div>
 </div>
@@ -327,6 +392,34 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a26642a895fb31e0fcbea407c123208f7" name="a26642a895fb31e0fcbea407c123208f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26642a895fb31e0fcbea407c123208f7">&#9670;&#160;</a></span>buildDecorShape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structterrain_1_1_decor_shape.html">DecorShape</a> terrain::buildDecorShape </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2af7549786bdb5f9510b09c09b02abee">DecorKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_decorations_8cpp_source.html#l00202">202</a> of file <a class="el" href="_decorations_8cpp_source.html">Decorations.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_decorations_8h_source.html#l00015">Deer</a>, <a class="el" href="_decorations_8h_source.html#l00015">Flower</a>, and <a class="el" href="_decorations_8h_source.html#l00015">Sheep</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00145">TerrainView::initializeGL()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespaceterrain_a26642a895fb31e0fcbea407c123208f7_icgraph.svg" width="419" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a1fc754ef3c2c934d81cc67d143e95c67" name="a1fc754ef3c2c934d81cc67d143e95c67"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1fc754ef3c2c934d81cc67d143e95c67">&#9670;&#160;</a></span>buildTerrainMesh()</h2>
 
@@ -371,7 +464,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="_terrain_mesh_8h_source.html#l00025">terrain::TerrainMesh::heightScale</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00024">terrain::TerrainMesh::indices</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00021">terrain::TerrainMesh::kFloatsPerVertex</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00027">terrain::TerrainMesh::maxZ</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00026">terrain::TerrainMesh::minZ</a>, and <a class="el" href="_terrain_mesh_8h_source.html#l00023">terrain::TerrainMesh::vertices</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00066">TerrainView::setTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00081">TerrainView::setTerrain()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -614,6 +707,94 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="ac7e02b2428389736dc18ef7976c04d13" name="ac7e02b2428389736dc18ef7976c04d13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7e02b2428389736dc18ef7976c04d13">&#9670;&#160;</a></span>pickFlowers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int terrain::pickFlowers </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structterrain_1_1_decor_instance.html">DecorInstance</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>flowers</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structterrain_1_1_walker.html">Walker</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>walker</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>reach</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.05f</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes flowers within reach in front of the walker. </p>
+<dl class="section return"><dt>Returns</dt><dd>Number of flowers picked. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_first_person_8cpp_source.html#l00126">126</a> of file <a class="el" href="_first_person_8cpp_source.html">FirstPerson.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_first_person_8h_source.html#l00047">terrain::Walker::feet</a>, and <a class="el" href="_first_person_8h_source.html#l00048">terrain::Walker::yaw</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_terrain_view_walk_8cpp_source.html#l00079">TerrainView::keyPressEvent()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespaceterrain_ac7e02b2428389736dc18ef7976c04d13_icgraph.svg" width="408" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a72dc85af4c710204415ec43b09bdff9c" name="a72dc85af4c710204415ec43b09bdff9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72dc85af4c710204415ec43b09bdff9c">&#9670;&#160;</a></span>placeDecorations()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structterrain_1_1_decor_instance.html">DecorInstance</a> &gt; terrain::placeDecorations </td>
+          <td>(</td>
+          <td class="paramtype">const Eigen::MatrixXd &amp;</td>          <td class="paramname"><span class="paramname"><em>heights</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>seaLevel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structterrain_1_1_decor_request.html">DecorRequest</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>seed</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structterrain_1_1_decor_world.html">DecorWorld</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>world</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Scatters flowers by density and drops animals onto the terrain. </p>
+<p>Nothing is placed at or below sea level; flowers also avoid steep slopes. Deterministic for a given seed. </p><dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>for heightmaps smaller than 2x2. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_decorations_8cpp_source.html#l00185">185</a> of file <a class="el" href="_decorations_8cpp_source.html">Decorations.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_decorations_8h_source.html#l00042">terrain::DecorWorld::verticalExaggeration</a>, and <a class="el" href="_decorations_8h_source.html#l00041">terrain::DecorWorld::worldSize</a>.</p>
+
+</div>
+</div>
 <a id="a269887689175a7815e132002809c48ca" name="a269887689175a7815e132002809c48ca"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a269887689175a7815e132002809c48ca">&#9670;&#160;</a></span>resampleBilinear()</h2>
 
@@ -811,6 +992,149 @@ Here is the caller graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespaceterrain_a1abc729feecc421b3c75308f28bf7f8b_icgraph.svg" width="427" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a2d06edc6cfee873b4ab3cc0dd590dacc" name="a2d06edc6cfee873b4ab3cc0dd590dacc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d06edc6cfee873b4ab3cc0dd590dacc">&#9670;&#160;</a></span>spawnWalker()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structterrain_1_1_walker.html">Walker</a> terrain::spawnWalker </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structterrain_1_1_height_field.html">HeightField</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>waterZ</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Places the walker on the land cell closest to the map centre (centre if all water). </p>
+
+<p class="definition">Definition at line <a class="el" href="_first_person_8cpp_source.html#l00044">44</a> of file <a class="el" href="_first_person_8cpp_source.html">FirstPerson.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_first_person_8cpp_source.html#l00028">terrain::HeightField::at()</a>, <a class="el" href="_first_person_8h_source.html#l00022">terrain::HeightField::cols</a>, <a class="el" href="_first_person_8h_source.html#l00047">terrain::Walker::feet</a>, <a class="el" href="_first_person_8h_source.html#l00023">terrain::HeightField::halfX</a>, <a class="el" href="_first_person_8h_source.html#l00023">terrain::HeightField::halfY</a>, <a class="el" href="_first_person_8h_source.html#l00022">terrain::HeightField::rows</a>, and <a class="el" href="_first_person_8h_source.html#l00021">terrain::HeightField::z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_terrain_view_walk_8cpp_source.html#l00022">TerrainView::setWalkMode()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespaceterrain_a2d06edc6cfee873b4ab3cc0dd590dacc_cgraph.svg" width="384" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespaceterrain_a2d06edc6cfee873b4ab3cc0dd590dacc_icgraph.svg" width="658" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a79ba9417561077eb9dfcf86a03d9c162" name="a79ba9417561077eb9dfcf86a03d9c162"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79ba9417561077eb9dfcf86a03d9c162">&#9670;&#160;</a></span>stepWalker()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void terrain::stepWalker </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structterrain_1_1_walker.html">Walker</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>walker</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structterrain_1_1_walk_input.html">WalkInput</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>input</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structterrain_1_1_height_field.html">HeightField</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>waterZ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structterrain_1_1_walk_params.html">WalkParams</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>params</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advances the walker by dt seconds: movement, gravity, jumping, swimming, map bounds. </p>
+
+<p class="definition">Definition at line <a class="el" href="_first_person_8cpp_source.html#l00064">64</a> of file <a class="el" href="_first_person_8cpp_source.html">FirstPerson.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_first_person_8cpp_source.html#l00028">terrain::HeightField::at()</a>, <a class="el" href="_first_person_8h_source.html#l00036">terrain::WalkParams::edgeMargin</a>, <a class="el" href="_first_person_8h_source.html#l00030">terrain::WalkParams::eyeHeight</a>, <a class="el" href="_first_person_8h_source.html#l00047">terrain::Walker::feet</a>, <a class="el" href="_first_person_8h_source.html#l00040">terrain::WalkInput::forward</a>, <a class="el" href="_first_person_8h_source.html#l00033">terrain::WalkParams::gravity</a>, <a class="el" href="_first_person_8h_source.html#l00051">terrain::Walker::grounded</a>, <a class="el" href="_first_person_8h_source.html#l00023">terrain::HeightField::halfX</a>, <a class="el" href="_first_person_8h_source.html#l00023">terrain::HeightField::halfY</a>, <a class="el" href="_first_person_8h_source.html#l00043">terrain::WalkInput::jump</a>, <a class="el" href="_first_person_8h_source.html#l00034">terrain::WalkParams::jumpSpeed</a>, <a class="el" href="_first_person_8h_source.html#l00042">terrain::WalkInput::run</a>, <a class="el" href="_first_person_8h_source.html#l00032">terrain::WalkParams::runSpeed</a>, <a class="el" href="_first_person_8h_source.html#l00041">terrain::WalkInput::strafe</a>, <a class="el" href="_first_person_8h_source.html#l00035">terrain::WalkParams::swimFactor</a>, <a class="el" href="_first_person_8h_source.html#l00052">terrain::Walker::swimming</a>, <a class="el" href="_first_person_8h_source.html#l00050">terrain::Walker::vz</a>, <a class="el" href="_first_person_8h_source.html#l00031">terrain::WalkParams::walkSpeed</a>, and <a class="el" href="_first_person_8h_source.html#l00048">terrain::Walker::yaw</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespaceterrain_a79ba9417561077eb9dfcf86a03d9c162_cgraph.svg" width="371" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aad57aacff0b73c4763936b3090be6c43" name="aad57aacff0b73c4763936b3090be6c43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad57aacff0b73c4763936b3090be6c43">&#9670;&#160;</a></span>stepWildlife()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void terrain::stepWildlife </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structterrain_1_1_decor_instance.html">DecorInstance</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>animals</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::Vector2f &amp;</td>          <td class="paramname"><span class="paramname"><em>player</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structterrain_1_1_height_field.html">HeightField</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>waterZ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>fleeRadius</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.15f</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Animals within fleeRadius run away from the player, staying on land and on the map. </p>
+
+<p class="definition">Definition at line <a class="el" href="_first_person_8cpp_source.html#l00098">98</a> of file <a class="el" href="_first_person_8cpp_source.html">FirstPerson.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_first_person_8cpp_source.html#l00028">terrain::HeightField::at()</a>, <a class="el" href="_decorations_8h_source.html#l00015">Deer</a>, <a class="el" href="_first_person_8h_source.html#l00023">terrain::HeightField::halfX</a>, and <a class="el" href="_first_person_8h_source.html#l00023">terrain::HeightField::halfY</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespaceterrain_aad57aacff0b73c4763936b3090be6c43_cgraph.svg" width="376" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

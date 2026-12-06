@@ -1,8 +1,9 @@
 var searchData=
 [
-  ['resamplebilinear_0',['resampleBilinear',['../namespaceterrain.html#a269887689175a7815e132002809c48ca',1,'terrain']]],
-  ['resizeevent_1',['resizeEvent',['../class_paint_widget.html#a336e08e83eef11dcfc6fc774f6a82aa2',1,'PaintWidget']]],
-  ['resizegl_2',['resizeGL',['../class_terrain_view.html#afb7997e4a1dc6e0918b43320e9a60f8e',1,'TerrainView']]],
-  ['ridgedfbm_3',['ridgedFbm',['../namespaceterrain.html#aaa97ecb406f5fe84010f0a362c856518',1,'terrain']]],
-  ['rows_4',['rows',['../structterrain_1_1_sketch_layers.html#ab52d555660fb9e11dbfb55e686d85454',1,'terrain::SketchLayers']]]
+  ['paintevent_0',['paintEvent',['../class_paint_widget.html#ab7bc7774acbfa6d0e513da12e795da4a',1,'PaintWidget']]],
+  ['paintgl_1',['paintGL',['../class_terrain_view.html#abedffeecbbfe68d83d28646637c33fe3',1,'TerrainView']]],
+  ['paintwidget_2',['PaintWidget',['../class_paint_widget.html#ae6ed268c13602d1fd15d28bbf91f7786',1,'PaintWidget']]],
+  ['perlinnoise_3',['PerlinNoise',['../class_perlin_noise.html#a1219657e8f3731aed347ba67d7b3cdcd',1,'PerlinNoise::PerlinNoise()'],['../class_perlin_noise.html#a05b0e255613e36444271c38d24c6aa01',1,'PerlinNoise::PerlinNoise(unsigned int seed)']]],
+  ['pickflowers_4',['pickFlowers',['../namespaceterrain.html#ac7e02b2428389736dc18ef7976c04d13',1,'terrain']]],
+  ['placedecorations_5',['placeDecorations',['../namespaceterrain.html#a72dc85af4c710204415ec43b09bdff9c',1,'terrain']]]
 ];

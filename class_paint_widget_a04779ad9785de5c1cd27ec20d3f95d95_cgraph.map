@@ -1,0 +1,5 @@
+<map id="PaintWidget::wheelEvent" name="PaintWidget::wheelEvent">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,189,33"/>
+<area shape="rect" id="Node000002" href="$class_paint_widget.html#ab3e792506a6f943adfe8d3389e44c788" title="Emitted when the brush size is changed from the canvas (Ctrl + wheel)." alt="" coords="237,5,476,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,17,224,19,218,19,189,22"/>
+</map>

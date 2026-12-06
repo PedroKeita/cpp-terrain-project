@@ -1,0 +1,5 @@
+<map id="PaintWidget::paintEvent" name="PaintWidget::paintEvent">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,183,33"/>
+<area shape="rect" id="Node000002" href="$class_paint_widget.html#ae18273fea6cc50e1c0f254f5b7c4d4bb" title="Display colour used for a brush (also used by toolbar buttons)." alt="" coords="231,5,408,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,17,218,19,212,19,183,22"/>
+</map>

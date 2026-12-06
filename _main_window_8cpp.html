@@ -96,6 +96,7 @@ $(function(){initNavTree('_main_window_8cpp.html','',''); });
 <p>Main window: semantic sketch canvas and embedded live 3D view.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="_main_window_8h_source.html">../../include/terrain-generator/MainWindow.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_decorations_8h_source.html">../../include/terrain-generator/Decorations.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_heightmap_export_8h_source.html">../../include/terrain-generator/HeightmapExport.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_layered_terrain_8h_source.html">../../include/terrain-generator/LayeredTerrain.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_paint_widget_8h_source.html">../../include/terrain-generator/PaintWidget.h</a>&quot;</code><br />
@@ -116,17 +117,19 @@ $(function(){initNavTree('_main_window_8cpp.html','',''); });
 <code>#include &lt;QProgressBar&gt;</code><br />
 <code>#include &lt;QPushButton&gt;</code><br />
 <code>#include &lt;QRandomGenerator&gt;</code><br />
+<code>#include &lt;QShortcut&gt;</code><br />
 <code>#include &lt;QSlider&gt;</code><br />
 <code>#include &lt;QSplitter&gt;</code><br />
 <code>#include &lt;QThread&gt;</code><br />
 <code>#include &lt;QTimer&gt;</code><br />
 <code>#include &lt;QVBoxLayout&gt;</code><br />
+<code>#include &lt;iterator&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;stdexcept&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for MainWindow.cpp:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="_main_window_8cpp__incl.svg" width="100%" height="525"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="_main_window_8cpp__incl.svg" width="100%" height="594"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="_main_window_8cpp_source.html">Go to the source code of this file.</a></p>
@@ -136,7 +139,7 @@ Include dependency graph for MainWindow.cpp:</div>
 <li>Brush, size, erosion and seed controls</li>
 <li>Background terrain generation (<a class="el" href="namespaceterrain.html#aad2c7b64b82fd7a240ccbc82f5ce2a47" title="Generates a heightmap from semantic sketch layers.">terrain::generateLayeredTerrain</a>)</li>
 <li>Debounced live preview after each stroke</li>
-<li>Sending the heightmap to the embedded <a class="el" href="class_terrain_view.html" title="Renders a heightmap with slope/height texturing, sun lighting, fog and water.">TerrainView</a> </li>
+<li>Sending the heightmap to the embedded <a class="el" href="class_terrain_view.html" title="Renders a heightmap with procedural texturing, ray-marched sun shadows, ambient occlusion,...">TerrainView</a> </li>
 </ul>
 
 <p class="definition">Definition in file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>

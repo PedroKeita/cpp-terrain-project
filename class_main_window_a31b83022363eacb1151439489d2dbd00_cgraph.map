@@ -1,0 +1,7 @@
+<map id="MainWindow::onGenerateTerrain" name="MainWindow::onGenerateTerrain">
+<area shape="rect" id="Node000001" title="Starts (or queues) a terrain generation." alt="" coords="5,5,238,33"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411" title="Re&#45;places flowers and animals on the current terrain." alt="" coords="286,5,509,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="238,17,273,19,268,19,238,22"/>
+<area shape="rect" id="Node000003" href="$namespaceterrain.html#a72dc85af4c710204415ec43b09bdff9c" title="Scatters flowers by density and drops animals onto the terrain." alt="" coords="557,5,742,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="510,17,544,19,539,19,510,22"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="src/gui/Theme.h" name="src/gui/Theme.h">
+<area shape="rect" id="Node000001" title="Dark and light colour palettes and the application style sheet built from them." alt="" coords="134,5,259,33"/>
+<area shape="rect" id="Node000002" href="$_main_window_ui_8cpp.html" title="Layout of the main window: top bar, tool rail, sketch and 3D cards, status bar, themes." alt="" coords="5,81,199,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,42,120,83,117,78,165,43"/>
+<area shape="rect" id="Node000003" href="$_theme_8cpp.html" title="Palettes and style sheet (see Theme.h)." alt="" coords="222,81,363,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="227,40,278,81,273,80,225,45"/>
+</map>

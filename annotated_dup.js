@@ -15,6 +15,9 @@ var annotated_dup =
       [ "SketchLayers", "structterrain_1_1_sketch_layers.html", "structterrain_1_1_sketch_layers" ],
       [ "TerrainMesh", "structterrain_1_1_terrain_mesh.html", "structterrain_1_1_terrain_mesh" ]
     ] ],
+    [ "ui", "namespaceui.html", [
+      [ "Theme", "structui_1_1_theme.html", "structui_1_1_theme" ]
+    ] ],
     [ "MainWindow", "class_main_window.html", "class_main_window" ],
     [ "PaintWidget", "class_paint_widget.html", "class_paint_widget" ],
     [ "PerlinNoise", "class_perlin_noise.html", "class_perlin_noise" ],

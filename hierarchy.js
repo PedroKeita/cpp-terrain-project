@@ -24,6 +24,7 @@ var hierarchy =
     [ "terrain::SketchLayers", "structterrain_1_1_sketch_layers.html", null ],
     [ "TerrainGenerator", "class_terrain_generator.html", null ],
     [ "terrain::TerrainMesh", "structterrain_1_1_terrain_mesh.html", null ],
+    [ "ui::Theme", "structui_1_1_theme.html", null ],
     [ "terrain::Walker", "structterrain_1_1_walker.html", null ],
     [ "terrain::WalkInput", "structterrain_1_1_walk_input.html", null ],
     [ "terrain::WalkParams", "structterrain_1_1_walk_params.html", null ]

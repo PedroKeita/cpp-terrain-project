@@ -1,8 +1,9 @@
 var searchData=
 [
-  ['walkspeed_0',['walkSpeed',['../structterrain_1_1_walk_params.html#aad7b728688e8df4ff0ed4d4b3686c296',1,'terrain::WalkParams']]],
-  ['warpamplitude_1',['warpAmplitude',['../structterrain_1_1_layered_params.html#a5a7a0ab67faf55fe4a6c000402465a1e',1,'terrain::LayeredParams']]],
-  ['water_2',['water',['../structterrain_1_1_sketch_layers.html#aa34fdf629242886225b809c0247d6d78',1,'terrain::SketchLayers']]],
-  ['waterdepth_3',['waterDepth',['../structterrain_1_1_layered_params.html#a3f73ff13dd2b5f0d7111c0b9eb4df790',1,'terrain::LayeredParams']]],
-  ['worldsize_4',['worldSize',['../structterrain_1_1_decor_world.html#a78e79e6ba73bfeeda0256b97133748f2',1,'terrain::DecorWorld']]]
+  ['v_0',['v',['../structterrain_1_1_animal_stamp.html#a20455156b00163001faa9bb975fcd90a',1,'terrain::AnimalStamp']]],
+  ['valley_1',['valley',['../structterrain_1_1_sketch_layers.html#a9db50429f3f1d6ff859669eb6451d6cd',1,'terrain::SketchLayers']]],
+  ['valleyheight_2',['valleyHeight',['../structterrain_1_1_layered_params.html#a8df893c91908f39f4d0a18a7f9a8c8be',1,'terrain::LayeredParams']]],
+  ['verticalexaggeration_3',['verticalExaggeration',['../structterrain_1_1_decor_world.html#a4e95c89a355650504e3fd123545ba590',1,'terrain::DecorWorld']]],
+  ['vertices_4',['vertices',['../structterrain_1_1_decor_shape.html#aa2862fdfd795050d53fcab7c6ca3bd5d',1,'terrain::DecorShape::vertices'],['../structterrain_1_1_terrain_mesh.html#a410821d5294467e80883779874302a85',1,'terrain::TerrainMesh::vertices']]],
+  ['vz_5',['vz',['../structterrain_1_1_walker.html#a2e8848fb24bcf67784817f04341d47f6',1,'terrain::Walker']]]
 ];

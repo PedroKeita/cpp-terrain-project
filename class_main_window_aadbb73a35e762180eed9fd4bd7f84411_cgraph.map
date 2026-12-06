@@ -1,0 +1,5 @@
+<map id="MainWindow::onDecorChanged" name="MainWindow::onDecorChanged">
+<area shape="rect" id="Node000001" title="Re&#45;places flowers and animals on the current terrain." alt="" coords="5,5,229,33"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#a72dc85af4c710204415ec43b09bdff9c" title="Scatters flowers by density and drops animals onto the terrain." alt="" coords="277,5,462,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="229,17,264,19,258,19,229,22"/>
+</map>

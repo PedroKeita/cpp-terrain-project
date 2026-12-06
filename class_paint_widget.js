@@ -22,6 +22,7 @@ var class_paint_widget =
     [ "resizeEvent", "class_paint_widget.html#a336e08e83eef11dcfc6fc774f6a82aa2", null ],
     [ "setBrush", "class_paint_widget.html#a1730307dae0541260bc0e0a3a5a227a7", null ],
     [ "setBrushSize", "class_paint_widget.html#aaa4c5c1391790da1de513bf976fea79e", null ],
+    [ "setCanvasColors", "class_paint_widget.html#acbb0d81bc2323788496d00c707d26c3a", null ],
     [ "sketchChanged", "class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f", null ],
     [ "undo", "class_paint_widget.html#abe2ccf19400123ad87864e180720b32b", null ],
     [ "wheelEvent", "class_paint_widget.html#a04779ad9785de5c1cd27ec20d3f95d95", null ]

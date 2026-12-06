@@ -1,5 +1,7 @@
 <map id="MainWindow::onSketchChanged" name="MainWindow::onSketchChanged">
-<area shape="rect" id="Node000001" title="Schedules a live regeneration." alt="" coords="250,5,478,33"/>
+<area shape="rect" id="Node000001" title="Schedules a live regeneration." alt="" coords="250,32,478,60"/>
 <area shape="rect" id="Node000002" href="$class_main_window.html#a996c5a2b6f77944776856f08ec30858d" title=" " alt="" coords="5,5,202,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,19,202,22,202,17,237,19"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,33,202,32,202,27,237,32"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#acba68ff2dc5459f40102e6421ed5a098" title="Rolls a new seed and regenerates if live." alt="" coords="9,57,198,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,59,199,65,198,59,237,58"/>
 </map>

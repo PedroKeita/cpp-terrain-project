@@ -10,5 +10,6 @@ var namespaces_dup =
       [ "kWaterFragment", "namespaceshaders.html#a1758a3a09f93f4cf98c939008dfd2968", null ],
       [ "kWaterVertex", "namespaceshaders.html#adab86d246951aa8a0f4ee2d05223a686", null ]
     ] ],
-    [ "terrain", "namespaceterrain.html", "namespaceterrain" ]
+    [ "terrain", "namespaceterrain.html", "namespaceterrain" ],
+    [ "ui", "namespaceui.html", "namespaceui" ]
 ];

@@ -135,6 +135,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3906ae93c00e81b51a7d014eebb2bdc2" id="r_a3906ae93c00e81b51a7d014eebb2bdc2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3906ae93c00e81b51a7d014eebb2bdc2">canRedo</a> () const</td></tr>
 <tr class="memitem:aaa4c5c1391790da1de513bf976fea79e" id="r_aaa4c5c1391790da1de513bf976fea79e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa4c5c1391790da1de513bf976fea79e">setBrushSize</a> (int size)</td></tr>
 <tr class="memdesc:aaa4c5c1391790da1de513bf976fea79e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Brush radius in pixels.  <br /></td></tr>
+<tr class="memitem:acbb0d81bc2323788496d00c707d26c3a" id="r_acbb0d81bc2323788496d00c707d26c3a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbb0d81bc2323788496d00c707d26c3a">setCanvasColors</a> (const QColor &amp;paper, const QColor &amp;grid, const QColor &amp;hint)</td></tr>
+<tr class="memdesc:acbb0d81bc2323788496d00c707d26c3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Theme colours for the empty canvas, its guide grid and hint text.  <br /></td></tr>
 <tr class="memitem:a6b9ffedb15009a89d9f66c34bd1470bf" id="r_a6b9ffedb15009a89d9f66c34bd1470bf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b9ffedb15009a89d9f66c34bd1470bf">brushSize</a> () const</td></tr>
 <tr class="memitem:a1730307dae0541260bc0e0a3a5a227a7" id="r_a1730307dae0541260bc0e0a3a5a227a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1730307dae0541260bc0e0a3a5a227a7">setBrush</a> (<a class="el" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5feca">terrain::BrushType</a> <a class="el" href="#a07f05cb746a748a77c4f250dea6e55ec">brush</a>)</td></tr>
 <tr class="memdesc:a1730307dae0541260bc0e0a3a5a227a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select the active brush.  <br /></td></tr>
@@ -182,7 +184,7 @@ Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00076">76</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00074">74</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 </div>
 </div>
@@ -210,9 +212,9 @@ Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8h_source.html#l00038">38</a> of file <a class="el" href="_paint_widget_8h_source.html">PaintWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8h_source.html#l00040">40</a> of file <a class="el" href="_paint_widget_8h_source.html">PaintWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_paint_widget_8cpp_source.html#l00163">setBrush()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_paint_widget_8cpp_source.html#l00169">setBrush()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -246,11 +248,11 @@ Here is the caller graph for this function:</div>
 
 <p>Display colour used for a brush (also used by toolbar buttons). </p>
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00082">82</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00080">80</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Deer</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Eraser</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Flowers</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Plateau</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Ridge</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Sheep</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Valley</a>, and <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Water</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_paint_widget_8cpp_source.html#l00280">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_paint_widget_8cpp_source.html#l00286">paintEvent()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -282,7 +284,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8h_source.html#l00036">36</a> of file <a class="el" href="_paint_widget_8h_source.html">PaintWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8h_source.html#l00038">38</a> of file <a class="el" href="_paint_widget_8h_source.html">PaintWidget.h</a>.</p>
 
 </div>
 </div>
@@ -311,7 +313,7 @@ Here is the caller graph for this function:</div>
 
 <p>Emitted when the brush size is changed from the canvas (Ctrl + wheel). </p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00100">MainWindow::MainWindow()</a>, and <a class="el" href="_paint_widget_8cpp_source.html#l00348">wheelEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00082">MainWindow::MainWindow()</a>, and <a class="el" href="_paint_widget_8cpp_source.html#l00354">wheelEvent()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -405,7 +407,7 @@ Here is the caller graph for this function:</div>
 
 <p>Erase all layers (undoable). </p>
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00118">118</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00116">116</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 </div>
 </div>
@@ -426,7 +428,7 @@ Here is the caller graph for this function:</div>
 
 <p>Flower density mask and animal stamps (positions normalised to [0, 1]). </p>
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00104">104</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00102">102</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Flowers</a>.</p>
 
@@ -457,7 +459,7 @@ Here is the caller graph for this function:</div>
 
 <p>Emitted when flowers or animals change; the terrain itself is unchanged. </p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00100">MainWindow::MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00082">MainWindow::MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -497,7 +499,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="_paint_widget_8h_source.html#l00034">canRedo()</a>, and <a class="el" href="_paint_widget_8h_source.html#l00033">canUndo()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00100">MainWindow::MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00082">MainWindow::MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -528,7 +530,7 @@ Here is the caller graph for this function:</div>
 
 <p>True when no terrain layer has been drawn. </p>
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00108">108</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00106">106</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 </div>
 </div>
@@ -549,7 +551,7 @@ Here is the caller graph for this function:</div>
 
 <p>Returns every terrain layer resampled to size x size, values in [0, 1]. </p>
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00096">96</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00094">94</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Plateau</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Ridge</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Valley</a>, and <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Water</a>.</p>
 
@@ -578,7 +580,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00360">360</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00366">366</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 </div>
 </div>
@@ -605,7 +607,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00327">327</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00333">333</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 </div>
 </div>
@@ -632,7 +634,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00314">314</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00320">320</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Deer</a>, and <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Sheep</a>.</p>
 
@@ -661,7 +663,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00341">341</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00347">347</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Eraser</a>.</p>
 
@@ -690,9 +692,9 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00280">280</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00286">286</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_paint_widget_8cpp_source.html#l00082">brushColor()</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Deer</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Eraser</a>, and <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Sheep</a>.</p>
+<p class="reference">References <a class="el" href="_paint_widget_8cpp_source.html#l00080">brushColor()</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Deer</a>, <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Eraser</a>, and <a class="el" href="_sketch_layers_8h_source.html#l00014">terrain::Sheep</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -718,7 +720,7 @@ Here is the call graph for this function:</div>
 
 <p>Re-apply the last undone action. </p>
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00128">128</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00126">126</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 </div>
 </div>
@@ -745,7 +747,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00168">168</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00174">174</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 </div>
 </div>
@@ -766,9 +768,9 @@ Here is the call graph for this function:</div>
 
 <p>Select the active brush. </p>
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00163">163</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00169">169</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_paint_widget_8h_source.html#l00038">brush()</a>.</p>
+<p class="reference">References <a class="el" href="_paint_widget_8h_source.html#l00040">brush()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -794,7 +796,37 @@ Here is the call graph for this function:</div>
 
 <p>Brush radius in pixels. </p>
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00158">158</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00164">164</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+
+</div>
+</div>
+<a id="acbb0d81bc2323788496d00c707d26c3a" name="acbb0d81bc2323788496d00c707d26c3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbb0d81bc2323788496d00c707d26c3a">&#9670;&#160;</a></span>setCanvasColors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PaintWidget::setCanvasColors </td>
+          <td>(</td>
+          <td class="paramtype">const QColor &amp;</td>          <td class="paramname"><span class="paramname"><em>paper</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QColor &amp;</td>          <td class="paramname"><span class="paramname"><em>grid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QColor &amp;</td>          <td class="paramname"><span class="paramname"><em>hint</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Theme colours for the empty canvas, its guide grid and hint text. </p>
+
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00156">156</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 </div>
 </div>
@@ -823,7 +855,7 @@ Here is the call graph for this function:</div>
 
 <p>Emitted when a terrain-shaping change is finished (stroke, clear, undo). </p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00100">MainWindow::MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00082">MainWindow::MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -849,7 +881,7 @@ Here is the caller graph for this function:</div>
 
 <p>Revert the last stroke or clear. </p>
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00126">126</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00124">124</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 </div>
 </div>
@@ -876,7 +908,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00348">348</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_paint_widget_8cpp_source.html#l00354">354</a> of file <a class="el" href="_paint_widget_8cpp_source.html">PaintWidget.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="#ab3e792506a6f943adfe8d3389e44c788">brushSizeRequested()</a>.</p>
 <div class="dynheader">

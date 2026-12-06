@@ -12,6 +12,7 @@ var class_terrain_view =
     [ "mouseMoveEvent", "class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b", null ],
     [ "mousePressEvent", "class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004", null ],
     [ "paintGL", "class_terrain_view.html#abedffeecbbfe68d83d28646637c33fe3", null ],
+    [ "resetView", "class_terrain_view.html#a1d4f551df51ecd7b86352ae9fab94e26", null ],
     [ "resizeGL", "class_terrain_view.html#afb7997e4a1dc6e0918b43320e9a60f8e", null ],
     [ "setDecorations", "class_terrain_view.html#a394ee3ccdd0ddc82c23c44bf17c4bdf5", null ],
     [ "setSunAzimuth", "class_terrain_view.html#a9bb0b42873b4738902dc78580ef2f77c", null ],

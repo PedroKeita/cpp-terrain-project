@@ -1,0 +1,7 @@
+<map id="src/gui/UiConstants.h" name="src/gui/UiConstants.h">
+<area shape="rect" id="Node000001" title="Tunables shared by the main window&#39;s logic and layout code." alt="" coords="119,5,278,33"/>
+<area shape="rect" id="Node000002" href="$_main_window_8cpp.html" title="Main window: semantic sketch canvas and embedded live 3D view." alt="" coords="5,81,184,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,41,114,83,112,78,165,43"/>
+<area shape="rect" id="Node000003" href="$_main_window_ui_8cpp.html" title="Layout of the main window: top bar, tool rail, sketch and 3D cards, status bar, themes." alt="" coords="207,81,400,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="230,40,288,81,282,80,229,45"/>
+</map>

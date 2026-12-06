@@ -404,99 +404,111 @@ $(function(){initNavTree('_terrain_view_8cpp_source.html','',''); });
 <div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    m_skyVao.release();</div>
 <div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    m_skyShader-&gt;release();</div>
 <div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    glEnable(GL_DEPTH_TEST);</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keywordflow">if</span> (!m_hasMesh) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span> </div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    m_heightTexture-&gt;bind(kHeightTextureUnit);</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    m_terrainShader-&gt;bind();</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    m_terrainShader-&gt;setUniformValue(<span class="stringliteral">&quot;uViewProj&quot;</span>, viewProj);</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    bindTerrainUniforms(*m_terrainShader, eye, sun);</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    m_terrainShader-&gt;setUniformValue(<span class="stringliteral">&quot;uSeaZ&quot;</span>, m_waterZ);</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    m_terrainShader-&gt;setUniformValue(<span class="stringliteral">&quot;uMaxZ&quot;</span>, m_mesh.maxZ);</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    m_terrainVao.bind();</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    glDrawElements(GL_TRIANGLES, m_indexCount, GL_UNSIGNED_INT, <span class="keyword">nullptr</span>);</div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    m_terrainVao.release();</div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    m_terrainShader-&gt;release();</div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    drawDecorations(viewProj, eye, sun);</div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span> </div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <span class="keywordflow">if</span> (m_showWater) {</div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>        glEnable(GL_BLEND);</div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        m_waterShader-&gt;bind();</div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>        m_waterShader-&gt;setUniformValue(<span class="stringliteral">&quot;uViewProj&quot;</span>, viewProj);</div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>        bindTerrainUniforms(*m_waterShader, eye, sun);</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        m_waterVao.bind();</div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        glDrawArrays(GL_TRIANGLES, 0, 6);</div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        m_waterVao.release();</div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        m_waterShader-&gt;release();</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        glDisable(GL_BLEND);</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    }</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    m_heightTexture-&gt;release(kHeightTextureUnit);</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    <span class="keywordflow">if</span> (m_walking) drawWalkHud();</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>}</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keywordflow">if</span> (!m_hasMesh) {</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>        drawEmptyHint();</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    }</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    m_heightTexture-&gt;bind(kHeightTextureUnit);</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    m_terrainShader-&gt;bind();</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    m_terrainShader-&gt;setUniformValue(<span class="stringliteral">&quot;uViewProj&quot;</span>, viewProj);</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    bindTerrainUniforms(*m_terrainShader, eye, sun);</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    m_terrainShader-&gt;setUniformValue(<span class="stringliteral">&quot;uSeaZ&quot;</span>, m_waterZ);</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    m_terrainShader-&gt;setUniformValue(<span class="stringliteral">&quot;uMaxZ&quot;</span>, m_mesh.maxZ);</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    m_terrainVao.bind();</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    glDrawElements(GL_TRIANGLES, m_indexCount, GL_UNSIGNED_INT, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    m_terrainVao.release();</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    m_terrainShader-&gt;release();</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    drawDecorations(viewProj, eye, sun);</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span> </div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    <span class="keywordflow">if</span> (m_showWater) {</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>        glEnable(GL_BLEND);</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        m_waterShader-&gt;bind();</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        m_waterShader-&gt;setUniformValue(<span class="stringliteral">&quot;uViewProj&quot;</span>, viewProj);</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        bindTerrainUniforms(*m_waterShader, eye, sun);</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        m_waterVao.bind();</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        glDrawArrays(GL_TRIANGLES, 0, 6);</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        m_waterVao.release();</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>        m_waterShader-&gt;release();</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>        glDisable(GL_BLEND);</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    }</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    m_heightTexture-&gt;release(kHeightTextureUnit);</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    <span class="keywordflow">if</span> (m_walking) drawWalkHud();</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>}</div>
 </div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span> </div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span><span class="keywordtype">void</span> TerrainView::resetCamera() {</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    m_yaw = -90.0f;</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    m_pitch = 35.0f;</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    m_distance = 3.2f;</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    m_target = QVector3D();</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>}</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span> </div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno"><a class="line" href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">  337</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">TerrainView::mousePressEvent</a>(QMouseEvent* e) { m_lastMouse = e-&gt;pos(); }</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span> </div>
-<div class="foldopen" id="foldopen00339" data-start="{" data-end="}">
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">  339</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">TerrainView::mouseMoveEvent</a>(QMouseEvent* e) {</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keywordflow">if</span> (m_walking) {</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>        walkLook(e-&gt;pos());</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    }</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>    <span class="keyword">const</span> QPoint delta = e-&gt;pos() - m_lastMouse;</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    m_lastMouse = e-&gt;pos();</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span> </div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <span class="keywordflow">if</span> (e-&gt;buttons() &amp; Qt::LeftButton) {</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>        m_yaw -= delta.x() * kOrbitSpeed;</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>        m_pitch = std::clamp(m_pitch + delta.y() * kOrbitSpeed, kMinPitch, kMaxPitch);</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (e-&gt;buttons() &amp; Qt::RightButton) {</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        <span class="comment">// Pan along the ground plane, relative to the camera heading</span></div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> yaw = qDegreesToRadians(m_yaw);</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        <span class="keyword">const</span> QVector3D right(-std::sin(yaw), std::cos(yaw), 0.0f);</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>        <span class="keyword">const</span> QVector3D forward(-std::cos(yaw), -std::sin(yaw), 0.0f);</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> scale = kPanSpeed * m_distance;</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>        m_target += (-delta.x() * right + delta.y() * forward) * scale;</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    }</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    update();</div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>}</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span> </div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span><span class="keywordtype">void</span> TerrainView::resetCamera() {</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    m_yaw = -90.0f;</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    m_pitch = 35.0f;</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    m_distance = 3.2f;</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    m_target = QVector3D();</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>}</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span> </div>
+<div class="foldopen" id="foldopen00340" data-start="{" data-end="}">
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a1d4f551df51ecd7b86352ae9fab94e26">  340</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_terrain_view.html#a1d4f551df51ecd7b86352ae9fab94e26">TerrainView::resetView</a>() {</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    <span class="keywordflow">if</span> (m_walking) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    resetCamera();</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    update();</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>}</div>
 </div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span> </div>
-<div class="foldopen" id="foldopen00363" data-start="{" data-end="}">
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno"><a class="line" href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">  363</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">TerrainView::mouseDoubleClickEvent</a>(QMouseEvent*) {</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="keywordflow">if</span> (m_walking) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    resetCamera();</div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    update();</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>}</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span> </div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno"><a class="line" href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">  346</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">TerrainView::mousePressEvent</a>(QMouseEvent* e) { m_lastMouse = e-&gt;pos(); }</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
+<div class="foldopen" id="foldopen00348" data-start="{" data-end="}">
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">  348</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">TerrainView::mouseMoveEvent</a>(QMouseEvent* e) {</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    <span class="keywordflow">if</span> (m_walking) {</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        walkLook(e-&gt;pos());</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    }</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    <span class="keyword">const</span> QPoint delta = e-&gt;pos() - m_lastMouse;</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    m_lastMouse = e-&gt;pos();</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span> </div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keywordflow">if</span> (e-&gt;buttons() &amp; Qt::LeftButton) {</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        m_yaw -= delta.x() * kOrbitSpeed;</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        m_pitch = std::clamp(m_pitch + delta.y() * kOrbitSpeed, kMinPitch, kMaxPitch);</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (e-&gt;buttons() &amp; Qt::RightButton) {</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>        <span class="comment">// Pan along the ground plane, relative to the camera heading</span></div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> yaw = qDegreesToRadians(m_yaw);</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        <span class="keyword">const</span> QVector3D right(-std::sin(yaw), std::cos(yaw), 0.0f);</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        <span class="keyword">const</span> QVector3D forward(-std::cos(yaw), -std::sin(yaw), 0.0f);</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> scale = kPanSpeed * m_distance;</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        m_target += (-delta.x() * right + delta.y() * forward) * scale;</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    }</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    update();</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>}</div>
 </div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span> </div>
-<div class="foldopen" id="foldopen00369" data-start="{" data-end="}">
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">  369</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">TerrainView::wheelEvent</a>(QWheelEvent* e) {</div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    <span class="keywordflow">if</span> (m_walking) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    m_distance = std::clamp(m_distance * (1.0f - e-&gt;angleDelta().y() * kZoomFactor),</div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>                            kMinDistance, kMaxDistance);</div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>    update();</div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>}</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span> </div>
+<div class="foldopen" id="foldopen00372" data-start="{" data-end="}">
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno"><a class="line" href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">  372</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">TerrainView::mouseDoubleClickEvent</a>(QMouseEvent*) {</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>    <span class="keywordflow">if</span> (m_walking) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    resetCamera();</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    update();</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>}</div>
+</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span> </div>
+<div class="foldopen" id="foldopen00378" data-start="{" data-end="}">
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">  378</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">TerrainView::wheelEvent</a>(QWheelEvent* e) {</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>    <span class="keywordflow">if</span> (m_walking) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>    m_distance = std::clamp(m_distance * (1.0f - e-&gt;angleDelta().y() * kZoomFactor),</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>                            kMinDistance, kMaxDistance);</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>    update();</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>}</div>
 </div>
 <div class="ttc" id="a_terrain_shaders_8h_html"><div class="ttname"><a href="_terrain_shaders_8h.html">TerrainShaders.h</a></div><div class="ttdoc">GLSL 3.3 sources for the sky, terrain and water passes.</div></div>
 <div class="ttc" id="a_terrain_view_8h_html"><div class="ttname"><a href="_terrain_view_8h.html">TerrainView.h</a></div><div class="ttdoc">Embedded OpenGL 3.3 terrain viewport with orbit camera.</div></div>
+<div class="ttc" id="aclass_terrain_view_html_a1d4f551df51ecd7b86352ae9fab94e26"><div class="ttname"><a href="class_terrain_view.html#a1d4f551df51ecd7b86352ae9fab94e26">TerrainView::resetView</a></div><div class="ttdeci">void resetView()</div><div class="ttdoc">Returns the orbit camera to its default framing.</div><div class="ttdef"><b>Definition</b> <a href="#l00340">TerrainView.cpp:340</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a37ee45b76a228022ec3679dd8d17219d"><div class="ttname"><a href="class_terrain_view.html#a37ee45b76a228022ec3679dd8d17219d">TerrainView::initializeGL</a></div><div class="ttdeci">void initializeGL() override</div><div class="ttdef"><b>Definition</b> <a href="#l00145">TerrainView.cpp:145</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a394ee3ccdd0ddc82c23c44bf17c4bdf5"><div class="ttname"><a href="class_terrain_view.html#a394ee3ccdd0ddc82c23c44bf17c4bdf5">TerrainView::setDecorations</a></div><div class="ttdeci">void setDecorations(const std::vector&lt; terrain::DecorInstance &gt; &amp;instances)</div><div class="ttdoc">Replaces the flowers and animals drawn on top of the terrain.</div><div class="ttdef"><b>Definition</b> <a href="#l00096">TerrainView.cpp:96</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a3c6a186f522d72a7598f03c61daeff8d"><div class="ttname"><a href="class_terrain_view.html#a3c6a186f522d72a7598f03c61daeff8d">TerrainView::TerrainView</a></div><div class="ttdeci">TerrainView(QWidget *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00051">TerrainView.cpp:51</a></div></div>
-<div class="ttc" id="aclass_terrain_view_html_a3f2765b246a784d3b2bfc29238e7890d"><div class="ttname"><a href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">TerrainView::wheelEvent</a></div><div class="ttdeci">void wheelEvent(QWheelEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00369">TerrainView.cpp:369</a></div></div>
-<div class="ttc" id="aclass_terrain_view_html_a60939d5feb3ca8d6b70d68160c418f5b"><div class="ttname"><a href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">TerrainView::mouseMoveEvent</a></div><div class="ttdeci">void mouseMoveEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00339">TerrainView.cpp:339</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_a3f2765b246a784d3b2bfc29238e7890d"><div class="ttname"><a href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">TerrainView::wheelEvent</a></div><div class="ttdeci">void wheelEvent(QWheelEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00378">TerrainView.cpp:378</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_a60939d5feb3ca8d6b70d68160c418f5b"><div class="ttname"><a href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">TerrainView::mouseMoveEvent</a></div><div class="ttdeci">void mouseMoveEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00348">TerrainView.cpp:348</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a8ae21237a9c860510004712bbd89a516"><div class="ttname"><a href="class_terrain_view.html#a8ae21237a9c860510004712bbd89a516">TerrainView::~TerrainView</a></div><div class="ttdeci">~TerrainView() override</div><div class="ttdef"><b>Definition</b> <a href="#l00059">TerrainView.cpp:59</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a9bb0b42873b4738902dc78580ef2f77c"><div class="ttname"><a href="class_terrain_view.html#a9bb0b42873b4738902dc78580ef2f77c">TerrainView::setSunAzimuth</a></div><div class="ttdeci">void setSunAzimuth(int degrees)</div><div class="ttdoc">Sun direction around the vertical axis, in degrees.</div><div class="ttdef"><b>Definition</b> <a href="#l00140">TerrainView.cpp:140</a></div></div>
-<div class="ttc" id="aclass_terrain_view_html_aa34edaf86e8727ae0d3637db9d0e2004"><div class="ttname"><a href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">TerrainView::mousePressEvent</a></div><div class="ttdeci">void mousePressEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00337">TerrainView.cpp:337</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_aa34edaf86e8727ae0d3637db9d0e2004"><div class="ttname"><a href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">TerrainView::mousePressEvent</a></div><div class="ttdeci">void mousePressEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00346">TerrainView.cpp:346</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_aa919dd5cca8d145a73e3d0b095c1c5c9"><div class="ttname"><a href="class_terrain_view.html#aa919dd5cca8d145a73e3d0b095c1c5c9">TerrainView::setTerrain</a></div><div class="ttdeci">void setTerrain(const Eigen::MatrixXd &amp;heights, double seaLevel)</div><div class="ttdoc">Replaces the displayed terrain. Faces at or below seaLevel get covered by water.</div><div class="ttdef"><b>Definition</b> <a href="#l00081">TerrainView.cpp:81</a></div></div>
-<div class="ttc" id="aclass_terrain_view_html_ab212380006abbb8bbdae3c32210275b9"><div class="ttname"><a href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">TerrainView::mouseDoubleClickEvent</a></div><div class="ttdeci">void mouseDoubleClickEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00363">TerrainView.cpp:363</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_ab212380006abbb8bbdae3c32210275b9"><div class="ttname"><a href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">TerrainView::mouseDoubleClickEvent</a></div><div class="ttdeci">void mouseDoubleClickEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00372">TerrainView.cpp:372</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_abedffeecbbfe68d83d28646637c33fe3"><div class="ttname"><a href="class_terrain_view.html#abedffeecbbfe68d83d28646637c33fe3">TerrainView::paintGL</a></div><div class="ttdeci">void paintGL() override</div><div class="ttdef"><b>Definition</b> <a href="#l00262">TerrainView.cpp:262</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_afb7997e4a1dc6e0918b43320e9a60f8e"><div class="ttname"><a href="class_terrain_view.html#afb7997e4a1dc6e0918b43320e9a60f8e">TerrainView::resizeGL</a></div><div class="ttdeci">void resizeGL(int w, int h) override</div><div class="ttdef"><b>Definition</b> <a href="#l00234">TerrainView.cpp:234</a></div></div>
 <div class="ttc" id="anamespaceshaders_html_a1758a3a09f93f4cf98c939008dfd2968"><div class="ttname"><a href="namespaceshaders.html#a1758a3a09f93f4cf98c939008dfd2968">shaders::kWaterFragment</a></div><div class="ttdeci">constexpr const char * kWaterFragment</div><div class="ttdef"><b>Definition</b> <a href="_terrain_shaders_8h_source.html#l00209">TerrainShaders.h:209</a></div></div>

@@ -1,13 +1,15 @@
 <map id="include/terrain&#45;generator/FirstPerson.h" name="include/terrain&#45;generator/FirstPerson.h">
-<area shape="rect" id="Node000001" title="Walking on a generated terrain: player physics, fleeing animals, flower picking." alt="" coords="303,5,486,50"/>
-<area shape="rect" id="Node000002" href="$_terrain_view_8h.html" title="Embedded OpenGL 3.3 terrain viewport with orbit camera." alt="" coords="202,98,385,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="362,59,319,100,316,95,357,62"/>
-<area shape="rect" id="Node000006" href="$_first_person_8cpp.html" title="Player physics, fleeing animals and flower picking (see FirstPerson.h)." alt="" coords="410,106,585,134"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="431,58,485,106,480,106,429,63"/>
+<area shape="rect" id="Node000001" title="Walking on a generated terrain: player physics, fleeing animals, flower picking." alt="" coords="416,5,600,50"/>
+<area shape="rect" id="Node000002" href="$_terrain_view_8h.html" title="Embedded OpenGL 3.3 terrain viewport with orbit camera." alt="" coords="315,98,498,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="475,59,432,100,429,95,470,61"/>
+<area shape="rect" id="Node000007" href="$_first_person_8cpp.html" title="Player physics, fleeing animals and flower picking (see FirstPerson.h)." alt="" coords="523,106,698,134"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="544,58,598,106,593,105,543,63"/>
 <area shape="rect" id="Node000003" href="$_main_window_8cpp.html" title="Main window: semantic sketch canvas and embedded live 3D view." alt="" coords="5,191,184,218"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="229,149,127,193,125,188,224,149"/>
-<area shape="rect" id="Node000004" href="$_terrain_view_8cpp.html" title="OpenGL terrain viewport (see TerrainView.h)." alt="" coords="208,191,378,218"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="295,157,295,192,291,188,291,160"/>
-<area shape="rect" id="Node000005" href="$_terrain_view_walk_8cpp.html" title="First&#45;person walk mode of TerrainView: input, physics tick and HUD." alt="" coords="402,191,606,218"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="364,146,473,190,467,190,363,151"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="310,150,145,193,144,188,308,145"/>
+<area shape="rect" id="Node000004" href="$_main_window_ui_8cpp.html" title="Layout of the main window: top bar, tool rail, sketch and 3D cards, status bar, themes." alt="" coords="207,191,400,218"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="370,152,322,192,319,188,365,153"/>
+<area shape="rect" id="Node000005" href="$_terrain_view_8cpp.html" title="OpenGL terrain viewport (see TerrainView.h)." alt="" coords="424,191,594,218"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="446,150,495,191,490,189,445,155"/>
+<area shape="rect" id="Node000006" href="$_terrain_view_walk_8cpp.html" title="First&#45;person walk mode of TerrainView: input, physics tick and HUD." alt="" coords="618,191,822,218"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="505,144,672,190,667,190,504,150"/>
 </map>

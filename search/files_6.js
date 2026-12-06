@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['noisefields_2ecpp_0',['NoiseFields.cpp',['../_noise_fields_8cpp.html',1,'']]],
-  ['noisefields_2eh_1',['NoiseFields.h',['../_noise_fields_8h.html',1,'']]]
+  ['mainwindow_2ecpp_0',['MainWindow.cpp',['../_main_window_8cpp.html',1,'']]],
+  ['mainwindow_2eh_1',['MainWindow.h',['../_main_window_8h.html',1,'']]],
+  ['mainwindowui_2ecpp_2',['MainWindowUi.cpp',['../_main_window_ui_8cpp.html',1,'']]]
 ];

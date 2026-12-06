@@ -101,87 +101,117 @@ $(function(){initNavTree('_main_window_8h_source.html','',''); });
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;QMainWindow&gt;</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;QPointer&gt;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">class </span><a class="code hl_class" href="class_paint_widget.html">PaintWidget</a>;</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">class </span><a class="code hl_class" href="class_terrain_view.html">TerrainView</a>;</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">class </span>QButtonGroup;</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">class </span>QCheckBox;</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">class </span>QLabel;</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">class </span>QProgressBar;</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">class </span>QPushButton;</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">class </span>QSlider;</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">class </span>QThread;</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">class </span>QTimer;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
-<div class="foldopen" id="foldopen00033" data-start="{" data-end="};">
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="class_main_window.html">   33</a></span><span class="keyword">class </span><a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a> : <span class="keyword">public</span> QMainWindow {</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    Q_OBJECT</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a>(QWidget* parent = <span class="keyword">nullptr</span>);</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_function" href="class_main_window.html#a1f7d2c56410fc1bfa135bb907d43313f">~MainWindow</a>() <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">public</span> slots:</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">onGenerateTerrain</a>();          </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a655858da1524804a26d80fef56969c48">onBrushSizeChanged</a>(<span class="keywordtype">int</span> size); </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a6a3e159010041727a2a4e85a121ad735">onErosionChanged</a>(<span class="keywordtype">int</span> value);  </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">onNewSeed</a>();                  </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">onSketchChanged</a>();            </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3">onExport</a>();                   </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">onDecorChanged</a>();             </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">using </span>WorkerStep = std::function&lt;void(<span class="keyword">const</span> Eigen::MatrixXd&amp;)&gt;;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keyword">using </span>DoneCallback = std::function&lt;void(<span class="keyword">const</span> Eigen::MatrixXd&amp; heights, <span class="keywordtype">double</span> seaLevel)&gt;;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">void</span> runGeneration(<span class="keywordtype">int</span> size, <span class="keyword">const</span> WorkerStep&amp; inWorker, <span class="keyword">const</span> DoneCallback&amp; onDone);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    QWidget* buildToolbar();</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    QWidget* buildBottomBar();</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordtype">void</span> applyStyle();</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordtype">void</span> installShortcuts();           </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">void</span> selectBrush(<span class="keywordtype">int</span> <span class="keywordtype">id</span>);          </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">void</span> updateSeedLabel();</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordtype">void</span> finishGeneration();</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <a class="code hl_class" href="class_paint_widget.html">PaintWidget</a>* paintWidget = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_class" href="class_terrain_view.html">TerrainView</a>* terrainView = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    QPushButton* generateButton = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    QPushButton* exportButton = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    QPushButton* walkButton = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    QPushButton* undoButton = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    QPushButton* redoButton = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    QButtonGroup* brushGroup = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    QCheckBox* livePreviewBox = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    QSlider* brushSlider = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    QLabel* brushLabel = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    QSlider* erosionSlider = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    QLabel* erosionLabel = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    QLabel* seedLabel = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    QLabel* statusLabel = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    QProgressBar* progressBar = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    QTimer* liveTimer = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    QPointer&lt;QThread&gt; worker;           </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordtype">bool</span> regenerateQueued = <span class="keyword">false</span>;      </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> seed = 12345;          </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    Eigen::MatrixXd lastHeights;        </div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordtype">double</span> lastSeaLevel = 0.0;</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a>(<span class="keyword">const</span> <a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>};</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">class </span><a class="code hl_class" href="class_paint_widget.html">PaintWidget</a>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">class </span><a class="code hl_class" href="class_terrain_view.html">TerrainView</a>;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">class </span>QAbstractButton;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">class </span>QButtonGroup;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">class </span>QHBoxLayout;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">class </span>QToolButton;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">class </span>QCheckBox;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">class </span>QLabel;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">class </span>QProgressBar;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">class </span>QPushButton;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">class </span>QSlider;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">class </span>QThread;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">class </span>QTimer;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="};">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="class_main_window.html">   38</a></span><span class="keyword">class </span><a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a> : <span class="keyword">public</span> QMainWindow {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    Q_OBJECT</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a>(QWidget* parent = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <a class="code hl_function" href="class_main_window.html#a1f7d2c56410fc1bfa135bb907d43313f">~MainWindow</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">public</span> slots:</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">onGenerateTerrain</a>();          </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a655858da1524804a26d80fef56969c48">onBrushSizeChanged</a>(<span class="keywordtype">int</span> size); </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a6a3e159010041727a2a4e85a121ad735">onErosionChanged</a>(<span class="keywordtype">int</span> value);  </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">onNewSeed</a>();                  </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">onSketchChanged</a>();            </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3">onExport</a>();                   </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">onDecorChanged</a>();             </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">using </span>WorkerStep = std::function&lt;void(<span class="keyword">const</span> Eigen::MatrixXd&amp;)&gt;;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keyword">using </span>DoneCallback = std::function&lt;void(<span class="keyword">const</span> Eigen::MatrixXd&amp; heights, <span class="keywordtype">double</span> seaLevel)&gt;;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">void</span> runGeneration(<span class="keywordtype">int</span> size, <span class="keyword">const</span> WorkerStep&amp; inWorker, <span class="keyword">const</span> DoneCallback&amp; onDone);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">void</span> installShortcuts();           </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordtype">void</span> selectBrush(<span class="keywordtype">int</span> <span class="keywordtype">id</span>);          </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordtype">void</span> updateSeedLabel();</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">void</span> finishGeneration();</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="comment">// Layout (MainWindowUi.cpp)</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">void</span> buildUi();</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    QWidget* buildTopBar();</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    QWidget* buildToolRail();</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    QWidget* buildSketchCard();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    QWidget* buildViewCard();</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    QWidget* buildStatusBar();</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    QWidget* cardWithHeader(<span class="keyword">const</span> QString&amp; title, QWidget* content, QHBoxLayout*&amp; headerRow);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    QToolButton* toolButton(<span class="keyword">const</span> QString&amp; iconName, <span class="keyword">const</span> QString&amp; tip);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">void</span> applyTheme(<span class="keywordtype">bool</span> dark);        </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keyword">struct </span>BrushIcon {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        QAbstractButton* button;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        QString icon;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keywordtype">int</span> type;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    };</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <a class="code hl_class" href="class_paint_widget.html">PaintWidget</a>* paintWidget = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <a class="code hl_class" href="class_terrain_view.html">TerrainView</a>* terrainView = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    QPushButton* generateButton = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    QPushButton* exportButton = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    QToolButton* walkButton = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    QToolButton* undoButton = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    QToolButton* redoButton = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    QToolButton* themeButton = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    QToolButton* lifeToggle = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    QWidget* lifeBox = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    QButtonGroup* brushGroup = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    QCheckBox* livePreviewBox = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    QSlider* brushSlider = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    QLabel* brushLabel = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    QLabel* brushSizeIcon = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    QSlider* erosionSlider = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    QLabel* erosionLabel = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    QSlider* sunSlider = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    QLabel* sunIcon = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    QLabel* logoLabel = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    QLabel* seedLabel = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    QLabel* statusLabel = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    QProgressBar* progressBar = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    QTimer* liveTimer = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordtype">bool</span> darkMode = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    std::vector&lt;std::pair&lt;QAbstractButton*, QString&gt;&gt; themedIcons;  </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    std::vector&lt;BrushIcon&gt; brushIcons;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    QPointer&lt;QThread&gt; worker;           </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordtype">bool</span> regenerateQueued = <span class="keyword">false</span>;      </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> seed = 12345;          </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    Eigen::MatrixXd lastHeights;        </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordtype">double</span> lastSeaLevel = 0.0;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a>(<span class="keyword">const</span> <a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>};</div>
 </div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="preprocessor">#endif </span><span class="comment">// MAINWINDOW_H</span></div>
-<div class="ttc" id="aclass_main_window_html_a0fea8be30a953899c89a3cfecc495dd2"><div class="ttname"><a href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">MainWindow::onSketchChanged</a></div><div class="ttdeci">void onSketchChanged()</div><div class="ttdoc">Schedules a live regeneration.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00372">MainWindow.cpp:372</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a1f7d2c56410fc1bfa135bb907d43313f"><div class="ttname"><a href="class_main_window.html#a1f7d2c56410fc1bfa135bb907d43313f">MainWindow::~MainWindow</a></div><div class="ttdeci">~MainWindow() override</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00161">MainWindow.cpp:161</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a31b83022363eacb1151439489d2dbd00"><div class="ttname"><a href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">MainWindow::onGenerateTerrain</a></div><div class="ttdeci">void onGenerateTerrain()</div><div class="ttdoc">Starts (or queues) a terrain generation.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00376">MainWindow.cpp:376</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a655858da1524804a26d80fef56969c48"><div class="ttname"><a href="class_main_window.html#a655858da1524804a26d80fef56969c48">MainWindow::onBrushSizeChanged</a></div><div class="ttdeci">void onBrushSizeChanged(int size)</div><div class="ttdoc">Updates brush size and its label.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00347">MainWindow.cpp:347</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a6a3e159010041727a2a4e85a121ad735"><div class="ttname"><a href="class_main_window.html#a6a3e159010041727a2a4e85a121ad735">MainWindow::onErosionChanged</a></div><div class="ttdeci">void onErosionChanged(int value)</div><div class="ttdoc">Updates the erosion label.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00352">MainWindow.cpp:352</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a996c5a2b6f77944776856f08ec30858d"><div class="ttname"><a href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow::MainWindow</a></div><div class="ttdeci">MainWindow(QWidget *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00100">MainWindow.cpp:100</a></div></div>
-<div class="ttc" id="aclass_main_window_html_aadbb73a35e762180eed9fd4bd7f84411"><div class="ttname"><a href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">MainWindow::onDecorChanged</a></div><div class="ttdeci">void onDecorChanged()</div><div class="ttdoc">Re-places flowers and animals on the current terrain.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00356">MainWindow.cpp:356</a></div></div>
-<div class="ttc" id="aclass_main_window_html_aae43dfb8457343a5cd68ae9e4f0947b3"><div class="ttname"><a href="class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3">MainWindow::onExport</a></div><div class="ttdeci">void onExport()</div><div class="ttdoc">Generates at a chosen size and writes a file.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00395">MainWindow.cpp:395</a></div></div>
-<div class="ttc" id="aclass_main_window_html_acba68ff2dc5459f40102e6421ed5a098"><div class="ttname"><a href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">MainWindow::onNewSeed</a></div><div class="ttdeci">void onNewSeed()</div><div class="ttdoc">Rolls a new seed and regenerates if live.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00362">MainWindow.cpp:362</a></div></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="preprocessor">#endif </span><span class="comment">// MAINWINDOW_H</span></div>
+<div class="ttc" id="aclass_main_window_html_a0fea8be30a953899c89a3cfecc495dd2"><div class="ttname"><a href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">MainWindow::onSketchChanged</a></div><div class="ttdeci">void onSketchChanged()</div><div class="ttdoc">Schedules a live regeneration.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00169">MainWindow.cpp:169</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a1f7d2c56410fc1bfa135bb907d43313f"><div class="ttname"><a href="class_main_window.html#a1f7d2c56410fc1bfa135bb907d43313f">MainWindow::~MainWindow</a></div><div class="ttdeci">~MainWindow() override</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00107">MainWindow.cpp:107</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a31b83022363eacb1151439489d2dbd00"><div class="ttname"><a href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">MainWindow::onGenerateTerrain</a></div><div class="ttdeci">void onGenerateTerrain()</div><div class="ttdoc">Starts (or queues) a terrain generation.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00173">MainWindow.cpp:173</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a655858da1524804a26d80fef56969c48"><div class="ttname"><a href="class_main_window.html#a655858da1524804a26d80fef56969c48">MainWindow::onBrushSizeChanged</a></div><div class="ttdeci">void onBrushSizeChanged(int size)</div><div class="ttdoc">Updates brush size and its label.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00144">MainWindow.cpp:144</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a6a3e159010041727a2a4e85a121ad735"><div class="ttname"><a href="class_main_window.html#a6a3e159010041727a2a4e85a121ad735">MainWindow::onErosionChanged</a></div><div class="ttdeci">void onErosionChanged(int value)</div><div class="ttdoc">Updates the erosion label.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00149">MainWindow.cpp:149</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a996c5a2b6f77944776856f08ec30858d"><div class="ttname"><a href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow::MainWindow</a></div><div class="ttdeci">MainWindow(QWidget *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00082">MainWindow.cpp:82</a></div></div>
+<div class="ttc" id="aclass_main_window_html_aadbb73a35e762180eed9fd4bd7f84411"><div class="ttname"><a href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">MainWindow::onDecorChanged</a></div><div class="ttdeci">void onDecorChanged()</div><div class="ttdoc">Re-places flowers and animals on the current terrain.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00153">MainWindow.cpp:153</a></div></div>
+<div class="ttc" id="aclass_main_window_html_aae43dfb8457343a5cd68ae9e4f0947b3"><div class="ttname"><a href="class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3">MainWindow::onExport</a></div><div class="ttdeci">void onExport()</div><div class="ttdoc">Generates at a chosen size and writes a file.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00192">MainWindow.cpp:192</a></div></div>
+<div class="ttc" id="aclass_main_window_html_acba68ff2dc5459f40102e6421ed5a098"><div class="ttname"><a href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">MainWindow::onNewSeed</a></div><div class="ttdeci">void onNewSeed()</div><div class="ttdoc">Rolls a new seed and regenerates if live.</div><div class="ttdef"><b>Definition</b> <a href="_main_window_8cpp_source.html#l00159">MainWindow.cpp:159</a></div></div>
 <div class="ttc" id="aclass_paint_widget_html"><div class="ttname"><a href="class_paint_widget.html">PaintWidget</a></div><div class="ttdef"><b>Definition</b> <a href="_paint_widget_8h_source.html#l00018">PaintWidget.h:18</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html"><div class="ttname"><a href="class_terrain_view.html">TerrainView</a></div><div class="ttdoc">Renders a heightmap with procedural texturing, ray-marched sun shadows, ambient occlusion,...</div><div class="ttdef"><b>Definition</b> <a href="_terrain_view_8h_source.html#l00038">TerrainView.h:38</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

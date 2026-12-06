@@ -8,6 +8,9 @@ var hierarchy =
     [ "terrain::HeightField", "structterrain_1_1_height_field.html", null ],
     [ "terrain::HydraulicParams", "structterrain_1_1_hydraulic_params.html", null ],
     [ "terrain::LayeredParams", "structterrain_1_1_layered_params.html", null ],
+    [ "terrain::MaterialParams", "structterrain_1_1_material_params.html", null ],
+    [ "terrain::MaterialSimulation", "classterrain_1_1_material_simulation.html", null ],
+    [ "terrain::MaterialWorld", "classterrain_1_1_material_world.html", null ],
     [ "PerlinNoise", "class_perlin_noise.html", null ],
     [ "QMainWindow", null, [
       [ "MainWindow", "class_main_window.html", null ]
@@ -23,6 +26,7 @@ var hierarchy =
     ] ],
     [ "terrain::SculptDab", "structterrain_1_1_sculpt_dab.html", null ],
     [ "terrain::SketchLayers", "structterrain_1_1_sketch_layers.html", null ],
+    [ "terrain::MaterialSimulation::Snapshot", "structterrain_1_1_material_simulation_1_1_snapshot.html", null ],
     [ "TerrainGenerator", "class_terrain_generator.html", null ],
     [ "terrain::TerrainMesh", "structterrain_1_1_terrain_mesh.html", null ],
     [ "ui::Theme", "structui_1_1_theme.html", null ],

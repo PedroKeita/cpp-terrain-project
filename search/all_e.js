@@ -6,7 +6,9 @@ var searchData=
   ['onerosionchanged_3',['onErosionChanged',['../class_main_window.html#a6a3e159010041727a2a4e85a121ad735',1,'MainWindow']]],
   ['onexport_4',['onExport',['../class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3',1,'MainWindow']]],
   ['ongenerateterrain_5',['onGenerateTerrain',['../class_main_window.html#a31b83022363eacb1151439489d2dbd00',1,'MainWindow']]],
-  ['onnewseed_6',['onNewSeed',['../class_main_window.html#acba68ff2dc5459f40102e6421ed5a098',1,'MainWindow']]],
-  ['onsculptdab_7',['onSculptDab',['../class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e',1,'MainWindow']]],
-  ['onsketchchanged_8',['onSketchChanged',['../class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2',1,'MainWindow']]]
+  ['onmaterialdab_6',['onMaterialDab',['../class_main_window.html#a5dfab49d00f35412150d26b8e5ac6ba0',1,'MainWindow']]],
+  ['onnewseed_7',['onNewSeed',['../class_main_window.html#acba68ff2dc5459f40102e6421ed5a098',1,'MainWindow']]],
+  ['onsculptdab_8',['onSculptDab',['../class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e',1,'MainWindow']]],
+  ['onsketchchanged_9',['onSketchChanged',['../class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2',1,'MainWindow']]],
+  ['operator_3d_10',['operator=',['../classterrain_1_1_material_simulation.html#a76e4c939671bffbf46582440adddd32e',1,'terrain::MaterialSimulation']]]
 ];

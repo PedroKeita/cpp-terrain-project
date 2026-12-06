@@ -1,5 +1,8 @@
 var namespaceterrain =
 [
+    [ "HydraulicParams", "structterrain_1_1_hydraulic_params.html", "structterrain_1_1_hydraulic_params" ],
+    [ "LayeredParams", "structterrain_1_1_layered_params.html", "structterrain_1_1_layered_params" ],
+    [ "SketchLayers", "structterrain_1_1_sketch_layers.html", "structterrain_1_1_sketch_layers" ],
     [ "AnimalStamp", "structterrain_1_1_animal_stamp.html", "structterrain_1_1_animal_stamp" ],
     [ "DecorRequest", "structterrain_1_1_decor_request.html", "structterrain_1_1_decor_request" ],
     [ "DecorInstance", "structterrain_1_1_decor_instance.html", "structterrain_1_1_decor_instance" ],
@@ -9,11 +12,11 @@ var namespaceterrain =
     [ "WalkParams", "structterrain_1_1_walk_params.html", "structterrain_1_1_walk_params" ],
     [ "WalkInput", "structterrain_1_1_walk_input.html", "structterrain_1_1_walk_input" ],
     [ "Walker", "structterrain_1_1_walker.html", "structterrain_1_1_walker" ],
-    [ "HydraulicParams", "structterrain_1_1_hydraulic_params.html", "structterrain_1_1_hydraulic_params" ],
-    [ "LayeredParams", "structterrain_1_1_layered_params.html", "structterrain_1_1_layered_params" ],
-    [ "SculptDab", "structterrain_1_1_sculpt_dab.html", "structterrain_1_1_sculpt_dab" ],
-    [ "SketchLayers", "structterrain_1_1_sketch_layers.html", "structterrain_1_1_sketch_layers" ],
     [ "TerrainMesh", "structterrain_1_1_terrain_mesh.html", "structterrain_1_1_terrain_mesh" ],
+    [ "MaterialSimulation", "classterrain_1_1_material_simulation.html", "classterrain_1_1_material_simulation" ],
+    [ "MaterialParams", "structterrain_1_1_material_params.html", "structterrain_1_1_material_params" ],
+    [ "MaterialWorld", "classterrain_1_1_material_world.html", "classterrain_1_1_material_world" ],
+    [ "SculptDab", "structterrain_1_1_sculpt_dab.html", "structterrain_1_1_sculpt_dab" ],
     [ "MaskGrid", "namespaceterrain.html#a1c707bdb561ac081575b549a98caa1af", null ],
     [ "ProgressCallback", "namespaceterrain.html#a2e243f7c40db755cfc154aff3ac1c4c2", null ],
     [ "BrushType", "namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5feca", [
@@ -30,6 +33,12 @@ var namespaceterrain =
       [ "Flower", "namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea338d1f8007f0c84287d9963d5ea36aeb", null ],
       [ "Sheep", "namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea572b2541c97aec9d07ca45dad125559b", null ],
       [ "Deer", "namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea529ab9b63ee5a372145f878078cddfee", null ]
+    ] ],
+    [ "Material", "namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6", [
+      [ "Rock", "namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a4cfbb125e9878528bab91d12421134d8", null ],
+      [ "Sand", "namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6acec7ca178e2f7b1ae3a4600868c57aca", null ],
+      [ "Water", "namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a27634ff8002b12e75d98e07ccd005d18", null ],
+      [ "Lava", "namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a1d18fe2cdd43a72d46421ecfe81b599e", null ]
     ] ],
     [ "SculptTool", "namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2", [
       [ "Raise", "namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2a36ec8dc76bf55896199b1276242944af", null ],

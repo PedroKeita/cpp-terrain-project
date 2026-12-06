@@ -1,0 +1,9 @@
+<map id="terrain::MaterialWorld::MaterialWorld" name="terrain::MaterialWorld::MaterialWorld">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,75,169,119"/>
+<area shape="rect" id="Node000002" href="$classterrain_1_1_material_world.html#ae8f97650a9f49edecca5cd3f524a2a6a" title=" " alt="" coords="217,5,380,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,72,216,54,211,57,158,77"/>
+<area shape="rect" id="Node000003" href="$classterrain_1_1_material_world.html#a0180a43f85e8d50cb969e3b80a4fe4a3" title=" " alt="" coords="217,75,380,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,94,204,96,199,98,170,100"/>
+<area shape="rect" id="Node000004" href="$classterrain_1_1_material_world.html#ab6e344406ca2a4f93490249e731ebe8a" title=" " alt="" coords="217,144,380,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="158,117,216,138,211,139,157,123"/>
+</map>

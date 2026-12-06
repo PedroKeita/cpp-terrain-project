@@ -1,11 +1,11 @@
-<map id="src/core/TerrainFilters.cpp" name="src/core/TerrainFilters.cpp">
-<area shape="rect" id="Node000001" title="Heightmap smoothing and soft erosion filters." alt="" coords="168,5,355,33"/>
-<area shape="rect" id="Node000002" href="$_terrain_filters_8h.html" title="Heightmap post&#45;processing filters (smoothing and soft erosion)." alt="" coords="5,81,195,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,35,158,76,155,71,237,32"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="219,90,304,117"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="263,31,264,75,259,73,260,36"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="328,90,390,117"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="278,31,335,80,329,80,276,36"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="54,174,146,201"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,124,102,159,98,157,98,128"/>
+<map id="src/generation/TerrainFilters.cpp" name="src/generation/TerrainFilters.cpp">
+<area shape="rect" id="Node000001" title="Heightmap smoothing and soft erosion filters." alt="" coords="163,5,392,33"/>
+<area shape="rect" id="Node000002" href="$_terrain_filters_8h.html" title="Heightmap post&#45;processing filters (smoothing and soft erosion)." alt="" coords="5,81,212,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="248,35,168,76,166,72,253,32"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="236,90,320,117"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="279,31,280,75,275,73,276,36"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="344,90,406,117"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="294,31,351,80,346,80,293,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="63,174,154,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="110,124,111,159,106,157,107,128"/>
 </map>

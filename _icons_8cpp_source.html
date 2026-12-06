@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>3D Terrain Generator: src/gui/Icons.cpp Source File</title>
+<title>3D Terrain Generator: src/app/Icons.cpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -94,7 +94,7 @@ $(function(){initNavTree('_icons_8cpp_source.html','',''); });
 <div class="contents">
 <a href="_icons_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="_icons_8h.html">Icons.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="_icons_8h.html">app/Icons.h</a>&quot;</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;QHash&gt;</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;QPainter&gt;</span></div>
@@ -132,49 +132,53 @@ $(function(){initNavTree('_icons_8cpp_source.html','',''); });
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="stringliteral">        {</span><span class="stringliteral">&quot;lower&quot;</span>, R<span class="stringliteral">&quot;(&lt;path d=&quot;M3 13c3.5 0 5 6 9 6s5.5-6 9-6&quot;/&gt;&lt;path d=&quot;M12 3v9M8.5 8.5 12 12l3.5-3.5&quot;/&gt;)&quot;},</span></div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="stringliteral">        {</span><span class="stringliteral">&quot;smooth&quot;</span>, R<span class="stringliteral">&quot;(&lt;path d=&quot;M3 15c2-3 3-3 4.5-1S10 17 12 14s3-4 4.5-2 2.5 3 4.5 1&quot;/&gt;&lt;path d=&quot;M3 20h18&quot; stroke-dasharray=&quot;2 2&quot;/&gt;)&quot;},</span></div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="stringliteral">        {</span><span class="stringliteral">&quot;flatten&quot;</span>, R<span class="stringliteral">&quot;(&lt;path d=&quot;M3 17c2 0 2.5-3 4.5-3h9c2 0 2.5 3 4.5 3&quot;/&gt;&lt;path d=&quot;M7.5 14h9&quot;/&gt;&lt;path d=&quot;M12 4v6M9.5 7.5 12 10l2.5-2.5&quot;/&gt;)&quot;},</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="stringliteral">        {</span><span class="stringliteral">&quot;logo&quot;</span>, R<span class="stringliteral">&quot;(&lt;path d=&quot;M2 20 9 7l4.2 6.8L16 9.5 22 20Z&quot; fill=&quot;currentColor&quot; stroke=&quot;none&quot;/&gt;)&quot;},</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="stringliteral">    };</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="stringliteral">    </span><span class="keywordflow">return</span> paths;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>}</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>} <span class="comment">// namespace</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="foldopen" id="foldopen00050" data-start="{" data-end="}">
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="namespaceui.html#aa577665cf459b4fc80eccdc029e654e3">   50</a></span>QIcon <a class="code hl_function" href="namespaceui.html#aa577665cf459b4fc80eccdc029e654e3">icon</a>(<span class="keyword">const</span> QString&amp; name, <span class="keyword">const</span> QColor&amp; color, <span class="keywordtype">int</span> size) {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">const</span> <span class="keyword">auto</span> it = iconPaths().find(name);</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">if</span> (it == iconPaths().end()) <span class="keywordflow">return</span> {};</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    QString body = it.value();</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    body.replace(<span class="stringliteral">&quot;currentColor&quot;</span>, color.name());</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keyword">const</span> QString svg = QString(R<span class="stringliteral">&quot;(&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; )&quot;</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="stringliteral">                                R</span><span class="stringliteral">&quot;(stroke=&quot;%1&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;%2&lt;/svg&gt;)&quot;)</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="stringliteral">                            .arg(color.name(), body);</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="stringliteral">    QSvgRenderer renderer(svg.toUtf8());</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="stringliteral">    QIcon result;</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="stringliteral">    </span><span class="keywordflow">for</span> (<span class="keywordtype">int</span> scale : {1, 2}) {  <span class="comment">// crisp on high-DPI screens</span></div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        QPixmap pixmap(size * scale, size * scale);</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        pixmap.fill(Qt::transparent);</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        QPainter p(&amp;pixmap);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        renderer.render(&amp;p);</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        p.end();</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        pixmap.setDevicePixelRatio(scale);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        result.addPixmap(pixmap);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>}</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="stringliteral">        {</span><span class="stringliteral">&quot;sand&quot;</span>, R<span class="stringliteral">&quot;(&lt;path d=&quot;M3 20c2-5 4.5-8 9-8s7 3 9 8Z&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;5&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;/&gt;&lt;circle cx=&quot;9&quot; cy=&quot;8&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;/&gt;&lt;circle cx=&quot;15&quot; cy=&quot;8&quot; r=&quot;.9&quot; fill=&quot;currentColor&quot;/&gt;)&quot;},</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="stringliteral">        {</span><span class="stringliteral">&quot;lava&quot;</span>, R<span class="stringliteral">&quot;(&lt;path d=&quot;M12 2.5c1.5 3 4.5 4.5 4.5 8.5a4.5 4.5 0 0 1-9 0c0-1.8.8-3 1.8-4 .2 1.5 1 2.3 1.8 2.5-.5-2.5.2-5 .9-7z&quot;/&gt;&lt;path d=&quot;M3 21c2.5-1.5 4-1.5 6 0s4 1.5 6 0 3.5-1.5 6 0&quot;/&gt;)&quot;},</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="stringliteral">        {</span><span class="stringliteral">&quot;pause&quot;</span>, R<span class="stringliteral">&quot;(&lt;path d=&quot;M8 5v14M16 5v14&quot; stroke-width=&quot;3&quot;/&gt;)&quot;},</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="stringliteral">        {</span><span class="stringliteral">&quot;reset&quot;</span>, R<span class="stringliteral">&quot;(&lt;path d=&quot;M4 12a8 8 0 1 0 2.4-5.7L4 8.5&quot;/&gt;&lt;path d=&quot;M4 3.5v5h5&quot;/&gt;)&quot;},</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="stringliteral">        {</span><span class="stringliteral">&quot;logo&quot;</span>, R<span class="stringliteral">&quot;(&lt;path d=&quot;M2 20 9 7l4.2 6.8L16 9.5 22 20Z&quot; fill=&quot;currentColor&quot; stroke=&quot;none&quot;/&gt;)&quot;},</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="stringliteral">    };</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="stringliteral">    </span><span class="keywordflow">return</span> paths;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>}</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="foldopen" id="foldopen00054" data-start="{" data-end="}">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="namespaceui.html#aa577665cf459b4fc80eccdc029e654e3">   54</a></span>QIcon <a class="code hl_function" href="namespaceui.html#aa577665cf459b4fc80eccdc029e654e3">icon</a>(<span class="keyword">const</span> QString&amp; name, <span class="keyword">const</span> QColor&amp; color, <span class="keywordtype">int</span> size) {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keyword">const</span> <span class="keyword">auto</span> it = iconPaths().find(name);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">if</span> (it == iconPaths().end()) <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    QString body = it.value();</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    body.replace(<span class="stringliteral">&quot;currentColor&quot;</span>, color.name());</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keyword">const</span> QString svg = QString(R<span class="stringliteral">&quot;(&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; )&quot;</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="stringliteral">                                R</span><span class="stringliteral">&quot;(stroke=&quot;%1&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;%2&lt;/svg&gt;)&quot;)</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="stringliteral">                            .arg(color.name(), body);</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="stringliteral">    QSvgRenderer renderer(svg.toUtf8());</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="stringliteral">    QIcon result;</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="stringliteral">    </span><span class="keywordflow">for</span> (<span class="keywordtype">int</span> scale : {1, 2}) {  <span class="comment">// crisp on high-DPI screens</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        QPixmap pixmap(size * scale, size * scale);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        pixmap.fill(Qt::transparent);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        QPainter p(&amp;pixmap);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        renderer.render(&amp;p);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        p.end();</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        pixmap.setDevicePixelRatio(scale);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        result.addPixmap(pixmap);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}</div>
 </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>} <span class="comment">// namespace ui</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>} <span class="comment">// namespace ui</span></div>
 </div>
 <div class="ttc" id="a_icons_8h_html"><div class="ttname"><a href="_icons_8h.html">Icons.h</a></div><div class="ttdoc">Small stroke icons (24x24 SVG) tinted at runtime.</div></div>
 <div class="ttc" id="anamespaceui_html"><div class="ttname"><a href="namespaceui.html">ui</a></div><div class="ttdef"><b>Definition</b> <a href="#l00013">Icons.cpp:13</a></div></div>
-<div class="ttc" id="anamespaceui_html_aa577665cf459b4fc80eccdc029e654e3"><div class="ttname"><a href="namespaceui.html#aa577665cf459b4fc80eccdc029e654e3">ui::icon</a></div><div class="ttdeci">QIcon icon(const QString &amp;name, const QColor &amp;color, int size)</div><div class="ttdoc">Renders the named icon in the given colour. Unknown names give an empty icon.</div><div class="ttdef"><b>Definition</b> <a href="#l00050">Icons.cpp:50</a></div></div>
+<div class="ttc" id="anamespaceui_html_aa577665cf459b4fc80eccdc029e654e3"><div class="ttname"><a href="namespaceui.html#aa577665cf459b4fc80eccdc029e654e3">ui::icon</a></div><div class="ttdeci">QIcon icon(const QString &amp;name, const QColor &amp;color, int size)</div><div class="ttdoc">Renders the named icon in the given colour. Unknown names give an empty icon.</div><div class="ttdef"><b>Definition</b> <a href="#l00054">Icons.cpp:54</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_99d0482cf009f9d97a0877749b817f19.html">gui</a></li><li class="navelem"><a href="_icons_8cpp.html">Icons.cpp</a></li>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_5194e5fea318fda12687127c23f8aba1.html">app</a></li><li class="navelem"><a href="_icons_8cpp.html">Icons.cpp</a></li>
     <li class="footer">Generated on <span class="timestamp"></span> for 3D Terrain Generator by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
   </ul>
 </div>

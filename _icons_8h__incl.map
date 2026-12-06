@@ -1,5 +1,5 @@
-<map id="src/gui/Icons.h" name="src/gui/Icons.h">
-<area shape="rect" id="Node000001" title="Small stroke icons (24x24 SVG) tinted at runtime." alt="" coords="66,5,180,33"/>
+<map id="src/app/Icons.h" name="src/app/Icons.h">
+<area shape="rect" id="Node000001" title="Small stroke icons (24x24 SVG) tinted at runtime." alt="" coords="64,5,182,33"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,81,71,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,33,66,73,63,69,106,35"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="94,81,152,109"/>

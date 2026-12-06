@@ -1,7 +1,7 @@
-<map id="include/terrain&#45;generator/LayeredTerrain.h" name="include/terrain&#45;generator/LayeredTerrain.h">
-<area shape="rect" id="Node000001" title="Semantic sketch &#45;&gt; heightmap: constraints, solve, then natural detail." alt="" coords="120,5,303,50"/>
-<area shape="rect" id="Node000002" href="$_layered_terrain_8cpp.html" title="Semantic sketch layers &#45;&gt; heightmap (see LayeredTerrain.h)." alt="" coords="5,98,205,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,59,124,100,121,95,169,60"/>
-<area shape="rect" id="Node000003" href="$_main_window_8cpp.html" title="Main window: semantic sketch canvas and embedded live 3D view." alt="" coords="229,98,408,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="253,57,304,98,299,97,251,62"/>
+<map id="include/terrain&#45;generator/generation/LayeredTerrain.h" name="include/terrain&#45;generator/generation/LayeredTerrain.h">
+<area shape="rect" id="Node000001" title="Semantic sketch &#45;&gt; heightmap: constraints, solve, then natural detail." alt="" coords="110,5,318,50"/>
+<area shape="rect" id="Node000002" href="$_main_window_8cpp.html" title="Main window: semantic sketch canvas and embedded live 3D view." alt="" coords="5,98,188,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,58,117,100,114,95,168,59"/>
+<area shape="rect" id="Node000003" href="$_layered_terrain_8cpp.html" title="Semantic sketch layers &#45;&gt; heightmap (see LayeredTerrain.h)." alt="" coords="212,98,453,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="258,56,316,98,311,97,256,61"/>
 </map>

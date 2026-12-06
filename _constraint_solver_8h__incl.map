@@ -1,5 +1,5 @@
-<map id="include/terrain&#45;generator/ConstraintSolver.h" name="include/terrain&#45;generator/ConstraintSolver.h">
-<area shape="rect" id="Node000001" title="Screened Poisson interpolation of sparse height constraints." alt="" coords="5,5,189,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="51,98,143,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,48,100,83,94,81,95,52"/>
+<map id="include/terrain&#45;generator/generation/ConstraintSolver.h" name="include/terrain&#45;generator/generation/ConstraintSolver.h">
+<area shape="rect" id="Node000001" title="Screened Poisson interpolation of sparse height constraints." alt="" coords="5,5,224,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="69,98,160,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,48,117,83,112,81,113,52"/>
 </map>

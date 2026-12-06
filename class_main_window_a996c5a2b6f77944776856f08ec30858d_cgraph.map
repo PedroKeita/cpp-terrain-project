@@ -1,34 +1,38 @@
 <map id="MainWindow::MainWindow" name="MainWindow::MainWindow">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,263,202,290"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,315,202,342"/>
 <area shape="rect" id="Node000002" href="$class_paint_widget.html#ab3e792506a6f943adfe8d3389e44c788" title="Emitted when the brush size is changed from the canvas (Ctrl + wheel)." alt="" coords="250,5,489,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,261,123,218,152,159,193,97,219,68,248,44,261,38,257,42,251,48,223,72,198,100,157,162,128,220,112,263"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,313,119,262,145,188,164,149,187,110,215,74,248,44,259,39,255,43,251,48,219,78,192,113,169,151,150,190,124,263,110,315"/>
 <area shape="rect" id="Node000003" href="$class_paint_widget.html#ad1b6e4304ad1a8273bc6a15daea54c53" title="Emitted when flowers or animals change; the terrain itself is unchanged." alt="" coords="269,57,470,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="110,261,129,227,160,182,200,135,248,96,264,89,260,93,251,100,204,139,164,185,134,229,114,263"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="107,314,123,270,152,211,193,149,219,120,248,96,261,90,257,94,251,100,223,124,198,152,157,214,128,272,112,315"/>
 <area shape="rect" id="Node000004" href="$class_paint_widget.html#a6a4720ae374c7bee66bc9e88a010cd96" title="Emitted whenever undo/redo availability may have changed." alt="" coords="265,109,474,137"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="116,261,170,208,208,178,248,153,282,140,278,144,251,158,211,183,174,212,120,264"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411" title="Re&#45;places flowers and animals on the current terrain." alt="" coords="537,187,760,214"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="122,260,177,226,212,209,249,197,319,184,391,178,461,178,528,184,523,186,461,184,391,184,320,189,250,202,214,214,180,231,126,264"/>
-<area shape="rect" id="Node000009" href="$class_main_window.html#a31b83022363eacb1151439489d2dbd00" title="Starts (or queues) a terrain generation." alt="" coords="253,211,486,238"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="177,260,282,240,278,244,179,264"/>
-<area shape="rect" id="Node000010" href="$class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e" title="Applies one dab to the shown terrain." alt="" coords="272,263,466,290"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="201,274,259,275,254,278,203,279"/>
-<area shape="rect" id="Node000012" href="$class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2" title="Schedules a live regeneration." alt="" coords="255,315,484,342"/>
-<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="178,288,282,310,278,313,179,294"/>
-<area shape="rect" id="Node000013" href="$class_terrain_view.html#a9baa164b0fc7ec2fd9a07523f09d06d0" title="Emitted ~30 times per second while held." alt="" coords="285,367,454,394"/>
-<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="127,288,183,320,251,351,278,361,273,363,249,356,180,325,127,293"/>
-<area shape="rect" id="Node000014" href="$class_terrain_view.html#a4c6a214724fc954403f19a4f085317e2" title=" " alt="" coords="277,418,462,463"/>
-<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="117,288,173,345,210,376,251,404,265,412,260,413,248,408,207,380,169,348,117,293"/>
-<area shape="rect" id="Node000015" href="$class_terrain_view.html#aca38efa897695061a745eda9f29c4841" title=" " alt="" coords="277,488,462,532"/>
-<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="111,288,132,326,162,376,202,428,226,452,251,473,266,483,260,483,248,477,222,456,198,432,157,379,127,329,111,293"/>
-<area shape="rect" id="Node000016" href="$class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f" title="Emitted when a terrain&#45;shaping change is finished (stroke, clear, undo)." alt="" coords="266,556,472,584"/>
-<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="109,288,125,339,152,408,170,445,193,481,220,514,251,542,258,549,253,548,248,547,216,518,189,484,166,448,147,410,120,341,108,294"/>
-<area shape="rect" id="Node000005" href="$class_paint_widget.html#a3906ae93c00e81b51a7d014eebb2bdc2" title=" " alt="" coords="567,71,730,98"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="473,106,554,97,549,99,475,111"/>
-<area shape="rect" id="Node000006" href="$class_paint_widget.html#a2b12d5da9077bbf0aba514f2f22d17a9" title=" " alt="" coords="566,123,731,150"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="474,126,553,131,548,133,475,131"/>
-<area shape="rect" id="Node000008" href="$namespaceterrain.html#a72dc85af4c710204415ec43b09bdff9c" title="Scatters flowers by density and drops animals onto the terrain." alt="" coords="808,187,994,214"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="760,198,795,200,790,201,762,203"/>
-<area shape="poly" id="edge9_Node000009_Node000007" title=" " alt="" coords="485,212,524,210,519,212,487,217"/>
-<area shape="rect" id="Node000011" href="$namespaceterrain.html#a77078b640b97c8158d7299615d949bdf" title="Returns a copy of heights with one dab applied. Throws if radius &lt;= 0." alt="" coords="562,263,736,290"/>
-<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="466,274,548,276,543,277,468,279"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="110,313,129,279,160,234,200,187,248,148,264,141,260,145,251,152,204,191,164,237,134,281,114,315"/>
+<area shape="rect" id="Node000007" href="$class_terrain_view.html#a354d249f1cb75f8bab3ef99f01c3e65d" title=" " alt="" coords="277,161,462,189"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="116,313,170,260,208,230,248,205,282,192,278,196,251,210,211,235,174,264,120,316"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411" title="Re&#45;places flowers and animals on the current terrain." alt="" coords="537,239,760,266"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="122,312,177,278,212,261,249,249,319,236,391,230,461,230,528,236,523,238,461,236,391,236,320,241,250,254,214,266,180,283,126,316"/>
+<area shape="rect" id="Node000010" href="$class_main_window.html#a31b83022363eacb1151439489d2dbd00" title="Starts (or queues) a terrain generation." alt="" coords="253,263,486,290"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="177,312,282,292,278,296,179,316"/>
+<area shape="rect" id="Node000011" href="$class_main_window.html#a5dfab49d00f35412150d26b8e5ac6ba0" title=" " alt="" coords="265,315,474,342"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="201,326,252,327,247,330,203,331"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e" title="Applies one dab to the shown terrain." alt="" coords="272,367,466,394"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="177,340,282,362,278,365,179,346"/>
+<area shape="rect" id="Node000014" href="$class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2" title="Schedules a live regeneration." alt="" coords="255,419,484,446"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="127,340,183,372,251,403,278,413,273,415,249,408,180,377,127,345"/>
+<area shape="rect" id="Node000015" href="$class_terrain_view.html#a9baa164b0fc7ec2fd9a07523f09d06d0" title="Emitted ~30 times per second while held." alt="" coords="285,471,454,498"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="116,340,172,397,209,429,251,455,272,466,267,467,248,460,206,433,168,401,116,345"/>
+<area shape="rect" id="Node000016" href="$class_terrain_view.html#a4c6a214724fc954403f19a4f085317e2" title=" " alt="" coords="277,522,462,567"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="112,340,134,375,164,420,204,467,251,508,266,518,261,518,248,512,200,471,160,424,130,378,112,345"/>
+<area shape="rect" id="Node000017" href="$class_terrain_view.html#aca38efa897695061a745eda9f29c4841" title=" " alt="" coords="277,592,462,636"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="109,340,127,388,155,451,197,519,222,550,251,577,266,588,260,588,248,581,218,554,192,522,151,454,122,390,109,346"/>
+<area shape="rect" id="Node000018" href="$class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f" title="Emitted when a terrain&#45;shaping change is finished (stroke, clear, undo)." alt="" coords="266,660,472,688"/>
+<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="107,340,120,400,145,483,164,527,187,571,216,612,251,646,257,653,252,651,248,651,212,615,183,574,159,530,140,484,115,401,106,345"/>
+<area shape="rect" id="Node000005" href="$class_paint_widget.html#a3906ae93c00e81b51a7d014eebb2bdc2" title=" " alt="" coords="567,84,730,112"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="473,111,554,105,549,108,476,116"/>
+<area shape="rect" id="Node000006" href="$class_paint_widget.html#a2b12d5da9077bbf0aba514f2f22d17a9" title=" " alt="" coords="566,136,731,164"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="474,131,553,139,548,142,475,136"/>
+<area shape="rect" id="Node000009" href="$namespaceterrain.html#a72dc85af4c710204415ec43b09bdff9c" title="Scatters flowers by density and drops animals onto the terrain." alt="" coords="808,239,994,266"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="760,250,795,252,790,253,762,255"/>
+<area shape="poly" id="edge10_Node000010_Node000008" title=" " alt="" coords="485,264,524,262,519,264,487,269"/>
+<area shape="rect" id="Node000013" href="$namespaceterrain.html#a77078b640b97c8158d7299615d949bdf" title="Returns a copy of heights with one dab applied. Throws if radius &lt;= 0." alt="" coords="562,367,736,394"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="466,378,548,380,543,381,468,383"/>
 </map>

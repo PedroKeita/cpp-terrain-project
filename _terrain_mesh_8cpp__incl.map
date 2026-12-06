@@ -1,13 +1,13 @@
-<map id="src/core/TerrainMesh.cpp" name="src/core/TerrainMesh.cpp">
-<area shape="rect" id="Node000001" title="Heightmap &#45;&gt; indexed triangle mesh (see TerrainMesh.h)." alt="" coords="312,5,494,33"/>
-<area shape="rect" id="Node000002" href="$_terrain_mesh_8h.html" title="Converts a heightmap into a GPU&#45;ready indexed triangle mesh." alt="" coords="104,81,288,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="367,35,266,77,264,72,372,32"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="313,90,397,117"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="397,32,372,78,368,74,393,35"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="421,90,484,117"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="412,31,439,77,434,76,410,36"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="507,90,592,117"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="427,31,516,82,510,82,426,36"/>
+<map id="src/output/TerrainMesh.cpp" name="src/output/TerrainMesh.cpp">
+<area shape="rect" id="Node000001" title="Heightmap &#45;&gt; indexed triangle mesh (see TerrainMesh.h)." alt="" coords="302,5,498,33"/>
+<area shape="rect" id="Node000002" href="$_terrain_mesh_8h.html" title="Converts a heightmap into a GPU&#45;ready indexed triangle mesh." alt="" coords="107,81,286,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="365,35,266,77,263,72,370,32"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="310,90,394,117"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="395,32,369,78,366,74,390,35"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="418,90,481,117"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="409,31,437,77,432,76,407,36"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="504,90,590,117"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="424,31,513,81,508,82,423,36"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,174,97,201"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="160,126,89,168,86,163,155,127"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="121,174,186,201"/>

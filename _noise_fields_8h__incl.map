@@ -1,5 +1,5 @@
-<map id="include/terrain&#45;generator/NoiseFields.h" name="include/terrain&#45;generator/NoiseFields.h">
-<area shape="rect" id="Node000001" title="Fractal noise variants and grid resampling used to add natural detail." alt="" coords="5,5,189,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="51,98,143,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,48,100,83,94,81,95,52"/>
+<map id="include/terrain&#45;generator/generation/NoiseFields.h" name="include/terrain&#45;generator/generation/NoiseFields.h">
+<area shape="rect" id="Node000001" title="Fractal noise variants and grid resampling used to add natural detail." alt="" coords="5,5,192,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="53,98,144,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,48,101,83,96,81,97,52"/>
 </map>

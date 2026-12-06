@@ -1,5 +1,5 @@
-<map id="src/gui/Theme.h" name="src/gui/Theme.h">
-<area shape="rect" id="Node000001" title="Dark and light colour palettes and the application style sheet built from them." alt="" coords="21,5,146,33"/>
+<map id="src/app/Theme.h" name="src/app/Theme.h">
+<area shape="rect" id="Node000001" title="Dark and light colour palettes and the application style sheet built from them." alt="" coords="19,5,148,33"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,81,71,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,32,56,69,52,66,73,35"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="95,81,165,109"/>

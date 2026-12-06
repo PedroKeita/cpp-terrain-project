@@ -1,18 +1,18 @@
-<map id="include/terrain&#45;generator/HeightmapExport.h" name="include/terrain&#45;generator/HeightmapExport.h">
-<area shape="rect" id="Node000001" title="Writes heightmaps/meshes in formats game engines and DCC tools import." alt="" coords="138,5,321,50"/>
-<area shape="rect" id="Node000002" href="$_terrain_mesh_8h.html" title="Converts a heightmap into a GPU&#45;ready indexed triangle mesh." alt="" coords="174,98,286,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,48,232,84,227,81,228,53"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,174,97,201"/>
-<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="206,49,150,100,77,165,74,161,147,96,202,52"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="121,174,186,201"/>
-<area shape="poly" id="edge7_Node000001_Node000004" title=" " alt="" coords="202,49,181,74,164,99,156,129,154,160,149,157,151,128,159,97,177,70,198,52"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="292,174,354,201"/>
-<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="257,48,280,70,300,97,313,128,321,160,316,157,308,129,295,99,276,74,256,53"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="360,98,419,126"/>
-<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="273,48,353,90,348,91,272,53"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="199,129,98,170,96,165,196,124"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="219,125,179,165,176,161,214,127"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="210,174,268,201"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="233,124,238,160,233,157,230,128"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="247,124,297,164,292,164,245,129"/>
+<map id="include/terrain&#45;generator/output/HeightmapExport.h" name="include/terrain&#45;generator/output/HeightmapExport.h">
+<area shape="rect" id="Node000001" title="Writes heightmaps/meshes in formats game engines and DCC tools import." alt="" coords="130,5,327,50"/>
+<area shape="rect" id="Node000002" href="$_terrain_mesh_8h.html" title="Converts a heightmap into a GPU&#45;ready indexed triangle mesh." alt="" coords="139,98,318,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,48,231,84,226,82,227,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,191,97,218"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="181,52,150,74,118,100,87,139,65,178,61,175,83,136,114,96,147,69,185,49"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="121,191,186,218"/>
+<area shape="poly" id="edge7_Node000001_Node000004" title=" " alt="" coords="176,52,151,73,129,99,124,118,125,138,140,178,135,177,120,139,119,118,125,97,147,69,180,49"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="308,191,370,218"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="277,48,308,69,332,97,340,116,345,137,345,177,341,174,339,137,335,118,327,99,304,73,277,53"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="392,106,451,134"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="275,48,382,99,377,100,274,53"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="184,145,94,186,92,181,179,142"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="211,142,178,181,174,177,206,144"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="210,191,268,218"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="233,141,238,176,233,174,229,145"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="258,141,312,181,307,181,257,146"/>
 </map>

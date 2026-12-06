@@ -40,9 +40,10 @@ var NAVTREE =
       [ "Class Index", "classes.html", null ],
       [ "Class Hierarchy", "hierarchy.html", "hierarchy" ],
       [ "Class Members", "functions.html", [
-        [ "All", "functions.html", null ],
+        [ "All", "functions.html", "functions_dup" ],
         [ "Functions", "functions_func.html", null ],
-        [ "Variables", "functions_vars.html", null ]
+        [ "Variables", "functions_vars.html", null ],
+        [ "Typedefs", "functions_type.html", null ]
       ] ]
     ] ],
     [ "Files", "files.html", [
@@ -59,8 +60,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_constraint_solver_8cpp.html",
-"namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaae9eeca48aa5cccacde08760c6ec9dd5a",
-"structui_1_1_theme.html#a60327dfbdf574ecb8ae90ef096090c70"
+"functions.html",
+"structterrain_1_1_layered_params.html#ae5b35394f5ea9661e35dba81187ef2aa"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

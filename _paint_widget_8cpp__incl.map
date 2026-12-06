@@ -1,36 +1,36 @@
-<map id="src/gui/PaintWidget.cpp" name="src/gui/PaintWidget.cpp">
-<area shape="rect" id="Node000001" title="Layered sketch canvas: each brush writes into its own mask; animals are stamps." alt="" coords="641,5,814,33"/>
-<area shape="rect" id="Node000002" href="$_paint_widget_8h.html" title="Drawing canvas with one mask per semantic brush (ridge, valley, ...)." alt="" coords="257,81,441,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="664,35,457,82,455,76,669,33"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="465,90,577,117"/>
-<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="697,33,569,86,567,81,692,35"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="600,90,676,117"/>
-<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="716,32,665,81,662,77,711,35"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="700,90,755,117"/>
-<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="729,32,730,76,725,73,726,36"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="780,90,891,117"/>
-<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="746,31,809,80,804,80,744,36"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="916,90,1025,117"/>
-<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="767,31,920,84,915,84,766,36"/>
-<area shape="rect" id="Node000016" title=" " alt="" coords="1050,90,1134,117"/>
-<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="815,31,922,50,1038,78,1049,84,1043,84,1036,84,921,56,815,36"/>
-<area shape="rect" id="Node000003" href="$_decorations_8h.html" title="Places flowers and animals on a generated terrain, plus their low&#45;poly shapes." alt="" coords="200,174,311,201"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="327,125,284,165,280,161,322,127"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="185,249,241,277"/>
-<area shape="poly" id="edge11_Node000002_Node000005" title=" " alt="" coords="254,125,220,146,203,159,190,175,185,189,185,204,197,237,192,235,180,206,179,188,185,172,200,155,217,141,259,122"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="267,249,330,277"/>
-<area shape="poly" id="edge12_Node000002_Node000006" title=" " alt="" coords="346,124,326,202,312,237,309,233,321,200,342,128"/>
-<area shape="rect" id="Node000007" href="$_sketch_layers_8h.html" title="Semantic sketch layers: each brush type paints its own mask." alt="" coords="5,174,125,201"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="273,129,126,171,124,166,275,124"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="386,174,458,201"/>
-<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="369,124,403,162,398,161,367,129"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="482,174,546,201"/>
-<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="393,124,477,166,472,167,392,129"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="570,174,648,201"/>
-<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="418,124,558,169,553,170,418,129"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="65,249,156,277"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="232,201,151,244,149,240,227,202"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="250,201,230,238,226,234,246,203"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="265,200,286,237,281,235,262,204"/>
-<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="74,200,97,236,92,236,72,204"/>
+<map id="src/app/PaintWidget.cpp" name="src/app/PaintWidget.cpp">
+<area shape="rect" id="Node000001" title="Layered sketch canvas: each brush writes into its own mask; animals are stamps." alt="" coords="748,5,925,33"/>
+<area shape="rect" id="Node000002" href="$_paint_widget_8h.html" title="Drawing canvas with one mask per semantic brush (ridge, valley, ...)." alt="" coords="411,81,550,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="770,34,560,80,559,75,775,33"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="574,81,686,109"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="802,33,682,78,680,73,797,34"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="709,81,785,109"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="823,32,776,73,773,69,818,35"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="809,81,864,109"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="838,31,839,67,834,64,835,36"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="889,81,1000,109"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="856,31,915,72,910,72,855,36"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="1024,81,1134,109"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="880,31,1024,76,1018,76,880,36"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="1158,81,1243,109"/>
+<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="907,31,1146,80,1141,81,907,36"/>
+<area shape="rect" id="Node000003" href="$_decorations_8h.html" title="Places flowers and animals on a generated terrain, plus their low&#45;poly shapes." alt="" coords="286,157,443,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="464,108,409,150,407,145,459,110"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="266,249,322,277"/>
+<area shape="poly" id="edge11_Node000002_Node000005" title=" " alt="" coords="408,108,329,130,296,143,276,158,268,176,268,195,281,236,276,234,263,196,263,175,272,155,293,139,328,125,413,107"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="391,249,453,277"/>
+<area shape="poly" id="edge12_Node000002_Node000006" title=" " alt="" coords="480,107,473,151,458,202,440,238,436,234,453,200,468,150,477,111"/>
+<area shape="rect" id="Node000007" href="$_sketch_layers_8h.html" title="Semantic sketch layers: each brush type paints its own mask." alt="" coords="5,157,212,201"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="419,111,223,155,221,150,423,107"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="518,165,590,193"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="493,107,535,154,530,153,491,112"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="614,165,678,193"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="508,107,608,158,603,158,507,112"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="702,165,779,193"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="532,107,691,154,700,159,694,159,689,159,531,112"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="130,249,221,277"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="317,201,220,245,219,240,312,202"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="348,201,316,240,314,235,344,203"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="381,199,406,237,401,235,378,204"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="127,199,158,237,152,237,125,204"/>
 </map>

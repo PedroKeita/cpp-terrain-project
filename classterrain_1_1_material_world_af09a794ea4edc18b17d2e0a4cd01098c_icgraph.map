@@ -1,0 +1,7 @@
+<map id="terrain::MaterialWorld::setRock" name="terrain::MaterialWorld::setRock">
+<area shape="rect" id="Node000001" title="Replaces the rock layer (same size), keeping sand, water and lava. Throws on size mismatch." alt="" coords="250,40,413,85"/>
+<area shape="rect" id="Node000002" href="$classterrain_1_1_material_simulation.html#a42c46f3a2fe4723e54da641d0b7eb8cf" title=" " alt="" coords="5,5,202,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="232,48,202,45,202,40,237,47"/>
+<area shape="rect" id="Node000003" href="$classterrain_1_1_material_simulation.html#acc0e11522f229296476e44e599a50b06" title="Same size as the world; materials stay." alt="" coords="5,75,202,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="232,78,203,85,202,79,237,77"/>
+</map>

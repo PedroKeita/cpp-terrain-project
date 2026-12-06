@@ -7,6 +7,7 @@ var class_main_window =
     [ "onErosionChanged", "class_main_window.html#a6a3e159010041727a2a4e85a121ad735", null ],
     [ "onExport", "class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3", null ],
     [ "onGenerateTerrain", "class_main_window.html#a31b83022363eacb1151439489d2dbd00", null ],
+    [ "onMaterialDab", "class_main_window.html#a5dfab49d00f35412150d26b8e5ac6ba0", null ],
     [ "onNewSeed", "class_main_window.html#acba68ff2dc5459f40102e6421ed5a098", null ],
     [ "onSculptDab", "class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e", null ],
     [ "onSketchChanged", "class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2", null ],

@@ -1,7 +1,7 @@
-<map id="include/terrain&#45;generator/MainWindow.h" name="include/terrain&#45;generator/MainWindow.h">
-<area shape="rect" id="Node000001" title="Main application window: sketch canvas and live 3D terrain view side by side." alt="" coords="107,5,290,50"/>
-<area shape="rect" id="Node000002" href="$_main_window_8cpp.html" title="Main window: semantic sketch canvas and embedded live 3D view." alt="" coords="5,98,184,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,59,113,100,110,95,157,60"/>
-<area shape="rect" id="Node000003" href="$_main_window_ui_8cpp.html" title="Layout of the main window: top bar, tool rail, sketch and 3D cards, status bar, themes." alt="" coords="207,98,400,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,57,290,98,284,97,237,62"/>
+<map id="src/app/MainWindow.h" name="src/app/MainWindow.h">
+<area shape="rect" id="Node000001" title="Main application window: sketch canvas and live 3D terrain view side by side." alt="" coords="120,5,287,33"/>
+<area shape="rect" id="Node000002" href="$_main_window_8cpp.html" title="Main window: semantic sketch canvas and embedded live 3D view." alt="" coords="5,81,188,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,42,117,83,114,78,169,43"/>
+<area shape="rect" id="Node000003" href="$_main_window_ui_8cpp.html" title="Layout of the main window: top bar, tool rail, sketch and 3D cards, status bar, themes." alt="" coords="211,81,408,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,40,294,81,288,80,234,45"/>
 </map>

@@ -1,4 +1,4 @@
-<map id="include/terrain&#45;generator/TerrainMesh.h" name="include/terrain&#45;generator/TerrainMesh.h">
+<map id="include/terrain&#45;generator/output/TerrainMesh.h" name="include/terrain&#45;generator/output/TerrainMesh.h">
 <area shape="rect" id="Node000001" title="Converts a heightmap into a GPU&#45;ready indexed triangle mesh." alt="" coords="105,5,288,50"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,98,97,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,50,89,92,86,88,155,51"/>

@@ -1,0 +1,9 @@
+<map id="terrain::MaterialSimulation::addMaterial" name="terrain::MaterialSimulation::addMaterial">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,40,202,85"/>
+<area shape="rect" id="Node000002" href="$classterrain_1_1_material_world.html#aa533ffb1eb73f4ff25de610932f11990" title="Brush: adds (amount &gt; 0) or removes (amount &lt; 0) material with a smooth falloff." alt="" coords="250,48,445,76"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,60,236,62,231,63,203,65"/>
+<area shape="rect" id="Node000003" href="$classterrain_1_1_material_world.html#ae8f97650a9f49edecca5cd3f524a2a6a" title=" " alt="" coords="493,5,656,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="442,45,480,42,475,43,442,51"/>
+<area shape="rect" id="Node000004" href="$classterrain_1_1_material_world.html#ab6e344406ca2a4f93490249e731ebe8a" title=" " alt="" coords="493,75,656,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="442,74,480,82,475,82,442,79"/>
+</map>

@@ -1,15 +1,15 @@
-<map id="include/terrain&#45;generator/FirstPerson.h" name="include/terrain&#45;generator/FirstPerson.h">
-<area shape="rect" id="Node000001" title="Walking on a generated terrain: player physics, fleeing animals, flower picking." alt="" coords="99,5,283,50"/>
-<area shape="rect" id="Node000002" href="$_decorations_8h.html" title="Places flowers and animals on a generated terrain, plus their low&#45;poly shapes." alt="" coords="89,98,200,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,48,161,86,157,83,177,52"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,174,97,201"/>
-<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="136,53,106,73,78,100,64,129,56,159,51,157,59,127,74,96,103,69,139,49"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="202,174,265,201"/>
-<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="199,48,215,97,230,160,225,158,210,99,197,53"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="276,98,341,126"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="222,48,280,89,275,89,221,53"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="130,125,81,166,78,162,125,127"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="121,174,176,201"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="147,124,149,159,144,157,143,128"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="161,124,209,163,203,164,159,129"/>
+<map id="include/terrain&#45;generator/life/FirstPerson.h" name="include/terrain&#45;generator/life/FirstPerson.h">
+<area shape="rect" id="Node000001" title="Walking on a generated terrain: player physics, fleeing animals, flower picking." alt="" coords="123,5,307,50"/>
+<area shape="rect" id="Node000002" href="$_decorations_8h.html" title="Places flowers and animals on a generated terrain, plus their low&#45;poly shapes." alt="" coords="79,98,236,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,48,181,87,177,84,200,52"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,191,97,218"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="131,53,98,72,69,100,60,117,54,137,51,176,46,174,49,136,55,115,65,96,95,68,135,49"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="225,191,288,218"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="229,48,251,97,258,138,259,177,255,174,253,138,246,99,227,53"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="312,106,377,134"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="246,48,316,97,310,98,245,53"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="132,142,82,183,79,179,127,144"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="130,191,185,218"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="159,141,160,176,155,174,156,145"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="184,141,232,181,226,181,183,146"/>
 </map>

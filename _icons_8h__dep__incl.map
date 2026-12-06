@@ -1,7 +1,7 @@
-<map id="src/gui/Icons.h" name="src/gui/Icons.h">
-<area shape="rect" id="Node000001" title="Small stroke icons (24x24 SVG) tinted at runtime." alt="" coords="105,5,219,33"/>
-<area shape="rect" id="Node000002" href="$_icons_8cpp.html" title="Icon set drawn for this app; stroke&#45;based so it tints cleanly in both themes." alt="" coords="5,81,135,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,42,88,83,85,78,131,43"/>
-<area shape="rect" id="Node000003" href="$_main_window_ui_8cpp.html" title="Layout of the main window: top bar, tool rail, sketch and 3D cards, status bar, themes." alt="" coords="159,81,352,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="191,40,241,81,236,81,190,45"/>
+<map id="src/app/Icons.h" name="src/app/Icons.h">
+<area shape="rect" id="Node000001" title="Small stroke icons (24x24 SVG) tinted at runtime." alt="" coords="108,5,226,33"/>
+<area shape="rect" id="Node000002" href="$_icons_8cpp.html" title="Icon set drawn for this app; stroke&#45;based so it tints cleanly in both themes." alt="" coords="5,81,139,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,42,90,83,87,78,135,43"/>
+<area shape="rect" id="Node000003" href="$_main_window_ui_8cpp.html" title="Layout of the main window: top bar, tool rail, sketch and 3D cards, status bar, themes." alt="" coords="163,81,360,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,40,247,81,242,81,195,45"/>
 </map>

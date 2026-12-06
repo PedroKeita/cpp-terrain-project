@@ -1,7 +1,7 @@
-<map id="include/terrain&#45;generator/ConstraintSolver.h" name="include/terrain&#45;generator/ConstraintSolver.h">
-<area shape="rect" id="Node000001" title="Screened Poisson interpolation of sparse height constraints." alt="" coords="134,5,317,50"/>
-<area shape="rect" id="Node000002" href="$_constraint_solver_8cpp.html" title="Screened Poisson constraint interpolation (see ConstraintSolver.h)." alt="" coords="5,98,216,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,59,130,100,128,95,180,60"/>
-<area shape="rect" id="Node000003" href="$_layered_terrain_8cpp.html" title="Semantic sketch layers &#45;&gt; heightmap (see LayeredTerrain.h)." alt="" coords="240,98,440,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="268,57,324,98,319,97,267,62"/>
+<map id="include/terrain&#45;generator/generation/ConstraintSolver.h" name="include/terrain&#45;generator/generation/ConstraintSolver.h">
+<area shape="rect" id="Node000001" title="Screened Poisson interpolation of sparse height constraints." alt="" coords="108,5,326,50"/>
+<area shape="rect" id="Node000002" href="$_constraint_solver_8cpp.html" title="Screened Poisson constraint interpolation (see ConstraintSolver.h)." alt="" coords="5,98,191,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,59,128,100,125,95,174,60"/>
+<area shape="rect" id="Node000003" href="$_layered_terrain_8cpp.html" title="Semantic sketch layers &#45;&gt; heightmap (see LayeredTerrain.h)." alt="" coords="215,106,456,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="257,57,321,106,315,106,256,62"/>
 </map>

@@ -163,7 +163,7 @@ void main() {
     float n3 = fbm(p * 160.0);       // fine grain
 
     vec3 n = surfaceNormal(p);
-    float rockiness = smoothstep(0.12, 0.35, 1.0 - n.z);
+    float rockiness = smoothstep(0.12, 0.35, 1.0 - n.z) * smoothstep(0.003, 0.012, above);  // banks are soil
     float e = 0.0015;
     vec2 grad = vec2(fbm((p + vec2(e, 0)) * 110.0) - fbm((p - vec2(e, 0)) * 110.0),
                      fbm((p + vec2(0, e)) * 110.0) - fbm((p - vec2(0, e)) * 110.0)) / (2.0 * e);

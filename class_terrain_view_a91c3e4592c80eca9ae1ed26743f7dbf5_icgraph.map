@@ -1,5 +1,8 @@
 <map id="TerrainView::setWalkMode" name="TerrainView::setWalkMode">
-<area shape="rect" id="Node000001" title="Enters or leaves first&#45;person walk mode (ignored until a terrain exists)." alt="" coords="253,5,445,33"/>
-<area shape="rect" id="Node000002" href="$class_terrain_view.html#aa078f4372740966366fc6167c2f00741" title=" " alt="" coords="5,5,205,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,19,205,22,205,17,240,19"/>
+<area shape="rect" id="Node000001" title="Enters or leaves first&#45;person walk mode (ignored until a terrain exists)." alt="" coords="254,57,446,85"/>
+<area shape="rect" id="Node000002" href="$class_terrain_view.html#aa078f4372740966366fc6167c2f00741" title=" " alt="" coords="6,5,205,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="264,54,174,36,174,31,269,53"/>
+<area shape="rect" id="Node000003" href="$class_terrain_view.html#a779eb169d9bf6639b1842ea6b037e246" title="Turns sculpt mode on or off (leaves walk mode when turned on)." alt="" coords="5,57,206,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,80,206,83,206,77,241,80"/>
+<area shape="poly" id="edge3_Node000003_Node000001" title=" " alt="" coords="221,60,256,62,251,63,221,65"/>
 </map>

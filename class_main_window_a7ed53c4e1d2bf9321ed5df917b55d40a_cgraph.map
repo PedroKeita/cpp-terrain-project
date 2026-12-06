@@ -1,0 +1,7 @@
+<map id="MainWindow::undo" name="MainWindow::undo">
+<area shape="rect" id="Node000001" title="Undoes a sculpt stroke in sculpt mode, else a sketch stroke." alt="" coords="5,5,150,33"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411" title="Re&#45;places flowers and animals on the current terrain." alt="" coords="198,5,421,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,17,185,19,180,19,150,22"/>
+<area shape="rect" id="Node000003" href="$namespaceterrain.html#a72dc85af4c710204415ec43b09bdff9c" title="Scatters flowers by density and drops animals onto the terrain." alt="" coords="469,5,654,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="422,17,456,19,451,19,422,22"/>
+</map>

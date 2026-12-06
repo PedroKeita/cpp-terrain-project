@@ -12,6 +12,7 @@ var annotated_dup =
       [ "Walker", "structterrain_1_1_walker.html", "structterrain_1_1_walker" ],
       [ "HydraulicParams", "structterrain_1_1_hydraulic_params.html", "structterrain_1_1_hydraulic_params" ],
       [ "LayeredParams", "structterrain_1_1_layered_params.html", "structterrain_1_1_layered_params" ],
+      [ "SculptDab", "structterrain_1_1_sculpt_dab.html", "structterrain_1_1_sculpt_dab" ],
       [ "SketchLayers", "structterrain_1_1_sketch_layers.html", "structterrain_1_1_sketch_layers" ],
       [ "TerrainMesh", "structterrain_1_1_terrain_mesh.html", "structterrain_1_1_terrain_mesh" ]
     ] ],

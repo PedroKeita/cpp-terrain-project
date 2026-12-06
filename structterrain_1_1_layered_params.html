@@ -106,10 +106,12 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a117b3a9703fb068d6c91013905575fa1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nominal ridge height.  <br /></td></tr>
 <tr class="memitem:ae5b35394f5ea9661e35dba81187ef2aa" id="r_ae5b35394f5ea9661e35dba81187ef2aa"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5b35394f5ea9661e35dba81187ef2aa">plateauHeight</a> = 45.0</td></tr>
 <tr class="memdesc:ae5b35394f5ea9661e35dba81187ef2aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Height of plateau areas.  <br /></td></tr>
-<tr class="memitem:a8df893c91908f39f4d0a18a7f9a8c8be" id="r_a8df893c91908f39f4d0a18a7f9a8c8be"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8df893c91908f39f4d0a18a7f9a8c8be">valleyHeight</a> = -4.0</td></tr>
-<tr class="memdesc:a8df893c91908f39f4d0a18a7f9a8c8be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target height of valley/river beds.  <br /></td></tr>
+<tr class="memitem:a8df893c91908f39f4d0a18a7f9a8c8be" id="r_a8df893c91908f39f4d0a18a7f9a8c8be"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8df893c91908f39f4d0a18a7f9a8c8be">valleyHeight</a> = 1.5</td></tr>
+<tr class="memdesc:a8df893c91908f39f4d0a18a7f9a8c8be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valley floor around a river (dry, just above sea level).  <br /></td></tr>
+<tr class="memitem:a77c51dd3e835af154f71a0b544876e5c" id="r_a77c51dd3e835af154f71a0b544876e5c"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77c51dd3e835af154f71a0b544876e5c">riverBedHeight</a> = -1.5</td></tr>
+<tr class="memdesc:a77c51dd3e835af154f71a0b544876e5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">River bed, carved only where the river was drawn.  <br /></td></tr>
 <tr class="memitem:a3f73ff13dd2b5f0d7111c0b9eb4df790" id="r_a3f73ff13dd2b5f0d7111c0b9eb4df790"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f73ff13dd2b5f0d7111c0b9eb4df790">waterDepth</a> = -15.0</td></tr>
-<tr class="memdesc:a3f73ff13dd2b5f0d7111c0b9eb4df790"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target height of water areas (below sea level).  <br /></td></tr>
+<tr class="memdesc:a3f73ff13dd2b5f0d7111c0b9eb4df790"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deepest point of lakes and seas (reached away from the shore).  <br /></td></tr>
 <tr class="memitem:a72b0165097f0a6a7cb73d770674d5bd1" id="r_a72b0165097f0a6a7cb73d770674d5bd1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72b0165097f0a6a7cb73d770674d5bd1">baseLevel</a> = 8.0</td></tr>
 <tr class="memdesc:a72b0165097f0a6a7cb73d770674d5bd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Height of open plains far from any stroke.  <br /></td></tr>
 <tr class="memitem:ac6a835c6f7c84533b6ea19888c989c5a" id="r_ac6a835c6f7c84533b6ea19888c989c5a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6a835c6f7c84533b6ea19888c989c5a">seaLevel</a> = 0.0</td></tr>
@@ -154,9 +156,9 @@ Public Attributes</h2></td></tr>
 
 <p>Height of open plains far from any stroke. </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00028">28</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00029">29</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00134">terrain::generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">terrain::generateLayeredTerrain()</a>.</p>
 
 </div>
 </div>
@@ -174,7 +176,7 @@ Public Attributes</h2></td></tr>
 
 <p>Ridged-noise detail amplitude at peak height. </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00034">34</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00035">35</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
 </div>
 </div>
@@ -192,9 +194,9 @@ Public Attributes</h2></td></tr>
 
 <p>Erosion droplets per cell, i.e. terrain age (0 = off). </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00038">38</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00039">39</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00134">terrain::generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">terrain::generateLayeredTerrain()</a>.</p>
 
 </div>
 </div>
@@ -212,9 +214,9 @@ Public Attributes</h2></td></tr>
 
 <p>Soft (thermal-like) erosion passes. </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00036">36</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00037">37</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00134">terrain::generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">terrain::generateLayeredTerrain()</a>.</p>
 
 </div>
 </div>
@@ -232,9 +234,9 @@ Public Attributes</h2></td></tr>
 
 <p>Larger maps erode on a grid this big; the change is upsampled. </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00037">37</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00038">38</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00134">terrain::generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">terrain::generateLayeredTerrain()</a>.</p>
 
 </div>
 </div>
@@ -252,9 +254,9 @@ Public Attributes</h2></td></tr>
 
 <p>Approx. distance (cells) over which ridges fall off. </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00030">30</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00031">31</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00134">terrain::generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">terrain::generateLayeredTerrain()</a>.</p>
 
 </div>
 </div>
@@ -274,7 +276,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00024">24</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00134">terrain::generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">terrain::generateLayeredTerrain()</a>.</p>
 
 </div>
 </div>
@@ -292,9 +294,9 @@ Public Attributes</h2></td></tr>
 
 <p>&gt;1 gives concave slopes and sharp peaks (1 = off) </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00031">31</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00032">32</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00134">terrain::generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">terrain::generateLayeredTerrain()</a>.</p>
 
 </div>
 </div>
@@ -312,7 +314,7 @@ Public Attributes</h2></td></tr>
 
 <p>Gentle noise amplitude on low land. </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00035">35</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00036">36</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
 </div>
 </div>
@@ -348,7 +350,25 @@ Public Attributes</h2></td></tr>
 
 <p>Fraction of peak height varied along a ridge. </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00032">32</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00033">33</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+
+</div>
+</div>
+<a id="a77c51dd3e835af154f71a0b544876e5c" name="a77c51dd3e835af154f71a0b544876e5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77c51dd3e835af154f71a0b544876e5c">&#9670;&#160;</a></span>riverBedHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double terrain::LayeredParams::riverBedHeight = -1.5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>River bed, carved only where the river was drawn. </p>
+
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00027">27</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
 </div>
 </div>
@@ -366,7 +386,7 @@ Public Attributes</h2></td></tr>
 
 <p>Water surface; terrain below it is seabed. </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00029">29</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00030">30</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
 </div>
 </div>
@@ -386,7 +406,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00023">23</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00134">terrain::generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">terrain::generateLayeredTerrain()</a>.</p>
 
 </div>
 </div>
@@ -397,12 +417,12 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">double terrain::LayeredParams::valleyHeight = -4.0</td>
+          <td class="memname">double terrain::LayeredParams::valleyHeight = 1.5</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Target height of valley/river beds. </p>
+<p>Valley floor around a river (dry, just above sea level). </p>
 
 <p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00026">26</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
@@ -422,9 +442,9 @@ Public Attributes</h2></td></tr>
 
 <p>Domain-warp displacement in cells (0 = off). </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00033">33</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00034">34</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00134">terrain::generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">terrain::generateLayeredTerrain()</a>.</p>
 
 </div>
 </div>
@@ -440,9 +460,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Target height of water areas (below sea level). </p>
+<p>Deepest point of lakes and seas (reached away from the shore). </p>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00027">27</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8h_source.html#l00028">28</a> of file <a class="el" href="_layered_terrain_8h_source.html">LayeredTerrain.h</a>.</p>
 
 </div>
 </div>

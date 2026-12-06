@@ -21,6 +21,7 @@ var hierarchy =
     [ "QWidget", null, [
       [ "PaintWidget", "class_paint_widget.html", null ]
     ] ],
+    [ "terrain::SculptDab", "structterrain_1_1_sculpt_dab.html", null ],
     [ "terrain::SketchLayers", "structterrain_1_1_sketch_layers.html", null ],
     [ "TerrainGenerator", "class_terrain_generator.html", null ],
     [ "terrain::TerrainMesh", "structterrain_1_1_terrain_mesh.html", null ],

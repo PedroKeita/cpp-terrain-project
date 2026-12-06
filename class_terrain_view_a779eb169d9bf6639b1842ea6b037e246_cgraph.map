@@ -1,0 +1,17 @@
+<map id="TerrainView::setSculptMode" name="TerrainView::setSculptMode">
+<area shape="rect" id="Node000001" title="Turns sculpt mode on or off (leaves walk mode when turned on)." alt="" coords="5,71,206,98"/>
+<area shape="rect" id="Node000002" href="$class_terrain_view.html#abe2131751727f9d38c053c14c3f87d8c" title=" " alt="" coords="566,5,738,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,68,191,47,253,30,331,19,409,13,553,13,548,15,409,18,331,24,254,35,192,52,139,73"/>
+<area shape="rect" id="Node000003" href="$class_terrain_view.html#afd1fe0196df2ac17c7c2fa58e3cf97a7" title=" " alt="" coords="254,44,490,72"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,72,241,70,235,72,207,77"/>
+<area shape="rect" id="Node000004" href="$class_terrain_view.html#a91c3e4592c80eca9ae1ed26743f7dbf5" title="Enters or leaves first&#45;person walk mode (ignored until a terrain exists)." alt="" coords="276,96,468,124"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="174,96,263,107,258,109,174,102"/>
+<area shape="poly" id="edge5_Node000004_Node000001" title=" " alt="" coords="300,96,221,89,221,84,305,95"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="444,93,489,81,602,40,608,39,491,86,445,98"/>
+<area shape="rect" id="Node000005" href="$namespaceterrain.html#a2d06edc6cfee873b4ab3cc0dd590dacc" title="Places the walker on the land cell closest to the map centre (centre if all water)." alt="" coords="573,83,731,110"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="468,103,560,101,555,101,469,108"/>
+<area shape="rect" id="Node000007" href="$class_terrain_view.html#a9400ee97e7e4a824db16ed2aa813a3df" title=" " alt="" coords="538,135,766,162"/>
+<area shape="poly" id="edge8_Node000004_Node000007" title=" " alt="" coords="468,120,535,132,529,132,468,126"/>
+<area shape="rect" id="Node000006" href="$structterrain_1_1_height_field.html#abb20cfe05a0795c8ca94c1cb225af717" title="Clamped to the grid edges." alt="" coords="814,83,982,110"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="732,94,801,96,796,97,732,99"/>
+</map>

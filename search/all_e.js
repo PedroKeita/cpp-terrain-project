@@ -7,5 +7,6 @@ var searchData=
   ['onexport_4',['onExport',['../class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3',1,'MainWindow']]],
   ['ongenerateterrain_5',['onGenerateTerrain',['../class_main_window.html#a31b83022363eacb1151439489d2dbd00',1,'MainWindow']]],
   ['onnewseed_6',['onNewSeed',['../class_main_window.html#acba68ff2dc5459f40102e6421ed5a098',1,'MainWindow']]],
-  ['onsketchchanged_7',['onSketchChanged',['../class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2',1,'MainWindow']]]
+  ['onsculptdab_7',['onSculptDab',['../class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e',1,'MainWindow']]],
+  ['onsketchchanged_8',['onSketchChanged',['../class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2',1,'MainWindow']]]
 ];

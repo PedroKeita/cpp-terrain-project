@@ -116,139 +116,141 @@ $(function(){initNavTree('_terrain_view_walk_8cpp_source.html','',''); });
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        emit <a class="code hl_signal" href="class_terrain_view.html#a9400ee97e7e4a824db16ed2aa813a3df">walkModeChanged</a>(m_walking);</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    }</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    m_walking = walking;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    m_keys.clear();</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">if</span> (walking) {</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        m_walker = <a class="code hl_function" href="namespaceterrain.html#a2d06edc6cfee873b4ab3cc0dd590dacc">terrain::spawnWalker</a>(m_field, m_waterZ);</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        m_walker.yaw = 1.5708f;  <span class="comment">// look &quot;up&quot; the sketch, like the default orbit view</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        m_flowersPicked = 0;</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        setCursor(Qt::BlankCursor);</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        setMouseTracking(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        setFocus();</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        QCursor::setPos(mapToGlobal(rect().center()));</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        m_walkClock.start();</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        m_walkTimer.start();</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        m_walkTimer.stop();</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        setMouseTracking(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        unsetCursor();</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    }</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    emit <a class="code hl_signal" href="class_terrain_view.html#a9400ee97e7e4a824db16ed2aa813a3df">walkModeChanged</a>(m_walking);</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    update();</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>}</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">if</span> (walking &amp;&amp; m_sculpting) <a class="code hl_slot" href="class_terrain_view.html#a779eb169d9bf6639b1842ea6b037e246">setSculptMode</a>(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    m_walking = walking;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    m_keys.clear();</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">if</span> (walking) {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        m_walker = <a class="code hl_function" href="namespaceterrain.html#a2d06edc6cfee873b4ab3cc0dd590dacc">terrain::spawnWalker</a>(m_field, m_waterZ);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        m_walker.yaw = 1.5708f;  <span class="comment">// look &quot;up&quot; the sketch, like the default orbit view</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        m_flowersPicked = 0;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        setCursor(Qt::BlankCursor);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        setMouseTracking(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        setFocus();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        QCursor::setPos(mapToGlobal(rect().center()));</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        m_walkClock.start();</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        m_walkTimer.start();</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        m_walkTimer.stop();</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        setMouseTracking(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        unsetCursor();</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    emit <a class="code hl_signal" href="class_terrain_view.html#a9400ee97e7e4a824db16ed2aa813a3df">walkModeChanged</a>(m_walking);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    update();</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>}</div>
 </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keywordtype">void</span> TerrainView::walkLook(<span class="keyword">const</span> QPoint&amp; pos) {</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">const</span> QPoint centre = rect().center();</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keyword">const</span> QPoint delta = pos - centre;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">if</span> (delta.isNull()) <span class="keywordflow">return</span>;  <span class="comment">// the event caused by re-centring</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    m_walker.<a class="code hl_variable" href="structterrain_1_1_walker.html#a66b8c7785e798f2e275f60aba0e7a5dd">yaw</a> -= delta.x() * kLookSpeed;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    m_walker.<a class="code hl_variable" href="structterrain_1_1_walker.html#a1eb72083bea73736c0f3134a3a56c2e2">pitch</a> = std::clamp(m_walker.<a class="code hl_variable" href="structterrain_1_1_walker.html#a1eb72083bea73736c0f3134a3a56c2e2">pitch</a> - delta.y() * kLookSpeed, -kMaxLookPitch, kMaxLookPitch);</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    QCursor::setPos(mapToGlobal(centre));</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><a class="code hl_struct" href="structterrain_1_1_walk_input.html">terrain::WalkInput</a> TerrainView::walkInput()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keyword">auto</span> held = [<span class="keyword">this</span>](<span class="keywordtype">int</span> a, <span class="keywordtype">int</span> b) { <span class="keywordflow">return</span> m_keys.contains(a) || m_keys.contains(b); };</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    terrain::WalkInput in;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    in.<a class="code hl_variable" href="structterrain_1_1_walk_input.html#ab42557f5802750f929cf05ed94a81d43">forward</a> = (held(Qt::Key_W, Qt::Key_Up) ? 1.0f : 0.0f) - (held(Qt::Key_S, Qt::Key_Down) ? 1.0f : 0.0f);</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    in.<a class="code hl_variable" href="structterrain_1_1_walk_input.html#a98dd15e164bc3d34f9134205e864a35c">strafe</a> = (held(Qt::Key_D, Qt::Key_Right) ? 1.0f : 0.0f) - (held(Qt::Key_A, Qt::Key_Left) ? 1.0f : 0.0f);</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    in.<a class="code hl_variable" href="structterrain_1_1_walk_input.html#a5da6eae2462625be08f5271802d2a7cf">run</a> = m_keys.contains(Qt::Key_Shift);</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    in.<a class="code hl_variable" href="structterrain_1_1_walk_input.html#a6a0550611c009edf37f5ab9824727759">jump</a> = m_jumpQueued;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">return</span> in;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>}</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keywordtype">void</span> TerrainView::walkTick() {</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> dt = std::min(m_walkClock.restart() / 1000.0f, kMaxTickSeconds);</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <a class="code hl_function" href="namespaceterrain.html#a79ba9417561077eb9dfcf86a03d9c162">terrain::stepWalker</a>(m_walker, walkInput(), dt, m_field, m_waterZ);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    m_jumpQueued = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">if</span> (!m_animals.empty()) {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <a class="code hl_function" href="namespaceterrain.html#aad57aacff0b73c4763936b3090be6c43">terrain::stepWildlife</a>(m_animals, m_walker.feet.head&lt;2&gt;(), dt, m_field, m_waterZ);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        fillDecorBatch(<a class="code hl_enumvalue" href="namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea572b2541c97aec9d07ca45dad125559b">terrain::DecorKind::Sheep</a>);</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        fillDecorBatch(<a class="code hl_enumvalue" href="namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea529ab9b63ee5a372145f878078cddfee">terrain::DecorKind::Deer</a>);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    }</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    update();</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
-<div class="foldopen" id="foldopen00079" data-start="{" data-end="}">
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="class_terrain_view.html#aa078f4372740966366fc6167c2f00741">   79</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#aa078f4372740966366fc6167c2f00741">TerrainView::keyPressEvent</a>(QKeyEvent* e) {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">if</span> (!m_walking) {</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        QOpenGLWidget::keyPressEvent(e);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    }</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">if</span> (e-&gt;isAutoRepeat()) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">switch</span> (e-&gt;key()) {</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordflow">case</span> Qt::Key_Escape:</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <a class="code hl_slot" href="class_terrain_view.html#a91c3e4592c80eca9ae1ed26743f7dbf5">setWalkMode</a>(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordflow">case</span> Qt::Key_Space:</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        m_jumpQueued = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">case</span> Qt::Key_E: {</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> picked = <a class="code hl_function" href="namespaceterrain.html#ac7e02b2428389736dc18ef7976c04d13">terrain::pickFlowers</a>(m_flowers, m_walker, kPickReach);</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">if</span> (picked &gt; 0) {</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            m_flowersPicked += picked;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            fillDecorBatch(<a class="code hl_enumvalue" href="namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea338d1f8007f0c84287d9963d5ea36aeb">terrain::DecorKind::Flower</a>);</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        }</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordflow">default</span>:</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        m_keys.insert(e-&gt;key());</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    }</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>}</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keywordtype">void</span> TerrainView::walkLook(<span class="keyword">const</span> QPoint&amp; pos) {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keyword">const</span> QPoint centre = rect().center();</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">const</span> QPoint delta = pos - centre;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">if</span> (delta.isNull()) <span class="keywordflow">return</span>;  <span class="comment">// the event caused by re-centring</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    m_walker.<a class="code hl_variable" href="structterrain_1_1_walker.html#a66b8c7785e798f2e275f60aba0e7a5dd">yaw</a> -= delta.x() * kLookSpeed;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    m_walker.<a class="code hl_variable" href="structterrain_1_1_walker.html#a1eb72083bea73736c0f3134a3a56c2e2">pitch</a> = std::clamp(m_walker.<a class="code hl_variable" href="structterrain_1_1_walker.html#a1eb72083bea73736c0f3134a3a56c2e2">pitch</a> - delta.y() * kLookSpeed, -kMaxLookPitch, kMaxLookPitch);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    QCursor::setPos(mapToGlobal(centre));</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><a class="code hl_struct" href="structterrain_1_1_walk_input.html">terrain::WalkInput</a> TerrainView::walkInput()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keyword">auto</span> held = [<span class="keyword">this</span>](<span class="keywordtype">int</span> a, <span class="keywordtype">int</span> b) { <span class="keywordflow">return</span> m_keys.contains(a) || m_keys.contains(b); };</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    terrain::WalkInput in;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    in.<a class="code hl_variable" href="structterrain_1_1_walk_input.html#ab42557f5802750f929cf05ed94a81d43">forward</a> = (held(Qt::Key_W, Qt::Key_Up) ? 1.0f : 0.0f) - (held(Qt::Key_S, Qt::Key_Down) ? 1.0f : 0.0f);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    in.<a class="code hl_variable" href="structterrain_1_1_walk_input.html#a98dd15e164bc3d34f9134205e864a35c">strafe</a> = (held(Qt::Key_D, Qt::Key_Right) ? 1.0f : 0.0f) - (held(Qt::Key_A, Qt::Key_Left) ? 1.0f : 0.0f);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    in.<a class="code hl_variable" href="structterrain_1_1_walk_input.html#a5da6eae2462625be08f5271802d2a7cf">run</a> = m_keys.contains(Qt::Key_Shift);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    in.<a class="code hl_variable" href="structterrain_1_1_walk_input.html#a6a0550611c009edf37f5ab9824727759">jump</a> = m_jumpQueued;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordflow">return</span> in;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>}</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keywordtype">void</span> TerrainView::walkTick() {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> dt = std::min(m_walkClock.restart() / 1000.0f, kMaxTickSeconds);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <a class="code hl_function" href="namespaceterrain.html#a79ba9417561077eb9dfcf86a03d9c162">terrain::stepWalker</a>(m_walker, walkInput(), dt, m_field, m_waterZ);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    m_jumpQueued = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordflow">if</span> (!m_animals.empty()) {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <a class="code hl_function" href="namespaceterrain.html#aad57aacff0b73c4763936b3090be6c43">terrain::stepWildlife</a>(m_animals, m_walker.feet.head&lt;2&gt;(), dt, m_field, m_waterZ);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        fillDecorBatch(<a class="code hl_enumvalue" href="namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea572b2541c97aec9d07ca45dad125559b">terrain::DecorKind::Sheep</a>);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        fillDecorBatch(<a class="code hl_enumvalue" href="namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea529ab9b63ee5a372145f878078cddfee">terrain::DecorKind::Deer</a>);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    update();</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>}</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="class_terrain_view.html#aa078f4372740966366fc6167c2f00741">   80</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#aa078f4372740966366fc6167c2f00741">TerrainView::keyPressEvent</a>(QKeyEvent* e) {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">if</span> (!m_walking) {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        QOpenGLWidget::keyPressEvent(e);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">if</span> (e-&gt;isAutoRepeat()) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordflow">switch</span> (e-&gt;key()) {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordflow">case</span> Qt::Key_Escape:</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <a class="code hl_slot" href="class_terrain_view.html#a91c3e4592c80eca9ae1ed26743f7dbf5">setWalkMode</a>(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordflow">case</span> Qt::Key_Space:</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        m_jumpQueued = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordflow">case</span> Qt::Key_E: {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> picked = <a class="code hl_function" href="namespaceterrain.html#ac7e02b2428389736dc18ef7976c04d13">terrain::pickFlowers</a>(m_flowers, m_walker, kPickReach);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keywordflow">if</span> (picked &gt; 0) {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            m_flowersPicked += picked;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            fillDecorBatch(<a class="code hl_enumvalue" href="namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea338d1f8007f0c84287d9963d5ea36aeb">terrain::DecorKind::Flower</a>);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        m_keys.insert(e-&gt;key());</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>}</div>
 </div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
-<div class="foldopen" id="foldopen00105" data-start="{" data-end="}">
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="class_terrain_view.html#addf4c3fab62f8db895653b936b26d496">  105</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#addf4c3fab62f8db895653b936b26d496">TerrainView::keyReleaseEvent</a>(QKeyEvent* e) {</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordflow">if</span> (!m_walking || e-&gt;isAutoRepeat()) {</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        QOpenGLWidget::keyReleaseEvent(e);</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    }</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    m_keys.remove(e-&gt;key());</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>}</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="foldopen" id="foldopen00106" data-start="{" data-end="}">
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="class_terrain_view.html#addf4c3fab62f8db895653b936b26d496">  106</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#addf4c3fab62f8db895653b936b26d496">TerrainView::keyReleaseEvent</a>(QKeyEvent* e) {</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordflow">if</span> (!m_walking || e-&gt;isAutoRepeat()) {</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        QOpenGLWidget::keyReleaseEvent(e);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    }</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    m_keys.remove(e-&gt;key());</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>}</div>
 </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="foldopen" id="foldopen00113" data-start="{" data-end="}">
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a6e032375a7a0088a2ea716d80412e9ba">  113</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#a6e032375a7a0088a2ea716d80412e9ba">TerrainView::focusOutEvent</a>(QFocusEvent* e) {</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    m_keys.clear();  <span class="comment">// avoid walking forever after alt-tab</span></div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    QOpenGLWidget::focusOutEvent(e);</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>}</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="foldopen" id="foldopen00114" data-start="{" data-end="}">
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a6e032375a7a0088a2ea716d80412e9ba">  114</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#a6e032375a7a0088a2ea716d80412e9ba">TerrainView::focusOutEvent</a>(QFocusEvent* e) {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    m_keys.clear();  <span class="comment">// avoid walking forever after alt-tab</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    QOpenGLWidget::focusOutEvent(e);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>}</div>
 </div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="keywordtype">void</span> TerrainView::drawWalkHud() {</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    QPainter p(<span class="keyword">this</span>);</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    p.setRenderHint(QPainter::Antialiasing, <span class="keyword">true</span>);</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keyword">const</span> QPointF c = rect().center();</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    p.setPen(QPen(QColor(255, 255, 255, 220), 2));</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    p.drawLine(c + QPointF(-7, 0), c + QPointF(7, 0));</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    p.drawLine(c + QPointF(0, -7), c + QPointF(0, 7));</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keyword">const</span> QString status = m_walker.<a class="code hl_variable" href="structterrain_1_1_walker.html#adc3d6544e4b0271a717dbf85fe40dd84">swimming</a> ? <span class="stringliteral">&quot;Swimming&quot;</span> : <span class="stringliteral">&quot;Walking&quot;</span>;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keyword">const</span> QString text = QString(<span class="stringliteral">&quot;%1  |  Flowers picked: %2\n&quot;</span></div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>                                 <span class="stringliteral">&quot;WASD move  Shift run  Space jump  E pick flower  Esc exit&quot;</span>)</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>                             .arg(status).arg(m_flowersPicked);</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keyword">const</span> QRectF box(12, 12, 430, 48);</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    p.setPen(Qt::NoPen);</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    p.setBrush(QColor(0, 0, 0, 120));</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    p.drawRoundedRect(box, 8, 8);</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    p.setPen(Qt::white);</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    p.drawText(box.adjusted(10, 4, -10, -4), Qt::AlignVCenter | Qt::AlignLeft, text);</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>}</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="keywordtype">void</span> TerrainView::drawEmptyHint() {</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    QPainter p(<span class="keyword">this</span>);</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    QFont f = font();</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    f.setPixelSize(15);</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    p.setFont(f);</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    p.setPen(QColor(40, 55, 80, 170));</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    p.drawText(rect(), Qt::AlignCenter, <span class="stringliteral">&quot;Your terrain appears here\nas you draw on the sketch&quot;</span>);</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>}</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="keywordtype">void</span> TerrainView::drawWalkHud() {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    QPainter p(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    p.setRenderHint(QPainter::Antialiasing, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keyword">const</span> QPointF c = rect().center();</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    p.setPen(QPen(QColor(255, 255, 255, 220), 2));</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    p.drawLine(c + QPointF(-7, 0), c + QPointF(7, 0));</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    p.drawLine(c + QPointF(0, -7), c + QPointF(0, 7));</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keyword">const</span> QString status = m_walker.<a class="code hl_variable" href="structterrain_1_1_walker.html#adc3d6544e4b0271a717dbf85fe40dd84">swimming</a> ? <span class="stringliteral">&quot;Swimming&quot;</span> : <span class="stringliteral">&quot;Walking&quot;</span>;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keyword">const</span> QString text = QString(<span class="stringliteral">&quot;%1  |  Flowers picked: %2\n&quot;</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>                                 <span class="stringliteral">&quot;WASD move  Shift run  Space jump  E pick flower  Esc exit&quot;</span>)</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>                             .arg(status).arg(m_flowersPicked);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keyword">const</span> QRectF box(12, 12, 430, 48);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    p.setPen(Qt::NoPen);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    p.setBrush(QColor(0, 0, 0, 120));</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    p.drawRoundedRect(box, 8, 8);</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    p.setPen(Qt::white);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    p.drawText(box.adjusted(10, 4, -10, -4), Qt::AlignVCenter | Qt::AlignLeft, text);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>}</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="keywordtype">void</span> TerrainView::drawEmptyHint() {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    QPainter p(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    QFont f = font();</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    f.setPixelSize(15);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    p.setFont(f);</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    p.setPen(QColor(40, 55, 80, 170));</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    p.drawText(rect(), Qt::AlignCenter, <span class="stringliteral">&quot;Your terrain appears here\nas you draw on the sketch&quot;</span>);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>}</div>
 <div class="ttc" id="a_terrain_view_8h_html"><div class="ttname"><a href="_terrain_view_8h.html">TerrainView.h</a></div><div class="ttdoc">Embedded OpenGL 3.3 terrain viewport with orbit camera.</div></div>
-<div class="ttc" id="aclass_terrain_view_html_a6e032375a7a0088a2ea716d80412e9ba"><div class="ttname"><a href="class_terrain_view.html#a6e032375a7a0088a2ea716d80412e9ba">TerrainView::focusOutEvent</a></div><div class="ttdeci">void focusOutEvent(QFocusEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00113">TerrainViewWalk.cpp:113</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_a6e032375a7a0088a2ea716d80412e9ba"><div class="ttname"><a href="class_terrain_view.html#a6e032375a7a0088a2ea716d80412e9ba">TerrainView::focusOutEvent</a></div><div class="ttdeci">void focusOutEvent(QFocusEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00114">TerrainViewWalk.cpp:114</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_a779eb169d9bf6639b1842ea6b037e246"><div class="ttname"><a href="class_terrain_view.html#a779eb169d9bf6639b1842ea6b037e246">TerrainView::setSculptMode</a></div><div class="ttdeci">void setSculptMode(bool on)</div><div class="ttdoc">Turns sculpt mode on or off (leaves walk mode when turned on).</div><div class="ttdef"><b>Definition</b> <a href="_terrain_view_sculpt_8cpp_source.html#l00031">TerrainViewSculpt.cpp:31</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a91c3e4592c80eca9ae1ed26743f7dbf5"><div class="ttname"><a href="class_terrain_view.html#a91c3e4592c80eca9ae1ed26743f7dbf5">TerrainView::setWalkMode</a></div><div class="ttdeci">void setWalkMode(bool walking)</div><div class="ttdoc">Enters or leaves first-person walk mode (ignored until a terrain exists).</div><div class="ttdef"><b>Definition</b> <a href="#l00022">TerrainViewWalk.cpp:22</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a9400ee97e7e4a824db16ed2aa813a3df"><div class="ttname"><a href="class_terrain_view.html#a9400ee97e7e4a824db16ed2aa813a3df">TerrainView::walkModeChanged</a></div><div class="ttdeci">void walkModeChanged(bool walking)</div></div>
-<div class="ttc" id="aclass_terrain_view_html_aa078f4372740966366fc6167c2f00741"><div class="ttname"><a href="class_terrain_view.html#aa078f4372740966366fc6167c2f00741">TerrainView::keyPressEvent</a></div><div class="ttdeci">void keyPressEvent(QKeyEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00079">TerrainViewWalk.cpp:79</a></div></div>
-<div class="ttc" id="aclass_terrain_view_html_abe2131751727f9d38c053c14c3f87d8c"><div class="ttname"><a href="class_terrain_view.html#abe2131751727f9d38c053c14c3f87d8c">TerrainView::hasTerrain</a></div><div class="ttdeci">bool hasTerrain() const</div><div class="ttdef"><b>Definition</b> <a href="_terrain_view_8h_source.html#l00055">TerrainView.h:55</a></div></div>
-<div class="ttc" id="aclass_terrain_view_html_addf4c3fab62f8db895653b936b26d496"><div class="ttname"><a href="class_terrain_view.html#addf4c3fab62f8db895653b936b26d496">TerrainView::keyReleaseEvent</a></div><div class="ttdeci">void keyReleaseEvent(QKeyEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00105">TerrainViewWalk.cpp:105</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_aa078f4372740966366fc6167c2f00741"><div class="ttname"><a href="class_terrain_view.html#aa078f4372740966366fc6167c2f00741">TerrainView::keyPressEvent</a></div><div class="ttdeci">void keyPressEvent(QKeyEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00080">TerrainViewWalk.cpp:80</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_abe2131751727f9d38c053c14c3f87d8c"><div class="ttname"><a href="class_terrain_view.html#abe2131751727f9d38c053c14c3f87d8c">TerrainView::hasTerrain</a></div><div class="ttdeci">bool hasTerrain() const</div><div class="ttdef"><b>Definition</b> <a href="_terrain_view_8h_source.html#l00065">TerrainView.h:65</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_addf4c3fab62f8db895653b936b26d496"><div class="ttname"><a href="class_terrain_view.html#addf4c3fab62f8db895653b936b26d496">TerrainView::keyReleaseEvent</a></div><div class="ttdeci">void keyReleaseEvent(QKeyEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00106">TerrainViewWalk.cpp:106</a></div></div>
 <div class="ttc" id="anamespaceterrain_html_a2af7549786bdb5f9510b09c09b02abeea338d1f8007f0c84287d9963d5ea36aeb"><div class="ttname"><a href="namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea338d1f8007f0c84287d9963d5ea36aeb">terrain::DecorKind::Flower</a></div><div class="ttdeci">@ Flower</div><div class="ttdef"><b>Definition</b> <a href="_decorations_8h_source.html#l00015">Decorations.h:15</a></div></div>
 <div class="ttc" id="anamespaceterrain_html_a2af7549786bdb5f9510b09c09b02abeea529ab9b63ee5a372145f878078cddfee"><div class="ttname"><a href="namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea529ab9b63ee5a372145f878078cddfee">terrain::DecorKind::Deer</a></div><div class="ttdeci">@ Deer</div><div class="ttdef"><b>Definition</b> <a href="_decorations_8h_source.html#l00015">Decorations.h:15</a></div></div>
 <div class="ttc" id="anamespaceterrain_html_a2af7549786bdb5f9510b09c09b02abeea572b2541c97aec9d07ca45dad125559b"><div class="ttname"><a href="namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea572b2541c97aec9d07ca45dad125559b">terrain::DecorKind::Sheep</a></div><div class="ttdeci">@ Sheep</div><div class="ttdef"><b>Definition</b> <a href="_decorations_8h_source.html#l00015">Decorations.h:15</a></div></div>

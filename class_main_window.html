@@ -124,6 +124,11 @@ Public Slots</h2></td></tr>
 <tr class="memdesc:aae43dfb8457343a5cd68ae9e4f0947b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates at a chosen size and writes a file.  <br /></td></tr>
 <tr class="memitem:aadbb73a35e762180eed9fd4bd7f84411" id="r_aadbb73a35e762180eed9fd4bd7f84411"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadbb73a35e762180eed9fd4bd7f84411">onDecorChanged</a> ()</td></tr>
 <tr class="memdesc:aadbb73a35e762180eed9fd4bd7f84411"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-places flowers and animals on the current terrain.  <br /></td></tr>
+<tr class="memitem:ae157ba31680bfbfc816dd0a36c42844e" id="r_ae157ba31680bfbfc816dd0a36c42844e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae157ba31680bfbfc816dd0a36c42844e">onSculptDab</a> (const <a class="el" href="structterrain_1_1_sculpt_dab.html">terrain::SculptDab</a> &amp;dab)</td></tr>
+<tr class="memdesc:ae157ba31680bfbfc816dd0a36c42844e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies one dab to the shown terrain.  <br /></td></tr>
+<tr class="memitem:a7ed53c4e1d2bf9321ed5df917b55d40a" id="r_a7ed53c4e1d2bf9321ed5df917b55d40a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ed53c4e1d2bf9321ed5df917b55d40a">undo</a> ()</td></tr>
+<tr class="memdesc:a7ed53c4e1d2bf9321ed5df917b55d40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Undoes a sculpt stroke in sculpt mode, else a sketch stroke.  <br /></td></tr>
+<tr class="memitem:a21b622c0f1855274d69f32421f10b251" id="r_a21b622c0f1855274d69f32421f10b251"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21b622c0f1855274d69f32421f10b251">redo</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -134,7 +139,7 @@ Public Member Functions</h2></td></tr>
 <div class="textblock"><p>Orchestrates sketching, background terrain generation and 3D display. </p>
 <p>Generation runs on a worker thread. With live preview enabled, every finished stroke schedules a regeneration (debounced); requests arriving while a generation is running are coalesced into a single follow-up run. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00038">38</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00040">40</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a996c5a2b6f77944776856f08ec30858d" name="a996c5a2b6f77944776856f08ec30858d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a996c5a2b6f77944776856f08ec30858d">&#9670;&#160;</a></span>MainWindow()</h2>
@@ -159,13 +164,13 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00082">82</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00085">85</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="class_paint_widget.html#ab3e792506a6f943adfe8d3389e44c788">PaintWidget::brushSizeRequested()</a>, <a class="el" href="class_paint_widget.html#ad1b6e4304ad1a8273bc6a15daea54c53">PaintWidget::decorChanged()</a>, <a class="el" href="class_paint_widget.html#a6a4720ae374c7bee66bc9e88a010cd96">PaintWidget::historyChanged()</a>, <a class="el" href="_ui_constants_8h_source.html#l00018">ui::kDefaultSunAzimuth</a>, <a class="el" href="_ui_constants_8h_source.html#l00017">ui::kLiveDelayMs</a>, <a class="el" href="_main_window_8cpp_source.html#l00153">onDecorChanged()</a>, <a class="el" href="_main_window_8cpp_source.html#l00173">onGenerateTerrain()</a>, <a class="el" href="_main_window_8cpp_source.html#l00169">onSketchChanged()</a>, and <a class="el" href="class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f">PaintWidget::sketchChanged()</a>.</p>
+<p class="reference">References <a class="el" href="class_paint_widget.html#ab3e792506a6f943adfe8d3389e44c788">PaintWidget::brushSizeRequested()</a>, <a class="el" href="class_paint_widget.html#ad1b6e4304ad1a8273bc6a15daea54c53">PaintWidget::decorChanged()</a>, <a class="el" href="class_paint_widget.html#a6a4720ae374c7bee66bc9e88a010cd96">PaintWidget::historyChanged()</a>, <a class="el" href="_ui_constants_8h_source.html#l00018">ui::kDefaultSunAzimuth</a>, <a class="el" href="_ui_constants_8h_source.html#l00017">ui::kLiveDelayMs</a>, <a class="el" href="_main_window_8cpp_source.html#l00158">onDecorChanged()</a>, <a class="el" href="_main_window_8cpp_source.html#l00178">onGenerateTerrain()</a>, <a class="el" href="_main_window_8cpp_source.html#l00294">onSculptDab()</a>, <a class="el" href="_main_window_8cpp_source.html#l00174">onSketchChanged()</a>, <a class="el" href="class_terrain_view.html#a9baa164b0fc7ec2fd9a07523f09d06d0">TerrainView::sculptDab()</a>, <a class="el" href="class_terrain_view.html#a4c6a214724fc954403f19a4f085317e2">TerrainView::sculptStrokeFinished()</a>, <a class="el" href="class_terrain_view.html#aca38efa897695061a745eda9f29c4841">TerrainView::sculptStrokeStarted()</a>, and <a class="el" href="class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f">PaintWidget::sketchChanged()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_a996c5a2b6f77944776856f08ec30858d_cgraph.svg" width="100%" height="561"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_a996c5a2b6f77944776856f08ec30858d_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -193,7 +198,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00107">107</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00110">110</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
 </div>
 </div>
@@ -223,7 +228,7 @@ Here is the call graph for this function:</div>
 
 <p>Updates brush size and its label. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00144">144</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00148">148</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
 </div>
 </div>
@@ -252,11 +257,11 @@ Here is the call graph for this function:</div>
 
 <p>Re-places flowers and animals on the current terrain. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00153">153</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00158">158</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_decorations_8cpp_source.html#l00185">terrain::placeDecorations()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00082">MainWindow()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00173">onGenerateTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00085">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00178">onGenerateTerrain()</a>, <a class="el" href="_main_window_8cpp_source.html#l00315">redo()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00301">undo()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -265,7 +270,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_aadbb73a35e762180eed9fd4bd7f84411_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_aadbb73a35e762180eed9fd4bd7f84411_icgraph.svg" width="100%" height="426"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -295,7 +300,7 @@ Here is the caller graph for this function:</div>
 
 <p>Updates the erosion label. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00149">149</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00154">154</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_ui_constants_8h_source.html#l00012">ui::kErosionSteps</a>.</p>
 
@@ -326,7 +331,14 @@ Here is the caller graph for this function:</div>
 
 <p>Generates at a chosen size and writes a file. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00192">192</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00197">197</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_sculpt_8cpp_source.html#l00093">terrain::withSculpt()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_aae43dfb8457343a5cd68ae9e4f0947b3_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
 
 </div>
 </div>
@@ -355,11 +367,11 @@ Here is the caller graph for this function:</div>
 
 <p>Starts (or queues) a terrain generation. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00173">173</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00178">178</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_ui_constants_8h_source.html#l00011">ui::kTerrainSize</a>, and <a class="el" href="_main_window_8cpp_source.html#l00153">onDecorChanged()</a>.</p>
+<p class="reference">References <a class="el" href="_ui_constants_8h_source.html#l00011">ui::kTerrainSize</a>, and <a class="el" href="_main_window_8cpp_source.html#l00158">onDecorChanged()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00082">MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00085">MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -398,13 +410,56 @@ Here is the caller graph for this function:</div>
 
 <p>Rolls a new seed and regenerates if live. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00159">159</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00164">164</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00169">onSketchChanged()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00174">onSketchChanged()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_acba68ff2dc5459f40102e6421ed5a098_cgraph.svg" width="476" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ae157ba31680bfbfc816dd0a36c42844e" name="ae157ba31680bfbfc816dd0a36c42844e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae157ba31680bfbfc816dd0a36c42844e">&#9670;&#160;</a></span>onSculptDab</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainWindow::onSculptDab </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structterrain_1_1_sculpt_dab.html">terrain::SculptDab</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>dab</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Applies one dab to the shown terrain. </p>
+
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00294">294</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_sculpt_8cpp_source.html#l00074">terrain::applySculptDab()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00085">MainWindow()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_ae157ba31680bfbfc816dd0a36c42844e_cgraph.svg" width="428" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_ae157ba31680bfbfc816dd0a36c42844e_icgraph.svg" width="450" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -434,13 +489,83 @@ Here is the call graph for this function:</div>
 
 <p>Schedules a live regeneration. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00169">169</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00174">174</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00082">MainWindow()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00159">onNewSeed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00085">MainWindow()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00164">onNewSeed()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_a0fea8be30a953899c89a3cfecc495dd2_icgraph.svg" width="484" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a21b622c0f1855274d69f32421f10b251" name="a21b622c0f1855274d69f32421f10b251"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21b622c0f1855274d69f32421f10b251">&#9670;&#160;</a></span>redo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainWindow::redo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00315">315</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00158">onDecorChanged()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_a21b622c0f1855274d69f32421f10b251_cgraph.svg" width="658" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a7ed53c4e1d2bf9321ed5df917b55d40a" name="a7ed53c4e1d2bf9321ed5df917b55d40a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ed53c4e1d2bf9321ed5df917b55d40a">&#9670;&#160;</a></span>undo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainWindow::undo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Undoes a sculpt stroke in sculpt mode, else a sketch stroke. </p>
+
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00301">301</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00158">onDecorChanged()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_a7ed53c4e1d2bf9321ed5df917b55d40a_cgraph.svg" width="660" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

@@ -1,0 +1,9 @@
+<map id="MainWindow::onExport" name="MainWindow::onExport">
+<area shape="rect" id="Node000001" title="Generates at a chosen size and writes a file." alt="" coords="5,5,176,33"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#ad3c25e469231dc03f3e74890263f2304" title="Base terrain plus a sculpt offset layer." alt="" coords="224,5,364,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,17,211,19,206,19,176,22"/>
+<area shape="rect" id="Node000003" href="$namespaceterrain.html#a269887689175a7815e132002809c48ca" title="Resamples a grid to rows x cols with bilinear interpolation (corners aligned)." alt="" coords="412,5,595,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="364,17,399,19,394,19,364,22"/>
+<area shape="rect" id="Node000004" href="$namespaceterrain.html#a9ce61db787051cd217ce56efdbaaba27" title="Bilinear sample with clamped borders at fractional coordinates." alt="" coords="643,5,814,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="595,17,631,19,625,19,595,22"/>
+</map>

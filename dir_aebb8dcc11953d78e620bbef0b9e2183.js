@@ -9,6 +9,7 @@ var dir_aebb8dcc11953d78e620bbef0b9e2183 =
     [ "LayeredTerrain.cpp", "_layered_terrain_8cpp.html", "_layered_terrain_8cpp" ],
     [ "NoiseFields.cpp", "_noise_fields_8cpp.html", "_noise_fields_8cpp" ],
     [ "PerlinNoise.cpp", "_perlin_noise_8cpp.html", null ],
+    [ "Sculpt.cpp", "_sculpt_8cpp.html", "_sculpt_8cpp" ],
     [ "TerrainFilters.cpp", "_terrain_filters_8cpp.html", "_terrain_filters_8cpp" ],
     [ "TerrainGenerator.cpp", "_terrain_generator_8cpp.html", null ],
     [ "TerrainMesh.cpp", "_terrain_mesh_8cpp.html", "_terrain_mesh_8cpp" ]

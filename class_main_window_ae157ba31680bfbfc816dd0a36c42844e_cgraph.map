@@ -1,0 +1,5 @@
+<map id="MainWindow::onSculptDab" name="MainWindow::onSculptDab">
+<area shape="rect" id="Node000001" title="Applies one dab to the shown terrain." alt="" coords="5,5,200,33"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#a77078b640b97c8158d7299615d949bdf" title="Returns a copy of heights with one dab applied. Throws if radius &lt;= 0." alt="" coords="248,5,422,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,17,235,19,230,19,200,22"/>
+</map>

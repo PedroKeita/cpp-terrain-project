@@ -1,0 +1,31 @@
+<map id="src/core/Sculpt.cpp" name="src/core/Sculpt.cpp">
+<area shape="rect" id="Node000001" title="Sculpt brushes, sculpt offset layer and terrain ray picking (see Sculpt.h)." alt="" coords="352,5,495,33"/>
+<area shape="rect" id="Node000002" href="$_sculpt_8h.html" title="Direct 3D sculpting: brush dabs on a heightmap, a sculpt offset layer that survives regeneration,..." alt="" coords="212,81,358,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="399,35,336,75,333,71,403,32"/>
+<area shape="rect" id="Node000010" href="$_noise_fields_8h.html" title="Fractal noise variants and grid resampling used to add natural detail." alt="" coords="5,174,186,218"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="349,31,276,50,237,65,201,83,177,100,155,121,120,162,116,159,152,117,174,96,198,79,235,60,275,45,353,28"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="381,90,466,117"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="425,31,426,75,421,73,422,36"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="490,90,552,117"/>
+<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="440,31,497,80,492,80,439,36"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="576,90,661,117"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="455,31,575,82,570,84,455,36"/>
+<area shape="rect" id="Node000003" href="$_first_person_8h.html" title="Walking on a generated terrain: player physics, fleeing animals, flower picking." alt="" coords="391,182,496,210"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="323,124,410,174,405,175,323,129"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="302,342,393,370"/>
+<area shape="poly" id="edge10_Node000002_Node000005" title=" " alt="" coords="292,124,343,327,338,326,288,128"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="210,182,285,210"/>
+<area shape="poly" id="edge11_Node000002_Node000009" title=" " alt="" coords="278,124,261,169,257,166,274,128"/>
+<area shape="rect" id="Node000004" href="$_decorations_8h.html" title="Places flowers and animals on a generated terrain, plus their low&#45;poly shapes." alt="" coords="500,266,611,294"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="462,208,528,257,522,257,461,213"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="437,209,400,268,364,331,360,327,396,265,432,212"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="612,342,675,370"/>
+<area shape="poly" id="edge9_Node000003_Node000007" title=" " alt="" coords="496,201,530,209,564,222,597,240,626,265,641,295,646,328,642,325,636,296,621,268,594,244,562,227,528,214,497,207"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="411,266,476,294"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="445,208,446,252,441,249,442,212"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="521,294,399,339,398,334,516,295"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="528,342,583,370"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="557,293,558,328,553,325,554,296"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="572,292,619,333,614,331,570,297"/>
+<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="131,216,316,332,311,335,129,221"/>
+</map>

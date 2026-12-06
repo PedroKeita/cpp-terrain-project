@@ -11,6 +11,7 @@ var structterrain_1_1_layered_params =
     [ "plainsAmplitude", "structterrain_1_1_layered_params.html#afecfc9cc0221267ad8b466f0468b9e37", null ],
     [ "plateauHeight", "structterrain_1_1_layered_params.html#ae5b35394f5ea9661e35dba81187ef2aa", null ],
     [ "ridgeVariation", "structterrain_1_1_layered_params.html#a03f06791d8d90107f2d4bce7b4c1d6b2", null ],
+    [ "riverBedHeight", "structterrain_1_1_layered_params.html#a77c51dd3e835af154f71a0b544876e5c", null ],
     [ "seaLevel", "structterrain_1_1_layered_params.html#ac6a835c6f7c84533b6ea19888c989c5a", null ],
     [ "seed", "structterrain_1_1_layered_params.html#a04fdc1a769be75d1513b657954769d10", null ],
     [ "valleyHeight", "structterrain_1_1_layered_params.html#a8df893c91908f39f4d0a18a7f9a8c8be", null ],

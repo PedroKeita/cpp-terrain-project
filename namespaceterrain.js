@@ -11,6 +11,7 @@ var namespaceterrain =
     [ "Walker", "structterrain_1_1_walker.html", "structterrain_1_1_walker" ],
     [ "HydraulicParams", "structterrain_1_1_hydraulic_params.html", "structterrain_1_1_hydraulic_params" ],
     [ "LayeredParams", "structterrain_1_1_layered_params.html", "structterrain_1_1_layered_params" ],
+    [ "SculptDab", "structterrain_1_1_sculpt_dab.html", "structterrain_1_1_sculpt_dab" ],
     [ "SketchLayers", "structterrain_1_1_sketch_layers.html", "structterrain_1_1_sketch_layers" ],
     [ "TerrainMesh", "structterrain_1_1_terrain_mesh.html", "structterrain_1_1_terrain_mesh" ],
     [ "MaskGrid", "namespaceterrain.html#a1c707bdb561ac081575b549a98caa1af", null ],
@@ -30,12 +31,19 @@ var namespaceterrain =
       [ "Sheep", "namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea572b2541c97aec9d07ca45dad125559b", null ],
       [ "Deer", "namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea529ab9b63ee5a372145f878078cddfee", null ]
     ] ],
+    [ "SculptTool", "namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2", [
+      [ "Raise", "namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2a36ec8dc76bf55896199b1276242944af", null ],
+      [ "Lower", "namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2ab75fcdd2d72d9e000beab48622402d93", null ],
+      [ "Smooth", "namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2ae510cdf33cd497134b47b9316314d4b4", null ],
+      [ "Flatten", "namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2a4adae1c15e93fd1abd85fcdd8b948e10", null ]
+    ] ],
     [ "SolverMethod", "namespaceterrain.html#adf9a6b0038b0e865fce0de22d7d612dd", [
       [ "Auto", "namespaceterrain.html#adf9a6b0038b0e865fce0de22d7d612dda06b9281e396db002010bde1de57262eb", null ],
       [ "Direct", "namespaceterrain.html#adf9a6b0038b0e865fce0de22d7d612ddafd1dd0c603be8170f9eae0be9f2f6afb", null ],
       [ "Cascadic", "namespaceterrain.html#adf9a6b0038b0e865fce0de22d7d612dda8ee6300ab9c27517730d92bf5528be99", null ]
     ] ],
     [ "adaptiveSmooth", "namespaceterrain.html#a5408ee0ec9da3e465b423c676c393cef", null ],
+    [ "applySculptDab", "namespaceterrain.html#a77078b640b97c8158d7299615d949bdf", null ],
     [ "applySoftErosion", "namespaceterrain.html#a7f3ba3d88fdb805cbc6a2c3efd89a157", null ],
     [ "buildDecorShape", "namespaceterrain.html#a26642a895fb31e0fcbea407c123208f7", null ],
     [ "buildTerrainMesh", "namespaceterrain.html#a1fc754ef3c2c934d81cc67d143e95c67", null ],
@@ -47,6 +55,7 @@ var namespaceterrain =
     [ "hydraulicErosion", "namespaceterrain.html#a60dabc29b72dfe68f66cc8d11d27b79a", null ],
     [ "pickFlowers", "namespaceterrain.html#ac7e02b2428389736dc18ef7976c04d13", null ],
     [ "placeDecorations", "namespaceterrain.html#a72dc85af4c710204415ec43b09bdff9c", null ],
+    [ "raycastHeightField", "namespaceterrain.html#a6e26b656a72e6c4ad0ce3fe6032d2013", null ],
     [ "resampleBilinear", "namespaceterrain.html#a269887689175a7815e132002809c48ca", null ],
     [ "ridgedFbm", "namespaceterrain.html#aaa97ecb406f5fe84010f0a362c856518", null ],
     [ "sampleBilinear", "namespaceterrain.html#a9ce61db787051cd217ce56efdbaaba27", null ],
@@ -55,6 +64,8 @@ var namespaceterrain =
     [ "stepWalker", "namespaceterrain.html#a79ba9417561077eb9dfcf86a03d9c162", null ],
     [ "stepWildlife", "namespaceterrain.html#aad57aacff0b73c4763936b3090be6c43", null ],
     [ "toUint16", "namespaceterrain.html#aa4bf11d6867fa2de31fb4bd158aaf027", null ],
+    [ "withSculpt", "namespaceterrain.html#ad3c25e469231dc03f3e74890263f2304", null ],
+    [ "worldToGrid", "namespaceterrain.html#a97fe0972f4fe3d3f90e0cfcc9bee7491", null ],
     [ "writeObj", "namespaceterrain.html#acfa601f5edda80c23fd61f0540b80eb8", null ],
     [ "writePgm16", "namespaceterrain.html#a5ab6232320f9ab1082892ac71eea7856", null ],
     [ "writeRaw16", "namespaceterrain.html#a487a055e82b2768703a661903e03ba4c", null ]

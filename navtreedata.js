@@ -59,7 +59,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_constraint_solver_8cpp.html",
-"structterrain_1_1_decor_instance.html#a3d049b9a1216a006a4eb3d5c6b48c61f"
+"namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaae9eeca48aa5cccacde08760c6ec9dd5a",
+"structui_1_1_theme.html#a60327dfbdf574ecb8ae90ef096090c70"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

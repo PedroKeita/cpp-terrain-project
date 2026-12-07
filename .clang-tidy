@@ -1,0 +1,26 @@
+# Bug-finding checks only; style is handled by clang-format.
+# Order matters: exclusions come last so a later wildcard cannot re-enable them.
+Checks: >
+  -*,
+  bugprone-*,
+  performance-*,
+  modernize-use-override,
+  modernize-use-nullptr,
+  modernize-make-unique,
+  readability-container-size-empty,
+  readability-redundant-string-init,
+  misc-unused-using-decls,
+  misc-redundant-expression,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-signed-bitwise,
+  -performance-enum-size,
+  -performance-no-int-to-ptr
+# Why each exclusion:
+# easily-swappable-parameters: (row, col) / (x, y) pairs are everywhere in a grid code base.
+# narrowing-conversions: float/double/int mixing is deliberate in the numeric code.
+# signed-bitwise: "& 255" / "i & 1" are the standard Perlin and box-corner idioms (two's complement).
+# enum-size: the enums are tiny and never stored in bulk.
+# no-int-to-ptr: OpenGL takes vertex attribute offsets as pointers (glVertexAttribPointer).
+WarningsAsErrors: ''
+HeaderFilterRegex: '(include|src)/.*'

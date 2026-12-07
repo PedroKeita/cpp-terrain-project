@@ -372,6 +372,7 @@ void TerrainView::paintGL() {
     }
     m_heightTexture->release(kHeightTextureUnit);
     if (m_walking) drawWalkHud();
+    else if (m_sculpting) drawWindArrow();
 }
 
 QMatrix4x4 TerrainView::viewProjection() const {

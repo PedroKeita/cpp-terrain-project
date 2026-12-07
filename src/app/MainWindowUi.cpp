@@ -12,6 +12,7 @@
 
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QDial>
 #include <QFrame>
 #include <QGridLayout>
 #include <QHBoxLayout>
@@ -381,6 +382,24 @@ QWidget* MainWindow::buildSculptTools() {
     section("LIFE");
     material(terrain::Material::Vegetation, "leaf", "Plants: burn when hot and spread fires (Shift clears)");
     material(terrain::Material::Fire, "fire", "Fire: burns plants into ash; water puts it out (Shift removes)");
+
+    section("WIND");
+    windDial = new QDial();
+    windDial->setRange(0, 359);
+    windDial->setWrapping(true);
+    windDial->setNotchesVisible(true);
+    windDial->setFixedSize(52, 52);
+    windDial->setValue(ui::kDefaultWindAngle);
+    windDial->setToolTip("Wind direction: fires run downwind and steam drifts with it");
+    windSlider = new QSlider(Qt::Horizontal);
+    windSlider->setRange(0, ui::kWindSteps);
+    windSlider->setValue(0);
+    windSlider->setFixedWidth(64);
+    windSlider->setToolTip("Wind strength (0 = calm)");
+    connect(windDial, &QDial::valueChanged, this, &MainWindow::onWindChanged);
+    connect(windSlider, &QSlider::valueChanged, this, &MainWindow::onWindChanged);
+    col->addWidget(windDial, 0, Qt::AlignHCenter);
+    col->addWidget(windSlider, 0, Qt::AlignHCenter);
 
     col->addStretch();
     col->addWidget(divider("hDivider"));

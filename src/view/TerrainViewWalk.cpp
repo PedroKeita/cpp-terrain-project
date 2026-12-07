@@ -8,6 +8,7 @@
 #include <QCursor>
 #include <QKeyEvent>
 #include <QPainter>
+#include <QPolygonF>
 #include <algorithm>
 
 namespace {
@@ -134,6 +135,46 @@ void TerrainView::drawWalkHud() {
     p.drawRoundedRect(box, 8, 8);
     p.setPen(Qt::white);
     p.drawText(box.adjusted(10, 4, -10, -4), Qt::AlignVCenter | Qt::AlignLeft, text);
+}
+
+void TerrainView::setWindIndicator(const QVector2D& direction, float strength) {
+    m_windDirection = direction;
+    m_windStrength = strength;
+    update();
+}
+
+void TerrainView::drawWindArrow() {
+    if (m_windStrength <= 0.0f || m_windDirection.isNull()) return;
+    // Project the wind direction from the ground plane to the screen
+    const QMatrix4x4 vp = viewProjection();
+    const QVector3D a = vp.map(QVector3D(m_target.x(), m_target.y(), 0.0f));
+    const QVector3D b = vp.map(QVector3D(m_target.x() + m_windDirection.x() * 0.2f,
+                                         m_target.y() + m_windDirection.y() * 0.2f, 0.0f));
+    QVector2D screen(b.x() - a.x(), a.y() - b.y());  // NDC y points up, screen y down
+    if (screen.lengthSquared() < 1e-8f) return;
+    screen.normalize();
+
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing, true);
+    const QPointF centre(width() - 48.0, 48.0);
+    p.setPen(Qt::NoPen);
+    p.setBrush(QColor(0, 0, 0, 90));
+    p.drawEllipse(centre, 34, 34);
+    const float length = 12.0f + 18.0f * m_windStrength;
+    const QPointF tip = centre + QPointF(screen.x(), screen.y()) * length;
+    const QPointF tail = centre - QPointF(screen.x(), screen.y()) * length;
+    const QPointF side(-screen.y() * 7.0, screen.x() * 7.0);
+    const QPointF back = tip - QPointF(screen.x(), screen.y()) * 11.0;
+    p.setPen(QPen(QColor(255, 255, 255, 230), 3, Qt::SolidLine, Qt::RoundCap));
+    p.drawLine(tail, back);
+    p.setPen(Qt::NoPen);
+    p.setBrush(QColor(255, 255, 255, 230));
+    p.drawPolygon(QPolygonF({tip, back + side, back - side}));
+    QFont f = font();
+    f.setPixelSize(11);
+    p.setFont(f);
+    p.setPen(QColor(255, 255, 255, 200));
+    p.drawText(QRectF(centre.x() - 34, centre.y() + 36, 68, 16), Qt::AlignCenter, "wind");
 }
 
 void TerrainView::drawEmptyHint() {

@@ -41,6 +41,9 @@
 #include <QThread>
 #include <QTimer>
 #include <QVBoxLayout>
+#include <QDial>
+#include <QtMath>
+#include <cmath>
 #include <iterator>
 #include <memory>
 #include <stdexcept>
@@ -318,6 +321,7 @@ bool MainWindow::ensureSimulation() {
     if (simulation) return true;
     if (lastHeights.size() == 0) return false;
     simulation = std::make_unique<terrain::MaterialSimulation>(lastHeights);
+    simulation->setWind(wind);
     simulation->setRunning(true);
     playButton->setChecked(true);
     shownFrame = 0;
@@ -354,6 +358,17 @@ void MainWindow::showSimulationFrame() {
                                                                       : "Steam explosion! Lava met too much water");
         shownExplosions = frame->explosions;
     }
+}
+
+void MainWindow::onWindChanged() {
+    // The dial's pointer starts at the bottom and turns clockwise; seen from the default
+    // camera (looking north), that is world -Y turning towards -X.
+    const double angle = qDegreesToRadians(static_cast<double>(windDial->value()));
+    const float strength = windSlider->value() / static_cast<float>(ui::kWindSteps);
+    const QVector2D world(static_cast<float>(-std::sin(angle)), static_cast<float>(-std::cos(angle)));
+    wind = Eigen::Vector2f(world.x(), -world.y()) * (strength * ui::kMaxWind);  // grid rows grow towards -Y
+    terrainView->setWindIndicator(world, strength);
+    if (simulation) simulation->setWind(wind);
 }
 
 void MainWindow::selectMaterial(terrain::Material material) {

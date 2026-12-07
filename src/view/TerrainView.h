@@ -23,6 +23,7 @@
 #include <QSet>
 #include <QTimer>
 #include <QPoint>
+#include <QVector2D>
 #include <QVector3D>
 #include <QMatrix4x4>
 #include <array>
@@ -66,6 +67,8 @@ public:
     /// Materials drawn on top of the terrain (sand, water, lava, ice, glass, ash, fire, steam).
     void setMaterialLayers(const terrain::MaterialSimulation::Snapshot& frame);
     void clearMaterialLayers();
+    /// Wind shown as an arrow while sculpting: direction in world XY, speed 0..1 of the maximum.
+    void setWindIndicator(const QVector2D& direction, float strength);
     /// Brush radius in grid cells.
     void setSculptRadius(double cells);
     bool hasTerrain() const { return m_hasMesh || m_meshDirty; }
@@ -109,6 +112,7 @@ private:
     void walkLook(const QPoint& pos);     ///< Mouse-look with cursor re-centring
     void drawWalkHud();
     void drawEmptyHint();                 ///< Shown before the first terrain arrives
+    void drawWindArrow();
     terrain::WalkInput walkInput() const;
     void drawDecorations(const QMatrix4x4& viewProj, const QVector3D& eye, const QVector3D& sun);
     void resetCamera();
@@ -157,6 +161,8 @@ private:
     std::optional<Eigen::Vector3f> m_brushHit;
     QTimer m_sculptTimer;
     std::optional<terrain::Material> m_materialBrush;
+    QVector2D m_windDirection;
+    float m_windStrength = 0.0f;
     bool m_removeMaterial = false;
     std::vector<float> m_materialTexels[2];  ///< Pending RGBA uploads: (sand water lava ice), (glass ash fire steam)
     int m_materialCols = 0, m_materialRows = 0;

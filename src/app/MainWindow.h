@@ -24,6 +24,7 @@ class QButtonGroup;
 class QHBoxLayout;
 class QToolButton;
 class QCheckBox;
+class QDial;
 class QLabel;
 class QProgressBar;
 class QPushButton;
@@ -55,6 +56,7 @@ public slots:
     void onExport();                   ///< Generates at a chosen size and writes a file
     void onDecorChanged();             ///< Re-places flowers and animals on the current terrain
     void onSculptDab(const terrain::SculptDab& dab);  ///< Applies one dab to the shown terrain
+    void onWindChanged();
     void onMaterialDab(terrain::Material material, double row, double col, double radius, bool remove);
     void undo();                       ///< Undoes a sculpt stroke in sculpt mode, else a sketch stroke
     void redo();
@@ -106,6 +108,9 @@ private:
     QWidget* sculptTools = nullptr;     ///< Raise/Lower/Smooth/Flatten, shown in sculpt mode
     QButtonGroup* sculptGroup = nullptr;
     QToolButton* playButton = nullptr;
+    QDial* windDial = nullptr;
+    QSlider* windSlider = nullptr;
+    Eigen::Vector2f wind = Eigen::Vector2f::Zero();  ///< Cells per second, grid axes
     bool materialBrushActive = false;
     QToolButton* undoButton = nullptr;
     QToolButton* redoButton = nullptr;

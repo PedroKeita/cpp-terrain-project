@@ -18,6 +18,9 @@ constexpr int kLiveDelayMs = 300;      ///< Debounce between stroke end and rege
 constexpr int kDefaultSunAzimuth = 135;
 constexpr int kRailIconSize = 22;
 constexpr int kBarIconSize = 18;
+constexpr int kWindSteps = 10;         ///< Wind slider steps
+constexpr float kMaxWind = 8.0f;       ///< Cells per second at full strength
+constexpr int kDefaultWindAngle = 90;  ///< Dial degrees
 
 } // namespace ui
 

@@ -42,6 +42,10 @@ void MaterialSimulation::setRock(const Eigen::MatrixXd& rock) {
     enqueue([rock](MaterialWorld& w) { w.setRock(rock); });
 }
 
+void MaterialSimulation::setWind(const Eigen::Vector2f& wind) {
+    enqueue([wind](MaterialWorld& w) { w.setWind(wind); });
+}
+
 void MaterialSimulation::clearMaterials() {
     enqueue([](MaterialWorld& w) { w.clearMaterials(); });
 }

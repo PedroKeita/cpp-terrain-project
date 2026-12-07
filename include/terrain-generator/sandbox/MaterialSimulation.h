@@ -46,6 +46,7 @@ public:
     void sculpt(const SculptDab& dab);
     void setRock(const Eigen::MatrixXd& rock);  ///< Same size as the world; materials stay
     void clearMaterials();
+    void setWind(const Eigen::Vector2f& wind);  ///< Cells per second (x along columns, y along rows)
 
     /// Most recent published frame (never null).
     std::shared_ptr<const Snapshot> latest() const;

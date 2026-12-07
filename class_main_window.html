@@ -126,6 +126,7 @@ Public Slots</h2></td></tr>
 <tr class="memdesc:aadbb73a35e762180eed9fd4bd7f84411"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-places flowers and animals on the current terrain.  <br /></td></tr>
 <tr class="memitem:ae157ba31680bfbfc816dd0a36c42844e" id="r_ae157ba31680bfbfc816dd0a36c42844e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae157ba31680bfbfc816dd0a36c42844e">onSculptDab</a> (const <a class="el" href="structterrain_1_1_sculpt_dab.html">terrain::SculptDab</a> &amp;dab)</td></tr>
 <tr class="memdesc:ae157ba31680bfbfc816dd0a36c42844e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies one dab to the shown terrain.  <br /></td></tr>
+<tr class="memitem:a468e9d0a1379badbfa5539e488537400" id="r_a468e9d0a1379badbfa5539e488537400"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a468e9d0a1379badbfa5539e488537400">onWindChanged</a> ()</td></tr>
 <tr class="memitem:a5dfab49d00f35412150d26b8e5ac6ba0" id="r_a5dfab49d00f35412150d26b8e5ac6ba0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5dfab49d00f35412150d26b8e5ac6ba0">onMaterialDab</a> (<a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6">terrain::Material</a> material, double row, double col, double radius, bool remove)</td></tr>
 <tr class="memitem:a7ed53c4e1d2bf9321ed5df917b55d40a" id="r_a7ed53c4e1d2bf9321ed5df917b55d40a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ed53c4e1d2bf9321ed5df917b55d40a">undo</a> ()</td></tr>
 <tr class="memdesc:a7ed53c4e1d2bf9321ed5df917b55d40a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Undoes a sculpt stroke in sculpt mode, else a sketch stroke.  <br /></td></tr>
@@ -140,7 +141,7 @@ Public Member Functions</h2></td></tr>
 <div class="textblock"><p>Orchestrates sketching, background terrain generation and 3D display. </p>
 <p>Generation runs on a worker thread. With live preview enabled, every finished stroke schedules a regeneration (debounced); requests arriving while a generation is running are coalesced into a single follow-up run. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00042">42</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00043">43</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a996c5a2b6f77944776856f08ec30858d" name="a996c5a2b6f77944776856f08ec30858d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a996c5a2b6f77944776856f08ec30858d">&#9670;&#160;</a></span>MainWindow()</h2>
@@ -165,9 +166,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00089">89</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00092">92</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="class_paint_widget.html#ab3e792506a6f943adfe8d3389e44c788">PaintWidget::brushSizeRequested()</a>, <a class="el" href="class_paint_widget.html#ad1b6e4304ad1a8273bc6a15daea54c53">PaintWidget::decorChanged()</a>, <a class="el" href="class_paint_widget.html#a6a4720ae374c7bee66bc9e88a010cd96">PaintWidget::historyChanged()</a>, <a class="el" href="_ui_constants_8h_source.html#l00018">ui::kDefaultSunAzimuth</a>, <a class="el" href="_ui_constants_8h_source.html#l00017">ui::kLiveDelayMs</a>, <a class="el" href="class_terrain_view.html#a354d249f1cb75f8bab3ef99f01c3e65d">TerrainView::materialDab()</a>, <a class="el" href="_main_window_8cpp_source.html#l00169">onDecorChanged()</a>, <a class="el" href="_main_window_8cpp_source.html#l00189">onGenerateTerrain()</a>, <a class="el" href="_main_window_8cpp_source.html#l00338">onMaterialDab()</a>, <a class="el" href="_main_window_8cpp_source.html#l00307">onSculptDab()</a>, <a class="el" href="_main_window_8cpp_source.html#l00185">onSketchChanged()</a>, <a class="el" href="class_terrain_view.html#a9baa164b0fc7ec2fd9a07523f09d06d0">TerrainView::sculptDab()</a>, <a class="el" href="class_terrain_view.html#a4c6a214724fc954403f19a4f085317e2">TerrainView::sculptStrokeFinished()</a>, <a class="el" href="class_terrain_view.html#aca38efa897695061a745eda9f29c4841">TerrainView::sculptStrokeStarted()</a>, and <a class="el" href="class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f">PaintWidget::sketchChanged()</a>.</p>
+<p class="reference">References <a class="el" href="class_paint_widget.html#ab3e792506a6f943adfe8d3389e44c788">PaintWidget::brushSizeRequested()</a>, <a class="el" href="class_paint_widget.html#ad1b6e4304ad1a8273bc6a15daea54c53">PaintWidget::decorChanged()</a>, <a class="el" href="class_paint_widget.html#a6a4720ae374c7bee66bc9e88a010cd96">PaintWidget::historyChanged()</a>, <a class="el" href="_ui_constants_8h_source.html#l00018">ui::kDefaultSunAzimuth</a>, <a class="el" href="_ui_constants_8h_source.html#l00017">ui::kLiveDelayMs</a>, <a class="el" href="class_terrain_view.html#a354d249f1cb75f8bab3ef99f01c3e65d">TerrainView::materialDab()</a>, <a class="el" href="_main_window_8cpp_source.html#l00172">onDecorChanged()</a>, <a class="el" href="_main_window_8cpp_source.html#l00192">onGenerateTerrain()</a>, <a class="el" href="_main_window_8cpp_source.html#l00342">onMaterialDab()</a>, <a class="el" href="_main_window_8cpp_source.html#l00310">onSculptDab()</a>, <a class="el" href="_main_window_8cpp_source.html#l00188">onSketchChanged()</a>, <a class="el" href="class_terrain_view.html#a9baa164b0fc7ec2fd9a07523f09d06d0">TerrainView::sculptDab()</a>, <a class="el" href="class_terrain_view.html#a4c6a214724fc954403f19a4f085317e2">TerrainView::sculptStrokeFinished()</a>, <a class="el" href="class_terrain_view.html#aca38efa897695061a745eda9f29c4841">TerrainView::sculptStrokeStarted()</a>, and <a class="el" href="class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f">PaintWidget::sketchChanged()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -199,7 +200,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00120">120</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00123">123</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
 </div>
 </div>
@@ -229,7 +230,7 @@ Here is the call graph for this function:</div>
 
 <p>Updates brush size and its label. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00159">159</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00162">162</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
 </div>
 </div>
@@ -258,11 +259,11 @@ Here is the call graph for this function:</div>
 
 <p>Re-places flowers and animals on the current terrain. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00169">169</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00172">172</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_decorations_8cpp_source.html#l00185">terrain::placeDecorations()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00089">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00189">onGenerateTerrain()</a>, <a class="el" href="_main_window_8cpp_source.html#l00378">redo()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00364">undo()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00092">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00192">onGenerateTerrain()</a>, <a class="el" href="_main_window_8cpp_source.html#l00393">redo()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00379">undo()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -301,7 +302,7 @@ Here is the caller graph for this function:</div>
 
 <p>Updates the erosion label. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00165">165</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00168">168</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_ui_constants_8h_source.html#l00012">ui::kErosionSteps</a>.</p>
 
@@ -332,7 +333,7 @@ Here is the caller graph for this function:</div>
 
 <p>Generates at a chosen size and writes a file. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00208">208</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00211">211</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_sculpt_8cpp_source.html#l00093">terrain::withSculpt()</a>.</p>
 <div class="dynheader">
@@ -368,11 +369,11 @@ Here is the call graph for this function:</div>
 
 <p>Starts (or queues) a terrain generation. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00189">189</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00192">192</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_ui_constants_8h_source.html#l00011">ui::kTerrainSize</a>, and <a class="el" href="_main_window_8cpp_source.html#l00169">onDecorChanged()</a>.</p>
+<p class="reference">References <a class="el" href="_ui_constants_8h_source.html#l00011">ui::kTerrainSize</a>, and <a class="el" href="_main_window_8cpp_source.html#l00172">onDecorChanged()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00089">MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00092">MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -428,11 +429,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00338">338</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00342">342</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00034">terrain::Fire</a>, and <a class="el" href="_material_world_8h_source.html#l00034">terrain::Vegetation</a>.</p>
+<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00038">terrain::Fire</a>, and <a class="el" href="_material_world_8h_source.html#l00038">terrain::Vegetation</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00089">MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00092">MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -466,9 +467,9 @@ Here is the caller graph for this function:</div>
 
 <p>Rolls a new seed and regenerates if live. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00175">175</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00178">178</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00185">onSketchChanged()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00188">onSketchChanged()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -502,11 +503,11 @@ Here is the call graph for this function:</div>
 
 <p>Applies one dab to the shown terrain. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00307">307</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00310">310</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_sculpt_8cpp_source.html#l00074">terrain::applySculptDab()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00089">MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00092">MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -545,14 +546,43 @@ Here is the caller graph for this function:</div>
 
 <p>Schedules a live regeneration. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00185">185</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00188">188</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00089">MainWindow()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00175">onNewSeed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00092">MainWindow()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00178">onNewSeed()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_main_window_a0fea8be30a953899c89a3cfecc495dd2_icgraph.svg" width="484" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="a468e9d0a1379badbfa5539e488537400" name="a468e9d0a1379badbfa5539e488537400"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a468e9d0a1379badbfa5539e488537400">&#9670;&#160;</a></span>onWindChanged</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainWindow::onWindChanged </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00363">363</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_ui_constants_8h_source.html#l00022">ui::kMaxWind</a>, and <a class="el" href="_ui_constants_8h_source.html#l00021">ui::kWindSteps</a>.</p>
 
 </div>
 </div>
@@ -579,9 +609,9 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00378">378</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00393">393</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00169">onDecorChanged()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00172">onDecorChanged()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -615,9 +645,9 @@ Here is the call graph for this function:</div>
 
 <p>Undoes a sculpt stroke in sculpt mode, else a sketch stroke. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00364">364</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00379">379</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00169">onDecorChanged()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00172">onDecorChanged()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

@@ -108,6 +108,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a0180a43f85e8d50cb969e3b80a4fe4a3" id="r_a0180a43f85e8d50cb969e3b80a4fe4a3"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structterrain_1_1_material_params.html">MaterialParams</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0180a43f85e8d50cb969e3b80a4fe4a3">params</a> () const</td></tr>
 <tr class="memitem:a3adf8434082b77c090fbd3fdd45c90fe" id="r_a3adf8434082b77c090fbd3fdd45c90fe"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="#a08548e81af20be42d03255608161f946">Grid</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3adf8434082b77c090fbd3fdd45c90fe">layer</a> (<a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6">Material</a> m) const</td></tr>
 <tr class="memitem:a0f25f99435f3c1c905c1987a94383dba" id="r_a0f25f99435f3c1c905c1987a94383dba"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="#a08548e81af20be42d03255608161f946">Grid</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f25f99435f3c1c905c1987a94383dba">temperature</a> () const</td></tr>
+<tr class="memitem:a74703d6636d6fe56c21b280153ffc5b2" id="r_a74703d6636d6fe56c21b280153ffc5b2"><td class="memItemLeft" align="right" valign="top">const Eigen::Vector2f &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74703d6636d6fe56c21b280153ffc5b2">wind</a> () const</td></tr>
+<tr class="memdesc:a74703d6636d6fe56c21b280153ffc5b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wind in cells per second: x() along columns, y() along rows.  <br /></td></tr>
+<tr class="memitem:a694b6bc0d07e449bc39099aeec93361f" id="r_a694b6bc0d07e449bc39099aeec93361f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a694b6bc0d07e449bc39099aeec93361f">setWind</a> (const Eigen::Vector2f &amp;<a class="el" href="#a74703d6636d6fe56c21b280153ffc5b2">wind</a>)</td></tr>
 <tr class="memitem:ae31476db1a9368fa9bf864fd1a668df6" id="r_ae31476db1a9368fa9bf864fd1a668df6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae31476db1a9368fa9bf864fd1a668df6">surface</a> (int row, int col) const</td></tr>
 <tr class="memdesc:ae31476db1a9368fa9bf864fd1a668df6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Top of the whole stack at a cell (what you would stand on, or swim at).  <br /></td></tr>
 <tr class="memitem:a1ccefe2a8182179fc677bb1a7cc904f0" id="r_a1ccefe2a8182179fc677bb1a7cc904f0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ccefe2a8182179fc677bb1a7cc904f0">totalMass</a> (<a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6">Material</a> m) const</td></tr>
@@ -129,7 +132,7 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00092">92</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00105">105</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a08548e81af20be42d03255608161f946" name="a08548e81af20be42d03255608161f946"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a08548e81af20be42d03255608161f946">&#9670;&#160;</a></span>Grid</h2>
@@ -143,7 +146,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00094">94</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00107">107</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
 
 </div>
 </div>
@@ -179,7 +182,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_material_world_8cpp_source.html#l00041">41</a> of file <a class="el" href="_material_world_8cpp_source.html">MaterialWorld.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00100">cols()</a>, <a class="el" href="_material_world_8h_source.html#l00101">params()</a>, and <a class="el" href="_material_world_8h_source.html#l00099">rows()</a>.</p>
+<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00113">cols()</a>, <a class="el" href="_material_world_8h_source.html#l00114">params()</a>, and <a class="el" href="_material_world_8h_source.html#l00112">rows()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -228,7 +231,7 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_material_world_8cpp_source.html#l00087">87</a> of file <a class="el" href="_material_world_8cpp_source.html">MaterialWorld.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00100">cols()</a>, <a class="el" href="_material_world_8h_source.html#l00034">terrain::Fire</a>, <a class="el" href="_material_world_8h_source.html#l00032">terrain::Rock</a>, <a class="el" href="_material_world_8h_source.html#l00099">rows()</a>, and <a class="el" href="_material_world_8h_source.html#l00034">terrain::Vegetation</a>.</p>
+<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00113">cols()</a>, <a class="el" href="_material_world_8h_source.html#l00038">terrain::Fire</a>, <a class="el" href="_material_world_8h_source.html#l00036">terrain::Rock</a>, <a class="el" href="_material_world_8h_source.html#l00112">rows()</a>, and <a class="el" href="_material_world_8h_source.html#l00038">terrain::Vegetation</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_material_simulation_8cpp_source.html#l00030">terrain::MaterialSimulation::addMaterial()</a>.</p>
 <div class="dynheader">
@@ -263,9 +266,9 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_material_world_8cpp_source.html#l00111">111</a> of file <a class="el" href="_material_world_8cpp_source.html">MaterialWorld.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00100">cols()</a>, and <a class="el" href="_material_world_8h_source.html#l00099">rows()</a>.</p>
+<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00113">cols()</a>, and <a class="el" href="_material_world_8h_source.html#l00112">rows()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_material_simulation_8cpp_source.html#l00045">terrain::MaterialSimulation::clearMaterials()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_material_simulation_8cpp_source.html#l00049">terrain::MaterialSimulation::clearMaterials()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -302,7 +305,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00100">100</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00113">113</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_material_world_8cpp_source.html#l00087">add()</a>, <a class="el" href="_material_world_8cpp_source.html#l00111">clearMaterials()</a>, <a class="el" href="_material_world_8cpp_source.html#l00041">MaterialWorld()</a>, and <a class="el" href="_material_world_8cpp_source.html#l00105">setRock()</a>.</p>
 <div class="dynheader">
@@ -338,7 +341,7 @@ Here is the caller graph for this function:</div>
 
 <p>Number of steam explosions since the start. </p>
 
-<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00112">112</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00128">128</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
 
 </div>
 </div>
@@ -359,7 +362,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_material_world_8cpp_source.html#l00054">54</a> of file <a class="el" href="_material_world_8cpp_source.html">MaterialWorld.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00033">terrain::Ash</a>, <a class="el" href="_material_world_8h_source.html#l00034">terrain::Fire</a>, <a class="el" href="_material_world_8h_source.html#l00033">terrain::Glass</a>, <a class="el" href="_material_world_8h_source.html#l00033">terrain::Ice</a>, <a class="el" href="_material_world_8h_source.html#l00032">terrain::Lava</a>, <a class="el" href="_material_world_8h_source.html#l00032">terrain::Rock</a>, <a class="el" href="_material_world_8h_source.html#l00032">terrain::Sand</a>, <a class="el" href="_material_world_8h_source.html#l00034">terrain::Steam</a>, <a class="el" href="_material_world_8h_source.html#l00034">terrain::Vegetation</a>, and <a class="el" href="_material_world_8h_source.html#l00032">terrain::Water</a>.</p>
+<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00037">terrain::Ash</a>, <a class="el" href="_material_world_8h_source.html#l00038">terrain::Fire</a>, <a class="el" href="_material_world_8h_source.html#l00037">terrain::Glass</a>, <a class="el" href="_material_world_8h_source.html#l00037">terrain::Ice</a>, <a class="el" href="_material_world_8h_source.html#l00036">terrain::Lava</a>, <a class="el" href="_material_world_8h_source.html#l00036">terrain::Rock</a>, <a class="el" href="_material_world_8h_source.html#l00036">terrain::Sand</a>, <a class="el" href="_material_world_8h_source.html#l00038">terrain::Steam</a>, <a class="el" href="_material_world_8h_source.html#l00038">terrain::Vegetation</a>, and <a class="el" href="_material_world_8h_source.html#l00036">terrain::Water</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_material_simulation_8cpp_source.html#l00034">terrain::MaterialSimulation::sculpt()</a>, and <a class="el" href="_material_world_8cpp_source.html#l00079">totalMass()</a>.</p>
 <div class="dynheader">
@@ -393,7 +396,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00101">101</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00114">114</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_material_world_8cpp_source.html#l00041">MaterialWorld()</a>.</p>
 <div class="dynheader">
@@ -427,7 +430,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00099">99</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00112">112</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_material_world_8cpp_source.html#l00087">add()</a>, <a class="el" href="_material_world_8cpp_source.html#l00111">clearMaterials()</a>, <a class="el" href="_material_world_8cpp_source.html#l00041">MaterialWorld()</a>, and <a class="el" href="_material_world_8cpp_source.html#l00105">setRock()</a>.</p>
 <div class="dynheader">
@@ -457,7 +460,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_material_world_8cpp_source.html#l00105">105</a> of file <a class="el" href="_material_world_8cpp_source.html">MaterialWorld.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00100">cols()</a>, and <a class="el" href="_material_world_8h_source.html#l00099">rows()</a>.</p>
+<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00113">cols()</a>, and <a class="el" href="_material_world_8h_source.html#l00112">rows()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_material_simulation_8cpp_source.html#l00034">terrain::MaterialSimulation::sculpt()</a>, and <a class="el" href="_material_simulation_8cpp_source.html#l00041">terrain::MaterialSimulation::setRock()</a>.</p>
 <div class="dynheader">
@@ -469,6 +472,47 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classterrain_1_1_material_world_af09a794ea4edc18b17d2e0a4cd01098c_icgraph.svg" width="419" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a694b6bc0d07e449bc39099aeec93361f" name="a694b6bc0d07e449bc39099aeec93361f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a694b6bc0d07e449bc39099aeec93361f">&#9670;&#160;</a></span>setWind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void terrain::MaterialWorld::setWind </td>
+          <td>(</td>
+          <td class="paramtype">const Eigen::Vector2f &amp;</td>          <td class="paramname"><span class="paramname"><em>wind</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00120">120</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
+
+<p class="reference">References <a class="el" href="_material_world_8h_source.html#l00119">wind()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_material_simulation_8cpp_source.html#l00045">terrain::MaterialSimulation::setWind()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classterrain_1_1_material_world_a694b6bc0d07e449bc39099aeec93361f_cgraph.svg" width="386" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classterrain_1_1_material_world_a694b6bc0d07e449bc39099aeec93361f_icgraph.svg" width="419" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -498,7 +542,7 @@ Here is the caller graph for this function:</div>
 
 <p>Water turned into steam by heat since the start. </p>
 
-<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00110">110</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00126">126</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
 
 </div>
 </div>
@@ -592,7 +636,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00104">104</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00117">117</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
 
 </div>
 </div>
@@ -620,6 +664,42 @@ Here is the caller graph for this function:</div>
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classterrain_1_1_material_world_a1ccefe2a8182179fc677bb1a7cc904f0_cgraph.svg" width="386" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a74703d6636d6fe56c21b280153ffc5b2" name="a74703d6636d6fe56c21b280153ffc5b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74703d6636d6fe56c21b280153ffc5b2">&#9670;&#160;</a></span>wind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const Eigen::Vector2f &amp; terrain::MaterialWorld::wind </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Wind in cells per second: x() along columns, y() along rows. </p>
+
+<p class="definition">Definition at line <a class="el" href="_material_world_8h_source.html#l00119">119</a> of file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_material_world_8h_source.html#l00120">setWind()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classterrain_1_1_material_world_a74703d6636d6fe56c21b280153ffc5b2_icgraph.svg" width="630" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

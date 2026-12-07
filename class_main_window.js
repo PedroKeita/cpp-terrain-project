@@ -11,6 +11,7 @@ var class_main_window =
     [ "onNewSeed", "class_main_window.html#acba68ff2dc5459f40102e6421ed5a098", null ],
     [ "onSculptDab", "class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e", null ],
     [ "onSketchChanged", "class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2", null ],
+    [ "onWindChanged", "class_main_window.html#a468e9d0a1379badbfa5539e488537400", null ],
     [ "redo", "class_main_window.html#a21b622c0f1855274d69f32421f10b251", null ],
     [ "undo", "class_main_window.html#a7ed53c4e1d2bf9321ed5df917b55d40a", null ]
 ];

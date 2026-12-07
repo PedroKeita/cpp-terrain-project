@@ -478,135 +478,136 @@ $(function(){initNavTree('_terrain_view_8cpp_source.html','',''); });
 <div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    }</div>
 <div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>    m_heightTexture-&gt;release(kHeightTextureUnit);</div>
 <div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    <span class="keywordflow">if</span> (m_walking) drawWalkHud();</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>}</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_sculpting) drawWindArrow();</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>}</div>
 </div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span> </div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>QMatrix4x4 TerrainView::viewProjection()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>    QMatrix4x4 projection, view;</div>
-<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>    projection.perspective(m_walking ? 70.0f : kFieldOfView, m_aspect,</div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>                           m_walking ? kWalkNearPlane : kNearPlane, kFarPlane);</div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>    QVector3D eye = eyePosition();</div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>    QVector3D center = m_target;</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>    <span class="keywordflow">if</span> (m_walking) {</div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>        <span class="keyword">const</span> Eigen::Vector3f e = m_walker.<a class="code hl_function" href="structterrain_1_1_walker.html#affc6b81cf8dea146ecc54728253611ca">eye</a>(<a class="code hl_struct" href="structterrain_1_1_walk_params.html">terrain::WalkParams</a>{});</div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        <span class="keyword">const</span> Eigen::Vector3f d = m_walker.lookDirection();</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>        eye = QVector3D(e.x(), e.y(), e.z());</div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        center = eye + QVector3D(d.x(), d.y(), d.z());</div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    }</div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>    view.lookAt(eye, center, QVector3D(0, 0, 1));</div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    <span class="keywordflow">return</span> projection * view;</div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>}</div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span> </div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span><span class="keywordtype">void</span> TerrainView::resetCamera() {</div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    m_yaw = -90.0f;</div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    m_pitch = 35.0f;</div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>    m_distance = 3.2f;</div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>    m_target = QVector3D();</div>
-<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>}</div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span> </div>
-<div class="foldopen" id="foldopen00400" data-start="{" data-end="}">
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a1d4f551df51ecd7b86352ae9fab94e26">  400</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_terrain_view.html#a1d4f551df51ecd7b86352ae9fab94e26">TerrainView::resetView</a>() {</div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>    <span class="keywordflow">if</span> (m_walking) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    resetCamera();</div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    update();</div>
-<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>}</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span> </div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>QMatrix4x4 TerrainView::viewProjection()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>    QMatrix4x4 projection, view;</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>    projection.perspective(m_walking ? 70.0f : kFieldOfView, m_aspect,</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>                           m_walking ? kWalkNearPlane : kNearPlane, kFarPlane);</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>    QVector3D eye = eyePosition();</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>    QVector3D center = m_target;</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    <span class="keywordflow">if</span> (m_walking) {</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        <span class="keyword">const</span> Eigen::Vector3f e = m_walker.<a class="code hl_function" href="structterrain_1_1_walker.html#affc6b81cf8dea146ecc54728253611ca">eye</a>(<a class="code hl_struct" href="structterrain_1_1_walk_params.html">terrain::WalkParams</a>{});</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>        <span class="keyword">const</span> Eigen::Vector3f d = m_walker.lookDirection();</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        eye = QVector3D(e.x(), e.y(), e.z());</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>        center = eye + QVector3D(d.x(), d.y(), d.z());</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>    }</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    view.lookAt(eye, center, QVector3D(0, 0, 1));</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    <span class="keywordflow">return</span> projection * view;</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>}</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span> </div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span><span class="keywordtype">void</span> TerrainView::resetCamera() {</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    m_yaw = -90.0f;</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>    m_pitch = 35.0f;</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>    m_distance = 3.2f;</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>    m_target = QVector3D();</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>}</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span> </div>
+<div class="foldopen" id="foldopen00401" data-start="{" data-end="}">
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a1d4f551df51ecd7b86352ae9fab94e26">  401</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_terrain_view.html#a1d4f551df51ecd7b86352ae9fab94e26">TerrainView::resetView</a>() {</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    <span class="keywordflow">if</span> (m_walking) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    resetCamera();</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    update();</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>}</div>
 </div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span> </div>
-<div class="foldopen" id="foldopen00406" data-start="{" data-end="}">
-<div class="line"><a id="l00406" name="l00406"></a><span class="lineno"><a class="line" href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">  406</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">TerrainView::mousePressEvent</a>(QMouseEvent* e) {</div>
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    m_lastMouse = e-&gt;pos();</div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    <span class="keywordflow">if</span> (!m_sculpting || m_walking || e-&gt;button() != Qt::LeftButton) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    updateBrushHover(e-&gt;pos());</div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    <span class="keywordflow">if</span> (!m_brushHit) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    m_strokeTool = m_sculptTool;</div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    m_removeMaterial = (e-&gt;modifiers() &amp; Qt::ShiftModifier) != 0;</div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    <span class="keywordflow">if</span> (e-&gt;modifiers() &amp; Qt::ShiftModifier) m_strokeTool = <a class="code hl_enumvalue" href="namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2ab75fcdd2d72d9e000beab48622402d93">terrain::SculptTool::Lower</a>;</div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    <span class="keywordflow">if</span> (e-&gt;modifiers() &amp; Qt::ControlModifier) m_strokeTool = <a class="code hl_enumvalue" href="namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2ae510cdf33cd497134b47b9316314d4b4">terrain::SculptTool::Smooth</a>;</div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    m_flattenTarget = m_brushHit-&gt;z() / std::max(m_mesh.heightScale, 1e-6f);</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>    m_sculptHeld = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>    emit <a class="code hl_signal" href="class_terrain_view.html#aca38efa897695061a745eda9f29c4841">sculptStrokeStarted</a>();</div>
-<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>    sculptTick();</div>
-<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>    m_sculptTimer.start();</div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>}</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span> </div>
+<div class="foldopen" id="foldopen00407" data-start="{" data-end="}">
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno"><a class="line" href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">  407</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">TerrainView::mousePressEvent</a>(QMouseEvent* e) {</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    m_lastMouse = e-&gt;pos();</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    <span class="keywordflow">if</span> (!m_sculpting || m_walking || e-&gt;button() != Qt::LeftButton) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    updateBrushHover(e-&gt;pos());</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    <span class="keywordflow">if</span> (!m_brushHit) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    m_strokeTool = m_sculptTool;</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    m_removeMaterial = (e-&gt;modifiers() &amp; Qt::ShiftModifier) != 0;</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    <span class="keywordflow">if</span> (e-&gt;modifiers() &amp; Qt::ShiftModifier) m_strokeTool = <a class="code hl_enumvalue" href="namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2ab75fcdd2d72d9e000beab48622402d93">terrain::SculptTool::Lower</a>;</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    <span class="keywordflow">if</span> (e-&gt;modifiers() &amp; Qt::ControlModifier) m_strokeTool = <a class="code hl_enumvalue" href="namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2ae510cdf33cd497134b47b9316314d4b4">terrain::SculptTool::Smooth</a>;</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>    m_flattenTarget = m_brushHit-&gt;z() / std::max(m_mesh.heightScale, 1e-6f);</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>    m_sculptHeld = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>    emit <a class="code hl_signal" href="class_terrain_view.html#aca38efa897695061a745eda9f29c4841">sculptStrokeStarted</a>();</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>    sculptTick();</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    m_sculptTimer.start();</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>}</div>
 </div>
-<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span> </div>
-<div class="foldopen" id="foldopen00422" data-start="{" data-end="}">
-<div class="line"><a id="l00422" name="l00422"></a><span class="lineno"><a class="line" href="class_terrain_view.html#aa5cb450aefca65a8ec4a0f4a907992d2">  422</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#aa5cb450aefca65a8ec4a0f4a907992d2">TerrainView::mouseReleaseEvent</a>(QMouseEvent* e) {</div>
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    <span class="keywordflow">if</span> (e-&gt;button() != Qt::LeftButton || !m_sculptHeld) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    m_sculptHeld = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    m_sculptTimer.stop();</div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    emit <a class="code hl_signal" href="class_terrain_view.html#a4c6a214724fc954403f19a4f085317e2">sculptStrokeFinished</a>();</div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>}</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span> </div>
+<div class="foldopen" id="foldopen00423" data-start="{" data-end="}">
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno"><a class="line" href="class_terrain_view.html#aa5cb450aefca65a8ec4a0f4a907992d2">  423</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#aa5cb450aefca65a8ec4a0f4a907992d2">TerrainView::mouseReleaseEvent</a>(QMouseEvent* e) {</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    <span class="keywordflow">if</span> (e-&gt;button() != Qt::LeftButton || !m_sculptHeld) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    m_sculptHeld = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    m_sculptTimer.stop();</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    emit <a class="code hl_signal" href="class_terrain_view.html#a4c6a214724fc954403f19a4f085317e2">sculptStrokeFinished</a>();</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>}</div>
 </div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span> </div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span><span class="keywordtype">void</span> TerrainView::orbitAndPan(<span class="keyword">const</span> QPoint&amp; delta, <span class="keywordtype">bool</span> orbit, <span class="keywordtype">bool</span> pan) {</div>
-<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    <span class="keywordflow">if</span> (orbit) {</div>
-<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>        m_yaw -= delta.x() * kOrbitSpeed;</div>
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>        m_pitch = std::clamp(m_pitch + delta.y() * kOrbitSpeed, kMinPitch, kMaxPitch);</div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (pan) {</div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>        <span class="comment">// Pan along the ground plane, relative to the camera heading</span></div>
-<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> yaw = qDegreesToRadians(m_yaw);</div>
-<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>        <span class="keyword">const</span> QVector3D right(-std::sin(yaw), std::cos(yaw), 0.0f);</div>
-<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>        <span class="keyword">const</span> QVector3D forward(-std::cos(yaw), -std::sin(yaw), 0.0f);</div>
-<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> scale = kPanSpeed * m_distance;</div>
-<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>        m_target += (-delta.x() * right + delta.y() * forward) * scale;</div>
-<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>    }</div>
-<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>}</div>
-<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span> </div>
-<div class="foldopen" id="foldopen00443" data-start="{" data-end="}">
-<div class="line"><a id="l00443" name="l00443"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">  443</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">TerrainView::mouseMoveEvent</a>(QMouseEvent* e) {</div>
-<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>    <span class="keywordflow">if</span> (m_walking) {</div>
-<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>        walkLook(e-&gt;pos());</div>
-<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>    }</div>
-<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>    <span class="keyword">const</span> QPoint delta = e-&gt;pos() - m_lastMouse;</div>
-<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>    m_lastMouse = e-&gt;pos();</div>
-<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>    <span class="keyword">const</span> Qt::MouseButtons b = e-&gt;buttons();</div>
-<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span> </div>
-<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>    <span class="keywordflow">if</span> (m_sculpting) {</div>
-<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>        <span class="comment">// Left sculpts, right orbits, middle pans</span></div>
-<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>        orbitAndPan(delta, b &amp; Qt::RightButton, b &amp; Qt::MiddleButton);</div>
-<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>        updateBrushHover(e-&gt;pos());</div>
-<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (b &amp; (Qt::LeftButton | Qt::RightButton)) {</div>
-<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>        orbitAndPan(delta, b &amp; Qt::LeftButton, b &amp; Qt::RightButton);</div>
-<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>    }</div>
-<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>    update();</div>
-<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>}</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span> </div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span><span class="keywordtype">void</span> TerrainView::orbitAndPan(<span class="keyword">const</span> QPoint&amp; delta, <span class="keywordtype">bool</span> orbit, <span class="keywordtype">bool</span> pan) {</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>    <span class="keywordflow">if</span> (orbit) {</div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>        m_yaw -= delta.x() * kOrbitSpeed;</div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>        m_pitch = std::clamp(m_pitch + delta.y() * kOrbitSpeed, kMinPitch, kMaxPitch);</div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (pan) {</div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>        <span class="comment">// Pan along the ground plane, relative to the camera heading</span></div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> yaw = qDegreesToRadians(m_yaw);</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>        <span class="keyword">const</span> QVector3D right(-std::sin(yaw), std::cos(yaw), 0.0f);</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>        <span class="keyword">const</span> QVector3D forward(-std::cos(yaw), -std::sin(yaw), 0.0f);</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> scale = kPanSpeed * m_distance;</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>        m_target += (-delta.x() * right + delta.y() * forward) * scale;</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>    }</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>}</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span> </div>
+<div class="foldopen" id="foldopen00444" data-start="{" data-end="}">
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">  444</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">TerrainView::mouseMoveEvent</a>(QMouseEvent* e) {</div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>    <span class="keywordflow">if</span> (m_walking) {</div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>        walkLook(e-&gt;pos());</div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>    }</div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>    <span class="keyword">const</span> QPoint delta = e-&gt;pos() - m_lastMouse;</div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>    m_lastMouse = e-&gt;pos();</div>
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>    <span class="keyword">const</span> Qt::MouseButtons b = e-&gt;buttons();</div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span> </div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>    <span class="keywordflow">if</span> (m_sculpting) {</div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>        <span class="comment">// Left sculpts, right orbits, middle pans</span></div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>        orbitAndPan(delta, b &amp; Qt::RightButton, b &amp; Qt::MiddleButton);</div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>        updateBrushHover(e-&gt;pos());</div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (b &amp; (Qt::LeftButton | Qt::RightButton)) {</div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>        orbitAndPan(delta, b &amp; Qt::LeftButton, b &amp; Qt::RightButton);</div>
+<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>    }</div>
+<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>    update();</div>
+<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>}</div>
 </div>
-<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span> </div>
-<div class="foldopen" id="foldopen00464" data-start="{" data-end="}">
-<div class="line"><a id="l00464" name="l00464"></a><span class="lineno"><a class="line" href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">  464</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">TerrainView::mouseDoubleClickEvent</a>(QMouseEvent*) {</div>
-<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>    <span class="keywordflow">if</span> (m_walking) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>    resetCamera();</div>
-<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>    update();</div>
-<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>}</div>
+<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span> </div>
+<div class="foldopen" id="foldopen00465" data-start="{" data-end="}">
+<div class="line"><a id="l00465" name="l00465"></a><span class="lineno"><a class="line" href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">  465</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">TerrainView::mouseDoubleClickEvent</a>(QMouseEvent*) {</div>
+<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>    <span class="keywordflow">if</span> (m_walking) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>    resetCamera();</div>
+<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>    update();</div>
+<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>}</div>
 </div>
-<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span> </div>
-<div class="foldopen" id="foldopen00470" data-start="{" data-end="}">
-<div class="line"><a id="l00470" name="l00470"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">  470</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">TerrainView::wheelEvent</a>(QWheelEvent* e) {</div>
-<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>    <span class="keywordflow">if</span> (m_walking) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>    m_distance = std::clamp(m_distance * (1.0f - e-&gt;angleDelta().y() * kZoomFactor),</div>
-<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>                            kMinDistance, kMaxDistance);</div>
-<div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>    update();</div>
-<div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span>}</div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span> </div>
+<div class="foldopen" id="foldopen00471" data-start="{" data-end="}">
+<div class="line"><a id="l00471" name="l00471"></a><span class="lineno"><a class="line" href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">  471</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">TerrainView::wheelEvent</a>(QWheelEvent* e) {</div>
+<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>    <span class="keywordflow">if</span> (m_walking) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>    m_distance = std::clamp(m_distance * (1.0f - e-&gt;angleDelta().y() * kZoomFactor),</div>
+<div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>                            kMinDistance, kMaxDistance);</div>
+<div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span>    update();</div>
+<div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span>}</div>
 </div>
 <div class="ttc" id="a_terrain_shaders_8h_html"><div class="ttname"><a href="_terrain_shaders_8h.html">TerrainShaders.h</a></div><div class="ttdoc">GLSL 3.3 sources for the sky, terrain and water passes.</div></div>
 <div class="ttc" id="a_terrain_view_8h_html"><div class="ttname"><a href="_terrain_view_8h.html">TerrainView.h</a></div><div class="ttdoc">Embedded OpenGL 3.3 terrain viewport with orbit camera.</div></div>
-<div class="ttc" id="aclass_terrain_view_html_a1d4f551df51ecd7b86352ae9fab94e26"><div class="ttname"><a href="class_terrain_view.html#a1d4f551df51ecd7b86352ae9fab94e26">TerrainView::resetView</a></div><div class="ttdeci">void resetView()</div><div class="ttdoc">Returns the orbit camera to its default framing.</div><div class="ttdef"><b>Definition</b> <a href="#l00400">TerrainView.cpp:400</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_a1d4f551df51ecd7b86352ae9fab94e26"><div class="ttname"><a href="class_terrain_view.html#a1d4f551df51ecd7b86352ae9fab94e26">TerrainView::resetView</a></div><div class="ttdeci">void resetView()</div><div class="ttdoc">Returns the orbit camera to its default framing.</div><div class="ttdef"><b>Definition</b> <a href="#l00401">TerrainView.cpp:401</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a37ee45b76a228022ec3679dd8d17219d"><div class="ttname"><a href="class_terrain_view.html#a37ee45b76a228022ec3679dd8d17219d">TerrainView::initializeGL</a></div><div class="ttdeci">void initializeGL() override</div><div class="ttdef"><b>Definition</b> <a href="#l00153">TerrainView.cpp:153</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a394ee3ccdd0ddc82c23c44bf17c4bdf5"><div class="ttname"><a href="class_terrain_view.html#a394ee3ccdd0ddc82c23c44bf17c4bdf5">TerrainView::setDecorations</a></div><div class="ttdeci">void setDecorations(const std::vector&lt; terrain::DecorInstance &gt; &amp;instances)</div><div class="ttdoc">Replaces the flowers and animals drawn on top of the terrain.</div><div class="ttdef"><b>Definition</b> <a href="#l00104">TerrainView.cpp:104</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a3c6a186f522d72a7598f03c61daeff8d"><div class="ttname"><a href="class_terrain_view.html#a3c6a186f522d72a7598f03c61daeff8d">TerrainView::TerrainView</a></div><div class="ttdeci">TerrainView(QWidget *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00052">TerrainView.cpp:52</a></div></div>
-<div class="ttc" id="aclass_terrain_view_html_a3f2765b246a784d3b2bfc29238e7890d"><div class="ttname"><a href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">TerrainView::wheelEvent</a></div><div class="ttdeci">void wheelEvent(QWheelEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00470">TerrainView.cpp:470</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_a3f2765b246a784d3b2bfc29238e7890d"><div class="ttname"><a href="class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d">TerrainView::wheelEvent</a></div><div class="ttdeci">void wheelEvent(QWheelEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00471">TerrainView.cpp:471</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a4c6a214724fc954403f19a4f085317e2"><div class="ttname"><a href="class_terrain_view.html#a4c6a214724fc954403f19a4f085317e2">TerrainView::sculptStrokeFinished</a></div><div class="ttdeci">void sculptStrokeFinished()</div></div>
-<div class="ttc" id="aclass_terrain_view_html_a60939d5feb3ca8d6b70d68160c418f5b"><div class="ttname"><a href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">TerrainView::mouseMoveEvent</a></div><div class="ttdeci">void mouseMoveEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00443">TerrainView.cpp:443</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_a60939d5feb3ca8d6b70d68160c418f5b"><div class="ttname"><a href="class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b">TerrainView::mouseMoveEvent</a></div><div class="ttdeci">void mouseMoveEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00444">TerrainView.cpp:444</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a8ae21237a9c860510004712bbd89a516"><div class="ttname"><a href="class_terrain_view.html#a8ae21237a9c860510004712bbd89a516">TerrainView::~TerrainView</a></div><div class="ttdeci">~TerrainView() override</div><div class="ttdef"><b>Definition</b> <a href="#l00063">TerrainView.cpp:63</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a9bb0b42873b4738902dc78580ef2f77c"><div class="ttname"><a href="class_terrain_view.html#a9bb0b42873b4738902dc78580ef2f77c">TerrainView::setSunAzimuth</a></div><div class="ttdeci">void setSunAzimuth(int degrees)</div><div class="ttdoc">Sun direction around the vertical axis, in degrees.</div><div class="ttdef"><b>Definition</b> <a href="#l00148">TerrainView.cpp:148</a></div></div>
-<div class="ttc" id="aclass_terrain_view_html_aa34edaf86e8727ae0d3637db9d0e2004"><div class="ttname"><a href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">TerrainView::mousePressEvent</a></div><div class="ttdeci">void mousePressEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00406">TerrainView.cpp:406</a></div></div>
-<div class="ttc" id="aclass_terrain_view_html_aa5cb450aefca65a8ec4a0f4a907992d2"><div class="ttname"><a href="class_terrain_view.html#aa5cb450aefca65a8ec4a0f4a907992d2">TerrainView::mouseReleaseEvent</a></div><div class="ttdeci">void mouseReleaseEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00422">TerrainView.cpp:422</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_aa34edaf86e8727ae0d3637db9d0e2004"><div class="ttname"><a href="class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004">TerrainView::mousePressEvent</a></div><div class="ttdeci">void mousePressEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00407">TerrainView.cpp:407</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_aa5cb450aefca65a8ec4a0f4a907992d2"><div class="ttname"><a href="class_terrain_view.html#aa5cb450aefca65a8ec4a0f4a907992d2">TerrainView::mouseReleaseEvent</a></div><div class="ttdeci">void mouseReleaseEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00423">TerrainView.cpp:423</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_aa919dd5cca8d145a73e3d0b095c1c5c9"><div class="ttname"><a href="class_terrain_view.html#aa919dd5cca8d145a73e3d0b095c1c5c9">TerrainView::setTerrain</a></div><div class="ttdeci">void setTerrain(const Eigen::MatrixXd &amp;heights, double seaLevel)</div><div class="ttdoc">Replaces the displayed terrain. Faces at or below seaLevel get covered by water.</div><div class="ttdef"><b>Definition</b> <a href="#l00089">TerrainView.cpp:89</a></div></div>
-<div class="ttc" id="aclass_terrain_view_html_ab212380006abbb8bbdae3c32210275b9"><div class="ttname"><a href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">TerrainView::mouseDoubleClickEvent</a></div><div class="ttdeci">void mouseDoubleClickEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00464">TerrainView.cpp:464</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_ab212380006abbb8bbdae3c32210275b9"><div class="ttname"><a href="class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9">TerrainView::mouseDoubleClickEvent</a></div><div class="ttdeci">void mouseDoubleClickEvent(QMouseEvent *e) override</div><div class="ttdef"><b>Definition</b> <a href="#l00465">TerrainView.cpp:465</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_abedffeecbbfe68d83d28646637c33fe3"><div class="ttname"><a href="class_terrain_view.html#abedffeecbbfe68d83d28646637c33fe3">TerrainView::paintGL</a></div><div class="ttdeci">void paintGL() override</div><div class="ttdef"><b>Definition</b> <a href="#l00287">TerrainView.cpp:287</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_aca38efa897695061a745eda9f29c4841"><div class="ttname"><a href="class_terrain_view.html#aca38efa897695061a745eda9f29c4841">TerrainView::sculptStrokeStarted</a></div><div class="ttdeci">void sculptStrokeStarted()</div></div>
 <div class="ttc" id="aclass_terrain_view_html_afb7997e4a1dc6e0918b43320e9a60f8e"><div class="ttname"><a href="class_terrain_view.html#afb7997e4a1dc6e0918b43320e9a60f8e">TerrainView::resizeGL</a></div><div class="ttdeci">void resizeGL(int w, int h) override</div><div class="ttdef"><b>Definition</b> <a href="#l00259">TerrainView.cpp:259</a></div></div>

@@ -10,5 +10,6 @@ var searchData=
   ['onnewseed_7',['onNewSeed',['../class_main_window.html#acba68ff2dc5459f40102e6421ed5a098',1,'MainWindow']]],
   ['onsculptdab_8',['onSculptDab',['../class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e',1,'MainWindow']]],
   ['onsketchchanged_9',['onSketchChanged',['../class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2',1,'MainWindow']]],
-  ['operator_3d_10',['operator=',['../classterrain_1_1_material_simulation.html#a76e4c939671bffbf46582440adddd32e',1,'terrain::MaterialSimulation']]]
+  ['onwindchanged_10',['onWindChanged',['../class_main_window.html#a468e9d0a1379badbfa5539e488537400',1,'MainWindow']]],
+  ['operator_3d_11',['operator=',['../classterrain_1_1_material_simulation.html#a76e4c939671bffbf46582440adddd32e',1,'terrain::MaterialSimulation']]]
 ];

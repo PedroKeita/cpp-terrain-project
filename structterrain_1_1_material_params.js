@@ -1,6 +1,7 @@
 var structterrain_1_1_material_params =
 [
     [ "ambientTemperature", "structterrain_1_1_material_params.html#ac464473fd6578ca8ea5d6f12ef39b230", null ],
+    [ "ashFertility", "structterrain_1_1_material_params.html#a555364ef5e05aa730c7af302309574de", null ],
     [ "ashPerVegetation", "structterrain_1_1_material_params.html#aa4a69928c622639972b87438381a0033", null ],
     [ "ashRepose", "structterrain_1_1_material_params.html#a24ff7b4457657c0d968b3a7ad5f58c84", null ],
     [ "boilRate", "structterrain_1_1_material_params.html#aee3674c240dd96a70ff1232b4e9b561d", null ],
@@ -24,8 +25,13 @@ var structterrain_1_1_material_params =
     [ "lavaTemperature", "structterrain_1_1_material_params.html#ad7d1fa9aa13c8f50ad3ba5e4842c119c", null ],
     [ "lavaYield", "structterrain_1_1_material_params.html#ab9281f02b87be8eece168f46c36ab123", null ],
     [ "maxSubstep", "structterrain_1_1_material_params.html#aa00be99f0552dde6937544680c7a207c", null ],
+    [ "moistureFade", "structterrain_1_1_material_params.html#aee35cdc3583d5b20c280399036d03313", null ],
+    [ "moistureSpread", "structterrain_1_1_material_params.html#af55914a77864a104910edd28cf3f4dec", null ],
     [ "pressureRelease", "structterrain_1_1_material_params.html#a12621b9f3c10bf31e50e5b23eab6602e", null ],
     [ "quenchRate", "structterrain_1_1_material_params.html#a0b002beb6361d6a25c93216758c4e645", null ],
+    [ "regrowRate", "structterrain_1_1_material_params.html#a147405501e0852cc0b9e86c93523b11d", null ],
+    [ "regrowWetRate", "structterrain_1_1_material_params.html#aa082afa069525b676020c79652dd6a34", null ],
+    [ "rootWeathering", "structterrain_1_1_material_params.html#a426d716051a9a0d35e1a0632d60510e5", null ],
     [ "sandMeltRate", "structterrain_1_1_material_params.html#a4bb4b8082c81c50e121b07bbd069b90f", null ],
     [ "sandMeltTemperature", "structterrain_1_1_material_params.html#a03d15ed905253143a6930417f38ca799", null ],
     [ "sandRate", "structterrain_1_1_material_params.html#a0c0f8d5d6e80c022865f619687c5ee81", null ],
@@ -37,5 +43,6 @@ var structterrain_1_1_material_params =
     [ "vegetationMaxSlope", "structterrain_1_1_material_params.html#afd817a45dfa837c5d11a0b544141ad63", null ],
     [ "vegetationMinHeight", "structterrain_1_1_material_params.html#a080c150bd7d9148f5b8ddfabda4896d6", null ],
     [ "waterDamping", "structterrain_1_1_material_params.html#a9bb67010359ff32af5703122132e4997", null ],
-    [ "waterFlow", "structterrain_1_1_material_params.html#a5e5d1e723eda99f5ce0d9c461c8b6423", null ]
+    [ "waterFlow", "structterrain_1_1_material_params.html#a5e5d1e723eda99f5ce0d9c461c8b6423", null ],
+    [ "windHeat", "structterrain_1_1_material_params.html#a210a203893445cff2372df5525324827", null ]
 ];

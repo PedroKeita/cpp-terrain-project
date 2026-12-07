@@ -11,5 +11,6 @@ var classterrain_1_1_material_simulation =
     [ "operator=", "classterrain_1_1_material_simulation.html#a76e4c939671bffbf46582440adddd32e", null ],
     [ "sculpt", "classterrain_1_1_material_simulation.html#a42c46f3a2fe4723e54da641d0b7eb8cf", null ],
     [ "setRock", "classterrain_1_1_material_simulation.html#acc0e11522f229296476e44e599a50b06", null ],
-    [ "setRunning", "classterrain_1_1_material_simulation.html#a65ecaf53a6993c3783654953efb14917", null ]
+    [ "setRunning", "classterrain_1_1_material_simulation.html#a65ecaf53a6993c3783654953efb14917", null ],
+    [ "setWind", "classterrain_1_1_material_simulation.html#a29ef7706b9f20fce754fa0320f9d466b", null ]
 ];

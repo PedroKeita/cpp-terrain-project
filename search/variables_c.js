@@ -8,5 +8,7 @@ var searchData=
   ['maxz_5',['maxZ',['../structterrain_1_1_terrain_mesh.html#ab3179a561f98117c0ce030255aa86ce1',1,'terrain::TerrainMesh']]],
   ['mincapacity_6',['minCapacity',['../structterrain_1_1_hydraulic_params.html#a8ab86e004b890e118ebc9add1bf18887',1,'terrain::HydraulicParams']]],
   ['minz_7',['minZ',['../structterrain_1_1_terrain_mesh.html#af4df54d572cb8edc1f36daedb356b116',1,'terrain::TerrainMesh']]],
-  ['mountainspread_8',['mountainSpread',['../structterrain_1_1_layered_params.html#a41724029e3cebcd4175dee561b403499',1,'terrain::LayeredParams']]]
+  ['moisturefade_8',['moistureFade',['../structterrain_1_1_material_params.html#aee35cdc3583d5b20c280399036d03313',1,'terrain::MaterialParams']]],
+  ['moisturespread_9',['moistureSpread',['../structterrain_1_1_material_params.html#af55914a77864a104910edd28cf3f4dec',1,'terrain::MaterialParams']]],
+  ['mountainspread_10',['mountainSpread',['../structterrain_1_1_layered_params.html#a41724029e3cebcd4175dee561b403499',1,'terrain::LayeredParams']]]
 ];

@@ -145,6 +145,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab3c9555f36e2f546241ce3569f10f550" id="r_ab3c9555f36e2f546241ce3569f10f550"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3c9555f36e2f546241ce3569f10f550">setMaterialLayers</a> (const <a class="el" href="structterrain_1_1_material_simulation_1_1_snapshot.html">terrain::MaterialSimulation::Snapshot</a> &amp;frame)</td></tr>
 <tr class="memdesc:ab3c9555f36e2f546241ce3569f10f550"><td class="mdescLeft">&#160;</td><td class="mdescRight">Materials drawn on top of the terrain (sand, water, lava, ice, glass, ash, fire, steam).  <br /></td></tr>
 <tr class="memitem:a692d84f93e464973c86ff7ab964501f8" id="r_a692d84f93e464973c86ff7ab964501f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a692d84f93e464973c86ff7ab964501f8">clearMaterialLayers</a> ()</td></tr>
+<tr class="memitem:a9a389595c9eb34dcc5dd95ac8a82f22c" id="r_a9a389595c9eb34dcc5dd95ac8a82f22c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a389595c9eb34dcc5dd95ac8a82f22c">setWindIndicator</a> (const QVector2D &amp;direction, float strength)</td></tr>
+<tr class="memdesc:a9a389595c9eb34dcc5dd95ac8a82f22c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wind shown as an arrow while sculpting: direction in world XY, speed 0..1 of the maximum.  <br /></td></tr>
 <tr class="memitem:a7a7877a6052b4b1d8ca9a15898378f31" id="r_a7a7877a6052b4b1d8ca9a15898378f31"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a7877a6052b4b1d8ca9a15898378f31">setSculptRadius</a> (double cells)</td></tr>
 <tr class="memdesc:a7a7877a6052b4b1d8ca9a15898378f31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Brush radius in grid cells.  <br /></td></tr>
 <tr class="memitem:abe2131751727f9d38c053c14c3f87d8c" id="r_abe2131751727f9d38c053c14c3f87d8c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe2131751727f9d38c053c14c3f87d8c">hasTerrain</a> () const</td></tr>
@@ -168,7 +170,7 @@ Protected Member Functions</h2></td></tr>
 <div class="textblock"><p>Renders a heightmap with procedural texturing, ray-marched sun shadows, ambient occlusion, a sky gradient, fog and depth-tinted water. </p>
 <p>Orbit controls: left-drag orbits, right-drag pans, wheel zooms, double-click resets. Walk mode (first person): WASD move, mouse looks, Shift runs, Space jumps, E picks flowers, Esc leaves. Animals flee from the player. Sculpt mode: left-drag sculpts (Shift lowers, Ctrl smooths), right-drag orbits, middle-drag pans. The view only emits dabs; the owner applies them to the terrain. </p>
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00044">44</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00045">45</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a3c6a186f522d72a7598f03c61daeff8d" name="a3c6a186f522d72a7598f03c61daeff8d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3c6a186f522d72a7598f03c61daeff8d">&#9670;&#160;</a></span>TerrainView()</h2>
@@ -267,7 +269,7 @@ Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_walk_8cpp_source.html#l00114">114</a> of file <a class="el" href="_terrain_view_walk_8cpp_source.html">TerrainViewWalk.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_walk_8cpp_source.html#l00115">115</a> of file <a class="el" href="_terrain_view_walk_8cpp_source.html">TerrainViewWalk.cpp</a>.</p>
 
 </div>
 </div>
@@ -294,9 +296,9 @@ Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00071">71</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00074">74</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00031">setSculptMode()</a>, and <a class="el" href="_terrain_view_walk_8cpp_source.html#l00022">setWalkMode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00031">setSculptMode()</a>, and <a class="el" href="_terrain_view_walk_8cpp_source.html#l00023">setWalkMode()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -362,7 +364,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00061">61</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00062">62</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
 
 </div>
 </div>
@@ -389,7 +391,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00060">60</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00061">61</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
 
 </div>
 </div>
@@ -416,9 +418,9 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_walk_8cpp_source.html#l00080">80</a> of file <a class="el" href="_terrain_view_walk_8cpp_source.html">TerrainViewWalk.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_walk_8cpp_source.html#l00081">81</a> of file <a class="el" href="_terrain_view_walk_8cpp_source.html">TerrainViewWalk.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_decorations_8h_source.html#l00015">terrain::Flower</a>, <a class="el" href="_first_person_8cpp_source.html#l00126">terrain::pickFlowers()</a>, and <a class="el" href="_terrain_view_walk_8cpp_source.html#l00022">setWalkMode()</a>.</p>
+<p class="reference">References <a class="el" href="_decorations_8h_source.html#l00015">terrain::Flower</a>, <a class="el" href="_first_person_8cpp_source.html#l00126">terrain::pickFlowers()</a>, and <a class="el" href="_terrain_view_walk_8cpp_source.html#l00023">setWalkMode()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -450,7 +452,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_walk_8cpp_source.html#l00106">106</a> of file <a class="el" href="_terrain_view_walk_8cpp_source.html">TerrainViewWalk.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_walk_8cpp_source.html#l00107">107</a> of file <a class="el" href="_terrain_view_walk_8cpp_source.html">TerrainViewWalk.cpp</a>.</p>
 
 </div>
 </div>
@@ -523,7 +525,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00089">MainWindow::MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00092">MainWindow::MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -555,7 +557,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00464">464</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00465">465</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
 
 </div>
 </div>
@@ -582,7 +584,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00443">443</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00444">444</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
 
 </div>
 </div>
@@ -609,7 +611,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00406">406</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00407">407</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_sculpt_8h_source.html#l00017">terrain::Lower</a>, <a class="el" href="#aca38efa897695061a745eda9f29c4841">sculptStrokeStarted()</a>, and <a class="el" href="_sculpt_8h_source.html#l00017">terrain::Smooth</a>.</p>
 <div class="dynheader">
@@ -643,7 +645,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00422">422</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00423">423</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="#a4c6a214724fc954403f19a4f085317e2">sculptStrokeFinished()</a>.</p>
 <div class="dynheader">
@@ -706,7 +708,7 @@ Here is the call graph for this function:</div>
 
 <p>Returns the orbit camera to its default framing. </p>
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00400">400</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00401">401</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
 
 </div>
 </div>
@@ -766,7 +768,7 @@ Here is the call graph for this function:</div>
 
 <p>Emitted ~30 times per second while held. </p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00089">MainWindow::MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00092">MainWindow::MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -830,7 +832,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00089">MainWindow::MainWindow()</a>, and <a class="el" href="_terrain_view_8cpp_source.html#l00422">mouseReleaseEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00092">MainWindow::MainWindow()</a>, and <a class="el" href="_terrain_view_8cpp_source.html#l00423">mouseReleaseEvent()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -862,7 +864,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00089">MainWindow::MainWindow()</a>, and <a class="el" href="_terrain_view_8cpp_source.html#l00406">mousePressEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00092">MainWindow::MainWindow()</a>, and <a class="el" href="_terrain_view_8cpp_source.html#l00407">mousePressEvent()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -919,7 +921,7 @@ Here is the caller graph for this function:</div>
 
 <p>While set, sculpt-mode strokes pour this material instead of sculpting (Shift removes it). </p>
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00065">65</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00066">66</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
 
 </div>
 </div>
@@ -973,9 +975,9 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00031">31</a> of file <a class="el" href="_terrain_view_sculpt_8cpp_source.html">TerrainViewSculpt.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_terrain_view_8h_source.html#l00071">hasTerrain()</a>, <a class="el" href="#afd1fe0196df2ac17c7c2fa58e3cf97a7">sculptModeChanged()</a>, and <a class="el" href="_terrain_view_walk_8cpp_source.html#l00022">setWalkMode()</a>.</p>
+<p class="reference">References <a class="el" href="_terrain_view_8h_source.html#l00074">hasTerrain()</a>, <a class="el" href="#afd1fe0196df2ac17c7c2fa58e3cf97a7">sculptModeChanged()</a>, and <a class="el" href="_terrain_view_walk_8cpp_source.html#l00023">setWalkMode()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_walk_8cpp_source.html#l00022">setWalkMode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_walk_8cpp_source.html#l00023">setWalkMode()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1033,7 +1035,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00063">63</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8h_source.html#l00064">64</a> of file <a class="el" href="_terrain_view_8h_source.html">TerrainView.h</a>.</p>
 
 </div>
 </div>
@@ -1115,11 +1117,11 @@ Here is the call graph for this function:</div>
 
 <p>Enters or leaves first-person walk mode (ignored until a terrain exists). </p>
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_walk_8cpp_source.html#l00022">22</a> of file <a class="el" href="_terrain_view_walk_8cpp_source.html">TerrainViewWalk.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_walk_8cpp_source.html#l00023">23</a> of file <a class="el" href="_terrain_view_walk_8cpp_source.html">TerrainViewWalk.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_terrain_view_8h_source.html#l00071">hasTerrain()</a>, <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00031">setSculptMode()</a>, <a class="el" href="_first_person_8cpp_source.html#l00044">terrain::spawnWalker()</a>, and <a class="el" href="#a9400ee97e7e4a824db16ed2aa813a3df">walkModeChanged()</a>.</p>
+<p class="reference">References <a class="el" href="_terrain_view_8h_source.html#l00074">hasTerrain()</a>, <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00031">setSculptMode()</a>, <a class="el" href="_first_person_8cpp_source.html#l00044">terrain::spawnWalker()</a>, and <a class="el" href="#a9400ee97e7e4a824db16ed2aa813a3df">walkModeChanged()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_walk_8cpp_source.html#l00080">keyPressEvent()</a>, and <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00031">setSculptMode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_walk_8cpp_source.html#l00081">keyPressEvent()</a>, and <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00031">setSculptMode()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1130,6 +1132,31 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_terrain_view_a91c3e4592c80eca9ae1ed26743f7dbf5_icgraph.svg" width="452" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="a9a389595c9eb34dcc5dd95ac8a82f22c" name="a9a389595c9eb34dcc5dd95ac8a82f22c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a389595c9eb34dcc5dd95ac8a82f22c">&#9670;&#160;</a></span>setWindIndicator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TerrainView::setWindIndicator </td>
+          <td>(</td>
+          <td class="paramtype">const QVector2D &amp;</td>          <td class="paramname"><span class="paramname"><em>direction</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>strength</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wind shown as an arrow while sculpting: direction in world XY, speed 0..1 of the maximum. </p>
+
+<p class="definition">Definition at line <a class="el" href="_terrain_view_walk_8cpp_source.html#l00140">140</a> of file <a class="el" href="_terrain_view_walk_8cpp_source.html">TerrainViewWalk.cpp</a>.</p>
 
 </div>
 </div>
@@ -1156,7 +1183,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_walk_8cpp_source.html#l00022">setWalkMode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_walk_8cpp_source.html#l00023">setWalkMode()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1188,7 +1215,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00470">470</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_view_8cpp_source.html#l00471">471</a> of file <a class="el" href="_terrain_view_8cpp_source.html">TerrainView.cpp</a>.</p>
 
 </div>
 </div>

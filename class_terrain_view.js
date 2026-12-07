@@ -32,6 +32,7 @@ var class_terrain_view =
     [ "setSunAzimuth", "class_terrain_view.html#a9bb0b42873b4738902dc78580ef2f77c", null ],
     [ "setTerrain", "class_terrain_view.html#aa919dd5cca8d145a73e3d0b095c1c5c9", null ],
     [ "setWalkMode", "class_terrain_view.html#a91c3e4592c80eca9ae1ed26743f7dbf5", null ],
+    [ "setWindIndicator", "class_terrain_view.html#a9a389595c9eb34dcc5dd95ac8a82f22c", null ],
     [ "walkModeChanged", "class_terrain_view.html#a9400ee97e7e4a824db16ed2aa813a3df", null ],
     [ "wheelEvent", "class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d", null ]
 ];

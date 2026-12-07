@@ -12,11 +12,13 @@ var searchData=
   ['waterdepth_9',['waterDepth',['../structterrain_1_1_layered_params.html#a3f73ff13dd2b5f0d7111c0b9eb4df790',1,'terrain::LayeredParams']]],
   ['waterflow_10',['waterFlow',['../structterrain_1_1_material_params.html#a5e5d1e723eda99f5ce0d9c461c8b6423',1,'terrain::MaterialParams']]],
   ['wheelevent_11',['wheelEvent',['../class_paint_widget.html#a04779ad9785de5c1cd27ec20d3f95d95',1,'PaintWidget::wheelEvent()'],['../class_terrain_view.html#a3f2765b246a784d3b2bfc29238e7890d',1,'TerrainView::wheelEvent()']]],
-  ['window_12',['window',['../structui_1_1_theme.html#ada8912c8720002051d93cf83ea340603',1,'ui::Theme']]],
-  ['withsculpt_13',['withSculpt',['../namespaceterrain.html#ad3c25e469231dc03f3e74890263f2304',1,'terrain']]],
-  ['worldsize_14',['worldSize',['../structterrain_1_1_decor_world.html#a78e79e6ba73bfeeda0256b97133748f2',1,'terrain::DecorWorld']]],
-  ['worldtogrid_15',['worldToGrid',['../namespaceterrain.html#a97fe0972f4fe3d3f90e0cfcc9bee7491',1,'terrain']]],
-  ['writeobj_16',['writeObj',['../namespaceterrain.html#acfa601f5edda80c23fd61f0540b80eb8',1,'terrain']]],
-  ['writepgm16_17',['writePgm16',['../namespaceterrain.html#a5ab6232320f9ab1082892ac71eea7856',1,'terrain']]],
-  ['writeraw16_18',['writeRaw16',['../namespaceterrain.html#a487a055e82b2768703a661903e03ba4c',1,'terrain']]]
+  ['wind_12',['wind',['../classterrain_1_1_material_world.html#a74703d6636d6fe56c21b280153ffc5b2',1,'terrain::MaterialWorld']]],
+  ['windheat_13',['windHeat',['../structterrain_1_1_material_params.html#a210a203893445cff2372df5525324827',1,'terrain::MaterialParams']]],
+  ['window_14',['window',['../structui_1_1_theme.html#ada8912c8720002051d93cf83ea340603',1,'ui::Theme']]],
+  ['withsculpt_15',['withSculpt',['../namespaceterrain.html#ad3c25e469231dc03f3e74890263f2304',1,'terrain']]],
+  ['worldsize_16',['worldSize',['../structterrain_1_1_decor_world.html#a78e79e6ba73bfeeda0256b97133748f2',1,'terrain::DecorWorld']]],
+  ['worldtogrid_17',['worldToGrid',['../namespaceterrain.html#a97fe0972f4fe3d3f90e0cfcc9bee7491',1,'terrain']]],
+  ['writeobj_18',['writeObj',['../namespaceterrain.html#acfa601f5edda80c23fd61f0540b80eb8',1,'terrain']]],
+  ['writepgm16_19',['writePgm16',['../namespaceterrain.html#a5ab6232320f9ab1082892ac71eea7856',1,'terrain']]],
+  ['writeraw16_20',['writeRaw16',['../namespaceterrain.html#a487a055e82b2768703a661903e03ba4c',1,'terrain']]]
 ];

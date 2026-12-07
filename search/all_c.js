@@ -23,9 +23,11 @@ var searchData=
   ['maxz_20',['maxZ',['../structterrain_1_1_terrain_mesh.html#ab3179a561f98117c0ce030255aa86ce1',1,'terrain::TerrainMesh']]],
   ['mincapacity_21',['minCapacity',['../structterrain_1_1_hydraulic_params.html#a8ab86e004b890e118ebc9add1bf18887',1,'terrain::HydraulicParams']]],
   ['minz_22',['minZ',['../structterrain_1_1_terrain_mesh.html#af4df54d572cb8edc1f36daedb356b116',1,'terrain::TerrainMesh']]],
-  ['mountainspread_23',['mountainSpread',['../structterrain_1_1_layered_params.html#a41724029e3cebcd4175dee561b403499',1,'terrain::LayeredParams']]],
-  ['mousedoubleclickevent_24',['mouseDoubleClickEvent',['../class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9',1,'TerrainView']]],
-  ['mousemoveevent_25',['mouseMoveEvent',['../class_paint_widget.html#ac36f2f192ad48154e35b8360113feab3',1,'PaintWidget::mouseMoveEvent()'],['../class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b',1,'TerrainView::mouseMoveEvent()']]],
-  ['mousepressevent_26',['mousePressEvent',['../class_paint_widget.html#ae737c2d106937595e3598a2b6cd8891d',1,'PaintWidget::mousePressEvent()'],['../class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004',1,'TerrainView::mousePressEvent()']]],
-  ['mousereleaseevent_27',['mouseReleaseEvent',['../class_paint_widget.html#a72078dbc02e63d64ab61ede4d2260c94',1,'PaintWidget::mouseReleaseEvent()'],['../class_terrain_view.html#aa5cb450aefca65a8ec4a0f4a907992d2',1,'TerrainView::mouseReleaseEvent()']]]
+  ['moisturefade_23',['moistureFade',['../structterrain_1_1_material_params.html#aee35cdc3583d5b20c280399036d03313',1,'terrain::MaterialParams']]],
+  ['moisturespread_24',['moistureSpread',['../structterrain_1_1_material_params.html#af55914a77864a104910edd28cf3f4dec',1,'terrain::MaterialParams']]],
+  ['mountainspread_25',['mountainSpread',['../structterrain_1_1_layered_params.html#a41724029e3cebcd4175dee561b403499',1,'terrain::LayeredParams']]],
+  ['mousedoubleclickevent_26',['mouseDoubleClickEvent',['../class_terrain_view.html#ab212380006abbb8bbdae3c32210275b9',1,'TerrainView']]],
+  ['mousemoveevent_27',['mouseMoveEvent',['../class_paint_widget.html#ac36f2f192ad48154e35b8360113feab3',1,'PaintWidget::mouseMoveEvent()'],['../class_terrain_view.html#a60939d5feb3ca8d6b70d68160c418f5b',1,'TerrainView::mouseMoveEvent()']]],
+  ['mousepressevent_28',['mousePressEvent',['../class_paint_widget.html#ae737c2d106937595e3598a2b6cd8891d',1,'PaintWidget::mousePressEvent()'],['../class_terrain_view.html#aa34edaf86e8727ae0d3637db9d0e2004',1,'TerrainView::mousePressEvent()']]],
+  ['mousereleaseevent_29',['mouseReleaseEvent',['../class_paint_widget.html#a72078dbc02e63d64ab61ede4d2260c94',1,'PaintWidget::mouseReleaseEvent()'],['../class_terrain_view.html#aa5cb450aefca65a8ec4a0f4a907992d2',1,'TerrainView::mouseReleaseEvent()']]]
 ];

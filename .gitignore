@@ -110,3 +110,6 @@ docs/wiki/.trash/
 
 # IDE
 .idea/
+
+# CMake preset build trees
+/out/

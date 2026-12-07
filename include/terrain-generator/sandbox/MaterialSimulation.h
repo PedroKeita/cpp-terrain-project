@@ -20,6 +20,7 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -33,6 +34,7 @@ public:
         Eigen::MatrixXd surface; ///< Rock + sand + lava + water
         MaterialWorld::Grid sand, water, lava, ice, glass, ash, fire, steam;
         int explosions = 0; ///< Steam explosions since the start
+        std::string error;  ///< Last command or step that failed (empty when all went well)
     };
 
     explicit MaterialSimulation(const Eigen::MatrixXd& rock, const MaterialParams& params = {},
@@ -60,6 +62,7 @@ private:
     void enqueue(Command command);
     void loop();
     void publish();
+    template <typename F> void guarded(F&& action); ///< Runs action, keeping its exception as m_error
 
     MaterialWorld m_world; ///< Only touched by the worker thread after construction
     const double m_stepSeconds;
@@ -71,6 +74,7 @@ private:
     std::vector<Command> m_commands;
     std::shared_ptr<const Snapshot> m_latest;
     std::uint64_t m_frame = 0;
+    std::string m_error; ///< Only touched by the simulation thread
 
     std::thread m_thread; ///< Last member: starts after everything above exists
 };

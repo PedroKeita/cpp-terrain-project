@@ -364,6 +364,11 @@ void MainWindow::showSimulationFrame() {
                                                                      : "Steam explosion! Lava met too much water");
         shownExplosions = frame->explosions;
     }
+    if (frame->error != shownError) {
+        shownError = frame->error;
+        qWarning("Simulation error: %s", shownError.c_str());
+        statusLabel->setText("Simulation skipped an action: " + QString::fromStdString(shownError));
+    }
 }
 
 void MainWindow::onWindChanged() {

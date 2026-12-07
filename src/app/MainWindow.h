@@ -14,6 +14,7 @@
 #include <QPointer>
 #include <functional>
 #include <memory>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -148,6 +149,7 @@ private:
     QTimer* simulationTimer = nullptr;                       ///< Pulls simulated frames into the view
     std::uint64_t shownFrame = 0;
     int shownExplosions = 0;
+    std::string shownError; ///< Last simulation error already reported
 
     MainWindow(const MainWindow&) = delete;
     MainWindow& operator=(const MainWindow&) = delete;

@@ -77,3 +77,16 @@ TEST(MaterialSimulation, StopsCleanlyWhileRunning) {
     sim.reset(); // must join the worker without hanging
     SUCCEED();
 }
+
+TEST(MaterialSimulation, ReportsAFailedCommandInsteadOfCrashingAndKeepsGoing) {
+    MaterialSimulation sim(Eigen::MatrixXd::Zero(16, 16));
+    // A rock layer of the wrong size makes the command throw on the simulation thread
+    sim.setRock(Eigen::MatrixXd::Zero(8, 8));
+    auto snap = waitForFrame(sim, sim.latest()->frame);
+    EXPECT_FALSE(snap->error.empty());
+
+    // The simulation is still alive and accepts the next command
+    sim.addMaterial(Material::Sand, 8, 8, 3.0, 2.0f);
+    snap = waitForFrame(sim, snap->frame);
+    EXPECT_GT(snap->sand(8, 8), 1.9f);
+}

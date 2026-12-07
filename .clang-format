@@ -1,0 +1,19 @@
+# Matches the style the code was already written in: 4-space indent, attached
+# braces, 120 columns, short one-line functions and ifs kept on one line.
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+AccessModifierOffset: -4
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortCaseLabelsOnASingleLine: true
+AlignConsecutiveShortCaseStatements:
+  Enabled: true
+PointerAlignment: Left
+NamespaceIndentation: None
+FixNamespaceComments: true
+IncludeBlocks: Preserve
+SortIncludes: CaseSensitive
+BreakConstructorInitializers: BeforeColon
+PackConstructorInitializers: CurrentLine

@@ -87,3 +87,22 @@ TEST(HeightmapExport, ReportsUnwritablePathsAndEmptyInput) {
     EXPECT_THROW(toUint16(Eigen::MatrixXd()), std::invalid_argument);
     EXPECT_THROW(writeObj(tempPath("e.obj"), TerrainMesh{}), std::invalid_argument);
 }
+
+TEST(ExportFormatFromPath, PicksTheFormatFromTheExtension) {
+    EXPECT_EQ(exportFormatFromPath("terrain.png"), ExportFormat::Png16);
+    EXPECT_EQ(exportFormatFromPath("terrain.raw"), ExportFormat::Raw16);
+    EXPECT_EQ(exportFormatFromPath("terrain.pgm"), ExportFormat::Pgm16);
+    EXPECT_EQ(exportFormatFromPath("terrain.obj"), ExportFormat::Obj);
+}
+
+TEST(ExportFormatFromPath, IgnoresCaseAndDirectories) {
+    EXPECT_EQ(exportFormatFromPath("C:/Maps/Island.PNG"), ExportFormat::Png16);
+    EXPECT_EQ(exportFormatFromPath("/home/me/maps.v2/valley.Obj"), ExportFormat::Obj);
+}
+
+TEST(ExportFormatFromPath, RejectsUnknownOrMissingExtensions) {
+    EXPECT_FALSE(exportFormatFromPath("terrain.jpg").has_value());
+    EXPECT_FALSE(exportFormatFromPath("terrain").has_value());
+    EXPECT_FALSE(exportFormatFromPath("maps.v2/terrain").has_value()); // the dot is in a folder name
+    EXPECT_FALSE(exportFormatFromPath("").has_value());
+}

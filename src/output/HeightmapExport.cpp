@@ -5,11 +5,27 @@
 
 #include "terrain-generator/output/HeightmapExport.h"
 
+#include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <fstream>
 #include <stdexcept>
 
 namespace terrain {
+
+std::optional<ExportFormat> exportFormatFromPath(const std::string& path) {
+    const std::size_t dot = path.find_last_of('.');
+    const std::size_t slash = path.find_last_of("/\\");
+    if (dot == std::string::npos || (slash != std::string::npos && dot < slash)) return std::nullopt;
+    std::string ext = path.substr(dot + 1);
+    std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char c) { return std::tolower(c); });
+    if (ext == "png") return ExportFormat::Png16;
+    if (ext == "raw") return ExportFormat::Raw16;
+    if (ext == "pgm") return ExportFormat::Pgm16;
+    if (ext == "obj") return ExportFormat::Obj;
+    return std::nullopt;
+}
+
 namespace {
 
 constexpr double kMaxU16 = 65535.0;

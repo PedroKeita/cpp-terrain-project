@@ -10,10 +10,17 @@
 
 #include <Eigen/Core>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
 namespace terrain {
+
+/// File formats the app can export.
+enum class ExportFormat { Png16, Raw16, Pgm16, Obj };
+
+/// Format from the file extension (case-insensitive); empty when it is not one we write.
+std::optional<ExportFormat> exportFormatFromPath(const std::string& path);
 
 /**
  * @brief Linearly maps heights to the full 16-bit range (min -> 0, max -> 65535).

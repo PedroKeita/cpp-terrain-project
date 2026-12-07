@@ -45,6 +45,7 @@
 #include <QVBoxLayout>
 #include <iterator>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 
 namespace {
@@ -77,18 +78,15 @@ void writePng16(const QString& path, const Eigen::MatrixXd& heights) {
 
 /// Picks the writer from the file extension. Runs on the worker thread.
 void exportTerrain(const QString& path, const Eigen::MatrixXd& heights) {
-    const QString suffix = QFileInfo(path).suffix().toLower();
     const std::string file = QFile::encodeName(path).toStdString();
-    if (suffix == "png")
-        writePng16(path, heights);
-    else if (suffix == "raw")
-        terrain::writeRaw16(file, heights);
-    else if (suffix == "pgm")
-        terrain::writePgm16(file, heights);
-    else if (suffix == "obj")
-        terrain::writeObj(file, terrain::buildTerrainMesh(heights));
-    else
-        throw std::runtime_error("Unsupported export format: ." + suffix.toStdString());
+    const std::optional<terrain::ExportFormat> format = terrain::exportFormatFromPath(path.toStdString());
+    if (!format) throw std::runtime_error("Unsupported export format: ." + QFileInfo(path).suffix().toStdString());
+    switch (*format) { // no default: the compiler flags a format that is not handled
+    case terrain::ExportFormat::Png16: writePng16(path, heights); return;
+    case terrain::ExportFormat::Raw16: terrain::writeRaw16(file, heights); return;
+    case terrain::ExportFormat::Pgm16: terrain::writePgm16(file, heights); return;
+    case terrain::ExportFormat::Obj:   terrain::writeObj(file, terrain::buildTerrainMesh(heights)); return;
+    }
 }
 
 } // namespace

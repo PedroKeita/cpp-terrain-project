@@ -17,7 +17,8 @@ HeightField flatField(float height, int n = 33) {
 }
 
 void run(Walker& w, const WalkInput& in, float seconds, const HeightField& f, float water) {
-    for (float t = 0; t < seconds; t += kDt) stepWalker(w, in, kDt, f, water);
+    const long steps = std::lround(seconds / kDt); // integer counter: no accumulated rounding error
+    for (long i = 0; i < steps; ++i) stepWalker(w, in, kDt, f, water);
 }
 
 } // namespace

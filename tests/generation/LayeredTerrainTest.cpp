@@ -109,7 +109,7 @@ SketchLayers sketchAt(int n) {
 Eigen::MatrixXd downsample2x(const Eigen::MatrixXd& m) {
     Eigen::MatrixXd out(m.rows() / 2, m.cols() / 2);
     for (int y = 0; y < out.rows(); ++y)
-        for (int x = 0; x < out.cols(); ++x) out(y, x) = m.block(2 * y, 2 * x, 2, 2).mean();
+        for (int x = 0; x < out.cols(); ++x) out(y, x) = m.block(2 * Eigen::Index{y}, 2 * Eigen::Index{x}, 2, 2).mean();
     return out;
 }
 

@@ -2,6 +2,8 @@
 
 #include <gtest/gtest.h>
 
+#include <cmath>
+
 using namespace terrain;
 
 namespace {
@@ -9,7 +11,8 @@ namespace {
 constexpr float kDt = 1.0f / 30.0f;
 
 void run(MaterialWorld& w, float seconds) {
-    for (float t = 0; t < seconds; t += kDt) w.step(kDt);
+    const long steps = std::lround(seconds / kDt); // integer counter: no accumulated rounding error
+    for (long i = 0; i < steps; ++i) w.step(kDt);
 }
 
 /// Flat land above the sea: gets vegetation everywhere.

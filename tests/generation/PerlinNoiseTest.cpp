@@ -27,6 +27,7 @@ TEST(PerlinNoise, OctaveNoiseStaysBounded) {
 
 TEST(PerlinNoise, CopiesProduceIdenticalNoise) {
     const PerlinNoise original(11);
-    const PerlinNoise copy = original;
+    // The copy is what is tested here
+    const PerlinNoise copy = original; // NOLINT(performance-unnecessary-copy-initialization)
     EXPECT_DOUBLE_EQ(original.noise(1.3, 2.7), copy.noise(1.3, 2.7));
 }

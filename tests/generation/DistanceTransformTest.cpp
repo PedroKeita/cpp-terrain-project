@@ -39,7 +39,7 @@ TEST(DistanceTransform, NoFeaturesIsInfinite) {
 }
 
 TEST(DistanceTransform, MatchesBruteForceOnRandomMasks) {
-    std::mt19937 rng(42);
+    std::mt19937 rng(42); // NOLINT(bugprone-random-generator-seed): fixed seed keeps the test deterministic
     std::bernoulli_distribution ink(0.03);
     for (int trial = 0; trial < 5; ++trial) {
         MaskGrid f(23 + trial, 31 - trial);

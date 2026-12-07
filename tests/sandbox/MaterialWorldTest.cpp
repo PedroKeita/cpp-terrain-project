@@ -11,7 +11,8 @@ namespace {
 constexpr float kDt = 1.0f / 30.0f;
 
 void run(MaterialWorld& w, float seconds) {
-    for (float t = 0; t < seconds; t += kDt) w.step(kDt);
+    const long steps = std::lround(seconds / kDt); // integer counter: no accumulated rounding error
+    for (long i = 0; i < steps; ++i) w.step(kDt);
 }
 
 MaterialWorld flatWorld(int n = 41, double height = 0.0, const MaterialParams& p = {}) {

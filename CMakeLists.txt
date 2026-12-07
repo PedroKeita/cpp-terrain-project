@@ -124,6 +124,7 @@ if(TERRAIN_BUILD_TESTS)
         tests/output/TerrainMeshTest.cpp
         tests/sandbox/MaterialReactionsTest.cpp
         tests/sandbox/MaterialSimulationTest.cpp
+        tests/sandbox/MaterialWindTest.cpp
         tests/sandbox/MaterialWorldTest.cpp
         tests/sandbox/SculptTest.cpp
     )

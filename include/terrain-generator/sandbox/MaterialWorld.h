@@ -19,6 +19,10 @@
  *   hot sand vitrifies into glass; ice melts and water freezes around 0 degrees;
  *   water boils above 100; hot vegetation catches fire, burns into ash and
  *   spreads the fire; water puts fires out.
+ * - Wind blows heat and steam downwind, so fires run with it.
+ * - Plants grow back on burned land, faster where the ground is moist (near
+ *   water) or fertilised by ash; roots at the forest edge crack bare rock
+ *   walls into sand.
  */
 
 #ifndef MATERIALWORLD_H
@@ -82,6 +86,15 @@ struct MaterialParams {
     float ashPerVegetation = 0.4f;    ///< Ash height left by fully burned cover
     float fireDecay = 1.0f;           ///< Per second once there is nothing left to burn
 
+    // Wind, regrowth and roots
+    float windHeat = 1.0f;            ///< How strongly wind carries heat (1 = moves with the air)
+    float regrowRate = 0.005f;        ///< Plant cover per second on dry land
+    float regrowWetRate = 0.08f;      ///< Extra per second on fully moist land
+    float ashFertility = 1.0f;        ///< Extra growth factor where ash lies
+    float moistureSpread = 4.0f;      ///< Cells^2 per second: moisture reach around water
+    float moistureFade = 0.3f;        ///< Per second
+    float rootWeathering = 0.02f;     ///< Rock height per second cracked into sand by roots
+
     // Steam
     float steamDecay = 0.5f;          ///< Per second
     float steamDiffusion = 2.0f;      ///< Cells^2 per second
@@ -102,6 +115,9 @@ public:
 
     const Grid& layer(Material m) const;
     const Grid& temperature() const { return m_temperature; }
+    /// Wind in cells per second: x() along columns, y() along rows.
+    const Eigen::Vector2f& wind() const { return m_wind; }
+    void setWind(const Eigen::Vector2f& wind) { m_wind = wind; }
     /// Top of the whole stack at a cell (what you would stand on, or swim at).
     float surface(int row, int col) const;
     /// Total amount of one material on the map.
@@ -151,11 +167,17 @@ private:
     void explode(int row, int col);
     void updateSteam(float dt);
     void diffuse(Grid& field, float rate, float dt);
+    void advect(Grid& field, float strength, float dt);  ///< Upwind transport by the wind
+    void updateMoisture(float dt);
+    void growPlants(float dt);
 
     MaterialParams m_params;
     Grid m_rock, m_glass, m_ice, m_sand, m_ash, m_lava, m_water;
     Grid m_vegetation, m_fire, m_steam, m_temperature, m_pressure;
     Grid m_ignitionPoint;  ///< Per-cell ignition temperature (fixed noise: dry and damp patches)
+    Grid m_fertile;        ///< 1 where plants can live (low, gentle land at the start)
+    Grid m_moisture;       ///< 0..1, high near water
+    Eigen::Vector2f m_wind = Eigen::Vector2f::Zero();
     Flux m_waterFlux, m_lavaFlux;
     Grid m_scratch;  ///< Reused buffer (powder transfers, diffusion)
     float m_steamReleased = 0.0f;

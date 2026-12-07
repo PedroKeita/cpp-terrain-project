@@ -54,6 +54,7 @@ void MaterialWorld::seedVegetation() {
             if (r < R - 1) slope = std::max(slope, std::abs(h - m_rock(r + 1, c)));
             const bool fertile = h > low && h < high && slope <= m_params.vegetationMaxSlope;
             m_vegetation(r, c) = fertile ? 1.0f : 0.0f;
+            m_fertile(r, c) = fertile ? 1.0f : 0.0f;
             const float patchy = 0.6f * patchNoise(r, c, 6) + 0.4f * hash01(c, r);
             m_ignitionPoint(r, c) = m_params.igniteTemperature * (1.0f + m_params.flammabilitySpread * (patchy - 0.5f) * 2.0f);
         }
@@ -83,12 +84,70 @@ void MaterialWorld::updateHeat(float dt) {
     m_temperature = (m_lava > kHot).select(m_params.lavaTemperature, m_temperature);
     m_temperature = m_temperature.max(m_fire * m_params.fireTemperature);
     diffuse(m_temperature, m_params.heatDiffusion, dt);
+    advect(m_temperature, m_params.windHeat, dt);
     const float relax = 1.0f - std::exp(-m_params.heatLoss * dt);
     m_temperature += (m_params.ambientTemperature - m_temperature) * relax;
 }
 
+void MaterialWorld::advect(Grid& field, float strength, float dt) {
+    // First-order upwind: each cell takes the value blowing in from upwind
+    const float wx = m_wind.x() * strength * dt, wy = m_wind.y() * strength * dt;
+    if (wx == 0.0f && wy == 0.0f) return;
+    const int R = rows(), C = cols();
+    for (int r = 0; r < R; ++r) {
+        for (int c = 0; c < C; ++c) {
+            const float v = field(r, c);
+            const int uc = wx > 0.0f ? std::max(c - 1, 0) : std::min(c + 1, C - 1);
+            const int ur = wy > 0.0f ? std::max(r - 1, 0) : std::min(r + 1, R - 1);
+            m_scratch(r, c) = v + std::abs(wx) * (field(r, uc) - v) + std::abs(wy) * (field(ur, c) - v);
+        }
+    }
+    field.swap(m_scratch);
+}
+
+void MaterialWorld::updateMoisture(float dt) {
+    m_moisture = (m_water > kWet).select(1.0f, m_moisture);
+    diffuse(m_moisture, m_params.moistureSpread, dt);
+    m_moisture *= std::exp(-m_params.moistureFade * dt);
+}
+
+void MaterialWorld::growPlants(float dt) {
+    const int R = rows(), C = cols();
+    for (int r = 0; r < R; ++r) {
+        for (int c = 0; c < C; ++c) {
+            float& cover = m_vegetation(r, c);
+            const bool dry = m_water(r, c) <= kWet && m_lava(r, c) <= 0.0f;
+            if (m_fertile(r, c) > 0.0f && dry && m_fire(r, c) <= 0.0f && cover < 1.0f &&
+                m_temperature(r, c) < m_params.igniteTemperature * 0.2f) {
+                const float ash = std::min(1.0f, m_ash(r, c) / std::max(m_params.ashPerVegetation, 1e-3f));
+                const float rate = (m_params.regrowRate + m_params.regrowWetRate * m_moisture(r, c)) *
+                                   (1.0f + m_params.ashFertility * ash);
+                cover = std::min(1.0f, cover + rate * dt);
+            }
+            // Roots crack a bare rock wall next to the forest; the grit slides down as sand
+            if (m_vegetation(r, c) > 0.5f || m_params.rootWeathering <= 0.0f) continue;
+            float rise = 0.0f, roots = 0.0f;
+            // The wall is measured against direct neighbours; roots reach two cells in
+            for (int k = 1; k <= 2; ++k) {
+                const int nbr[4][2] = {{r, c - k}, {r, c + k}, {r - k, c}, {r + k, c}};
+                for (const auto& n : nbr) {
+                    if (n[0] < 0 || n[0] >= R || n[1] < 0 || n[1] >= C) continue;
+                    if (k == 1) rise = std::max(rise, m_rock(r, c) - m_rock(n[0], n[1]));
+                    roots = std::max(roots, m_vegetation(n[0], n[1]));
+                }
+            }
+            if (rise > m_params.vegetationMaxSlope && roots > 0.5f && m_sand(r, c) < 0.05f) {
+                const float crack = m_params.rootWeathering * roots * dt;
+                m_rock(r, c) -= crack;
+                m_sand(r, c) += crack;
+            }
+        }
+    }
+}
+
 void MaterialWorld::updateSteam(float dt) {
     diffuse(m_steam, m_params.steamDiffusion, dt);
+    advect(m_steam, 1.0f, dt);
     m_steam *= std::exp(-m_params.steamDecay * dt);
     m_pressure *= std::exp(-m_params.pressureRelease * dt);
 }

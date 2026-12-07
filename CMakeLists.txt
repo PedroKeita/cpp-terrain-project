@@ -135,7 +135,10 @@ if(TERRAIN_BUILD_TESTS)
     target_link_libraries(terrain_tests PRIVATE terrain_core GTest::gtest_main)
     if(TERRAIN_COVERAGE)
         # gcov instrumentation; meant for GCC/Clang on Linux (CI and the Docker image).
-        # MinGW's libgcov pulls in msvcrt next to UCRT, so coverage is not supported there.
+        if(MINGW)
+            # Its libgcov pulls in msvcrt next to UCRT and the test binary crashes at start
+            message(FATAL_ERROR "TERRAIN_COVERAGE is not supported with MinGW: run scripts/coverage.sh on Linux or in Docker")
+        endif()
         foreach(target terrain_core terrain_tests)
             target_compile_options(${target} PRIVATE --coverage -O0)
             target_link_options(${target} PRIVATE --coverage)

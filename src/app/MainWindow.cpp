@@ -87,6 +87,7 @@ void exportTerrain(const QString& path, const Eigen::MatrixXd& heights) {
     case terrain::ExportFormat::Pgm16: terrain::writePgm16(file, heights); return;
     case terrain::ExportFormat::Obj:   terrain::writeObj(file, terrain::buildTerrainMesh(heights)); return;
     }
+    throw std::logic_error("Export format not handled"); // unreachable unless the enum is corrupted
 }
 
 } // namespace

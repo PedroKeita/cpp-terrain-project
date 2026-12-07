@@ -8,6 +8,10 @@ THRESHOLD="${COVERAGE_THRESHOLD:-80}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
+for tool in cmake ninja gcovr; do
+    command -v "$tool" >/dev/null || { echo "coverage.sh: '$tool' is not installed" >&2; exit 1; }
+done
+
 cmake --workflow --preset coverage
 mkdir -p out/coverage-report
 gcovr --root . --object-directory out/coverage --filter 'src/' \

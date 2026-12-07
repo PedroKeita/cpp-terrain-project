@@ -10,6 +10,7 @@
 #include "terrain-generator/sandbox/MaterialWorld.h"
 
 #include <cstdint>
+#include <cstdio>
 #include <fstream>
 #include <gtest/gtest.h>
 #include <iterator>
@@ -63,6 +64,7 @@ Eigen::MatrixXd readPgm16(const std::string& path) {
             const int hi = in.get(), lo = in.get();
             m(y, x) = (hi << 8) | lo;
         }
+    EXPECT_TRUE(in.good()) << "PGM file is shorter than its header says";
     return m;
 }
 
@@ -82,6 +84,11 @@ class SketchToExport : public ::testing::Test {
 protected:
     static void SetUpTestSuite() { terrainMap = generateLayeredTerrain(ridgeAndLake(), fastParams()); }
     static Eigen::MatrixXd terrainMap; ///< Generated once: generation is the slow part
+
+    void TearDown() override {
+        for (const char* name : {"map.pgm", "map.raw", "map.obj", "a.pgm", "b.pgm"})
+            std::remove(tempPath(name).c_str());
+    }
 };
 
 Eigen::MatrixXd SketchToExport::terrainMap;

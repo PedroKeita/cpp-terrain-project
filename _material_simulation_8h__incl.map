@@ -1,6 +1,6 @@
 <map id="include/terrain&#45;generator/sandbox/MaterialSimulation.h" name="include/terrain&#45;generator/sandbox/MaterialSimulation.h">
 <area shape="rect" id="Node000001" title="Runs a MaterialWorld on its own thread at a fixed rate." alt="" coords="655,5,875,50"/>
-<area shape="rect" id="Node000002" href="$_material_world_8h.html" title="Falling&#45;material sandbox on a heightfield: sand, water and lava that slide, flow and react on top of ..." alt="" coords="5,191,197,235"/>
+<area shape="rect" id="Node000002" href="$_material_world_8h.html" title="Material sandbox on a heightfield: powders, fluids, heat and reactions on top of the terrain rock." alt="" coords="5,191,197,235"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="652,35,539,45,412,58,297,76,251,88,217,100,190,117,166,137,127,180,123,176,162,133,187,112,215,96,250,83,296,71,411,53,538,40,657,33"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="239,376,331,404"/>
 <area shape="poly" id="edge14_Node000001_Node000003" title=" " alt="" coords="652,37,567,47,476,60,396,78,365,88,343,100,316,125,297,156,285,192,278,229,276,302,282,362,277,359,271,302,273,228,280,190,292,154,312,122,339,96,363,83,395,72,475,55,566,42,657,35"/>

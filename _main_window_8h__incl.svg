@@ -231,7 +231,7 @@ var sectionId = 'dynsection-0';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="_material_world_8h.html" target="_top" xlink:title="Falling&#45;material sandbox on a heightfield: sand, water and lava that slide, flow and react on top of ...">
+<g id="a_Node000003"><a xlink:href="_material_world_8h.html" target="_top" xlink:title="Material sandbox on a heightfield: powders, fluids, heat and reactions on top of the terrain rock.">
 <polygon fill="white" stroke="#666666" points="603.75,-159.75 460.25,-159.75 460.25,-126.25 603.75,-126.25 603.75,-159.75"/>
 <text xml:space="preserve" text-anchor="start" x="468.25" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">terrain&#45;generator/sandbox</text>
 <text xml:space="preserve" text-anchor="middle" x="532" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00">/MaterialWorld.h</text>

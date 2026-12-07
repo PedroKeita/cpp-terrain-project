@@ -51,7 +51,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classterrain_1_1_material_world.html#a1ccefe2a8182179fc677bb1a7cc904f0" target="_top" xlink:title="Total volume of one material on the map.">
+<g id="a_Node000003"><a xlink:href="classterrain_1_1_material_world.html#a1ccefe2a8182179fc677bb1a7cc904f0" target="_top" xlink:title="Total amount of one material on the map.">
 <polygon fill="white" stroke="#666666" points="134.88,-33.5 12.38,-33.5 12.38,0 134.88,0 134.88,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="20.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">terrain::MaterialWorld</text>
 <text xml:space="preserve" text-anchor="middle" x="73.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::totalMass</text>

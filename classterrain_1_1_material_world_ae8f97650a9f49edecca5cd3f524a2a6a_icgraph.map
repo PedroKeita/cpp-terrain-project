@@ -2,11 +2,11 @@
 <area shape="rect" id="Node000001" title=" " alt="" coords="493,107,656,151"/>
 <area shape="rect" id="Node000002" href="$classterrain_1_1_material_world.html#aa533ffb1eb73f4ff25de610932f11990" title="Brush: adds (amount &gt; 0) or removes (amount &lt; 0) material with a smooth falloff." alt="" coords="250,16,445,44"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="520,99,444,62,403,47,403,42,446,57,525,98"/>
-<area shape="rect" id="Node000004" href="$classterrain_1_1_material_world.html#a1e69a73cc5b5ef38a3e73853c7df8ca3" title="Removes all sand, water and lava (and their motion)." alt="" coords="266,72,429,117"/>
+<area shape="rect" id="Node000004" href="$classterrain_1_1_material_world.html#a1e69a73cc5b5ef38a3e73853c7df8ca3" title="Removes every added material, fire and steam, and resets the temperature." alt="" coords="266,72,429,117"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="475,115,430,109,429,104,481,114"/>
-<area shape="rect" id="Node000006" href="$classterrain_1_1_material_world.html#aab02535053acc5ff78fc37b9480957e4" title=" " alt="" coords="266,141,429,186"/>
+<area shape="rect" id="Node000006" href="$classterrain_1_1_material_world.html#aab02535053acc5ff78fc37b9480957e4" title="Vegetation starts on low, gentle land above params.seaLevel." alt="" coords="266,141,429,186"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="476,144,430,154,429,149,481,143"/>
-<area shape="rect" id="Node000007" href="$classterrain_1_1_material_world.html#af09a794ea4edc18b17d2e0a4cd01098c" title="Replaces the rock layer (same size), keeping sand, water and lava. Throws on size mismatch." alt="" coords="266,211,429,255"/>
+<area shape="rect" id="Node000007" href="$classterrain_1_1_material_world.html#af09a794ea4edc18b17d2e0a4cd01098c" title="Replaces the rock layer (same size), keeping everything else. Throws on size mismatch." alt="" coords="266,211,429,255"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="524,158,446,201,417,213,416,207,444,196,519,160"/>
 <area shape="rect" id="Node000003" href="$classterrain_1_1_material_simulation.html#abf70b4e9fa39e8ce0fee475f6062996b" title=" " alt="" coords="5,5,202,50"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="232,30,203,31,201,26,237,28"/>

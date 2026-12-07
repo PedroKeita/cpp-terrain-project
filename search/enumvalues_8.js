@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['sand_0',['Sand',['../namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6acec7ca178e2f7b1ae3a4600868c57aca',1,'terrain']]],
-  ['sheep_1',['Sheep',['../namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa572b2541c97aec9d07ca45dad125559b',1,'terrain::Sheep'],['../namespaceterrain.html#a2af7549786bdb5f9510b09c09b02abeea572b2541c97aec9d07ca45dad125559b',1,'terrain::Sheep']]],
-  ['smooth_2',['Smooth',['../namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2ae510cdf33cd497134b47b9316314d4b4',1,'terrain']]]
+  ['plateau_0',['Plateau',['../namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa5cf2a054cb658beb406d3e4c02ae3c4e',1,'terrain']]]
 ];

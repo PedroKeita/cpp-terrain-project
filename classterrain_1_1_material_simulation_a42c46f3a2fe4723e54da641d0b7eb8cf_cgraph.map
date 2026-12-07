@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,54,268,36,263,39,194,59"/>
 <area shape="rect" id="Node000003" href="$classterrain_1_1_material_world.html#a3adf8434082b77c090fbd3fdd45c90fe" title=" " alt="" coords="255,57,418,102"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="202,77,242,78,237,80,203,82"/>
-<area shape="rect" id="Node000004" href="$classterrain_1_1_material_world.html#af09a794ea4edc18b17d2e0a4cd01098c" title="Replaces the rock layer (same size), keeping sand, water and lava. Throws on size mismatch." alt="" coords="255,126,418,171"/>
+<area shape="rect" id="Node000004" href="$classterrain_1_1_material_world.html#af09a794ea4edc18b17d2e0a4cd01098c" title="Replaces the rock layer (same size), keeping everything else. Throws on size mismatch." alt="" coords="255,126,418,171"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="181,99,247,120,242,122,181,105"/>
 <area shape="rect" id="Node000005" href="$classterrain_1_1_material_world.html#ae8f97650a9f49edecca5cd3f524a2a6a" title=" " alt="" coords="472,92,635,136"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="419,133,459,129,454,130,420,138"/>

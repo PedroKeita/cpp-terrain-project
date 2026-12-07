@@ -2,6 +2,6 @@
 <area shape="rect" id="Node000001" title=" " alt="" coords="250,40,413,85"/>
 <area shape="rect" id="Node000002" href="$classterrain_1_1_material_simulation.html#a42c46f3a2fe4723e54da641d0b7eb8cf" title=" " alt="" coords="5,5,202,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="232,48,202,45,202,40,237,47"/>
-<area shape="rect" id="Node000003" href="$classterrain_1_1_material_world.html#a1ccefe2a8182179fc677bb1a7cc904f0" title="Total volume of one material on the map." alt="" coords="22,75,185,119"/>
+<area shape="rect" id="Node000003" href="$classterrain_1_1_material_world.html#a1ccefe2a8182179fc677bb1a7cc904f0" title="Total amount of one material on the map." alt="" coords="22,75,185,119"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="232,77,186,87,185,82,237,77"/>
 </map>

@@ -1,6 +1,6 @@
 <map id="terrain::MaterialSimulation::clearMaterials" name="terrain::MaterialSimulation::clearMaterials">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,40,202,85"/>
-<area shape="rect" id="Node000002" href="$classterrain_1_1_material_world.html#a1e69a73cc5b5ef38a3e73853c7df8ca3" title="Removes all sand, water and lava (and their motion)." alt="" coords="250,40,413,85"/>
+<area shape="rect" id="Node000002" href="$classterrain_1_1_material_world.html#a1e69a73cc5b5ef38a3e73853c7df8ca3" title="Removes every added material, fire and steam, and resets the temperature." alt="" coords="250,40,413,85"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,60,237,62,231,63,203,65"/>
 <area shape="rect" id="Node000003" href="$classterrain_1_1_material_world.html#ae8f97650a9f49edecca5cd3f524a2a6a" title=" " alt="" coords="461,5,624,50"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="413,46,448,43,443,44,414,52"/>

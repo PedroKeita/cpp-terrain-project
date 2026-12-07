@@ -59,9 +59,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="Direct 3D sculpting: brush dabs on a heightmap, a sculpt offset layer that survives regeneration,...">
-<polygon fill="#999999" stroke="#666666" points="356.75,-216.5 219.25,-216.5 219.25,-183 356.75,-183 356.75,-216.5"/>
-<text xml:space="preserve" text-anchor="start" x="227.25" y="-203" font-family="Helvetica,sans-Serif" font-size="10.00">include/terrain&#45;generator</text>
-<text xml:space="preserve" text-anchor="middle" x="288" y="-190.25" font-family="Helvetica,sans-Serif" font-size="10.00">/sandbox/Sculpt.h</text>
+<polygon fill="#999999" stroke="#666666" points="373.75,-216.5 236.25,-216.5 236.25,-183 373.75,-183 373.75,-216.5"/>
+<text xml:space="preserve" text-anchor="start" x="244.25" y="-203" font-family="Helvetica,sans-Serif" font-size="10.00">include/terrain&#45;generator</text>
+<text xml:space="preserve" text-anchor="middle" x="305" y="-190.25" font-family="Helvetica,sans-Serif" font-size="10.00">/sandbox/Sculpt.h</text>
 </a>
 </g>
 </g>
@@ -69,9 +69,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="_material_simulation_8h.html" target="_top" xlink:title="Runs a MaterialWorld on its own thread at a fixed rate.">
-<polygon fill="white" stroke="#666666" points="315.62,-147 150.38,-147 150.38,-113.5 315.62,-113.5 315.62,-147"/>
-<text xml:space="preserve" text-anchor="start" x="158.38" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00">include/terrain&#45;generator</text>
-<text xml:space="preserve" text-anchor="middle" x="233" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">/sandbox/MaterialSimulation.h</text>
+<polygon fill="white" stroke="#666666" points="332.62,-147 167.38,-147 167.38,-113.5 332.62,-113.5 332.62,-147"/>
+<text xml:space="preserve" text-anchor="start" x="175.38" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00">include/terrain&#45;generator</text>
+<text xml:space="preserve" text-anchor="middle" x="250" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">/sandbox/MaterialSimulation.h</text>
 </a>
 </g>
 </g>
@@ -79,8 +79,8 @@ var sectionId = 'dynsection-1';
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M267.73,-173.88C260.45,-164.94 252.43,-155.1 245.94,-147.13"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="264.98,-176.04 274.01,-181.58 270.41,-171.62 264.98,-176.04"/>
+<path fill="none" stroke="#63b8ff" d="M284.73,-173.88C277.45,-164.94 269.43,-155.1 262.94,-147.13"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="281.98,-176.04 291.01,-181.58 287.41,-171.62 281.98,-176.04"/>
 </a>
 </g>
 </g>
@@ -94,47 +94,47 @@ var sectionId = 'dynsection-1';
 </g>
 </g>
 <!-- Node1&#45;&gt;Node3 -->
-<g id="edge6_Node000001_Node000003" class="edge">
+<g id="edge12_Node000001_Node000003" class="edge">
 <title>Node1&#45;&gt;Node3</title>
-<g id="a_edge6_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M208.2,-179.15C185.3,-171.34 161.11,-160.83 141,-147 113.17,-127.86 90.08,-94.29 79.78,-77.81"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="206.93,-182.42 217.52,-182.2 209.1,-175.77 206.93,-182.42"/>
+<g id="a_edge12_Node000001_Node000003"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M230.06,-179.03C206.08,-171.01 180.05,-160.41 158,-147 126.03,-127.57 95.95,-94.44 82.05,-77.99"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="228.88,-182.33 239.47,-182.07 231.03,-175.67 228.88,-182.33"/>
 </a>
 </g>
 </g>
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="_sculpt_8cpp.html" target="_top" xlink:title="Sculpt brushes, sculpt offset layer and terrain ray picking (see Sculpt.h).">
-<polygon fill="white" stroke="#666666" points="499.88,-140.62 372.12,-140.62 372.12,-119.88 499.88,-119.88 499.88,-140.62"/>
-<text xml:space="preserve" text-anchor="middle" x="436" y="-127.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/sandbox/Sculpt.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node1&#45;&gt;Node7 -->
-<g id="edge7_Node000001_Node000007" class="edge">
-<title>Node1&#45;&gt;Node7</title>
-<g id="a_edge7_Node000001_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M333.82,-177.85C360.75,-165.57 393.53,-150.62 414.58,-141.02"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="332.47,-174.62 324.83,-181.95 335.38,-180.99 332.47,-174.62"/>
-</a>
-</g>
-</g>
-<!-- Node8 -->
-<g id="Node000008" class="node">
-<title>Node8</title>
-<g id="a_Node000008"><a xlink:href="_terrain_view_8h.html" target="_top" xlink:title="Embedded OpenGL 3.3 terrain viewport with orbit camera.">
+<g id="a_Node000007"><a xlink:href="_terrain_view_8h.html" target="_top" xlink:title="Embedded OpenGL 3.3 terrain viewport with orbit camera.">
 <polygon fill="white" stroke="#666666" points="488.38,-77.5 363.62,-77.5 363.62,-56.75 488.38,-56.75 488.38,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="426" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">src/view/TerrainView.h</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node8 -->
-<g id="edge8_Node000001_Node000008" class="edge">
-<title>Node1&#45;&gt;Node8</title>
-<g id="a_edge8_Node000001_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M307.23,-174.04C321.65,-156.26 342.36,-132.22 363,-113.5 378.08,-99.83 397.29,-86.5 410.51,-77.86"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="304.76,-171.52 301.25,-181.52 310.23,-175.9 304.76,-171.52"/>
+<!-- Node1&#45;&gt;Node7 -->
+<g id="edge14_Node000001_Node000007" class="edge">
+<title>Node1&#45;&gt;Node7</title>
+<g id="a_edge14_Node000001_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M325.68,-174.33C340.5,-157.06 361.1,-133.51 380,-113.5 392.02,-100.78 406.47,-86.71 415.93,-77.66"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="323.31,-171.71 319.48,-181.59 328.64,-176.26 323.31,-171.71"/>
+</a>
+</g>
+</g>
+<!-- Node11 -->
+<g id="Node000011" class="node">
+<title>Node11</title>
+<g id="a_Node000011"><a xlink:href="_sculpt_8cpp.html" target="_top" xlink:title="Sculpt brushes, sculpt offset layer and terrain ray picking (see Sculpt.h).">
+<polygon fill="white" stroke="#666666" points="516.88,-140.62 389.12,-140.62 389.12,-119.88 516.88,-119.88 516.88,-140.62"/>
+<text xml:space="preserve" text-anchor="middle" x="453" y="-127.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/sandbox/Sculpt.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node11 -->
+<g id="edge13_Node000001_Node000011" class="edge">
+<title>Node1&#45;&gt;Node11</title>
+<g id="a_edge13_Node000001_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M350.82,-177.85C377.75,-165.57 410.53,-150.62 431.58,-141.02"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="349.47,-174.62 341.83,-181.95 352.38,-180.99 349.47,-174.62"/>
 </a>
 </g>
 </g>
@@ -142,8 +142,8 @@ var sectionId = 'dynsection-1';
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M180.27,-108.98C153.08,-98.53 121.17,-86.26 99.47,-77.92"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="178.81,-112.17 189.4,-112.49 181.32,-105.63 178.81,-112.17"/>
+<path fill="none" stroke="#63b8ff" d="M192.43,-109.25C162.17,-98.75 126.43,-86.33 102.19,-77.92"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="191.27,-112.56 201.87,-112.53 193.57,-105.95 191.27,-112.56"/>
 </a>
 </g>
 </g>
@@ -160,8 +160,17 @@ var sectionId = 'dynsection-1';
 <g id="edge5_Node000002_Node000006" class="edge">
 <title>Node2&#45;&gt;Node6</title>
 <g id="a_edge5_Node000002_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M240.5,-102.27C242.91,-93.62 245.43,-84.57 247.26,-77.97"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="237.18,-101.16 237.87,-111.73 243.92,-103.04 237.18,-101.16"/>
+<path fill="none" stroke="#63b8ff" d="M250,-101.69C250,-93.21 250,-84.42 250,-77.97"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="246.5,-101.68 250,-111.68 253.5,-101.68 246.5,-101.68"/>
+</a>
+</g>
+</g>
+<!-- Node2&#45;&gt;Node7 -->
+<g id="edge6_Node000002_Node000007" class="edge">
+<title>Node2&#45;&gt;Node7</title>
+<g id="a_edge6_Node000002_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M307.57,-109.25C337.83,-98.75 373.57,-86.33 397.81,-77.92"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="306.43,-105.95 298.13,-112.53 308.73,-112.56 306.43,-105.95"/>
 </a>
 </g>
 </g>
@@ -201,73 +210,73 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node4 -->
-<g id="edge9_Node000008_Node000004" class="edge">
-<title>Node8&#45;&gt;Node4</title>
-<g id="a_edge9_Node000008_Node000004"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node4 -->
+<g id="edge7_Node000007_Node000004" class="edge">
+<title>Node7&#45;&gt;Node4</title>
+<g id="a_edge7_Node000007_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M380.96,-53.28C346.54,-43.47 299.8,-30.14 268.35,-21.17"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="379.64,-56.55 390.22,-55.92 381.56,-49.81 379.64,-56.55"/>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node5 -->
-<g id="edge10_Node000008_Node000005" class="edge">
-<title>Node8&#45;&gt;Node5</title>
-<g id="a_edge10_Node000008_Node000005"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node5 -->
+<g id="edge8_Node000007_Node000005" class="edge">
+<title>Node7&#45;&gt;Node5</title>
+<g id="a_edge8_Node000007_Node000005"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M352.33,-54.67C288.74,-44.78 197.84,-30.64 137.43,-21.24"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="351.56,-58.09 361.98,-56.17 352.64,-51.17 351.56,-58.09"/>
+</a>
+</g>
+</g>
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="_terrain_view_8cpp.html" target="_top" xlink:title="OpenGL terrain viewport (see TerrainView.h).">
+<polygon fill="white" stroke="#666666" points="456,-20.75 320,-20.75 320,0 456,0 456,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="388" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/view/TerrainView.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node8 -->
+<g id="edge9_Node000007_Node000008" class="edge">
+<title>Node7&#45;&gt;Node8</title>
+<g id="a_edge9_Node000007_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M412.65,-46.89C406.59,-38.16 399.69,-28.22 394.73,-21.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="409.77,-48.87 418.34,-55.09 415.52,-44.88 409.77,-48.87"/>
 </a>
 </g>
 </g>
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="_terrain_view_8cpp.html" target="_top" xlink:title="OpenGL terrain viewport (see TerrainView.h).">
-<polygon fill="white" stroke="#666666" points="456,-20.75 320,-20.75 320,0 456,0 456,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="388" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/view/TerrainView.cpp</text>
+<g id="a_Node000009"><a xlink:href="_terrain_view_sculpt_8cpp.html" target="_top" xlink:title="Sculpt mode of TerrainView: brush picking, hover ring and dab emission.">
+<polygon fill="white" stroke="#666666" points="640.38,-20.75 473.62,-20.75 473.62,0 640.38,0 640.38,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="557" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/view/TerrainViewSculpt.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node9 -->
-<g id="edge11_Node000008_Node000009" class="edge">
-<title>Node8&#45;&gt;Node9</title>
-<g id="a_edge11_Node000008_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M412.65,-46.89C406.59,-38.16 399.69,-28.22 394.73,-21.08"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="409.77,-48.87 418.34,-55.09 415.52,-44.88 409.77,-48.87"/>
+<!-- Node7&#45;&gt;Node9 -->
+<g id="edge10_Node000007_Node000009" class="edge">
+<title>Node7&#45;&gt;Node9</title>
+<g id="a_edge10_Node000007_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M459.86,-51.97C483.07,-42.27 513.26,-29.66 533.78,-21.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="458.69,-48.67 450.82,-55.75 461.39,-55.13 458.69,-48.67"/>
 </a>
 </g>
 </g>
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="_terrain_view_sculpt_8cpp.html" target="_top" xlink:title="Sculpt mode of TerrainView: brush picking, hover ring and dab emission.">
-<polygon fill="white" stroke="#666666" points="640.38,-20.75 473.62,-20.75 473.62,0 640.38,0 640.38,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="557" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/view/TerrainViewSculpt.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node8&#45;&gt;Node10 -->
-<g id="edge12_Node000008_Node000010" class="edge">
-<title>Node8&#45;&gt;Node10</title>
-<g id="a_edge12_Node000008_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M459.86,-51.97C483.07,-42.27 513.26,-29.66 533.78,-21.08"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="458.69,-48.67 450.82,-55.75 461.39,-55.13 458.69,-48.67"/>
-</a>
-</g>
-</g>
-<!-- Node11 -->
-<g id="Node000011" class="node">
-<title>Node11</title>
-<g id="a_Node000011"><a xlink:href="_terrain_view_walk_8cpp.html" target="_top" xlink:title="First&#45;person walk mode of TerrainView: input, physics tick and HUD.">
+<g id="a_Node000010"><a xlink:href="_terrain_view_walk_8cpp.html" target="_top" xlink:title="First&#45;person walk mode of TerrainView: input, physics tick and HUD.">
 <polygon fill="white" stroke="#666666" points="819.38,-20.75 658.62,-20.75 658.62,0 819.38,0 819.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="739" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/view/TerrainViewWalk.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node11 -->
-<g id="edge13_Node000008_Node000011" class="edge">
-<title>Node8&#45;&gt;Node11</title>
-<g id="a_edge13_Node000008_Node000011"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node10 -->
+<g id="edge11_Node000007_Node000010" class="edge">
+<title>Node7&#45;&gt;Node10</title>
+<g id="a_edge11_Node000007_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M493.64,-54.29C550.07,-44.42 629.56,-30.52 682.61,-21.24"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="493.06,-50.84 483.81,-56.01 494.26,-57.74 493.06,-50.84"/>
 </a>

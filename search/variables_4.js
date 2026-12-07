@@ -6,5 +6,9 @@ var searchData=
   ['erosioniterations_3',['erosionIterations',['../structterrain_1_1_layered_params.html#a271873127b4a5842262c38d656bb9b79',1,'terrain::LayeredParams']]],
   ['erosionradius_4',['erosionRadius',['../structterrain_1_1_hydraulic_params.html#a119d00316b039994ce652751e724ef39',1,'terrain::HydraulicParams']]],
   ['evaporatespeed_5',['evaporateSpeed',['../structterrain_1_1_hydraulic_params.html#a0b050a7abe684112451e3c197f6846ee',1,'terrain::HydraulicParams']]],
-  ['eyeheight_6',['eyeHeight',['../structterrain_1_1_walk_params.html#a256f1238c8d9e8f8678a0aecb1fc39b9',1,'terrain::WalkParams']]]
+  ['explosiondepth_6',['explosionDepth',['../structterrain_1_1_material_params.html#a1678b820c4547e67a452048334427f51',1,'terrain::MaterialParams']]],
+  ['explosionpressure_7',['explosionPressure',['../structterrain_1_1_material_params.html#a4b31a0c67f5f52bdac891dd00a0f5909',1,'terrain::MaterialParams']]],
+  ['explosionradius_8',['explosionRadius',['../structterrain_1_1_material_params.html#abce419c11ba2db20ad95e4e55e480984',1,'terrain::MaterialParams']]],
+  ['explosions_9',['explosions',['../structterrain_1_1_material_simulation_1_1_snapshot.html#a38f689ab40f3ba2ab4ed4ec5d57bd3b5',1,'terrain::MaterialSimulation::Snapshot']]],
+  ['eyeheight_10',['eyeHeight',['../structterrain_1_1_walk_params.html#a256f1238c8d9e8f8678a0aecb1fc39b9',1,'terrain::WalkParams']]]
 ];

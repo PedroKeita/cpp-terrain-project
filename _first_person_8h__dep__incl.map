@@ -1,31 +1,32 @@
 <map id="include/terrain&#45;generator/life/FirstPerson.h" name="include/terrain&#45;generator/life/FirstPerson.h">
-<area shape="rect" id="Node000001" title="Walking on a generated terrain: player physics, fleeing animals, flower picking." alt="" coords="632,5,815,50"/>
-<area shape="rect" id="Node000002" href="$_sculpt_8h.html" title="Direct 3D sculpting: brush dabs on a heightmap, a sculpt offset layer that survives regeneration,..." alt="" coords="472,98,655,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="674,57,602,100,600,95,669,59"/>
-<area shape="rect" id="Node000009" href="$_terrain_view_8h.html" title="Embedded OpenGL 3.3 terrain viewport with orbit camera." alt="" coords="672,199,838,227"/>
-<area shape="poly" id="edge16_Node000001_Node000009" title=" " alt="" coords="731,63,755,200,750,198,728,67"/>
+<area shape="rect" id="Node000001" title="Walking on a generated terrain: player physics, fleeing animals, flower picking." alt="" coords="553,5,736,50"/>
+<area shape="rect" id="Node000002" href="$_sculpt_8h.html" title="Direct 3D sculpting: brush dabs on a heightmap, a sculpt offset layer that survives regeneration,..." alt="" coords="553,98,736,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="646,63,647,99,642,96,643,68"/>
+<area shape="rect" id="Node000008" href="$_terrain_view_8h.html" title="Embedded OpenGL 3.3 terrain viewport with orbit camera." alt="" coords="449,283,616,311"/>
+<area shape="poly" id="edge17_Node000001_Node000008" title=" " alt="" coords="585,57,561,78,543,99,531,123,524,148,520,200,525,248,531,284,527,282,519,249,515,200,519,147,526,121,538,97,557,74,580,60"/>
 <area shape="rect" id="Node000013" href="$_first_person_8cpp.html" title="Player physics, fleeing animals and flower picking (see FirstPerson.h)." alt="" coords="760,106,929,134"/>
-<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="764,57,830,106,824,106,763,62"/>
-<area shape="rect" id="Node000003" href="$_material_simulation_8h.html" title="Runs a MaterialWorld on its own thread at a fixed rate." alt="" coords="182,191,403,235"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="482,149,358,193,356,188,486,147"/>
-<area shape="rect" id="Node000004" href="$_main_window_8h.html" title="Main application window: sketch canvas and live 3D terrain view side by side." alt="" coords="284,283,451,311"/>
-<area shape="poly" id="edge7_Node000002_Node000004" title=" " alt="" coords="519,150,468,193,417,242,380,285,376,281,413,238,464,189,515,153"/>
-<area shape="rect" id="Node000008" href="$_sculpt_8cpp.html" title="Sculpt brushes, sculpt offset layer and terrain ray picking (see Sculpt.h)." alt="" coords="478,199,648,227"/>
-<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="565,156,565,200,561,197,562,160"/>
-<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="623,147,730,199,725,199,622,152"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="323,244,358,283,353,282,321,249"/>
-<area shape="rect" id="Node000007" href="$_material_simulation_8cpp.html" title="Threaded MaterialWorld runner (see MaterialSimulation.h)." alt="" coords="5,283,260,311"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="234,244,159,285,157,280,239,241"/>
-<area shape="rect" id="Node000005" href="$_main_window_8cpp.html" title="Main window: semantic sketch canvas and embedded live 3D view." alt="" coords="336,359,518,387"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="389,321,419,359,414,358,386,326"/>
-<area shape="rect" id="Node000006" href="$_main_window_ui_8cpp.html" title="Layout of the main window: top bar, tool rail, sketch and 3D cards, status bar, themes." alt="" coords="712,359,910,387"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="462,311,734,358,729,359,462,317"/>
-<area shape="poly" id="edge10_Node000009_Node000005" title=" " alt="" coords="684,230,587,259,545,273,515,286,491,303,470,323,438,361,435,356,466,319,488,299,513,281,543,268,585,254,679,232"/>
-<area shape="poly" id="edge11_Node000009_Node000006" title=" " alt="" coords="854,221,883,230,912,242,938,259,959,282,965,296,964,310,957,322,946,332,913,349,875,361,874,356,911,344,943,328,953,318,959,308,960,297,954,285,934,263,909,247,882,235,853,226"/>
-<area shape="rect" id="Node000010" href="$_terrain_view_8cpp.html" title="OpenGL terrain viewport (see TerrainView.h)." alt="" coords="763,283,944,311"/>
-<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="783,234,841,284,836,282,782,239"/>
-<area shape="rect" id="Node000011" href="$_terrain_view_sculpt_8cpp.html" title="Sculpt mode of TerrainView: brush picking, hover ring and dab emission." alt="" coords="1019,283,1241,311"/>
-<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="831,228,1072,283,1067,283,830,233"/>
-<area shape="rect" id="Node000012" href="$_terrain_view_walk_8cpp.html" title="First&#45;person walk mode of TerrainView: input, physics tick and HUD." alt="" coords="525,283,740,311"/>
-<area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="726,235,653,285,651,280,721,237"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="706,54,818,106,813,106,706,59"/>
+<area shape="rect" id="Node000003" href="$_material_simulation_8h.html" title="Runs a MaterialWorld on its own thread at a fixed rate." alt="" coords="754,191,975,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="711,146,815,190,809,190,711,152"/>
+<area shape="rect" id="Node000004" href="$_main_window_8h.html" title="Main application window: sketch canvas and live 3D terrain view side by side." alt="" coords="924,283,1091,311"/>
+<area shape="poly" id="edge13_Node000002_Node000004" title=" " alt="" coords="751,140,824,145,883,143,909,145,936,152,962,166,989,189,1004,211,1011,237,1011,284,1007,281,1005,238,999,213,985,192,959,170,934,157,909,150,882,148,823,150,752,146"/>
+<area shape="poly" id="edge15_Node000002_Node000008" title=" " alt="" coords="589,150,567,171,549,192,540,215,535,240,533,284,529,281,529,239,534,214,545,189,563,167,584,153"/>
+<area shape="rect" id="Node000012" href="$_sculpt_8cpp.html" title="Sculpt brushes, sculpt offset layer and terrain ray picking (see Sculpt.h)." alt="" coords="559,199,730,227"/>
+<area shape="poly" id="edge14_Node000002_Node000012" title=" " alt="" coords="646,156,647,200,642,197,643,160"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="916,241,987,283,982,282,914,246"/>
+<area shape="rect" id="Node000007" href="$_material_simulation_8cpp.html" title="Threaded MaterialWorld runner (see MaterialSimulation.h)." alt="" coords="645,283,900,311"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="832,245,789,285,786,280,827,247"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="764,239,586,285,585,280,759,240"/>
+<area shape="rect" id="Node000005" href="$_main_window_8cpp.html" title="Main window: semantic sketch canvas and embedded live 3D view." alt="" coords="916,359,1098,387"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1009,325,1009,360,1005,357,1005,329"/>
+<area shape="rect" id="Node000006" href="$_main_window_ui_8cpp.html" title="Layout of the main window: top bar, tool rail, sketch and 3D cards, status bar, themes." alt="" coords="695,359,892,387"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="957,316,833,361,831,356,952,317"/>
+<area shape="poly" id="edge8_Node000008_Node000005" title=" " alt="" coords="632,311,924,358,919,359,631,316"/>
+<area shape="poly" id="edge9_Node000008_Node000006" title=" " alt="" coords="594,313,750,358,744,358,593,318"/>
+<area shape="rect" id="Node000009" href="$_terrain_view_8cpp.html" title="OpenGL terrain viewport (see TerrainView.h)." alt="" coords="490,359,671,387"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="551,322,574,360,570,358,548,326"/>
+<area shape="rect" id="Node000010" href="$_terrain_view_sculpt_8cpp.html" title="Sculpt mode of TerrainView: brush picking, hover ring and dab emission." alt="" coords="5,359,228,387"/>
+<area shape="poly" id="edge11_Node000008_Node000010" title=" " alt="" coords="443,317,192,361,191,356,442,312"/>
+<area shape="rect" id="Node000011" href="$_terrain_view_walk_8cpp.html" title="First&#45;person walk mode of TerrainView: input, physics tick and HUD." alt="" coords="252,359,466,387"/>
+<area shape="poly" id="edge12_Node000008_Node000011" title=" " alt="" coords="490,317,391,361,389,356,485,318"/>
 </map>

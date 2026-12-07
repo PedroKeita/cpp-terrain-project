@@ -136,371 +136,379 @@ $(function(){initNavTree('_main_window_8cpp_source.html','',''); });
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keyword">constexpr</span> <span class="keywordtype">double</span> kSculptRadiusPerBrushPx = 1.5;  </div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">constexpr</span> <span class="keywordtype">float</span> kPourPerDab = 0.6f;     </div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="keyword">constexpr</span> <span class="keywordtype">float</span> kRemovePerDab = 1.5f;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword">constexpr</span> <span class="keywordtype">int</span> kFrameIntervalMs = 33;    </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">struct </span>GenerationResult {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    Eigen::MatrixXd heights;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordtype">double</span> seaLevel = 0.0;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    QString error;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>};</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keywordtype">void</span> writePng16(<span class="keyword">const</span> QString&amp; path, <span class="keyword">const</span> Eigen::MatrixXd&amp; heights) {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keyword">const</span> std::vector&lt;std::uint16_t&gt; samples = <a class="code hl_function" href="namespaceterrain.html#aa4bf11d6867fa2de31fb4bd158aaf027">terrain::toUint16</a>(heights);</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> rows = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(heights.rows()), cols = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(heights.cols());</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    QImage image(cols, rows, QImage::Format_Grayscale16);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> y = 0; y &lt; rows; ++y) {</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keyword">auto</span>* line = <span class="keyword">reinterpret_cast&lt;</span>quint16*<span class="keyword">&gt;</span>(image.scanLine(y));</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> x = 0; x &lt; cols; ++x) line[x] = samples[static_cast&lt;std::size_t&gt;(y) * cols + x];</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    }</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordflow">if</span> (!image.save(path, <span class="stringliteral">&quot;PNG&quot;</span>)) <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Could not write &quot;</span> + path.toStdString());</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>}</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="keywordtype">void</span> exportTerrain(<span class="keyword">const</span> QString&amp; path, <span class="keyword">const</span> Eigen::MatrixXd&amp; heights) {</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keyword">const</span> QString suffix = QFileInfo(path).suffix().toLower();</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keyword">const</span> std::string file = QFile::encodeName(path).toStdString();</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordflow">if</span> (suffix == <span class="stringliteral">&quot;png&quot;</span>) writePng16(path, heights);</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (suffix == <span class="stringliteral">&quot;raw&quot;</span>) <a class="code hl_function" href="namespaceterrain.html#a487a055e82b2768703a661903e03ba4c">terrain::writeRaw16</a>(file, heights);</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (suffix == <span class="stringliteral">&quot;pgm&quot;</span>) <a class="code hl_function" href="namespaceterrain.html#a5ab6232320f9ab1082892ac71eea7856">terrain::writePgm16</a>(file, heights);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (suffix == <span class="stringliteral">&quot;obj&quot;</span>) <a class="code hl_function" href="namespaceterrain.html#acfa601f5edda80c23fd61f0540b80eb8">terrain::writeObj</a>(file, <a class="code hl_function" href="namespaceterrain.html#a1fc754ef3c2c934d81cc67d143e95c67">terrain::buildTerrainMesh</a>(heights));</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">else</span> <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Unsupported export format: .&quot;</span> + suffix.toStdString());</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>}</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>} <span class="comment">// namespace</span></div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
-<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">   88</a></span><a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow::MainWindow</a>(QWidget* parent) : QMainWindow(parent) {</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    paintWidget = <span class="keyword">new</span> <a class="code hl_class" href="class_paint_widget.html">PaintWidget</a>();</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    terrainView = <span class="keyword">new</span> <a class="code hl_class" href="class_terrain_view.html">TerrainView</a>();</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    terrainView-&gt;setSunAzimuth(<a class="code hl_variable" href="namespaceui.html#a3f12102663dbae68a852dba5b5ff493e">ui::kDefaultSunAzimuth</a>);</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    buildUi();</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    updateSeedLabel();</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    applyTheme(QSettings().value(<span class="stringliteral">&quot;ui/darkTheme&quot;</span>, <span class="keyword">true</span>).toBool());</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    liveTimer = <span class="keyword">new</span> QTimer(<span class="keyword">this</span>);</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    liveTimer-&gt;setSingleShot(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    liveTimer-&gt;setInterval(<a class="code hl_variable" href="namespaceui.html#a5cc87980446a46fb50a7e08097e02f9d">ui::kLiveDelayMs</a>);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    connect(liveTimer, &amp;QTimer::timeout, <span class="keyword">this</span>, &amp;<a class="code hl_slot" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">MainWindow::onGenerateTerrain</a>);</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    connect(paintWidget, &amp;<a class="code hl_signal" href="class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f">PaintWidget::sketchChanged</a>, <span class="keyword">this</span>, &amp;<a class="code hl_slot" href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">MainWindow::onSketchChanged</a>);</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    connect(paintWidget, &amp;<a class="code hl_signal" href="class_paint_widget.html#ad1b6e4304ad1a8273bc6a15daea54c53">PaintWidget::decorChanged</a>, <span class="keyword">this</span>, &amp;<a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">MainWindow::onDecorChanged</a>);</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    connect(paintWidget, &amp;<a class="code hl_signal" href="class_paint_widget.html#ab3e792506a6f943adfe8d3389e44c788">PaintWidget::brushSizeRequested</a>, brushSlider, &amp;QSlider::setValue);</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    connect(paintWidget, &amp;<a class="code hl_signal" href="class_paint_widget.html#a6a4720ae374c7bee66bc9e88a010cd96">PaintWidget::historyChanged</a>, <span class="keyword">this</span>, &amp;MainWindow::updateHistoryButtons);</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    connect(terrainView, &amp;<a class="code hl_signal" href="class_terrain_view.html#aca38efa897695061a745eda9f29c4841">TerrainView::sculptStrokeStarted</a>, <span class="keyword">this</span>, &amp;MainWindow::beginSculptStroke);</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    connect(terrainView, &amp;<a class="code hl_signal" href="class_terrain_view.html#a9baa164b0fc7ec2fd9a07523f09d06d0">TerrainView::sculptDab</a>, <span class="keyword">this</span>, &amp;<a class="code hl_slot" href="class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e">MainWindow::onSculptDab</a>);</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    connect(terrainView, &amp;<a class="code hl_signal" href="class_terrain_view.html#a4c6a214724fc954403f19a4f085317e2">TerrainView::sculptStrokeFinished</a>, <span class="keyword">this</span>, [<span class="keyword">this</span>] {</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keywordflow">if</span> (!materialBrushActive) <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">onDecorChanged</a>();</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    });</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    connect(terrainView, &amp;<a class="code hl_signal" href="class_terrain_view.html#a354d249f1cb75f8bab3ef99f01c3e65d">TerrainView::materialDab</a>, <span class="keyword">this</span>, &amp;<a class="code hl_slot" href="class_main_window.html#a5dfab49d00f35412150d26b8e5ac6ba0">MainWindow::onMaterialDab</a>);</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    simulationTimer = <span class="keyword">new</span> QTimer(<span class="keyword">this</span>);</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    simulationTimer-&gt;setInterval(kFrameIntervalMs);</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    connect(simulationTimer, &amp;QTimer::timeout, <span class="keyword">this</span>, &amp;MainWindow::showSimulationFrame);</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    installShortcuts();</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    setWindowTitle(<span class="stringliteral">&quot;Terrain Sketch&quot;</span>);</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    resize(1440, 860);</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>}</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword">constexpr</span> <span class="keywordtype">float</span> kCoverPerDab = 1.0f;    </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keyword">constexpr</span> <span class="keywordtype">int</span> kFrameIntervalMs = 33;    </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">struct </span>GenerationResult {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    Eigen::MatrixXd heights;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">double</span> seaLevel = 0.0;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    QString error;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>};</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keywordtype">void</span> writePng16(<span class="keyword">const</span> QString&amp; path, <span class="keyword">const</span> Eigen::MatrixXd&amp; heights) {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keyword">const</span> std::vector&lt;std::uint16_t&gt; samples = <a class="code hl_function" href="namespaceterrain.html#aa4bf11d6867fa2de31fb4bd158aaf027">terrain::toUint16</a>(heights);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> rows = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(heights.rows()), cols = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(heights.cols());</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    QImage image(cols, rows, QImage::Format_Grayscale16);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> y = 0; y &lt; rows; ++y) {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keyword">auto</span>* line = <span class="keyword">reinterpret_cast&lt;</span>quint16*<span class="keyword">&gt;</span>(image.scanLine(y));</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> x = 0; x &lt; cols; ++x) line[x] = samples[static_cast&lt;std::size_t&gt;(y) * cols + x];</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">if</span> (!image.save(path, <span class="stringliteral">&quot;PNG&quot;</span>)) <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Could not write &quot;</span> + path.toStdString());</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keywordtype">void</span> exportTerrain(<span class="keyword">const</span> QString&amp; path, <span class="keyword">const</span> Eigen::MatrixXd&amp; heights) {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keyword">const</span> QString suffix = QFileInfo(path).suffix().toLower();</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keyword">const</span> std::string file = QFile::encodeName(path).toStdString();</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">if</span> (suffix == <span class="stringliteral">&quot;png&quot;</span>) writePng16(path, heights);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (suffix == <span class="stringliteral">&quot;raw&quot;</span>) <a class="code hl_function" href="namespaceterrain.html#a487a055e82b2768703a661903e03ba4c">terrain::writeRaw16</a>(file, heights);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (suffix == <span class="stringliteral">&quot;pgm&quot;</span>) <a class="code hl_function" href="namespaceterrain.html#a5ab6232320f9ab1082892ac71eea7856">terrain::writePgm16</a>(file, heights);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (suffix == <span class="stringliteral">&quot;obj&quot;</span>) <a class="code hl_function" href="namespaceterrain.html#acfa601f5edda80c23fd61f0540b80eb8">terrain::writeObj</a>(file, <a class="code hl_function" href="namespaceterrain.html#a1fc754ef3c2c934d81cc67d143e95c67">terrain::buildTerrainMesh</a>(heights));</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">else</span> <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Unsupported export format: .&quot;</span> + suffix.toStdString());</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>}</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="foldopen" id="foldopen00089" data-start="{" data-end="}">
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">   89</a></span><a class="code hl_function" href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow::MainWindow</a>(QWidget* parent) : QMainWindow(parent) {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    paintWidget = <span class="keyword">new</span> <a class="code hl_class" href="class_paint_widget.html">PaintWidget</a>();</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    terrainView = <span class="keyword">new</span> <a class="code hl_class" href="class_terrain_view.html">TerrainView</a>();</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    terrainView-&gt;setSunAzimuth(<a class="code hl_variable" href="namespaceui.html#a3f12102663dbae68a852dba5b5ff493e">ui::kDefaultSunAzimuth</a>);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    buildUi();</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    updateSeedLabel();</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    applyTheme(QSettings().value(<span class="stringliteral">&quot;ui/darkTheme&quot;</span>, <span class="keyword">true</span>).toBool());</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    liveTimer = <span class="keyword">new</span> QTimer(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    liveTimer-&gt;setSingleShot(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    liveTimer-&gt;setInterval(<a class="code hl_variable" href="namespaceui.html#a5cc87980446a46fb50a7e08097e02f9d">ui::kLiveDelayMs</a>);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    connect(liveTimer, &amp;QTimer::timeout, <span class="keyword">this</span>, &amp;<a class="code hl_slot" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">MainWindow::onGenerateTerrain</a>);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    connect(paintWidget, &amp;<a class="code hl_signal" href="class_paint_widget.html#a5bbd66b16e8a2fecd17f9ca94434620f">PaintWidget::sketchChanged</a>, <span class="keyword">this</span>, &amp;<a class="code hl_slot" href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">MainWindow::onSketchChanged</a>);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    connect(paintWidget, &amp;<a class="code hl_signal" href="class_paint_widget.html#ad1b6e4304ad1a8273bc6a15daea54c53">PaintWidget::decorChanged</a>, <span class="keyword">this</span>, &amp;<a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">MainWindow::onDecorChanged</a>);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    connect(paintWidget, &amp;<a class="code hl_signal" href="class_paint_widget.html#ab3e792506a6f943adfe8d3389e44c788">PaintWidget::brushSizeRequested</a>, brushSlider, &amp;QSlider::setValue);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    connect(paintWidget, &amp;<a class="code hl_signal" href="class_paint_widget.html#a6a4720ae374c7bee66bc9e88a010cd96">PaintWidget::historyChanged</a>, <span class="keyword">this</span>, &amp;MainWindow::updateHistoryButtons);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    connect(terrainView, &amp;<a class="code hl_signal" href="class_terrain_view.html#aca38efa897695061a745eda9f29c4841">TerrainView::sculptStrokeStarted</a>, <span class="keyword">this</span>, &amp;MainWindow::beginSculptStroke);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    connect(terrainView, &amp;<a class="code hl_signal" href="class_terrain_view.html#a9baa164b0fc7ec2fd9a07523f09d06d0">TerrainView::sculptDab</a>, <span class="keyword">this</span>, &amp;<a class="code hl_slot" href="class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e">MainWindow::onSculptDab</a>);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    connect(terrainView, &amp;<a class="code hl_signal" href="class_terrain_view.html#a4c6a214724fc954403f19a4f085317e2">TerrainView::sculptStrokeFinished</a>, <span class="keyword">this</span>, [<span class="keyword">this</span>] {</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keywordflow">if</span> (!materialBrushActive) <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">onDecorChanged</a>();</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    });</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    connect(terrainView, &amp;<a class="code hl_signal" href="class_terrain_view.html#a354d249f1cb75f8bab3ef99f01c3e65d">TerrainView::materialDab</a>, <span class="keyword">this</span>, &amp;<a class="code hl_slot" href="class_main_window.html#a5dfab49d00f35412150d26b8e5ac6ba0">MainWindow::onMaterialDab</a>);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    simulationTimer = <span class="keyword">new</span> QTimer(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    simulationTimer-&gt;setInterval(kFrameIntervalMs);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    connect(simulationTimer, &amp;QTimer::timeout, <span class="keyword">this</span>, &amp;MainWindow::showSimulationFrame);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    installShortcuts();</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    setWindowTitle(<span class="stringliteral">&quot;Terrain Sketch&quot;</span>);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    resize(1440, 860);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>}</div>
 </div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
-<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="class_main_window.html#a1f7d2c56410fc1bfa135bb907d43313f">  119</a></span><a class="code hl_function" href="class_main_window.html#a1f7d2c56410fc1bfa135bb907d43313f">MainWindow::~MainWindow</a>() {</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="comment">// The worker captures this window; let it finish before members are destroyed.</span></div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordflow">if</span> (worker) worker-&gt;wait();</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>}</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="foldopen" id="foldopen00120" data-start="{" data-end="}">
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="class_main_window.html#a1f7d2c56410fc1bfa135bb907d43313f">  120</a></span><a class="code hl_function" href="class_main_window.html#a1f7d2c56410fc1bfa135bb907d43313f">MainWindow::~MainWindow</a>() {</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="comment">// The worker captures this window; let it finish before members are destroyed.</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordflow">if</span> (worker) worker-&gt;wait();</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>}</div>
 </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="keywordtype">void</span> MainWindow::selectBrush(<span class="keywordtype">int</span> <span class="keywordtype">id</span>) {</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keyword">const</span> <span class="keyword">auto</span> type = <span class="keyword">static_cast&lt;</span><a class="code hl_enumeration" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5feca">terrain::BrushType</a><span class="keyword">&gt;</span>(id);</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> life = type == <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa472a15a57fdecd29c72a0224f2069582">terrain::BrushType::Flowers</a> || type == <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa572b2541c97aec9d07ca45dad125559b">terrain::BrushType::Sheep</a> ||</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>                      type == <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa529ab9b63ee5a372145f878078cddfee">terrain::BrushType::Deer</a>;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordflow">if</span> (life) lifeToggle-&gt;setChecked(<span class="keyword">true</span>);  <span class="comment">// reveal the Life group when picked by shortcut</span></div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">if</span> (QAbstractButton* button = brushGroup-&gt;button(<span class="keywordtype">id</span>)) button-&gt;setChecked(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    paintWidget-&gt;<a class="code hl_function" href="class_paint_widget.html#a1730307dae0541260bc0e0a3a5a227a7">setBrush</a>(<span class="keyword">static_cast&lt;</span><a class="code hl_enumeration" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5feca">terrain::BrushType</a><span class="keyword">&gt;</span>(<span class="keywordtype">id</span>));</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>}</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="keywordtype">void</span> MainWindow::installShortcuts() {</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keyword">auto</span> bind = [<span class="keyword">this</span>](<span class="keyword">const</span> QKeySequence&amp; keys, <span class="keyword">auto</span> slot) {</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        connect(<span class="keyword">new</span> QShortcut(keys, <span class="keyword">this</span>), &amp;QShortcut::activated, <span class="keyword">this</span>, slot);</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    };</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    bind(QKeySequence::Undo, [<span class="keyword">this</span>] { <a class="code hl_slot" href="class_main_window.html#a7ed53c4e1d2bf9321ed5df917b55d40a">undo</a>(); });</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    bind(QKeySequence::Redo, [<span class="keyword">this</span>] { <a class="code hl_slot" href="class_main_window.html#a21b622c0f1855274d69f32421f10b251">redo</a>(); });</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    bind(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Z), [<span class="keyword">this</span>] { <a class="code hl_slot" href="class_main_window.html#a21b622c0f1855274d69f32421f10b251">redo</a>(); });</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    bind(QKeySequence(Qt::Key_T), [<span class="keyword">this</span>] { terrainView-&gt;setSculptMode(!terrainView-&gt;isSculpting()); });</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    bind(QKeySequence(Qt::Key_P), [<span class="keyword">this</span>] { playButton-&gt;click(); });</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    bind(QKeySequence(Qt::Key_BracketLeft), [<span class="keyword">this</span>] { brushSlider-&gt;setValue(brushSlider-&gt;value() - 2); });</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    bind(QKeySequence(Qt::Key_BracketRight), [<span class="keyword">this</span>] { brushSlider-&gt;setValue(brushSlider-&gt;value() + 2); });</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    bind(QKeySequence(Qt::Key_G), [<span class="keyword">this</span>] { <a class="code hl_slot" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">onGenerateTerrain</a>(); });</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    bind(QKeySequence(Qt::Key_N), [<span class="keyword">this</span>] { <a class="code hl_slot" href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">onNewSeed</a>(); });</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    bind(QKeySequence(Qt::Key_F), [<span class="keyword">this</span>] { terrainView-&gt;setWalkMode(!terrainView-&gt;isWalking()); });</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keyword">const</span> <a class="code hl_enumeration" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5feca">terrain::BrushType</a> order[] = {<a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaae9eeca48aa5cccacde08760c6ec9dd5a">terrain::BrushType::Ridge</a>, <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa6c92ef33cb2e34237d16fdf3d1a907ee">terrain::BrushType::Valley</a>,</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>                                        <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa5cf2a054cb658beb406d3e4c02ae3c4e">terrain::BrushType::Plateau</a>, <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa27634ff8002b12e75d98e07ccd005d18">terrain::BrushType::Water</a>,</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>                                        <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa1432aab1d005218c17376fbee5b3c894">terrain::BrushType::Eraser</a>, <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa472a15a57fdecd29c72a0224f2069582">terrain::BrushType::Flowers</a>,</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                                        <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa572b2541c97aec9d07ca45dad125559b">terrain::BrushType::Sheep</a>, <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa529ab9b63ee5a372145f878078cddfee">terrain::BrushType::Deer</a>};</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; static_cast&lt;int&gt;(std::size(order)); ++i) {</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> <span class="keywordtype">id</span> = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(order[i]);</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        bind(QKeySequence(Qt::Key_1 + i), [<span class="keyword">this</span>, <span class="keywordtype">id</span>] { selectBrush(<span class="keywordtype">id</span>); });</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    }</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>}</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
-<div class="foldopen" id="foldopen00158" data-start="{" data-end="}">
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="class_main_window.html#a655858da1524804a26d80fef56969c48">  158</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a655858da1524804a26d80fef56969c48">MainWindow::onBrushSizeChanged</a>(<span class="keywordtype">int</span> size) {</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    paintWidget-&gt;setBrushSize(size);</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    terrainView-&gt;setSculptRadius(size * kSculptRadiusPerBrushPx);</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    brushLabel-&gt;setText(QString::number(size) + <span class="stringliteral">&quot;px&quot;</span>);</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>}</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="keywordtype">void</span> MainWindow::selectBrush(<span class="keywordtype">int</span> <span class="keywordtype">id</span>) {</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keyword">const</span> <span class="keyword">auto</span> type = <span class="keyword">static_cast&lt;</span><a class="code hl_enumeration" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5feca">terrain::BrushType</a><span class="keyword">&gt;</span>(id);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> life = type == <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa472a15a57fdecd29c72a0224f2069582">terrain::BrushType::Flowers</a> || type == <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa572b2541c97aec9d07ca45dad125559b">terrain::BrushType::Sheep</a> ||</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>                      type == <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa529ab9b63ee5a372145f878078cddfee">terrain::BrushType::Deer</a>;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">if</span> (life) lifeToggle-&gt;setChecked(<span class="keyword">true</span>);  <span class="comment">// reveal the Life group when picked by shortcut</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordflow">if</span> (QAbstractButton* button = brushGroup-&gt;button(<span class="keywordtype">id</span>)) button-&gt;setChecked(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    paintWidget-&gt;<a class="code hl_function" href="class_paint_widget.html#a1730307dae0541260bc0e0a3a5a227a7">setBrush</a>(<span class="keyword">static_cast&lt;</span><a class="code hl_enumeration" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5feca">terrain::BrushType</a><span class="keyword">&gt;</span>(<span class="keywordtype">id</span>));</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>}</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="keywordtype">void</span> MainWindow::installShortcuts() {</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keyword">auto</span> bind = [<span class="keyword">this</span>](<span class="keyword">const</span> QKeySequence&amp; keys, <span class="keyword">auto</span> slot) {</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        connect(<span class="keyword">new</span> QShortcut(keys, <span class="keyword">this</span>), &amp;QShortcut::activated, <span class="keyword">this</span>, slot);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    };</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    bind(QKeySequence::Undo, [<span class="keyword">this</span>] { <a class="code hl_slot" href="class_main_window.html#a7ed53c4e1d2bf9321ed5df917b55d40a">undo</a>(); });</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    bind(QKeySequence::Redo, [<span class="keyword">this</span>] { <a class="code hl_slot" href="class_main_window.html#a21b622c0f1855274d69f32421f10b251">redo</a>(); });</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    bind(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Z), [<span class="keyword">this</span>] { <a class="code hl_slot" href="class_main_window.html#a21b622c0f1855274d69f32421f10b251">redo</a>(); });</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    bind(QKeySequence(Qt::Key_T), [<span class="keyword">this</span>] { terrainView-&gt;setSculptMode(!terrainView-&gt;isSculpting()); });</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    bind(QKeySequence(Qt::Key_P), [<span class="keyword">this</span>] { playButton-&gt;click(); });</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    bind(QKeySequence(Qt::Key_BracketLeft), [<span class="keyword">this</span>] { brushSlider-&gt;setValue(brushSlider-&gt;value() - 2); });</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    bind(QKeySequence(Qt::Key_BracketRight), [<span class="keyword">this</span>] { brushSlider-&gt;setValue(brushSlider-&gt;value() + 2); });</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    bind(QKeySequence(Qt::Key_G), [<span class="keyword">this</span>] { <a class="code hl_slot" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">onGenerateTerrain</a>(); });</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    bind(QKeySequence(Qt::Key_N), [<span class="keyword">this</span>] { <a class="code hl_slot" href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">onNewSeed</a>(); });</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    bind(QKeySequence(Qt::Key_F), [<span class="keyword">this</span>] { terrainView-&gt;setWalkMode(!terrainView-&gt;isWalking()); });</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keyword">const</span> <a class="code hl_enumeration" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5feca">terrain::BrushType</a> order[] = {<a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaae9eeca48aa5cccacde08760c6ec9dd5a">terrain::BrushType::Ridge</a>, <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa6c92ef33cb2e34237d16fdf3d1a907ee">terrain::BrushType::Valley</a>,</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>                                        <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa5cf2a054cb658beb406d3e4c02ae3c4e">terrain::BrushType::Plateau</a>, <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa27634ff8002b12e75d98e07ccd005d18">terrain::BrushType::Water</a>,</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                                        <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa1432aab1d005218c17376fbee5b3c894">terrain::BrushType::Eraser</a>, <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa472a15a57fdecd29c72a0224f2069582">terrain::BrushType::Flowers</a>,</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                                        <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa572b2541c97aec9d07ca45dad125559b">terrain::BrushType::Sheep</a>, <a class="code hl_enumvalue" href="namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa529ab9b63ee5a372145f878078cddfee">terrain::BrushType::Deer</a>};</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; static_cast&lt;int&gt;(std::size(order)); ++i) {</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> <span class="keywordtype">id</span> = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(order[i]);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        bind(QKeySequence(Qt::Key_1 + i), [<span class="keyword">this</span>, <span class="keywordtype">id</span>] { selectBrush(<span class="keywordtype">id</span>); });</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    }</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>}</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="foldopen" id="foldopen00159" data-start="{" data-end="}">
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="class_main_window.html#a655858da1524804a26d80fef56969c48">  159</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a655858da1524804a26d80fef56969c48">MainWindow::onBrushSizeChanged</a>(<span class="keywordtype">int</span> size) {</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    paintWidget-&gt;setBrushSize(size);</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    terrainView-&gt;setSculptRadius(size * kSculptRadiusPerBrushPx);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    brushLabel-&gt;setText(QString::number(size) + <span class="stringliteral">&quot;px&quot;</span>);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>}</div>
 </div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
-<div class="foldopen" id="foldopen00164" data-start="{" data-end="}">
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="class_main_window.html#a6a3e159010041727a2a4e85a121ad735">  164</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a6a3e159010041727a2a4e85a121ad735">MainWindow::onErosionChanged</a>(<span class="keywordtype">int</span> value) {</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    erosionLabel-&gt;setText(QString::number(value / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="namespaceui.html#a41c00ffa01fbb31bae600cacf1989e2b">ui::kErosionSteps</a>), <span class="charliteral">&#39;f&#39;</span>, 1) + <span class="stringliteral">&quot;x&quot;</span>);</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>}</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="foldopen" id="foldopen00165" data-start="{" data-end="}">
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="class_main_window.html#a6a3e159010041727a2a4e85a121ad735">  165</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a6a3e159010041727a2a4e85a121ad735">MainWindow::onErosionChanged</a>(<span class="keywordtype">int</span> value) {</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    erosionLabel-&gt;setText(QString::number(value / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="namespaceui.html#a41c00ffa01fbb31bae600cacf1989e2b">ui::kErosionSteps</a>), <span class="charliteral">&#39;f&#39;</span>, 1) + <span class="stringliteral">&quot;x&quot;</span>);</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>}</div>
 </div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
-<div class="foldopen" id="foldopen00168" data-start="{" data-end="}">
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">  168</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">MainWindow::onDecorChanged</a>() {</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordflow">if</span> (lastHeights.size() == 0) <span class="keywordflow">return</span>;  <span class="comment">// shown once the first terrain is generated</span></div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structterrain_1_1_decor_request.html">terrain::DecorRequest</a> request = paintWidget-&gt;decorations(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(lastHeights.rows()));</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    terrainView-&gt;setDecorations(<a class="code hl_function" href="namespaceterrain.html#a72dc85af4c710204415ec43b09bdff9c">terrain::placeDecorations</a>(lastHeights, lastSeaLevel, request, seed));</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>}</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
+<div class="foldopen" id="foldopen00169" data-start="{" data-end="}">
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno"><a class="line" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">  169</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">MainWindow::onDecorChanged</a>() {</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keywordflow">if</span> (lastHeights.size() == 0) <span class="keywordflow">return</span>;  <span class="comment">// shown once the first terrain is generated</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structterrain_1_1_decor_request.html">terrain::DecorRequest</a> request = paintWidget-&gt;decorations(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(lastHeights.rows()));</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    terrainView-&gt;setDecorations(<a class="code hl_function" href="namespaceterrain.html#a72dc85af4c710204415ec43b09bdff9c">terrain::placeDecorations</a>(lastHeights, lastSeaLevel, request, seed));</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>}</div>
 </div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
-<div class="foldopen" id="foldopen00174" data-start="{" data-end="}">
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">  174</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">MainWindow::onNewSeed</a>() {</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    seed = QRandomGenerator::global()-&gt;bounded(1u, 1000000u);</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    updateSeedLabel();</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <a class="code hl_slot" href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">onSketchChanged</a>();</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>}</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
+<div class="foldopen" id="foldopen00175" data-start="{" data-end="}">
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">  175</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">MainWindow::onNewSeed</a>() {</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    seed = QRandomGenerator::global()-&gt;bounded(1u, 1000000u);</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    updateSeedLabel();</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <a class="code hl_slot" href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">onSketchChanged</a>();</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>}</div>
 </div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="keywordtype">void</span> MainWindow::updateSeedLabel() {</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    seedLabel-&gt;setText(QString(<span class="stringliteral">&quot;Seed: %1&quot;</span>).arg(seed));</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>}</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
-<div class="foldopen" id="foldopen00184" data-start="{" data-end="}">
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno"><a class="line" href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">  184</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">MainWindow::onSketchChanged</a>() {</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="keywordflow">if</span> (livePreviewBox-&gt;isChecked()) liveTimer-&gt;start();  <span class="comment">// restarts the debounce window</span></div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>}</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="keywordtype">void</span> MainWindow::updateSeedLabel() {</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    seedLabel-&gt;setText(QString(<span class="stringliteral">&quot;Seed: %1&quot;</span>).arg(seed));</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>}</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
+<div class="foldopen" id="foldopen00185" data-start="{" data-end="}">
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">  185</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">MainWindow::onSketchChanged</a>() {</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keywordflow">if</span> (livePreviewBox-&gt;isChecked()) liveTimer-&gt;start();  <span class="comment">// restarts the debounce window</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>}</div>
 </div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
-<div class="foldopen" id="foldopen00188" data-start="{" data-end="}">
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">  188</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">MainWindow::onGenerateTerrain</a>() {</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keywordflow">if</span> (worker) {  <span class="comment">// coalesce: run once more after the current generation</span></div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        regenerateQueued = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    }</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keywordflow">if</span> (paintWidget-&gt;isEmpty()) {</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        statusLabel-&gt;setText(<span class="stringliteral">&quot;Draw at least one stroke (e.g. a ridge)&quot;</span>);</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    }</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> usedSeed = seed;</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    runGeneration(<a class="code hl_variable" href="namespaceui.html#acb6786d6f432178609f32e95080c651a">ui::kTerrainSize</a>, {}, [<span class="keyword">this</span>, usedSeed](<span class="keyword">const</span> Eigen::MatrixXd&amp; heights, <span class="keywordtype">double</span> seaLevel) {</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        baseHeights = heights;</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        lastSeaLevel = seaLevel;</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        showTerrain();</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">onDecorChanged</a>();</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        statusLabel-&gt;setText(QString(<span class="stringliteral">&quot;Seed %1 - drag to orbit, wheel to zoom&quot;</span>).arg(usedSeed));</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    });</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>}</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> </div>
+<div class="foldopen" id="foldopen00189" data-start="{" data-end="}">
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">  189</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">MainWindow::onGenerateTerrain</a>() {</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordflow">if</span> (worker) {  <span class="comment">// coalesce: run once more after the current generation</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        regenerateQueued = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    }</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keywordflow">if</span> (paintWidget-&gt;isEmpty()) {</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        statusLabel-&gt;setText(<span class="stringliteral">&quot;Draw at least one stroke (e.g. a ridge)&quot;</span>);</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    }</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> usedSeed = seed;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    runGeneration(<a class="code hl_variable" href="namespaceui.html#acb6786d6f432178609f32e95080c651a">ui::kTerrainSize</a>, {}, [<span class="keyword">this</span>, usedSeed](<span class="keyword">const</span> Eigen::MatrixXd&amp; heights, <span class="keywordtype">double</span> seaLevel) {</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        baseHeights = heights;</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        lastSeaLevel = seaLevel;</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        showTerrain();</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">onDecorChanged</a>();</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        statusLabel-&gt;setText(QString(<span class="stringliteral">&quot;Seed %1 - drag to orbit, wheel to zoom&quot;</span>).arg(usedSeed));</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    });</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>}</div>
 </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
-<div class="foldopen" id="foldopen00207" data-start="{" data-end="}">
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3">  207</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3">MainWindow::onExport</a>() {</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <span class="keywordflow">if</span> (worker) {</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        statusLabel-&gt;setText(<span class="stringliteral">&quot;Wait for the current generation to finish, then export&quot;</span>);</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    }</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keywordflow">if</span> (paintWidget-&gt;isEmpty()) {</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>        QMessageBox::information(<span class="keyword">this</span>, <span class="stringliteral">&quot;Nothing to export&quot;</span>, <span class="stringliteral">&quot;Draw a terrain before exporting.&quot;</span>);</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    }</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="keyword">const</span> QString path = QFileDialog::getSaveFileName(</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        <span class="keyword">this</span>, <span class="stringliteral">&quot;Export terrain&quot;</span>, <span class="stringliteral">&quot;terrain.png&quot;</span>,</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        <span class="stringliteral">&quot;16-bit PNG heightmap (*.png);;Unity RAW 16-bit (*.raw);;16-bit PGM heightmap (*.pgm);;OBJ mesh (*.obj)&quot;</span>);</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <span class="keywordflow">if</span> (path.isEmpty()) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keyword">const</span> QStringList sizes = {<span class="stringliteral">&quot;257&quot;</span>, <span class="stringliteral">&quot;513&quot;</span>, <span class="stringliteral">&quot;1025&quot;</span>};</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keywordtype">bool</span> ok = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keyword">const</span> QString choice = QInputDialog::getItem(</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        <span class="keyword">this</span>, <span class="stringliteral">&quot;Export resolution&quot;</span>,</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        <span class="stringliteral">&quot;Heightmap size in cells (Unity prefers 2^n + 1; larger takes longer):&quot;</span>, sizes, 1, <span class="keyword">false</span>, &amp;ok);</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="keywordflow">if</span> (!ok) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span> </div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <span class="keyword">auto</span> writer = [path, offset = sculptOffset](<span class="keyword">const</span> Eigen::MatrixXd&amp; heights) {</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        exportTerrain(path, <a class="code hl_function" href="namespaceterrain.html#ad3c25e469231dc03f3e74890263f2304">terrain::withSculpt</a>(heights, offset));</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    };</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    runGeneration(choice.toInt(), writer, [<span class="keyword">this</span>, path](<span class="keyword">const</span> Eigen::MatrixXd&amp;, <span class="keywordtype">double</span>) {</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        statusLabel-&gt;setText(<span class="stringliteral">&quot;Exported &quot;</span> + QFileInfo(path).fileName());</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    });</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>}</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
+<div class="foldopen" id="foldopen00208" data-start="{" data-end="}">
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno"><a class="line" href="class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3">  208</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3">MainWindow::onExport</a>() {</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keywordflow">if</span> (worker) {</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        statusLabel-&gt;setText(<span class="stringliteral">&quot;Wait for the current generation to finish, then export&quot;</span>);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    }</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keywordflow">if</span> (paintWidget-&gt;isEmpty()) {</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        QMessageBox::information(<span class="keyword">this</span>, <span class="stringliteral">&quot;Nothing to export&quot;</span>, <span class="stringliteral">&quot;Draw a terrain before exporting.&quot;</span>);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    }</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keyword">const</span> QString path = QFileDialog::getSaveFileName(</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        <span class="keyword">this</span>, <span class="stringliteral">&quot;Export terrain&quot;</span>, <span class="stringliteral">&quot;terrain.png&quot;</span>,</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        <span class="stringliteral">&quot;16-bit PNG heightmap (*.png);;Unity RAW 16-bit (*.raw);;16-bit PGM heightmap (*.pgm);;OBJ mesh (*.obj)&quot;</span>);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keywordflow">if</span> (path.isEmpty()) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> </div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keyword">const</span> QStringList sizes = {<span class="stringliteral">&quot;257&quot;</span>, <span class="stringliteral">&quot;513&quot;</span>, <span class="stringliteral">&quot;1025&quot;</span>};</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keywordtype">bool</span> ok = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keyword">const</span> QString choice = QInputDialog::getItem(</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        <span class="keyword">this</span>, <span class="stringliteral">&quot;Export resolution&quot;</span>,</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <span class="stringliteral">&quot;Heightmap size in cells (Unity prefers 2^n + 1; larger takes longer):&quot;</span>, sizes, 1, <span class="keyword">false</span>, &amp;ok);</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keywordflow">if</span> (!ok) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    <span class="keyword">auto</span> writer = [path, offset = sculptOffset](<span class="keyword">const</span> Eigen::MatrixXd&amp; heights) {</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        exportTerrain(path, <a class="code hl_function" href="namespaceterrain.html#ad3c25e469231dc03f3e74890263f2304">terrain::withSculpt</a>(heights, offset));</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    };</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    runGeneration(choice.toInt(), writer, [<span class="keyword">this</span>, path](<span class="keyword">const</span> Eigen::MatrixXd&amp;, <span class="keywordtype">double</span>) {</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        statusLabel-&gt;setText(<span class="stringliteral">&quot;Exported &quot;</span> + QFileInfo(path).fileName());</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    });</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>}</div>
 </div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span><span class="keywordtype">void</span> MainWindow::runGeneration(<span class="keywordtype">int</span> size, <span class="keyword">const</span> WorkerStep&amp; inWorker, <span class="keyword">const</span> DoneCallback&amp; onDone) {</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <a class="code hl_struct" href="structterrain_1_1_layered_params.html">terrain::LayeredParams</a> params;</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    params.<a class="code hl_variable" href="structterrain_1_1_layered_params.html#a04fdc1a769be75d1513b657954769d10">seed</a> = seed;</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    params.<a class="code hl_variable" href="structterrain_1_1_layered_params.html#a8b23603ccd6dca40a0211cda557d4e21">erosionDensity</a> = erosionSlider-&gt;value() / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="namespaceui.html#a41c00ffa01fbb31bae600cacf1989e2b">ui::kErosionSteps</a>);</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structterrain_1_1_sketch_layers.html">terrain::SketchLayers</a> layers = paintWidget-&gt;<a class="code hl_function" href="class_paint_widget.html#a5f3331fb8e79d2f728dfdbc652d44f4e">layers</a>(size);</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    progressBar-&gt;setValue(0);</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    progressBar-&gt;setVisible(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    generateButton-&gt;setEnabled(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    exportButton-&gt;setEnabled(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    statusLabel-&gt;setText(QString(<span class="stringliteral">&quot;Generating %1x%1...&quot;</span>).arg(size));</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span> </div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="keyword">auto</span> result = std::make_shared&lt;GenerationResult&gt;();</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    result-&gt;seaLevel = params.<a class="code hl_variable" href="structterrain_1_1_layered_params.html#ac6a835c6f7c84533b6ea19888c989c5a">seaLevel</a>;</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    worker = QThread::create([<span class="keyword">this</span>, layers, params, result, inWorker]() {</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        <span class="keyword">auto</span> report = [<span class="keyword">this</span>](<span class="keywordtype">double</span> fraction) {</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>            QMetaObject::invokeMethod(<span class="keyword">this</span>, [<span class="keyword">this</span>, fraction]() {</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>                progressBar-&gt;setValue(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(fraction * 100));</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>            }, Qt::QueuedConnection);</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        };</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>            result-&gt;heights = <a class="code hl_function" href="namespaceterrain.html#aad2c7b64b82fd7a240ccbc82f5ce2a47">terrain::generateLayeredTerrain</a>(layers, params, report);</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>            <span class="keywordflow">if</span> (inWorker) inWorker(result-&gt;heights);</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception&amp; e) {</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>            result-&gt;error = QString::fromUtf8(e.what());</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        }</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    });</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span> </div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    connect(worker, &amp;QThread::finished, <span class="keyword">this</span>, [<span class="keyword">this</span>, result, onDone]() {</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        <span class="keywordflow">if</span> (result-&gt;error.isEmpty()) {</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>            onDone(result-&gt;heights, result-&gt;seaLevel);</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>            statusLabel-&gt;setText(<span class="stringliteral">&quot;Failed&quot;</span>);</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>            QMessageBox::warning(<span class="keyword">this</span>, <span class="stringliteral">&quot;Terrain generation failed&quot;</span>, result-&gt;error);</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        }</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        finishGeneration();</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    });</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    worker-&gt;start();</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>}</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span><span class="keywordtype">void</span> MainWindow::finishGeneration() {</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    worker-&gt;deleteLater();</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    worker = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    progressBar-&gt;setVisible(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    generateButton-&gt;setEnabled(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    exportButton-&gt;setEnabled(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    <span class="keywordflow">if</span> (regenerateQueued) {</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        regenerateQueued = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <a class="code hl_slot" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">onGenerateTerrain</a>();</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    }</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>}</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><span class="comment">// --- Sculpting -----------------------------------------------------------------</span></div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span><span class="keywordtype">void</span> MainWindow::showTerrain() {</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    lastHeights = <a class="code hl_function" href="namespaceterrain.html#ad3c25e469231dc03f3e74890263f2304">terrain::withSculpt</a>(baseHeights, sculptOffset);</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <span class="keywordflow">if</span> (simulation) simulation-&gt;setRock(lastHeights);  <span class="comment">// materials stay; the next frame shows it</span></div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <span class="keywordflow">else</span> terrainView-&gt;setTerrain(lastHeights, lastSeaLevel);</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>}</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span><span class="keywordtype">void</span> MainWindow::beginSculptStroke() {</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keywordflow">if</span> (materialBrushActive) <span class="keywordflow">return</span>;  <span class="comment">// pouring is not a sculpt stroke</span></div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    sculptUndo.push_back(sculptOffset);</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keywordflow">if</span> (sculptUndo.size() &gt; kSculptHistory) sculptUndo.erase(sculptUndo.begin());</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    sculptRedo.clear();</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    updateHistoryButtons();</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>}</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
-<div class="foldopen" id="foldopen00306" data-start="{" data-end="}">
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno"><a class="line" href="class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e">  306</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e">MainWindow::onSculptDab</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structterrain_1_1_sculpt_dab.html">terrain::SculptDab</a>&amp; dab) {</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="keywordflow">if</span> (lastHeights.size() == 0) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    lastHeights = <a class="code hl_function" href="namespaceterrain.html#a77078b640b97c8158d7299615d949bdf">terrain::applySculptDab</a>(lastHeights, dab);</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    sculptOffset = lastHeights - baseHeights;  <span class="comment">// same size: both come from the preview</span></div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <span class="keywordflow">if</span> (simulation) simulation-&gt;sculpt(dab);</div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <span class="keywordflow">else</span> terrainView-&gt;setTerrain(lastHeights, lastSeaLevel);</div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>}</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> </div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span><span class="keywordtype">void</span> MainWindow::runGeneration(<span class="keywordtype">int</span> size, <span class="keyword">const</span> WorkerStep&amp; inWorker, <span class="keyword">const</span> DoneCallback&amp; onDone) {</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <a class="code hl_struct" href="structterrain_1_1_layered_params.html">terrain::LayeredParams</a> params;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    params.<a class="code hl_variable" href="structterrain_1_1_layered_params.html#a04fdc1a769be75d1513b657954769d10">seed</a> = seed;</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    params.<a class="code hl_variable" href="structterrain_1_1_layered_params.html#a8b23603ccd6dca40a0211cda557d4e21">erosionDensity</a> = erosionSlider-&gt;value() / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="namespaceui.html#a41c00ffa01fbb31bae600cacf1989e2b">ui::kErosionSteps</a>);</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structterrain_1_1_sketch_layers.html">terrain::SketchLayers</a> layers = paintWidget-&gt;<a class="code hl_function" href="class_paint_widget.html#a5f3331fb8e79d2f728dfdbc652d44f4e">layers</a>(size);</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    progressBar-&gt;setValue(0);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    progressBar-&gt;setVisible(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    generateButton-&gt;setEnabled(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    exportButton-&gt;setEnabled(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    statusLabel-&gt;setText(QString(<span class="stringliteral">&quot;Generating %1x%1...&quot;</span>).arg(size));</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="keyword">auto</span> result = std::make_shared&lt;GenerationResult&gt;();</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    result-&gt;seaLevel = params.<a class="code hl_variable" href="structterrain_1_1_layered_params.html#ac6a835c6f7c84533b6ea19888c989c5a">seaLevel</a>;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    worker = QThread::create([<span class="keyword">this</span>, layers, params, result, inWorker]() {</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        <span class="keyword">auto</span> report = [<span class="keyword">this</span>](<span class="keywordtype">double</span> fraction) {</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>            QMetaObject::invokeMethod(<span class="keyword">this</span>, [<span class="keyword">this</span>, fraction]() {</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>                progressBar-&gt;setValue(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(fraction * 100));</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>            }, Qt::QueuedConnection);</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        };</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>            result-&gt;heights = <a class="code hl_function" href="namespaceterrain.html#aad2c7b64b82fd7a240ccbc82f5ce2a47">terrain::generateLayeredTerrain</a>(layers, params, report);</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>            <span class="keywordflow">if</span> (inWorker) inWorker(result-&gt;heights);</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception&amp; e) {</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>            result-&gt;error = QString::fromUtf8(e.what());</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        }</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    });</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span> </div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    connect(worker, &amp;QThread::finished, <span class="keyword">this</span>, [<span class="keyword">this</span>, result, onDone]() {</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        <span class="keywordflow">if</span> (result-&gt;error.isEmpty()) {</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>            onDone(result-&gt;heights, result-&gt;seaLevel);</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>            statusLabel-&gt;setText(<span class="stringliteral">&quot;Failed&quot;</span>);</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>            QMessageBox::warning(<span class="keyword">this</span>, <span class="stringliteral">&quot;Terrain generation failed&quot;</span>, result-&gt;error);</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        }</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        finishGeneration();</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    });</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    worker-&gt;start();</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>}</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span><span class="keywordtype">void</span> MainWindow::finishGeneration() {</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    worker-&gt;deleteLater();</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    worker = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    progressBar-&gt;setVisible(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    generateButton-&gt;setEnabled(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    exportButton-&gt;setEnabled(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    <span class="keywordflow">if</span> (regenerateQueued) {</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        regenerateQueued = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        <a class="code hl_slot" href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">onGenerateTerrain</a>();</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    }</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>}</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span><span class="comment">// --- Sculpting -----------------------------------------------------------------</span></div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span> </div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span><span class="keywordtype">void</span> MainWindow::showTerrain() {</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    lastHeights = <a class="code hl_function" href="namespaceterrain.html#ad3c25e469231dc03f3e74890263f2304">terrain::withSculpt</a>(baseHeights, sculptOffset);</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <span class="keywordflow">if</span> (simulation) simulation-&gt;setRock(lastHeights);  <span class="comment">// materials stay; the next frame shows it</span></div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    <span class="keywordflow">else</span> terrainView-&gt;setTerrain(lastHeights, lastSeaLevel);</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>}</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span> </div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span><span class="keywordtype">void</span> MainWindow::beginSculptStroke() {</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    <span class="keywordflow">if</span> (materialBrushActive) <span class="keywordflow">return</span>;  <span class="comment">// pouring is not a sculpt stroke</span></div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    sculptUndo.push_back(sculptOffset);</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    <span class="keywordflow">if</span> (sculptUndo.size() &gt; kSculptHistory) sculptUndo.erase(sculptUndo.begin());</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    sculptRedo.clear();</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    updateHistoryButtons();</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>}</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span> </div>
+<div class="foldopen" id="foldopen00307" data-start="{" data-end="}">
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno"><a class="line" href="class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e">  307</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e">MainWindow::onSculptDab</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structterrain_1_1_sculpt_dab.html">terrain::SculptDab</a>&amp; dab) {</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    <span class="keywordflow">if</span> (lastHeights.size() == 0) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    lastHeights = <a class="code hl_function" href="namespaceterrain.html#a77078b640b97c8158d7299615d949bdf">terrain::applySculptDab</a>(lastHeights, dab);</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    sculptOffset = lastHeights - baseHeights;  <span class="comment">// same size: both come from the preview</span></div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <span class="keywordflow">if</span> (simulation) simulation-&gt;sculpt(dab);</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    <span class="keywordflow">else</span> terrainView-&gt;setTerrain(lastHeights, lastSeaLevel);</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>}</div>
 </div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span> </div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="comment">// --- Material sandbox ----------------------------------------------------------</span></div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span><span class="keywordtype">bool</span> MainWindow::ensureSimulation() {</div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="keywordflow">if</span> (simulation) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    <span class="keywordflow">if</span> (lastHeights.size() == 0) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    simulation = std::make_unique&lt;terrain::MaterialSimulation&gt;(lastHeights);</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    simulation-&gt;setRunning(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    playButton-&gt;setChecked(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    shownFrame = 0;</div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    simulationTimer-&gt;start();</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>}</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span> </div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span><span class="keywordtype">void</span> MainWindow::stopSimulation() {</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    <span class="keywordflow">if</span> (!simulation) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    simulationTimer-&gt;stop();</div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    simulation.reset();</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    playButton-&gt;setChecked(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    <span class="keyword">const</span> Eigen::ArrayXXf none;</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    terrainView-&gt;setMaterialLayers(none, none, none);</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    terrainView-&gt;setTerrain(lastHeights, lastSeaLevel);</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>}</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span> </div>
-<div class="foldopen" id="foldopen00337" data-start="{" data-end="}">
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno"><a class="line" href="class_main_window.html#a5dfab49d00f35412150d26b8e5ac6ba0">  337</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a5dfab49d00f35412150d26b8e5ac6ba0">MainWindow::onMaterialDab</a>(<a class="code hl_enumeration" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6">terrain::Material</a> material, <span class="keywordtype">double</span> row, <span class="keywordtype">double</span> col, <span class="keywordtype">double</span> radius, <span class="keywordtype">bool</span> remove) {</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    <span class="keywordflow">if</span> (!ensureSimulation()) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    simulation-&gt;addMaterial(material, row, col, radius, remove ? -kRemovePerDab : kPourPerDab);</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>}</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span> </div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="comment">// --- Material sandbox ----------------------------------------------------------</span></div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span> </div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="keywordtype">bool</span> MainWindow::ensureSimulation() {</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    <span class="keywordflow">if</span> (simulation) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    <span class="keywordflow">if</span> (lastHeights.size() == 0) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    simulation = std::make_unique&lt;terrain::MaterialSimulation&gt;(lastHeights);</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    simulation-&gt;setRunning(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    playButton-&gt;setChecked(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    shownFrame = 0;</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    shownExplosions = 0;</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    simulationTimer-&gt;start();</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>}</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span> </div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span><span class="keywordtype">void</span> MainWindow::stopSimulation() {</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    <span class="keywordflow">if</span> (!simulation) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    simulationTimer-&gt;stop();</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    simulation.reset();</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    playButton-&gt;setChecked(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    terrainView-&gt;clearMaterialLayers();</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    terrainView-&gt;setTerrain(lastHeights, lastSeaLevel);</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>}</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span> </div>
+<div class="foldopen" id="foldopen00338" data-start="{" data-end="}">
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno"><a class="line" href="class_main_window.html#a5dfab49d00f35412150d26b8e5ac6ba0">  338</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a5dfab49d00f35412150d26b8e5ac6ba0">MainWindow::onMaterialDab</a>(<a class="code hl_enumeration" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6">terrain::Material</a> material, <span class="keywordtype">double</span> row, <span class="keywordtype">double</span> col, <span class="keywordtype">double</span> radius, <span class="keywordtype">bool</span> remove) {</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    <span class="keywordflow">if</span> (!ensureSimulation()) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> cover = material == <a class="code hl_enumvalue" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a517b29026e151e0bfe6c51fde9d686cd">terrain::Material::Vegetation</a> || material == <a class="code hl_enumvalue" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6abd2b7e5f85a6ea65065c4ebc6d7c95bb">terrain::Material::Fire</a>;</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> amount = cover ? kCoverPerDab : (remove ? kRemovePerDab : kPourPerDab);</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    simulation-&gt;addMaterial(material, row, col, radius, remove ? -amount : amount);</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>}</div>
 </div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span> </div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span><span class="keywordtype">void</span> MainWindow::showSimulationFrame() {</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    <span class="keywordflow">if</span> (!simulation) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>    <span class="keyword">const</span> <span class="keyword">auto</span> frame = simulation-&gt;latest();</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    <span class="keywordflow">if</span> (frame-&gt;frame == shownFrame) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    shownFrame = frame-&gt;frame;</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    terrainView-&gt;<a class="code hl_function" href="class_terrain_view.html#aa919dd5cca8d145a73e3d0b095c1c5c9">setTerrain</a>(frame-&gt;surface, lastSeaLevel);</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    terrainView-&gt;<a class="code hl_function" href="class_terrain_view.html#a51e6fffb2d3b76b6f05b8669fe69a553">setMaterialLayers</a>(frame-&gt;sand, frame-&gt;water, frame-&gt;lava);</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>}</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span><span class="keywordtype">void</span> MainWindow::selectMaterial(<a class="code hl_enumeration" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6">terrain::Material</a> material) {</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    materialBrushActive = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    terrainView-&gt;setMaterialBrush(material);</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>}</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span> </div>
-<div class="foldopen" id="foldopen00356" data-start="{" data-end="}">
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno"><a class="line" href="class_main_window.html#a7ed53c4e1d2bf9321ed5df917b55d40a">  356</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a7ed53c4e1d2bf9321ed5df917b55d40a">MainWindow::undo</a>() {</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    <span class="keywordflow">if</span> (!terrainView-&gt;isSculpting()) {</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        paintWidget-&gt;undo();</div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    }</div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="keywordflow">if</span> (sculptUndo.empty()) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    sculptRedo.push_back(sculptOffset);</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    sculptOffset = sculptUndo.back();</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    sculptUndo.pop_back();</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    showTerrain();</div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">onDecorChanged</a>();</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>    updateHistoryButtons();</div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>}</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span> </div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span><span class="keywordtype">void</span> MainWindow::showSimulationFrame() {</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    <span class="keywordflow">if</span> (!simulation) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <span class="keyword">const</span> <span class="keyword">auto</span> frame = simulation-&gt;latest();</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    <span class="keywordflow">if</span> (frame-&gt;frame == shownFrame) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    shownFrame = frame-&gt;frame;</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    terrainView-&gt;<a class="code hl_function" href="class_terrain_view.html#aa919dd5cca8d145a73e3d0b095c1c5c9">setTerrain</a>(frame-&gt;surface, lastSeaLevel);</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    terrainView-&gt;<a class="code hl_function" href="class_terrain_view.html#ab3c9555f36e2f546241ce3569f10f550">setMaterialLayers</a>(*frame);</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    <span class="keywordflow">if</span> (frame-&gt;explosions &gt; shownExplosions) {</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        statusLabel-&gt;setText(frame-&gt;explosions - shownExplosions &gt; 1 ? <span class="stringliteral">&quot;Steam explosions! Lava met too much water&quot;</span></div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>                                                                      : <span class="stringliteral">&quot;Steam explosion! Lava met too much water&quot;</span>);</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        shownExplosions = frame-&gt;explosions;</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    }</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>}</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span><span class="keywordtype">void</span> MainWindow::selectMaterial(<a class="code hl_enumeration" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6">terrain::Material</a> material) {</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    materialBrushActive = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    terrainView-&gt;setMaterialBrush(material);</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>}</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span> </div>
+<div class="foldopen" id="foldopen00364" data-start="{" data-end="}">
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno"><a class="line" href="class_main_window.html#a7ed53c4e1d2bf9321ed5df917b55d40a">  364</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a7ed53c4e1d2bf9321ed5df917b55d40a">MainWindow::undo</a>() {</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    <span class="keywordflow">if</span> (!terrainView-&gt;isSculpting()) {</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        paintWidget-&gt;undo();</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    }</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    <span class="keywordflow">if</span> (sculptUndo.empty()) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    sculptRedo.push_back(sculptOffset);</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    sculptOffset = sculptUndo.back();</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    sculptUndo.pop_back();</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>    showTerrain();</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">onDecorChanged</a>();</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    updateHistoryButtons();</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>}</div>
 </div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span> </div>
-<div class="foldopen" id="foldopen00370" data-start="{" data-end="}">
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno"><a class="line" href="class_main_window.html#a21b622c0f1855274d69f32421f10b251">  370</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a21b622c0f1855274d69f32421f10b251">MainWindow::redo</a>() {</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    <span class="keywordflow">if</span> (!terrainView-&gt;isSculpting()) {</div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        paintWidget-&gt;redo();</div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    }</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    <span class="keywordflow">if</span> (sculptRedo.empty()) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>    sculptUndo.push_back(sculptOffset);</div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>    sculptOffset = sculptRedo.back();</div>
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>    sculptRedo.pop_back();</div>
-<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>    showTerrain();</div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>    <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">onDecorChanged</a>();</div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>    updateHistoryButtons();</div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>}</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span> </div>
+<div class="foldopen" id="foldopen00378" data-start="{" data-end="}">
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno"><a class="line" href="class_main_window.html#a21b622c0f1855274d69f32421f10b251">  378</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_main_window.html#a21b622c0f1855274d69f32421f10b251">MainWindow::redo</a>() {</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>    <span class="keywordflow">if</span> (!terrainView-&gt;isSculpting()) {</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        paintWidget-&gt;redo();</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>    }</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>    <span class="keywordflow">if</span> (sculptRedo.empty()) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    sculptUndo.push_back(sculptOffset);</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>    sculptOffset = sculptRedo.back();</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>    sculptRedo.pop_back();</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>    showTerrain();</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    <a class="code hl_slot" href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">onDecorChanged</a>();</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>    updateHistoryButtons();</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>}</div>
 </div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> </div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span><span class="keywordtype">void</span> MainWindow::updateHistoryButtons() {</div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> sculpting = terrainView-&gt;<a class="code hl_function" href="class_terrain_view.html#a6e6cba9a7ff16a7072247eebe428543f">isSculpting</a>();</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>    undoButton-&gt;setEnabled(sculpting ? !sculptUndo.empty() : paintWidget-&gt;<a class="code hl_function" href="class_paint_widget.html#a2b12d5da9077bbf0aba514f2f22d17a9">canUndo</a>());</div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>    redoButton-&gt;setEnabled(sculpting ? !sculptRedo.empty() : paintWidget-&gt;<a class="code hl_function" href="class_paint_widget.html#a3906ae93c00e81b51a7d014eebb2bdc2">canRedo</a>());</div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>}</div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span> </div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span><span class="keywordtype">void</span> MainWindow::selectSculptTool(<a class="code hl_enumeration" href="namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2">terrain::SculptTool</a> tool) {</div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    <span class="keywordflow">if</span> (QAbstractButton* button = sculptGroup-&gt;button(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(tool))) button-&gt;setChecked(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    materialBrushActive = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    terrainView-&gt;setMaterialBrush(std::nullopt);</div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    terrainView-&gt;setSculptTool(tool);</div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>}</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span> </div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span><span class="keywordtype">void</span> MainWindow::updateHistoryButtons() {</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> sculpting = terrainView-&gt;<a class="code hl_function" href="class_terrain_view.html#a6e6cba9a7ff16a7072247eebe428543f">isSculpting</a>();</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    undoButton-&gt;setEnabled(sculpting ? !sculptUndo.empty() : paintWidget-&gt;<a class="code hl_function" href="class_paint_widget.html#a2b12d5da9077bbf0aba514f2f22d17a9">canUndo</a>());</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    redoButton-&gt;setEnabled(sculpting ? !sculptRedo.empty() : paintWidget-&gt;<a class="code hl_function" href="class_paint_widget.html#a3906ae93c00e81b51a7d014eebb2bdc2">canRedo</a>());</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>}</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span> </div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span><span class="keywordtype">void</span> MainWindow::selectSculptTool(<a class="code hl_enumeration" href="namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2">terrain::SculptTool</a> tool) {</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>    <span class="keywordflow">if</span> (QAbstractButton* button = sculptGroup-&gt;button(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(tool))) button-&gt;setChecked(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>    materialBrushActive = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>    terrainView-&gt;setMaterialBrush(std::nullopt);</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    terrainView-&gt;setSculptTool(tool);</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>}</div>
 <div class="ttc" id="a_decorations_8h_html"><div class="ttname"><a href="_decorations_8h.html">Decorations.h</a></div><div class="ttdoc">Places flowers and animals on a generated terrain, plus their low-poly shapes.</div></div>
 <div class="ttc" id="a_heightmap_export_8h_html"><div class="ttname"><a href="_heightmap_export_8h.html">HeightmapExport.h</a></div><div class="ttdoc">Writes heightmaps/meshes in formats game engines and DCC tools import.</div></div>
 <div class="ttc" id="a_layered_terrain_8h_html"><div class="ttname"><a href="_layered_terrain_8h.html">LayeredTerrain.h</a></div><div class="ttdoc">Semantic sketch -&gt; heightmap: constraints, solve, then natural detail.</div></div>
@@ -508,19 +516,19 @@ $(function(){initNavTree('_main_window_8cpp_source.html','',''); });
 <div class="ttc" id="a_paint_widget_8h_html"><div class="ttname"><a href="_paint_widget_8h.html">PaintWidget.h</a></div><div class="ttdoc">Drawing canvas with one mask per semantic brush (ridge, valley, ...).</div></div>
 <div class="ttc" id="a_terrain_view_8h_html"><div class="ttname"><a href="_terrain_view_8h.html">TerrainView.h</a></div><div class="ttdoc">Embedded OpenGL 3.3 terrain viewport with orbit camera.</div></div>
 <div class="ttc" id="a_ui_constants_8h_html"><div class="ttname"><a href="_ui_constants_8h.html">UiConstants.h</a></div><div class="ttdoc">Tunables shared by the main window&#39;s logic and layout code.</div></div>
-<div class="ttc" id="aclass_main_window_html_a0fea8be30a953899c89a3cfecc495dd2"><div class="ttname"><a href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">MainWindow::onSketchChanged</a></div><div class="ttdeci">void onSketchChanged()</div><div class="ttdoc">Schedules a live regeneration.</div><div class="ttdef"><b>Definition</b> <a href="#l00184">MainWindow.cpp:184</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a1f7d2c56410fc1bfa135bb907d43313f"><div class="ttname"><a href="class_main_window.html#a1f7d2c56410fc1bfa135bb907d43313f">MainWindow::~MainWindow</a></div><div class="ttdeci">~MainWindow() override</div><div class="ttdef"><b>Definition</b> <a href="#l00119">MainWindow.cpp:119</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a21b622c0f1855274d69f32421f10b251"><div class="ttname"><a href="class_main_window.html#a21b622c0f1855274d69f32421f10b251">MainWindow::redo</a></div><div class="ttdeci">void redo()</div><div class="ttdef"><b>Definition</b> <a href="#l00370">MainWindow.cpp:370</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a31b83022363eacb1151439489d2dbd00"><div class="ttname"><a href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">MainWindow::onGenerateTerrain</a></div><div class="ttdeci">void onGenerateTerrain()</div><div class="ttdoc">Starts (or queues) a terrain generation.</div><div class="ttdef"><b>Definition</b> <a href="#l00188">MainWindow.cpp:188</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a5dfab49d00f35412150d26b8e5ac6ba0"><div class="ttname"><a href="class_main_window.html#a5dfab49d00f35412150d26b8e5ac6ba0">MainWindow::onMaterialDab</a></div><div class="ttdeci">void onMaterialDab(terrain::Material material, double row, double col, double radius, bool remove)</div><div class="ttdef"><b>Definition</b> <a href="#l00337">MainWindow.cpp:337</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a655858da1524804a26d80fef56969c48"><div class="ttname"><a href="class_main_window.html#a655858da1524804a26d80fef56969c48">MainWindow::onBrushSizeChanged</a></div><div class="ttdeci">void onBrushSizeChanged(int size)</div><div class="ttdoc">Updates brush size and its label.</div><div class="ttdef"><b>Definition</b> <a href="#l00158">MainWindow.cpp:158</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a6a3e159010041727a2a4e85a121ad735"><div class="ttname"><a href="class_main_window.html#a6a3e159010041727a2a4e85a121ad735">MainWindow::onErosionChanged</a></div><div class="ttdeci">void onErosionChanged(int value)</div><div class="ttdoc">Updates the erosion label.</div><div class="ttdef"><b>Definition</b> <a href="#l00164">MainWindow.cpp:164</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a7ed53c4e1d2bf9321ed5df917b55d40a"><div class="ttname"><a href="class_main_window.html#a7ed53c4e1d2bf9321ed5df917b55d40a">MainWindow::undo</a></div><div class="ttdeci">void undo()</div><div class="ttdoc">Undoes a sculpt stroke in sculpt mode, else a sketch stroke.</div><div class="ttdef"><b>Definition</b> <a href="#l00356">MainWindow.cpp:356</a></div></div>
-<div class="ttc" id="aclass_main_window_html_a996c5a2b6f77944776856f08ec30858d"><div class="ttname"><a href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow::MainWindow</a></div><div class="ttdeci">MainWindow(QWidget *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00088">MainWindow.cpp:88</a></div></div>
-<div class="ttc" id="aclass_main_window_html_aadbb73a35e762180eed9fd4bd7f84411"><div class="ttname"><a href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">MainWindow::onDecorChanged</a></div><div class="ttdeci">void onDecorChanged()</div><div class="ttdoc">Re-places flowers and animals on the current terrain.</div><div class="ttdef"><b>Definition</b> <a href="#l00168">MainWindow.cpp:168</a></div></div>
-<div class="ttc" id="aclass_main_window_html_aae43dfb8457343a5cd68ae9e4f0947b3"><div class="ttname"><a href="class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3">MainWindow::onExport</a></div><div class="ttdeci">void onExport()</div><div class="ttdoc">Generates at a chosen size and writes a file.</div><div class="ttdef"><b>Definition</b> <a href="#l00207">MainWindow.cpp:207</a></div></div>
-<div class="ttc" id="aclass_main_window_html_acba68ff2dc5459f40102e6421ed5a098"><div class="ttname"><a href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">MainWindow::onNewSeed</a></div><div class="ttdeci">void onNewSeed()</div><div class="ttdoc">Rolls a new seed and regenerates if live.</div><div class="ttdef"><b>Definition</b> <a href="#l00174">MainWindow.cpp:174</a></div></div>
-<div class="ttc" id="aclass_main_window_html_ae157ba31680bfbfc816dd0a36c42844e"><div class="ttname"><a href="class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e">MainWindow::onSculptDab</a></div><div class="ttdeci">void onSculptDab(const terrain::SculptDab &amp;dab)</div><div class="ttdoc">Applies one dab to the shown terrain.</div><div class="ttdef"><b>Definition</b> <a href="#l00306">MainWindow.cpp:306</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a0fea8be30a953899c89a3cfecc495dd2"><div class="ttname"><a href="class_main_window.html#a0fea8be30a953899c89a3cfecc495dd2">MainWindow::onSketchChanged</a></div><div class="ttdeci">void onSketchChanged()</div><div class="ttdoc">Schedules a live regeneration.</div><div class="ttdef"><b>Definition</b> <a href="#l00185">MainWindow.cpp:185</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a1f7d2c56410fc1bfa135bb907d43313f"><div class="ttname"><a href="class_main_window.html#a1f7d2c56410fc1bfa135bb907d43313f">MainWindow::~MainWindow</a></div><div class="ttdeci">~MainWindow() override</div><div class="ttdef"><b>Definition</b> <a href="#l00120">MainWindow.cpp:120</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a21b622c0f1855274d69f32421f10b251"><div class="ttname"><a href="class_main_window.html#a21b622c0f1855274d69f32421f10b251">MainWindow::redo</a></div><div class="ttdeci">void redo()</div><div class="ttdef"><b>Definition</b> <a href="#l00378">MainWindow.cpp:378</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a31b83022363eacb1151439489d2dbd00"><div class="ttname"><a href="class_main_window.html#a31b83022363eacb1151439489d2dbd00">MainWindow::onGenerateTerrain</a></div><div class="ttdeci">void onGenerateTerrain()</div><div class="ttdoc">Starts (or queues) a terrain generation.</div><div class="ttdef"><b>Definition</b> <a href="#l00189">MainWindow.cpp:189</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a5dfab49d00f35412150d26b8e5ac6ba0"><div class="ttname"><a href="class_main_window.html#a5dfab49d00f35412150d26b8e5ac6ba0">MainWindow::onMaterialDab</a></div><div class="ttdeci">void onMaterialDab(terrain::Material material, double row, double col, double radius, bool remove)</div><div class="ttdef"><b>Definition</b> <a href="#l00338">MainWindow.cpp:338</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a655858da1524804a26d80fef56969c48"><div class="ttname"><a href="class_main_window.html#a655858da1524804a26d80fef56969c48">MainWindow::onBrushSizeChanged</a></div><div class="ttdeci">void onBrushSizeChanged(int size)</div><div class="ttdoc">Updates brush size and its label.</div><div class="ttdef"><b>Definition</b> <a href="#l00159">MainWindow.cpp:159</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a6a3e159010041727a2a4e85a121ad735"><div class="ttname"><a href="class_main_window.html#a6a3e159010041727a2a4e85a121ad735">MainWindow::onErosionChanged</a></div><div class="ttdeci">void onErosionChanged(int value)</div><div class="ttdoc">Updates the erosion label.</div><div class="ttdef"><b>Definition</b> <a href="#l00165">MainWindow.cpp:165</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a7ed53c4e1d2bf9321ed5df917b55d40a"><div class="ttname"><a href="class_main_window.html#a7ed53c4e1d2bf9321ed5df917b55d40a">MainWindow::undo</a></div><div class="ttdeci">void undo()</div><div class="ttdoc">Undoes a sculpt stroke in sculpt mode, else a sketch stroke.</div><div class="ttdef"><b>Definition</b> <a href="#l00364">MainWindow.cpp:364</a></div></div>
+<div class="ttc" id="aclass_main_window_html_a996c5a2b6f77944776856f08ec30858d"><div class="ttname"><a href="class_main_window.html#a996c5a2b6f77944776856f08ec30858d">MainWindow::MainWindow</a></div><div class="ttdeci">MainWindow(QWidget *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00089">MainWindow.cpp:89</a></div></div>
+<div class="ttc" id="aclass_main_window_html_aadbb73a35e762180eed9fd4bd7f84411"><div class="ttname"><a href="class_main_window.html#aadbb73a35e762180eed9fd4bd7f84411">MainWindow::onDecorChanged</a></div><div class="ttdeci">void onDecorChanged()</div><div class="ttdoc">Re-places flowers and animals on the current terrain.</div><div class="ttdef"><b>Definition</b> <a href="#l00169">MainWindow.cpp:169</a></div></div>
+<div class="ttc" id="aclass_main_window_html_aae43dfb8457343a5cd68ae9e4f0947b3"><div class="ttname"><a href="class_main_window.html#aae43dfb8457343a5cd68ae9e4f0947b3">MainWindow::onExport</a></div><div class="ttdeci">void onExport()</div><div class="ttdoc">Generates at a chosen size and writes a file.</div><div class="ttdef"><b>Definition</b> <a href="#l00208">MainWindow.cpp:208</a></div></div>
+<div class="ttc" id="aclass_main_window_html_acba68ff2dc5459f40102e6421ed5a098"><div class="ttname"><a href="class_main_window.html#acba68ff2dc5459f40102e6421ed5a098">MainWindow::onNewSeed</a></div><div class="ttdeci">void onNewSeed()</div><div class="ttdoc">Rolls a new seed and regenerates if live.</div><div class="ttdef"><b>Definition</b> <a href="#l00175">MainWindow.cpp:175</a></div></div>
+<div class="ttc" id="aclass_main_window_html_ae157ba31680bfbfc816dd0a36c42844e"><div class="ttname"><a href="class_main_window.html#ae157ba31680bfbfc816dd0a36c42844e">MainWindow::onSculptDab</a></div><div class="ttdeci">void onSculptDab(const terrain::SculptDab &amp;dab)</div><div class="ttdoc">Applies one dab to the shown terrain.</div><div class="ttdef"><b>Definition</b> <a href="#l00307">MainWindow.cpp:307</a></div></div>
 <div class="ttc" id="aclass_paint_widget_html"><div class="ttname"><a href="class_paint_widget.html">PaintWidget</a></div><div class="ttdef"><b>Definition</b> <a href="_paint_widget_8h_source.html#l00018">PaintWidget.h:18</a></div></div>
 <div class="ttc" id="aclass_paint_widget_html_a1730307dae0541260bc0e0a3a5a227a7"><div class="ttname"><a href="class_paint_widget.html#a1730307dae0541260bc0e0a3a5a227a7">PaintWidget::setBrush</a></div><div class="ttdeci">void setBrush(terrain::BrushType brush)</div><div class="ttdoc">Select the active brush.</div><div class="ttdef"><b>Definition</b> <a href="_paint_widget_8cpp_source.html#l00169">PaintWidget.cpp:169</a></div></div>
 <div class="ttc" id="aclass_paint_widget_html_a2b12d5da9077bbf0aba514f2f22d17a9"><div class="ttname"><a href="class_paint_widget.html#a2b12d5da9077bbf0aba514f2f22d17a9">PaintWidget::canUndo</a></div><div class="ttdeci">bool canUndo() const</div><div class="ttdef"><b>Definition</b> <a href="_paint_widget_8h_source.html#l00033">PaintWidget.h:33</a></div></div>
@@ -533,14 +541,16 @@ $(function(){initNavTree('_main_window_8cpp_source.html','',''); });
 <div class="ttc" id="aclass_terrain_view_html"><div class="ttname"><a href="class_terrain_view.html">TerrainView</a></div><div class="ttdoc">Renders a heightmap with procedural texturing, ray-marched sun shadows, ambient occlusion,...</div><div class="ttdef"><b>Definition</b> <a href="_terrain_view_8h_source.html#l00044">TerrainView.h:44</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a354d249f1cb75f8bab3ef99f01c3e65d"><div class="ttname"><a href="class_terrain_view.html#a354d249f1cb75f8bab3ef99f01c3e65d">TerrainView::materialDab</a></div><div class="ttdeci">void materialDab(terrain::Material material, double row, double col, double radius, bool remove)</div></div>
 <div class="ttc" id="aclass_terrain_view_html_a4c6a214724fc954403f19a4f085317e2"><div class="ttname"><a href="class_terrain_view.html#a4c6a214724fc954403f19a4f085317e2">TerrainView::sculptStrokeFinished</a></div><div class="ttdeci">void sculptStrokeFinished()</div></div>
-<div class="ttc" id="aclass_terrain_view_html_a51e6fffb2d3b76b6f05b8669fe69a553"><div class="ttname"><a href="class_terrain_view.html#a51e6fffb2d3b76b6f05b8669fe69a553">TerrainView::setMaterialLayers</a></div><div class="ttdeci">void setMaterialLayers(const Eigen::ArrayXXf &amp;sand, const Eigen::ArrayXXf &amp;water, const Eigen::ArrayXXf &amp;lava)</div><div class="ttdoc">Material thickness per cell, drawn on top of the terrain. Empty grids hide them.</div><div class="ttdef"><b>Definition</b> <a href="_terrain_view_sculpt_8cpp_source.html#l00049">TerrainViewSculpt.cpp:49</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a6e6cba9a7ff16a7072247eebe428543f"><div class="ttname"><a href="class_terrain_view.html#a6e6cba9a7ff16a7072247eebe428543f">TerrainView::isSculpting</a></div><div class="ttdeci">bool isSculpting() const</div><div class="ttdef"><b>Definition</b> <a href="_terrain_view_8h_source.html#l00061">TerrainView.h:61</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_a9baa164b0fc7ec2fd9a07523f09d06d0"><div class="ttname"><a href="class_terrain_view.html#a9baa164b0fc7ec2fd9a07523f09d06d0">TerrainView::sculptDab</a></div><div class="ttdeci">void sculptDab(const terrain::SculptDab &amp;dab)</div><div class="ttdoc">Emitted ~30 times per second while held.</div></div>
-<div class="ttc" id="aclass_terrain_view_html_aa919dd5cca8d145a73e3d0b095c1c5c9"><div class="ttname"><a href="class_terrain_view.html#aa919dd5cca8d145a73e3d0b095c1c5c9">TerrainView::setTerrain</a></div><div class="ttdeci">void setTerrain(const Eigen::MatrixXd &amp;heights, double seaLevel)</div><div class="ttdoc">Replaces the displayed terrain. Faces at or below seaLevel get covered by water.</div><div class="ttdef"><b>Definition</b> <a href="_terrain_view_8cpp_source.html#l00088">TerrainView.cpp:88</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_aa919dd5cca8d145a73e3d0b095c1c5c9"><div class="ttname"><a href="class_terrain_view.html#aa919dd5cca8d145a73e3d0b095c1c5c9">TerrainView::setTerrain</a></div><div class="ttdeci">void setTerrain(const Eigen::MatrixXd &amp;heights, double seaLevel)</div><div class="ttdoc">Replaces the displayed terrain. Faces at or below seaLevel get covered by water.</div><div class="ttdef"><b>Definition</b> <a href="_terrain_view_8cpp_source.html#l00089">TerrainView.cpp:89</a></div></div>
+<div class="ttc" id="aclass_terrain_view_html_ab3c9555f36e2f546241ce3569f10f550"><div class="ttname"><a href="class_terrain_view.html#ab3c9555f36e2f546241ce3569f10f550">TerrainView::setMaterialLayers</a></div><div class="ttdeci">void setMaterialLayers(const terrain::MaterialSimulation::Snapshot &amp;frame)</div><div class="ttdoc">Materials drawn on top of the terrain (sand, water, lava, ice, glass, ash, fire, steam).</div><div class="ttdef"><b>Definition</b> <a href="_terrain_view_sculpt_8cpp_source.html#l00049">TerrainViewSculpt.cpp:49</a></div></div>
 <div class="ttc" id="aclass_terrain_view_html_aca38efa897695061a745eda9f29c4841"><div class="ttname"><a href="class_terrain_view.html#aca38efa897695061a745eda9f29c4841">TerrainView::sculptStrokeStarted</a></div><div class="ttdeci">void sculptStrokeStarted()</div></div>
 <div class="ttc" id="anamespaceterrain_html_a0508dc4f829be97d6972905c88af00c2"><div class="ttname"><a href="namespaceterrain.html#a0508dc4f829be97d6972905c88af00c2">terrain::SculptTool</a></div><div class="ttdeci">SculptTool</div><div class="ttdef"><b>Definition</b> <a href="_sculpt_8h_source.html#l00017">Sculpt.h:17</a></div></div>
 <div class="ttc" id="anamespaceterrain_html_a1fc754ef3c2c934d81cc67d143e95c67"><div class="ttname"><a href="namespaceterrain.html#a1fc754ef3c2c934d81cc67d143e95c67">terrain::buildTerrainMesh</a></div><div class="ttdeci">TerrainMesh buildTerrainMesh(const Eigen::MatrixXd &amp;heights, double worldSize=2.0, double verticalExaggeration=0.5)</div><div class="ttdoc">Builds a mesh with smooth per-vertex normals (central differences).</div><div class="ttdef"><b>Definition</b> <a href="_terrain_mesh_8cpp_source.html#l00014">TerrainMesh.cpp:14</a></div></div>
-<div class="ttc" id="anamespaceterrain_html_a2b7635960ecb5cd5e1f567119e5829e6"><div class="ttname"><a href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6">terrain::Material</a></div><div class="ttdeci">Material</div><div class="ttdef"><b>Definition</b> <a href="_material_world_8h_source.html#l00025">MaterialWorld.h:25</a></div></div>
+<div class="ttc" id="anamespaceterrain_html_a2b7635960ecb5cd5e1f567119e5829e6"><div class="ttname"><a href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6">terrain::Material</a></div><div class="ttdeci">Material</div><div class="ttdef"><b>Definition</b> <a href="_material_world_8h_source.html#l00031">MaterialWorld.h:31</a></div></div>
+<div class="ttc" id="anamespaceterrain_html_a2b7635960ecb5cd5e1f567119e5829e6a517b29026e151e0bfe6c51fde9d686cd"><div class="ttname"><a href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a517b29026e151e0bfe6c51fde9d686cd">terrain::Material::Vegetation</a></div><div class="ttdeci">@ Vegetation</div><div class="ttdef"><b>Definition</b> <a href="_material_world_8h_source.html#l00034">MaterialWorld.h:34</a></div></div>
+<div class="ttc" id="anamespaceterrain_html_a2b7635960ecb5cd5e1f567119e5829e6abd2b7e5f85a6ea65065c4ebc6d7c95bb"><div class="ttname"><a href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6abd2b7e5f85a6ea65065c4ebc6d7c95bb">terrain::Material::Fire</a></div><div class="ttdeci">@ Fire</div><div class="ttdef"><b>Definition</b> <a href="_material_world_8h_source.html#l00034">MaterialWorld.h:34</a></div></div>
 <div class="ttc" id="anamespaceterrain_html_a487a055e82b2768703a661903e03ba4c"><div class="ttname"><a href="namespaceterrain.html#a487a055e82b2768703a661903e03ba4c">terrain::writeRaw16</a></div><div class="ttdeci">void writeRaw16(const std::string &amp;path, const Eigen::MatrixXd &amp;heights)</div><div class="ttdoc">Raw 16-bit little-endian, row-major, no header (Unity &quot;Import Raw&quot;, Windows byte order).</div><div class="ttdef"><b>Definition</b> <a href="_heightmap_export_8cpp_source.html#l00047">HeightmapExport.cpp:47</a></div></div>
 <div class="ttc" id="anamespaceterrain_html_a5ab6232320f9ab1082892ac71eea7856"><div class="ttname"><a href="namespaceterrain.html#a5ab6232320f9ab1082892ac71eea7856">terrain::writePgm16</a></div><div class="ttdeci">void writePgm16(const std::string &amp;path, const Eigen::MatrixXd &amp;heights)</div><div class="ttdoc">Binary 16-bit PGM (P5, maxval 65535, big-endian as the format requires).</div><div class="ttdef"><b>Definition</b> <a href="_heightmap_export_8cpp_source.html#l00057">HeightmapExport.cpp:57</a></div></div>
 <div class="ttc" id="anamespaceterrain_html_a72dc85af4c710204415ec43b09bdff9c"><div class="ttname"><a href="namespaceterrain.html#a72dc85af4c710204415ec43b09bdff9c">terrain::placeDecorations</a></div><div class="ttdeci">std::vector&lt; DecorInstance &gt; placeDecorations(const Eigen::MatrixXd &amp;heights, double seaLevel, const DecorRequest &amp;request, unsigned int seed, const DecorWorld &amp;world={})</div><div class="ttdoc">Scatters flowers by density and drops animals onto the terrain.</div><div class="ttdef"><b>Definition</b> <a href="_decorations_8cpp_source.html#l00185">Decorations.cpp:185</a></div></div>

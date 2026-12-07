@@ -2,6 +2,7 @@ var class_terrain_view =
 [
     [ "TerrainView", "class_terrain_view.html#a3c6a186f522d72a7598f03c61daeff8d", null ],
     [ "~TerrainView", "class_terrain_view.html#a8ae21237a9c860510004712bbd89a516", null ],
+    [ "clearMaterialLayers", "class_terrain_view.html#a692d84f93e464973c86ff7ab964501f8", null ],
     [ "focusOutEvent", "class_terrain_view.html#a6e032375a7a0088a2ea716d80412e9ba", null ],
     [ "hasTerrain", "class_terrain_view.html#abe2131751727f9d38c053c14c3f87d8c", null ],
     [ "initializeGL", "class_terrain_view.html#a37ee45b76a228022ec3679dd8d17219d", null ],
@@ -24,7 +25,7 @@ var class_terrain_view =
     [ "sculptStrokeStarted", "class_terrain_view.html#aca38efa897695061a745eda9f29c4841", null ],
     [ "setDecorations", "class_terrain_view.html#a394ee3ccdd0ddc82c23c44bf17c4bdf5", null ],
     [ "setMaterialBrush", "class_terrain_view.html#aa13c1bcead3fab0d8358d86bf9d39ce8", null ],
-    [ "setMaterialLayers", "class_terrain_view.html#a51e6fffb2d3b76b6f05b8669fe69a553", null ],
+    [ "setMaterialLayers", "class_terrain_view.html#ab3c9555f36e2f546241ce3569f10f550", null ],
     [ "setSculptMode", "class_terrain_view.html#a779eb169d9bf6639b1842ea6b037e246", null ],
     [ "setSculptRadius", "class_terrain_view.html#a7a7877a6052b4b1d8ca9a15898378f31", null ],
     [ "setSculptTool", "class_terrain_view.html#a62aef8b2b4e084c2cc1ef0a36840f0eb", null ],

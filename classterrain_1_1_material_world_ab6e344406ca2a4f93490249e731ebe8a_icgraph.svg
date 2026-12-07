@@ -50,7 +50,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classterrain_1_1_material_world.html#a1e69a73cc5b5ef38a3e73853c7df8ca3" target="_top" xlink:title="Removes all sand, water and lava (and their motion).">
+<g id="a_Node000004"><a xlink:href="classterrain_1_1_material_world.html#a1e69a73cc5b5ef38a3e73853c7df8ca3" target="_top" xlink:title="Removes every added material, fire and steam, and resets the temperature.">
 <polygon fill="white" stroke="#666666" points="317.75,-165.5 195.25,-165.5 195.25,-132 317.75,-132 317.75,-165.5"/>
 <text xml:space="preserve" text-anchor="start" x="203.25" y="-152" font-family="Helvetica,sans-Serif" font-size="10.00">terrain::MaterialWorld</text>
 <text xml:space="preserve" text-anchor="middle" x="256.5" y="-139.25" font-family="Helvetica,sans-Serif" font-size="10.00">::clearMaterials</text>
@@ -69,7 +69,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classterrain_1_1_material_world.html#aab02535053acc5ff78fc37b9480957e4" target="_top" xlink:title=" ">
+<g id="a_Node000006"><a xlink:href="classterrain_1_1_material_world.html#aab02535053acc5ff78fc37b9480957e4" target="_top" xlink:title="Vegetation starts on low, gentle land above params.seaLevel.">
 <polygon fill="white" stroke="#666666" points="317.75,-113.5 195.25,-113.5 195.25,-80 317.75,-80 317.75,-113.5"/>
 <text xml:space="preserve" text-anchor="start" x="203.25" y="-100" font-family="Helvetica,sans-Serif" font-size="10.00">terrain::MaterialWorld</text>
 <text xml:space="preserve" text-anchor="middle" x="256.5" y="-87.25" font-family="Helvetica,sans-Serif" font-size="10.00">::MaterialWorld</text>
@@ -88,7 +88,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="classterrain_1_1_material_world.html#af09a794ea4edc18b17d2e0a4cd01098c" target="_top" xlink:title="Replaces the rock layer (same size), keeping sand, water and lava. Throws on size mismatch.">
+<g id="a_Node000007"><a xlink:href="classterrain_1_1_material_world.html#af09a794ea4edc18b17d2e0a4cd01098c" target="_top" xlink:title="Replaces the rock layer (same size), keeping everything else. Throws on size mismatch.">
 <polygon fill="white" stroke="#666666" points="317.75,-61.5 195.25,-61.5 195.25,-28 317.75,-28 317.75,-61.5"/>
 <text xml:space="preserve" text-anchor="start" x="203.25" y="-48" font-family="Helvetica,sans-Serif" font-size="10.00">terrain::MaterialWorld</text>
 <text xml:space="preserve" text-anchor="middle" x="256.5" y="-35.25" font-family="Helvetica,sans-Serif" font-size="10.00">::setRock</text>

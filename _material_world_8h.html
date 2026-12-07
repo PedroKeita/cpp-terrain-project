@@ -93,7 +93,7 @@ $(function(){initNavTree('_material_world_8h.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Falling-material sandbox on a heightfield: sand, water and lava that slide, flow and react on top of the terrain rock.  
+<p>Material sandbox on a heightfield: powders, fluids, heat and reactions on top of the terrain rock.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;Eigen/Core&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -120,20 +120,30 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:a2b7635960ecb5cd5e1f567119e5829e6" id="r_a2b7635960ecb5cd5e1f567119e5829e6"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6">terrain::Material</a> { <a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a4cfbb125e9878528bab91d12421134d8">terrain::Rock</a>
+<tr class="memitem:a2b7635960ecb5cd5e1f567119e5829e6" id="r_a2b7635960ecb5cd5e1f567119e5829e6"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6">terrain::Material</a> { <br />
+&#160;&#160;<a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a4cfbb125e9878528bab91d12421134d8">terrain::Rock</a>
 , <a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6acec7ca178e2f7b1ae3a4600868c57aca">terrain::Sand</a>
 , <a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a27634ff8002b12e75d98e07ccd005d18">terrain::Water</a>
 , <a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a1d18fe2cdd43a72d46421ecfe81b599e">terrain::Lava</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a583d6a9fe10d672474e2cdca476113b7">terrain::Ice</a>
+, <a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6aaae44179fda7ddcbf8916aff53846128">terrain::Glass</a>
+, <a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6abebd38011265cc9ca332791054106ef5">terrain::Ash</a>
+, <a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a517b29026e151e0bfe6c51fde9d686cd">terrain::Vegetation</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6abd2b7e5f85a6ea65065c4ebc6d7c95bb">terrain::Fire</a>
+, <a class="el" href="namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a4db4563826bad0eb2f60ee6e42d0ea4b">terrain::Steam</a>
+<br />
  }</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Falling-material sandbox on a heightfield: sand, water and lava that slide, flow and react on top of the terrain rock. </p>
-<p>Every cell stores a stack of layers, bottom to top: rock, sand, lava, water. Heights are in the same units as the generated heightmap; one cell is one unit wide. The map edges are closed walls: nothing leaves the map.</p>
+<div class="textblock"><p>Material sandbox on a heightfield: powders, fluids, heat and reactions on top of the terrain rock. </p>
+<p>Every cell stores a stack of height layers, bottom to top: rock, glass, ice (solids) | sand, ash (powders) | lava, water (fluids). It also holds fields that add no height: vegetation cover (0..1), fire intensity (0..1), steam (an amount drifting over the ground) and temperature. Heights use the heightmap's units; one cell is one unit wide. The map edges are closed walls.</p>
 <ul>
-<li>Sand slides downhill until no slope is steeper than its repose angle.</li>
-<li>Water and lava move with the virtual-pipe model (flux between neighbours driven by the surface height difference), which conserves volume exactly.</li>
-<li>Thin water films soak away, so spilled water does not cover the map invisibly.</li>
-<li>Lava is far more viscous than water, slowly cools into rock, and turns into rock (releasing steam) where it meets water. </li>
+<li>Powders slide downhill until no slope is steeper than their repose angle.</li>
+<li>Fluids move with the virtual-pipe model, which conserves volume exactly.</li>
+<li>Heat spreads between neighbours and relaxes to the ambient temperature. Lava and fire are heat sources.</li>
+<li>Reactions: lava crusts into rock; lava quenched by water turns into volcanic glass and steam, and enough steam at once blows a crater (debris lands as ash); hot sand vitrifies into glass; ice melts and water freezes around 0 degrees; water boils above 100; hot vegetation catches fire, burns into ash and spreads the fire; water puts fires out. </li>
 </ul>
 
 <p class="definition">Definition in file <a class="el" href="_material_world_8h_source.html">MaterialWorld.h</a>.</p>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['plateau_0',['Plateau',['../namespaceterrain.html#af71fd9326bbce338368bc1a9b3a5fecaa5cf2a054cb658beb406d3e4c02ae3c4e',1,'terrain']]]
+  ['ice_0',['Ice',['../namespaceterrain.html#a2b7635960ecb5cd5e1f567119e5829e6a583d6a9fe10d672474e2cdca476113b7',1,'terrain']]]
 ];

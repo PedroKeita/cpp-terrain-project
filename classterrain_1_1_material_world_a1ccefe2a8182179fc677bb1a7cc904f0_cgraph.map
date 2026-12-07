@@ -1,5 +1,5 @@
 <map id="terrain::MaterialWorld::totalMass" name="terrain::MaterialWorld::totalMass">
-<area shape="rect" id="Node000001" title="Total volume of one material on the map." alt="" coords="5,5,169,50"/>
+<area shape="rect" id="Node000001" title="Total amount of one material on the map." alt="" coords="5,5,169,50"/>
 <area shape="rect" id="Node000002" href="$classterrain_1_1_material_world.html#a3adf8434082b77c090fbd3fdd45c90fe" title=" " alt="" coords="217,5,380,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,25,204,27,198,28,169,30"/>
 </map>

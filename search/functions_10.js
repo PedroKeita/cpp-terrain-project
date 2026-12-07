@@ -11,7 +11,7 @@ var searchData=
   ['setcanvascolors_8',['setCanvasColors',['../class_paint_widget.html#acbb0d81bc2323788496d00c707d26c3a',1,'PaintWidget']]],
   ['setdecorations_9',['setDecorations',['../class_terrain_view.html#a394ee3ccdd0ddc82c23c44bf17c4bdf5',1,'TerrainView']]],
   ['setmaterialbrush_10',['setMaterialBrush',['../class_terrain_view.html#aa13c1bcead3fab0d8358d86bf9d39ce8',1,'TerrainView']]],
-  ['setmateriallayers_11',['setMaterialLayers',['../class_terrain_view.html#a51e6fffb2d3b76b6f05b8669fe69a553',1,'TerrainView']]],
+  ['setmateriallayers_11',['setMaterialLayers',['../class_terrain_view.html#ab3c9555f36e2f546241ce3569f10f550',1,'TerrainView']]],
   ['setrock_12',['setRock',['../classterrain_1_1_material_simulation.html#acc0e11522f229296476e44e599a50b06',1,'terrain::MaterialSimulation::setRock()'],['../classterrain_1_1_material_world.html#af09a794ea4edc18b17d2e0a4cd01098c',1,'terrain::MaterialWorld::setRock()']]],
   ['setrunning_13',['setRunning',['../classterrain_1_1_material_simulation.html#a65ecaf53a6993c3783654953efb14917',1,'terrain::MaterialSimulation']]],
   ['setsculptmode_14',['setSculptMode',['../class_terrain_view.html#a779eb169d9bf6639b1842ea6b037e246',1,'TerrainView']]],

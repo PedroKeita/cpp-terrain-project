@@ -15,6 +15,7 @@
 #include "terrain-generator/generation/LayeredTerrain.h"
 #include "terrain-generator/life/Decorations.h"
 #include "terrain-generator/output/HeightmapExport.h"
+#include "terrain-generator/sandbox/Wind.h"
 #include "view/TerrainView.h"
 
 #include <QButtonGroup>
@@ -42,8 +43,6 @@
 #include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
-#include <QtMath>
-#include <cmath>
 #include <iterator>
 #include <memory>
 #include <stdexcept>
@@ -372,13 +371,10 @@ void MainWindow::showSimulationFrame() {
 }
 
 void MainWindow::onWindChanged() {
-    // The dial's pointer starts at the bottom and turns clockwise; seen from the default
-    // camera (looking north), that is world -Y turning towards -X.
-    const double angle = qDegreesToRadians(static_cast<double>(windDial->value()));
     const float strength = windSlider->value() / static_cast<float>(ui::kWindSteps);
-    const QVector2D world(static_cast<float>(-std::sin(angle)), static_cast<float>(-std::cos(angle)));
-    wind = Eigen::Vector2f(world.x(), -world.y()) * (strength * ui::kMaxWind); // grid rows grow towards -Y
-    terrainView->setWindIndicator(world, strength);
+    const terrain::WindVector w = terrain::windFromDial(windDial->value(), strength, ui::kMaxWind);
+    wind = w.grid;
+    terrainView->setWindIndicator(QVector2D(w.world.x(), w.world.y()), strength);
     if (simulation) simulation->setWind(wind);
 }
 

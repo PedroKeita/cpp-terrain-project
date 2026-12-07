@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 option(TERRAIN_BUILD_APP   "Build the Qt desktop application" ON)
 option(TERRAIN_BUILD_TESTS "Build unit tests (GoogleTest)"     ON)
+option(TERRAIN_COVERAGE    "Instrument core and tests for gcov coverage (GCC/Clang)" OFF)
 
 include(FetchContent)
 if(POLICY CMP0169)
@@ -51,6 +52,7 @@ add_library(terrain_core STATIC
     src/sandbox/MaterialSimulation.cpp
     src/sandbox/MaterialWorld.cpp
     src/sandbox/Sculpt.cpp
+    src/sandbox/Wind.cpp
 )
 target_include_directories(terrain_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(terrain_core PUBLIC Eigen3::Eigen)
@@ -127,9 +129,17 @@ if(TERRAIN_BUILD_TESTS)
         tests/sandbox/MaterialWindTest.cpp
         tests/sandbox/MaterialWorldTest.cpp
         tests/sandbox/SculptTest.cpp
+        tests/sandbox/WindTest.cpp
     )
     target_link_libraries(terrain_tests PRIVATE terrain_core GTest::gtest_main)
-    if(MINGW)
+    if(TERRAIN_COVERAGE)
+        # gcov instrumentation; meant for GCC/Clang on Linux (CI and the Docker image).
+        # MinGW's libgcov pulls in msvcrt next to UCRT, so coverage is not supported there.
+        foreach(target terrain_core terrain_tests)
+            target_compile_options(${target} PRIVATE --coverage -O0)
+            target_link_options(${target} PRIVATE --coverage)
+        endforeach()
+    elseif(MINGW)
         # Bundle the runtime so tests never load a mismatched libstdc++/winpthread
         # DLL from PATH (e.g. the copies shipped with Git for Windows).
         target_link_options(terrain_tests PRIVATE -static)

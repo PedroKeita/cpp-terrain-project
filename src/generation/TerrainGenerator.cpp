@@ -68,7 +68,7 @@ Eigen::MatrixXd TerrainGenerator::generate() {
 
     typedef Eigen::Triplet<double> T;
     std::vector<T> triplets;
-    triplets.reserve(5 * n); ///< Each cell contributes up to 5 values
+    triplets.reserve(5 * static_cast<std::size_t>(n)); ///< Each cell contributes up to 5 values
 
     /**
      * For each cell, we connect:

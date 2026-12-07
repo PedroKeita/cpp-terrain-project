@@ -189,7 +189,7 @@ void TerrainView::initializeGL() {
         for (int a = 4; a < 6; ++a) {
             glEnableVertexAttribArray(a);
             glVertexAttribPointer(a, 4, GL_FLOAT, GL_FALSE, 8 * sizeof(float),
-                                  reinterpret_cast<void*>((a - 4) * 4 * sizeof(float)));
+                                  reinterpret_cast<void*>(static_cast<std::size_t>(a - 4) * 4 * sizeof(float)));
             glVertexAttribDivisor(a, 1);
         }
         batch.vao.release();

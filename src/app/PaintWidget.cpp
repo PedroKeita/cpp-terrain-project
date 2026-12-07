@@ -137,7 +137,7 @@ void PaintWidget::restore(std::vector<Sketch>& from, std::vector<Sketch>& to) {
     // Snapshots may predate a resize: bring them to the current canvas size
     for (QImage& mask : snapshot.masks)
         if (mask.size() != size()) mask = mask.scaled(size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
-    m_sketch = snapshot;
+    m_sketch = std::move(snapshot);
     finishChange(true, true);
 }
 

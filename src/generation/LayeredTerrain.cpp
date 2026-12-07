@@ -104,7 +104,7 @@ Eigen::MatrixXd erode(const Eigen::MatrixXd& hm, const LayeredParams& p, double 
         if (progress) progress(kSolveProgress + (1.0 - kSolveProgress) * f);
     };
 
-    const Eigen::MatrixXd eroded = hydraulicErosion(grid, hp, scaled);
+    Eigen::MatrixXd eroded = hydraulicErosion(grid, hp, scaled);
     if (!capped) return eroded;
     return hm + resampleBilinear(eroded - grid, static_cast<int>(hm.rows()), static_cast<int>(hm.cols()));
 }

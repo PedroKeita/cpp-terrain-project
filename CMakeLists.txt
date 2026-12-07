@@ -130,6 +130,7 @@ if(TERRAIN_BUILD_TESTS)
         tests/sandbox/MaterialWorldTest.cpp
         tests/sandbox/SculptTest.cpp
         tests/sandbox/WindTest.cpp
+        tests/integration/SketchToExportTest.cpp
     )
     target_link_libraries(terrain_tests PRIVATE terrain_core GTest::gtest_main)
     if(TERRAIN_COVERAGE)

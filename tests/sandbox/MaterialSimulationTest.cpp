@@ -90,3 +90,27 @@ TEST(MaterialSimulation, ReportsAFailedCommandInsteadOfCrashingAndKeepsGoing) {
     snap = waitForFrame(sim, snap->frame);
     EXPECT_GT(snap->sand(8, 8), 1.9f);
 }
+
+TEST(MaterialSimulation, ClearMaterialsEmptiesTheMapButKeepsTheRock) {
+    MaterialSimulation sim(Eigen::MatrixXd::Constant(16, 16, 3.0));
+    sim.addMaterial(Material::Sand, 8, 8, 3.0, 2.0f);
+    auto snap = waitForFrame(sim, sim.latest()->frame);
+    ASSERT_GT(snap->sand(8, 8), 1.9f);
+
+    sim.clearMaterials();
+    snap = waitForFrame(sim, snap->frame);
+    EXPECT_FLOAT_EQ(snap->sand.maxCoeff(), 0.0f);
+    EXPECT_DOUBLE_EQ(snap->surface(8, 8), 3.0);
+}
+
+TEST(MaterialSimulation, WindSetFromTheUiThreadPushesSteamDownwind) {
+    MaterialSimulation sim(Eigen::MatrixXd::Zero(32, 32));
+    sim.setWind(Eigen::Vector2f(6.0f, 0.0f)); // towards higher columns
+    sim.addMaterial(Material::Steam, 16, 8, 3.0, 1.0f);
+    sim.setRunning(true);
+    std::this_thread::sleep_for(400ms);
+    sim.setRunning(false);
+    const auto snap = sim.latest();
+    // More steam ended up downwind (right of the source) than upwind
+    EXPECT_GT(snap->steam.block(0, 9, 32, 8).sum(), snap->steam.block(0, 0, 32, 8).sum());
+}

@@ -107,10 +107,24 @@ TEST(MaterialSimulation, WindSetFromTheUiThreadPushesSteamDownwind) {
     MaterialSimulation sim(Eigen::MatrixXd::Zero(32, 32));
     sim.setWind(Eigen::Vector2f(6.0f, 0.0f)); // towards higher columns
     sim.addMaterial(Material::Steam, 16, 8, 3.0, 1.0f);
+    const std::uint64_t start = sim.latest()->frame;
     sim.setRunning(true);
-    std::this_thread::sleep_for(400ms);
+    // Wait for ~12 simulated ticks rather than a fixed time: a slow CI runner just takes longer
+    auto snap = sim.latest();
+    for (int i = 0; i < 1000 && snap->frame < start + 12; ++i) snap = waitForFrame(sim, snap->frame);
     sim.setRunning(false);
-    const auto snap = sim.latest();
+    ASSERT_GE(snap->frame, start + 12);
     // More steam ended up downwind (right of the source) than upwind
     EXPECT_GT(snap->steam.block(0, 9, 32, 8).sum(), snap->steam.block(0, 0, 32, 8).sum());
+}
+
+TEST(MaterialSimulation, CountsEveryFailureSoARepeatedErrorIsStillReported) {
+    MaterialSimulation sim(Eigen::MatrixXd::Zero(16, 16));
+    sim.setRock(Eigen::MatrixXd::Zero(8, 8));
+    auto snap = waitForFrame(sim, sim.latest()->frame);
+    EXPECT_EQ(snap->failures, 1);
+
+    sim.setRock(Eigen::MatrixXd::Zero(8, 8)); // same message again
+    snap = waitForFrame(sim, snap->frame);
+    EXPECT_EQ(snap->failures, 2);
 }

@@ -34,7 +34,8 @@ public:
         Eigen::MatrixXd surface; ///< Rock + sand + lava + water
         MaterialWorld::Grid sand, water, lava, ice, glass, ash, fire, steam;
         int explosions = 0; ///< Steam explosions since the start
-        std::string error;  ///< Last command or step that failed (empty when all went well)
+        std::string error;  ///< Message of the last failed command or step (empty when all went well)
+        int failures = 0;   ///< Failed commands and steps so far: a repeated message still counts
     };
 
     explicit MaterialSimulation(const Eigen::MatrixXd& rock, const MaterialParams& params = {},
@@ -62,7 +63,7 @@ private:
     void enqueue(Command command);
     void loop();
     void publish();
-    template <typename F> void guarded(F&& action); ///< Runs action, keeping its exception as m_error
+    template <typename F> bool guarded(F&& action); ///< Runs action, keeping its exception as m_error
 
     MaterialWorld m_world; ///< Only touched by the worker thread after construction
     const double m_stepSeconds;
@@ -75,6 +76,7 @@ private:
     std::shared_ptr<const Snapshot> m_latest;
     std::uint64_t m_frame = 0;
     std::string m_error; ///< Only touched by the simulation thread
+    int m_failures = 0;  ///< Only touched by the simulation thread
 
     std::thread m_thread; ///< Last member: starts after everything above exists
 };

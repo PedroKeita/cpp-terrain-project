@@ -76,17 +76,23 @@ void MaterialSimulation::publish() {
     snap->steam = m_world.layer(Material::Steam);
     snap->explosions = m_world.explosions();
     snap->error = m_error;
+    snap->failures = m_failures;
     std::lock_guard<std::mutex> lock(m_mutex);
     snap->frame = ++m_frame;
     m_latest = std::move(snap);
 }
 
-template <typename F> void MaterialSimulation::guarded(F&& action) {
+template <typename F> bool MaterialSimulation::guarded(F&& action) {
     try {
         action();
+        return true;
     } catch (const std::exception& e) {
         m_error = e.what();
+    } catch (...) {
+        m_error = "unknown error";
     }
+    ++m_failures;
+    return false;
 }
 
 void MaterialSimulation::loop() {
@@ -112,7 +118,8 @@ void MaterialSimulation::loop() {
         for (const Command& c : commands) guarded([&] { c(m_world); });
         bool changed = !commands.empty();
         if (m_running && Clock::now() >= next) {
-            guarded([&] { m_world.step(static_cast<float>(m_stepSeconds)); });
+            // A step that fails would fail again on every tick: pause until the user restarts
+            if (!guarded([&] { m_world.step(static_cast<float>(m_stepSeconds)); })) m_running = false;
             next += period;
             if (next < Clock::now()) next = Clock::now() + period; // fell behind: don't spiral
             changed = true;

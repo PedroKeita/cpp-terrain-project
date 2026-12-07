@@ -329,6 +329,7 @@ bool MainWindow::ensureSimulation() {
     playButton->setChecked(true);
     shownFrame = 0;
     shownExplosions = 0;
+    shownFailures = 0;
     simulationTimer->start();
     return true;
 }
@@ -361,11 +362,12 @@ void MainWindow::showSimulationFrame() {
                                                                      : "Steam explosion! Lava met too much water");
         shownExplosions = frame->explosions;
     }
-    if (frame->error != shownError) {
-        shownError = frame->error;
-        qWarning("Simulation error: %s", shownError.c_str());
-        statusLabel->setText("Simulation skipped an action: " + QString::fromStdString(shownError));
+    if (frame->failures > shownFailures) {
+        shownFailures = frame->failures;
+        qWarning("Simulation error: %s", frame->error.c_str());
+        statusLabel->setText("Simulation skipped an action: " + QString::fromStdString(frame->error));
     }
+    if (!simulation->isRunning()) playButton->setChecked(false); // paused itself after a failed step
 }
 
 void MainWindow::onWindChanged() {

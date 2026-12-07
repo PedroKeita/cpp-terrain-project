@@ -1,7 +1,7 @@
 #include "terrain-generator/sandbox/Sculpt.h"
 
-#include <gtest/gtest.h>
 #include <cmath>
+#include <gtest/gtest.h>
 
 using namespace terrain;
 
@@ -33,7 +33,7 @@ TEST(Sculpt, RaiseLiftsTheCentreMostAndLeavesFarCellsAlone) {
     EXPECT_NEAR(out(10, 10), 2.0, 1e-9);
     EXPECT_GT(out(10, 12), 0.0);
     EXPECT_LT(out(10, 12), out(10, 10));
-    EXPECT_DOUBLE_EQ(out(10, 16), 0.0);  // outside the radius
+    EXPECT_DOUBLE_EQ(out(10, 16), 0.0); // outside the radius
     EXPECT_DOUBLE_EQ(out(0, 0), 0.0);
 }
 
@@ -123,10 +123,10 @@ TEST(Raycast, MissesWhenPointingAway) {
 }
 
 TEST(Raycast, ConvertsWorldPointsToGridCells) {
-    const HeightField f = flatField(0.0f, 11);  // half extents 1 -> cell size 0.2
+    const HeightField f = flatField(0.0f, 11); // half extents 1 -> cell size 0.2
     const Eigen::Vector2d cell = worldToGrid(f, -1.0f, 1.0f);
-    EXPECT_NEAR(cell.x(), 0.0, 1e-6);  // column
-    EXPECT_NEAR(cell.y(), 0.0, 1e-6);  // row 0 is +Y
+    EXPECT_NEAR(cell.x(), 0.0, 1e-6); // column
+    EXPECT_NEAR(cell.y(), 0.0, 1e-6); // row 0 is +Y
     const Eigen::Vector2d centre = worldToGrid(f, 0.0f, 0.0f);
     EXPECT_NEAR(centre.x(), 5.0, 1e-6);
     EXPECT_NEAR(centre.y(), 5.0, 1e-6);

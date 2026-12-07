@@ -1,8 +1,8 @@
 #include "terrain-generator/life/Decorations.h"
 
-#include <gtest/gtest.h>
 #include <algorithm>
 #include <cmath>
+#include <gtest/gtest.h>
 #include <stdexcept>
 
 using namespace terrain;
@@ -12,8 +12,8 @@ namespace {
 constexpr int kSize = 64;
 
 std::size_t countKind(const std::vector<DecorInstance>& d, DecorKind kind) {
-    return static_cast<std::size_t>(std::count_if(d.begin(), d.end(),
-                                                  [kind](const DecorInstance& i) { return i.kind == kind; }));
+    return static_cast<std::size_t>(
+        std::count_if(d.begin(), d.end(), [kind](const DecorInstance& i) { return i.kind == kind; }));
 }
 
 } // namespace
@@ -26,7 +26,7 @@ TEST(Decorations, NoRequestPlacesNothing) {
 TEST(Decorations, FlowersOnlyGrowWherePainted) {
     DecorRequest req;
     req.flowerDensity = Eigen::MatrixXd::Zero(kSize, kSize);
-    req.flowerDensity.leftCols(kSize / 2).setOnes();  // left half -> negative X
+    req.flowerDensity.leftCols(kSize / 2).setOnes(); // left half -> negative X
     const auto d = placeDecorations(Eigen::MatrixXd::Constant(kSize, kSize, 10.0), 0.0, req, 7);
     ASSERT_GT(countKind(d, DecorKind::Flower), 100u);
     for (const auto& f : d) EXPECT_LT(f.x, 0.05f);
@@ -51,12 +51,12 @@ TEST(Decorations, FlowersAvoidCliffs) {
 
 TEST(Decorations, AnimalSitsOnTerrainAtItsStamp) {
     DecorRequest req;
-    req.animals = {{DecorKind::Deer, 0.0, 0.0}};  // top-left of the sketch
+    req.animals = {{DecorKind::Deer, 0.0, 0.0}}; // top-left of the sketch
     const auto d = placeDecorations(Eigen::MatrixXd::Constant(kSize, kSize, 10.0), 0.0, req, 3);
     ASSERT_EQ(d.size(), 1u);
     EXPECT_EQ(d[0].kind, DecorKind::Deer);
     EXPECT_NEAR(d[0].x, -1.0f, 1e-4);
-    EXPECT_NEAR(d[0].y, 1.0f, 1e-4);   // top row is +Y, like the terrain mesh
+    EXPECT_NEAR(d[0].y, 1.0f, 1e-4); // top row is +Y, like the terrain mesh
     const double cell = 2.0 / (kSize - 1);
     EXPECT_NEAR(d[0].z, 10.0 * cell * 0.5, 1e-4);
 }
@@ -96,6 +96,6 @@ TEST(DecorShape, EveryKindIsAWellFormedTriangleList) {
             minZ = std::min(minZ, p[2]);
             EXPECT_NEAR(std::sqrt(p[3] * p[3] + p[4] * p[4] + p[5] * p[5]), 1.0f, 1e-4);
         }
-        EXPECT_NEAR(minZ, 0.0f, 1e-6);  // stands on the ground
+        EXPECT_NEAR(minZ, 0.0f, 1e-6); // stands on the ground
     }
 }

@@ -26,8 +26,8 @@ struct HydraulicParams {
     double erodeSpeed = 0.3;       ///< Fraction of free capacity eroded per step
     double evaporateSpeed = 0.01;  ///< Water lost per step
     double gravity = 4.0;
-    int maxLifetime = 30;          ///< Max steps per droplet
-    double stopBelow = -1e300;     ///< Droplets vanish (sediment lost) below this height, e.g. sea level
+    int maxLifetime = 30;      ///< Max steps per droplet
+    double stopBelow = -1e300; ///< Droplets vanish (sediment lost) below this height, e.g. sea level
 };
 
 /// Called with progress in [0, 1]. Must be cheap; invoked a few hundred times at most.
@@ -38,8 +38,7 @@ using ProgressCallback = std::function<void(double)>;
  * @return Eroded copy of @p heightmap (input is not modified).
  * @throws std::invalid_argument for non-positive heightScale/radius/lifetime or tiny maps.
  */
-Eigen::MatrixXd hydraulicErosion(const Eigen::MatrixXd& heightmap,
-                                 const HydraulicParams& params = {},
+Eigen::MatrixXd hydraulicErosion(const Eigen::MatrixXd& heightmap, const HydraulicParams& params = {},
                                  const ProgressCallback& progress = {});
 
 } // namespace terrain

@@ -4,8 +4,8 @@
  */
 
 #include "terrain-generator/generation/LayeredTerrain.h"
-#include "terrain-generator/generation/DistanceTransform.h"
 #include "terrain-generator/generation/ConstraintSolver.h"
+#include "terrain-generator/generation/DistanceTransform.h"
 #include "terrain-generator/generation/NoiseFields.h"
 #include "terrain-generator/generation/PerlinNoise.h"
 #include "terrain-generator/generation/TerrainFilters.h"
@@ -17,20 +17,20 @@
 namespace terrain {
 namespace {
 
-constexpr double kConstraintWeight = 50.0;   ///< Stiffness of painted constraints
-constexpr double kReferenceSize = 256.0;     ///< Resolution the length parameters refer to
-constexpr double kRidgeProfileFreq = 0.02;   ///< Peaks/saddles frequency along ridges
+constexpr double kConstraintWeight = 50.0; ///< Stiffness of painted constraints
+constexpr double kReferenceSize = 256.0;   ///< Resolution the length parameters refer to
+constexpr double kRidgeProfileFreq = 0.02; ///< Peaks/saddles frequency along ridges
 constexpr double kWarpFrequency = 0.025;
 constexpr double kDetailFrequency = 0.045;
 constexpr double kPlainsFrequency = 0.012;
 constexpr int kDetailOctaves = 5;
 constexpr double kPlateauDetailDamping = 0.85;
-constexpr double kSolveProgress = 0.2;      ///< Share of progress before erosion starts
-constexpr double kRiverCoverage = 0.35;     ///< Stroke coverage that counts as fully river/lake
-constexpr double kBankSoftness = 0.6;       ///< Partial carve of the cells next to a channel
-constexpr double kShoreLift = 0.5;          ///< Undrawn land is kept at least this far above the sea
-constexpr double kLakeEdgeDepth = 1.0;      ///< Lake depth at the shore (also the solve target)
-constexpr double kLakeShelf = 6.0;          ///< Reference cells over which a lake reaches full depth
+constexpr double kSolveProgress = 0.2;  ///< Share of progress before erosion starts
+constexpr double kRiverCoverage = 0.35; ///< Stroke coverage that counts as fully river/lake
+constexpr double kBankSoftness = 0.6;   ///< Partial carve of the cells next to a channel
+constexpr double kShoreLift = 0.5;      ///< Undrawn land is kept at least this far above the sea
+constexpr double kLakeEdgeDepth = 1.0;  ///< Lake depth at the shore (also the solve target)
+constexpr double kLakeShelf = 6.0;      ///< Reference cells over which a lake reaches full depth
 
 struct Constraints {
     Eigen::MatrixXd target;
@@ -51,13 +51,13 @@ Constraints buildConstraints(const SketchLayers& l, const PerlinNoise& noise, co
 
     for (int y = 0; y < h; ++y) {
         for (int x = 0; x < w; ++x) {
-            const double fx = x / cellScale, fy = y / cellScale;  // reference-cell coordinates
+            const double fx = x / cellScale, fy = y / cellScale; // reference-cell coordinates
             const double profile = 0.5 * (1.0 + fbm(noise, fx * kRidgeProfileFreq, fy * kRidgeProfileFreq, 3));
             const double ridgeHeight = p.peakHeight * (1.0 - p.ridgeVariation + p.ridgeVariation * profile);
             apply(y, x, l.ridge(y, x), ridgeHeight);
             apply(y, x, l.plateau(y, x), p.plateauHeight);
             apply(y, x, l.valley(y, x), p.valleyHeight);
-            apply(y, x, l.water(y, x), p.seaLevel - kLakeEdgeDepth);  // shallow: must not drown the shore
+            apply(y, x, l.water(y, x), p.seaLevel - kLakeEdgeDepth); // shallow: must not drown the shore
         }
     }
     return c;
@@ -100,7 +100,9 @@ Eigen::MatrixXd erode(const Eigen::MatrixXd& hm, const LayeredParams& p, double 
     hp.stopBelow = p.seaLevel;
     hp.erosionRadius = std::max(1, static_cast<int>(std::lround(hp.erosionRadius * gridScale)));
     hp.maxLifetime = std::max(1, static_cast<int>(std::lround(hp.maxLifetime * gridScale)));
-    auto scaled = [&](double f) { if (progress) progress(kSolveProgress + (1.0 - kSolveProgress) * f); };
+    auto scaled = [&](double f) {
+        if (progress) progress(kSolveProgress + (1.0 - kSolveProgress) * f);
+    };
 
     const Eigen::MatrixXd eroded = hydraulicErosion(grid, hp, scaled);
     if (!capped) return eroded;
@@ -164,8 +166,8 @@ Eigen::MatrixXd enforceLowFeatures(Eigen::MatrixXd hm, const SketchLayers& l, co
     return hm;
 }
 
-Eigen::MatrixXd addDetail(Eigen::MatrixXd hm, const SketchLayers& l, const PerlinNoise& noise,
-                          const LayeredParams& p, double cellScale) {
+Eigen::MatrixXd addDetail(Eigen::MatrixXd hm, const SketchLayers& l, const PerlinNoise& noise, const LayeredParams& p,
+                          double cellScale) {
     for (int y = 0; y < hm.rows(); ++y) {
         for (int x = 0; x < hm.cols(); ++x) {
             const double rel = std::clamp((hm(y, x) - p.baseLevel) / (p.peakHeight - p.baseLevel), 0.0, 1.0);
@@ -173,8 +175,7 @@ Eigen::MatrixXd addDetail(Eigen::MatrixXd hm, const SketchLayers& l, const Perli
             const double fx = x / cellScale, fy = y / cellScale;
             const double ridged = ridgedFbm(noise, fx * kDetailFrequency, fy * kDetailFrequency, kDetailOctaves);
             const double plains = fbm(noise, fx * kPlainsFrequency + 91.7, fy * kPlainsFrequency + 13.3, 4);
-            hm(y, x) += (ridged - 0.3) * p.detailAmplitude * rel * damping
-                      + plains * p.plainsAmplitude * (1.0 - rel);
+            hm(y, x) += (ridged - 0.3) * p.detailAmplitude * rel * damping + plains * p.plainsAmplitude * (1.0 - rel);
         }
     }
     return hm;
@@ -188,12 +189,9 @@ Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers, const Layered
         throw std::invalid_argument("generateLayeredTerrain: layers must share a non-empty size");
     if (layers.rows() < 3 || layers.cols() < 3)
         throw std::invalid_argument("generateLayeredTerrain: sketch must be at least 3x3");
-    if (p.mountainSpread <= 0.0)
-        throw std::invalid_argument("generateLayeredTerrain: mountainSpread must be > 0");
-    if (p.maxErosionSize < 3)
-        throw std::invalid_argument("generateLayeredTerrain: maxErosionSize must be >= 3");
-    if (p.erosionDensity < 0.0)
-        throw std::invalid_argument("generateLayeredTerrain: erosionDensity must be >= 0");
+    if (p.mountainSpread <= 0.0) throw std::invalid_argument("generateLayeredTerrain: mountainSpread must be > 0");
+    if (p.maxErosionSize < 3) throw std::invalid_argument("generateLayeredTerrain: maxErosionSize must be >= 3");
+    if (p.erosionDensity < 0.0) throw std::invalid_argument("generateLayeredTerrain: erosionDensity must be >= 0");
     if (p.peakSharpness <= 0.0 || p.peakHeight <= p.baseLevel)
         throw std::invalid_argument("generateLayeredTerrain: invalid peak parameters");
 
@@ -206,8 +204,7 @@ Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers, const Layered
 
     Eigen::MatrixXd hm = solveConstrainedSurface(c.target, c.weight, screening, p.baseLevel);
     hm = sharpenPeaks(std::move(hm), layers, p);
-    if (p.warpAmplitude > 0.0)
-        hm = domainWarp(hm, noise, p.warpAmplitude * cellScale, kWarpFrequency / cellScale);
+    if (p.warpAmplitude > 0.0) hm = domainWarp(hm, noise, p.warpAmplitude * cellScale, kWarpFrequency / cellScale);
     hm = addDetail(std::move(hm), layers, noise, p, cellScale);
     if (progress) progress(kSolveProgress);
 
@@ -218,7 +215,7 @@ Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers, const Layered
 
     hm = enforceLowFeatures(std::move(hm), layers, p, cellScale);
     if (progress) progress(1.0);
-    return hm;  // below seaLevel is seabed: the renderer and exporters need real depth
+    return hm; // below seaLevel is seabed: the renderer and exporters need real depth
 }
 
 } // namespace terrain

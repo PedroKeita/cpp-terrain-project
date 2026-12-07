@@ -23,7 +23,7 @@ struct TerrainMesh {
 
     std::vector<float> vertices;
     std::vector<std::uint32_t> indices;
-    float heightScale = 1.0f;  ///< World units per heightmap unit (Z = height * heightScale)
+    float heightScale = 1.0f; ///< World units per heightmap unit (Z = height * heightScale)
     float minZ = 0.0f;
     float maxZ = 0.0f;
 
@@ -37,9 +37,7 @@ struct TerrainMesh {
  * @param verticalExaggeration Height multiplier relative to horizontal cell size.
  * @throws std::invalid_argument for maps smaller than 2x2 or non-positive sizes.
  */
-TerrainMesh buildTerrainMesh(const Eigen::MatrixXd& heights,
-                             double worldSize = 2.0,
-                             double verticalExaggeration = 0.5);
+TerrainMesh buildTerrainMesh(const Eigen::MatrixXd& heights, double worldSize = 2.0, double verticalExaggeration = 0.5);
 
 /**
  * @brief Side walls hanging from the mesh border down to baseZ, so the terrain

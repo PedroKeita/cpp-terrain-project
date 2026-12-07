@@ -6,8 +6,8 @@
 #ifndef PAINTWIDGET_H
 #define PAINTWIDGET_H
 
-#include "terrain-generator/life/Decorations.h"
 #include "terrain-generator/generation/SketchLayers.h"
+#include "terrain-generator/life/Decorations.h"
 
 #include <QImage>
 #include <QPoint>
@@ -26,17 +26,17 @@ public:
     /// Flower density mask and animal stamps (positions normalised to [0, 1]).
     terrain::DecorRequest decorations(int size) const;
 
-    bool isEmpty() const;                       ///< True when no terrain layer has been drawn
-    void clear();                               ///< Erase all layers (undoable)
-    void undo();                                ///< Revert the last stroke or clear
-    void redo();                                ///< Re-apply the last undone action
+    bool isEmpty() const; ///< True when no terrain layer has been drawn
+    void clear();         ///< Erase all layers (undoable)
+    void undo();          ///< Revert the last stroke or clear
+    void redo();          ///< Re-apply the last undone action
     bool canUndo() const { return !m_undoStack.empty(); }
     bool canRedo() const { return !m_redoStack.empty(); }
-    void setBrushSize(int size);                ///< Brush radius in pixels
+    void setBrushSize(int size); ///< Brush radius in pixels
     /// Theme colours for the empty canvas, its guide grid and hint text.
     void setCanvasColors(const QColor& paper, const QColor& grid, const QColor& hint);
     int brushSize() const { return m_brushSize; }
-    void setBrush(terrain::BrushType brush);    ///< Select the active brush
+    void setBrush(terrain::BrushType brush); ///< Select the active brush
     terrain::BrushType brush() const { return m_brush; }
 
     /// Display colour used for a brush (also used by toolbar buttons).
@@ -62,13 +62,13 @@ protected:
     void leaveEvent(QEvent* e) override;
 
 private:
-    static constexpr int kTerrainLayers = 4;  ///< Ridge, Valley, Plateau, Water
-    static constexpr int kLayerCount = 5;     ///< Terrain layers + flowers
+    static constexpr int kTerrainLayers = 4; ///< Ridge, Valley, Plateau, Water
+    static constexpr int kLayerCount = 5;    ///< Terrain layers + flowers
     using Masks = std::array<QImage, kLayerCount>;
 
     /// Everything the user drew; one undo step.
     struct Sketch {
-        Masks masks;                               ///< White strokes on black, one per layer
+        Masks masks; ///< White strokes on black, one per layer
         std::vector<terrain::AnimalStamp> animals;
     };
 
@@ -77,21 +77,21 @@ private:
     void stampAnimal(const QPoint& at);
     void rebuildDisplay();
     void drawAnimals(QPainter& p) const;
-    void pushHistory();                       ///< Snapshot the sketch before a change
+    void pushHistory(); ///< Snapshot the sketch before a change
     void restore(std::vector<Sketch>& from, std::vector<Sketch>& to);
-    void finishChange(bool terrain, bool decor);  ///< Refresh view and notify listeners
+    void finishChange(bool terrain, bool decor); ///< Refresh view and notify listeners
     bool isDecorBrush() const;
 
     Sketch m_sketch;
-    std::vector<Sketch> m_undoStack;          ///< QImage is implicitly shared: snapshots are cheap
+    std::vector<Sketch> m_undoStack; ///< QImage is implicitly shared: snapshots are cheap
     std::vector<Sketch> m_redoStack;
-    QPoint m_cursor;                          ///< Last hover position for the brush outline
+    QPoint m_cursor; ///< Last hover position for the brush outline
     bool m_cursorVisible = false;
     bool m_empty = true;
     QColor m_paper{Qt::white};
     QColor m_gridColor{236, 239, 243};
     QColor m_hintColor{150, 158, 170};
-    QImage m_display;                         ///< Composited coloured view
+    QImage m_display; ///< Composited coloured view
     QPoint m_lastPoint;
     bool m_drawing = false;
     int m_brushSize = 4;

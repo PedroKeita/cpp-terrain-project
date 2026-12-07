@@ -38,9 +38,7 @@ struct SketchLayers {
 
     /// True when every layer has the same, non-empty size.
     bool isConsistent() const {
-        auto same = [&](const Eigen::MatrixXd& m) {
-            return m.rows() == ridge.rows() && m.cols() == ridge.cols();
-        };
+        auto same = [&](const Eigen::MatrixXd& m) { return m.rows() == ridge.rows() && m.cols() == ridge.cols(); };
         return ridge.size() > 0 && same(valley) && same(plateau) && same(water);
     }
 };

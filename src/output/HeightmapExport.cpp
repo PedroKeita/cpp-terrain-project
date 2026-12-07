@@ -66,8 +66,7 @@ void writePgm16(const std::string& path, const Eigen::MatrixXd& heights) {
 }
 
 void writeObj(const std::string& path, const TerrainMesh& mesh) {
-    if (mesh.vertices.empty() || mesh.indices.empty())
-        throw std::invalid_argument("Cannot export an empty mesh");
+    if (mesh.vertices.empty() || mesh.indices.empty()) throw std::invalid_argument("Cannot export an empty mesh");
     std::ofstream out = openOrThrow(path, std::ios::out);
     out << "# cpp-terrain-project terrain mesh (Z up)\n";
     for (std::size_t i = 0; i < mesh.vertexCount(); ++i) {

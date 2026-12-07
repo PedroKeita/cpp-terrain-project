@@ -33,71 +33,78 @@
 namespace terrain {
 
 enum class Material {
-    Rock, Sand, Water, Lava,   // original four
-    Ice, Glass, Ash,           // new height layers
-    Vegetation, Fire, Steam,   // fields: no height
+    Rock,
+    Sand,
+    Water,
+    Lava, // original four
+    Ice,
+    Glass,
+    Ash, // new height layers
+    Vegetation,
+    Fire,
+    Steam, // fields: no height
 };
 
 struct MaterialParams {
     // Powders
-    float sandRepose = 0.8f;      ///< Steepest stable sand slope (height per cell)
-    float ashRepose = 0.6f;       ///< Ash is finer: flatter piles
-    float sandRate = 0.5f;        ///< Fraction of the excess slope removed per substep
+    float sandRepose = 0.8f; ///< Steepest stable sand slope (height per cell)
+    float ashRepose = 0.6f;  ///< Ash is finer: flatter piles
+    float sandRate = 0.5f;   ///< Fraction of the excess slope removed per substep
 
     // Fluids
-    float waterFlow = 40.0f;      ///< Pipe conductance: gravity * pipe area / length
-    float waterDamping = 1.2f;    ///< Fraction of flux lost per second (lets the water settle)
-    float filmDepth = 0.01f;      ///< Water thinner than this soaks into the ground...
-    float filmSoak = 0.01f;       ///< ...at this many height units per second (0 = off)
+    float waterFlow = 40.0f;   ///< Pipe conductance: gravity * pipe area / length
+    float waterDamping = 1.2f; ///< Fraction of flux lost per second (lets the water settle)
+    float filmDepth = 0.01f;   ///< Water thinner than this soaks into the ground...
+    float filmSoak = 0.01f;    ///< ...at this many height units per second (0 = off)
     float lavaFlow = 15.0f;
-    float lavaDamping = 2.5f;     ///< Higher than water: lava is viscous
-    float lavaYield = 0.25f;      ///< Lava thinner than this stops flowing (forms thick lobes)
-    float lavaCooling = 0.25f;    ///< Lava height per second that crusts into rock (thin flows freeze first)
-    float quenchRate = 3.0f;      ///< Lava height per second turned to glass by water
+    float lavaDamping = 2.5f;  ///< Higher than water: lava is viscous
+    float lavaYield = 0.25f;   ///< Lava thinner than this stops flowing (forms thick lobes)
+    float lavaCooling = 0.25f; ///< Lava height per second that crusts into rock (thin flows freeze first)
+    float quenchRate = 3.0f;   ///< Lava height per second turned to glass by water
 
     // Heat (degrees Celsius)
     float ambientTemperature = 15.0f;
     float lavaTemperature = 1100.0f;
     float fireTemperature = 650.0f;
-    float heatDiffusion = 3.0f;   ///< Cells^2 per second
-    float heatLoss = 0.25f;       ///< Per second, towards ambient: keeps heat local
+    float heatDiffusion = 3.0f; ///< Cells^2 per second
+    float heatLoss = 0.25f;     ///< Per second, towards ambient: keeps heat local
 
     // Phase changes
     float sandMeltTemperature = 900.0f;
-    float sandMeltRate = 0.5f;    ///< Height per second turned to glass when hot enough
-    float iceMeltRate = 0.002f;   ///< Height per second per degree above zero
-    float freezeRate = 0.004f;    ///< Height per second per degree below zero
-    float boilRate = 0.004f;      ///< Height per second per degree above 100
+    float sandMeltRate = 0.5f;  ///< Height per second turned to glass when hot enough
+    float iceMeltRate = 0.002f; ///< Height per second per degree above zero
+    float freezeRate = 0.004f;  ///< Height per second per degree below zero
+    float boilRate = 0.004f;    ///< Height per second per degree above 100
 
     // Explosions (steam from quenching builds pressure)
-    float explosionPressure = 0.6f;   ///< Steam in one cell (recent) that triggers a blast
-    float pressureRelease = 3.0f;     ///< Per second: slow quenching never builds up
-    float explosionRadius = 5.0f;     ///< Cells
-    float explosionDepth = 1.5f;      ///< Height dug at the centre
+    float explosionPressure = 0.6f; ///< Steam in one cell (recent) that triggers a blast
+    float pressureRelease = 3.0f;   ///< Per second: slow quenching never builds up
+    float explosionRadius = 5.0f;   ///< Cells
+    float explosionDepth = 1.5f;    ///< Height dug at the centre
 
     // Vegetation and fire
-    float vegetationMinHeight = 0.5f; ///< Above the sea...
-    float vegetationMaxHeight = 60.0f;///< ...below the bare rock of high mountains
-    float vegetationMaxSlope = 1.5f;  ///< Height per cell
+    float vegetationMinHeight = 0.5f;  ///< Above the sea...
+    float vegetationMaxHeight = 60.0f; ///< ...below the bare rock of high mountains
+    float vegetationMaxSlope = 1.5f;   ///< Height per cell
     float seaLevel = 0.0f;
     float igniteTemperature = 300.0f;
-    float flammabilitySpread = 0.6f;  ///< Per-cell variation of the ignition point (patchy, ragged fronts)
-    float burnRate = 0.4f;            ///< Vegetation burned per second
-    float ashPerVegetation = 0.4f;    ///< Ash height left by fully burned cover
-    float fireDecay = 1.0f;           ///< Per second once there is nothing left to burn
+    float flammabilitySpread = 0.6f; ///< Per-cell variation of the ignition point (patchy, ragged fronts)
+    float burnRate = 0.4f;           ///< Vegetation burned per second
+    float ashPerVegetation = 0.4f;   ///< Ash height left by fully burned cover
+    float fireDecay = 1.0f;          ///< Per second once there is nothing left to burn
 
     // Wind, regrowth and roots
-    float windHeat = 1.0f;            ///< How strongly wind carries heat (1 = moves with the air)
-    float regrowRate = 0.005f;        ///< Plant cover per second on dry land
-    float regrowWetRate = 0.08f;      ///< Extra per second on fully moist land
-    float ashFertility = 1.0f;        ///< Extra growth factor where ash lies
-    float moistureSpread = 4.0f;      ///< Cells^2 per second: moisture reach around water
-    float moistureFade = 0.3f;        ///< Per second
-    float rootWeathering = 0.02f;     ///< Rock height per second cracked into sand by roots
+    float windHeat = 1.0f;        ///< How strongly wind carries heat (1 = moves with the air)
+    float regrowRate = 0.005f;    ///< Plant cover per second on dry land
+    float regrowWetRate = 0.08f;  ///< Extra per second on fully moist land
+    float ashFertility = 1.0f;    ///< Extra growth factor where ash lies
+    float moistureSpread = 4.0f;  ///< Cells^2 per second: moisture reach around water
+    float moistureFade = 0.3f;    ///< Per second
+    float rootWeathering = 0.02f; ///< Rock height per second cracked into sand by roots
 
     // Steam
-    float steamDecay = 0.5f;          ///< Per second
-    float steamDiffusion = 2.0f;      ///< Cells^2 per second
+    float steamDecay = 0.5f;     ///< Per second
+    float steamDiffusion = 2.0f; ///< Cells^2 per second
 
     float maxSubstep = 1.0f / 60.0f;
 };
@@ -167,19 +174,19 @@ private:
     void explode(int row, int col);
     void updateSteam(float dt);
     void diffuse(Grid& field, float rate, float dt);
-    void advect(Grid& field, float strength, float dt);  ///< Upwind transport by the wind
+    void advect(Grid& field, float strength, float dt); ///< Upwind transport by the wind
     void updateMoisture(float dt);
     void growPlants(float dt);
 
     MaterialParams m_params;
     Grid m_rock, m_glass, m_ice, m_sand, m_ash, m_lava, m_water;
     Grid m_vegetation, m_fire, m_steam, m_temperature, m_pressure;
-    Grid m_ignitionPoint;  ///< Per-cell ignition temperature (fixed noise: dry and damp patches)
-    Grid m_fertile;        ///< 1 where plants can live (low, gentle land at the start)
-    Grid m_moisture;       ///< 0..1, high near water
+    Grid m_ignitionPoint; ///< Per-cell ignition temperature (fixed noise: dry and damp patches)
+    Grid m_fertile;       ///< 1 where plants can live (low, gentle land at the start)
+    Grid m_moisture;      ///< 0..1, high near water
     Eigen::Vector2f m_wind = Eigen::Vector2f::Zero();
     Flux m_waterFlux, m_lavaFlux;
-    Grid m_scratch;  ///< Reused buffer (powder transfers, diffusion)
+    Grid m_scratch; ///< Reused buffer (powder transfers, diffusion)
     float m_steamReleased = 0.0f;
     int m_explosions = 0;
 };

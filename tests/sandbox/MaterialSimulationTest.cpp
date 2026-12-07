@@ -1,7 +1,7 @@
 #include "terrain-generator/sandbox/MaterialSimulation.h"
 
-#include <gtest/gtest.h>
 #include <chrono>
+#include <gtest/gtest.h>
 #include <thread>
 
 using namespace terrain;
@@ -10,8 +10,7 @@ using namespace std::chrono_literals;
 namespace {
 
 /// Waits until the simulation publishes a frame newer than `after` (or times out).
-std::shared_ptr<const MaterialSimulation::Snapshot> waitForFrame(const MaterialSimulation& sim,
-                                                                 std::uint64_t after) {
+std::shared_ptr<const MaterialSimulation::Snapshot> waitForFrame(const MaterialSimulation& sim, std::uint64_t after) {
     for (int i = 0; i < 200; ++i) {
         auto snap = sim.latest();
         if (snap && snap->frame > after) return snap;
@@ -44,11 +43,11 @@ TEST(MaterialSimulation, OnlyFlowsWhileRunning) {
     sim.addMaterial(Material::Water, 16, 16, 2.0, 5.0f);
     auto snap = waitForFrame(sim, sim.latest()->frame);
     std::this_thread::sleep_for(100ms);
-    EXPECT_FLOAT_EQ(sim.latest()->water(16, 16), snap->water(16, 16));  // paused: frozen
+    EXPECT_FLOAT_EQ(sim.latest()->water(16, 16), snap->water(16, 16)); // paused: frozen
 
     sim.setRunning(true);
     std::this_thread::sleep_for(200ms);
-    EXPECT_LT(sim.latest()->water(16, 16), snap->water(16, 16));  // running: spreads out
+    EXPECT_LT(sim.latest()->water(16, 16), snap->water(16, 16)); // running: spreads out
 }
 
 TEST(MaterialSimulation, SculptDabsChangeTheRock) {
@@ -75,6 +74,6 @@ TEST(MaterialSimulation, StopsCleanlyWhileRunning) {
     auto sim = std::make_unique<MaterialSimulation>(Eigen::MatrixXd::Zero(64, 64));
     sim->setRunning(true);
     std::this_thread::sleep_for(50ms);
-    sim.reset();  // must join the worker without hanging
+    sim.reset(); // must join the worker without hanging
     SUCCEED();
 }

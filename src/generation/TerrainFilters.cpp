@@ -25,8 +25,7 @@ Eigen::MatrixXd adaptiveSmooth(const Eigen::MatrixXd& heightmap, int iterations)
         for (int y = 1; y < current.rows() - 1; ++y) {
             for (int x = 1; x < current.cols() - 1; ++x) {
                 const double c = current(y, x);
-                const double n[4] = {current(y - 1, x), current(y + 1, x),
-                                     current(y, x - 1), current(y, x + 1)};
+                const double n[4] = {current(y - 1, x), current(y + 1, x), current(y, x - 1), current(y, x + 1)};
                 const double avg = (n[0] + n[1] + n[2] + n[3]) / 4.0;
                 double slope = 0.0;
                 for (double v : n) slope += std::abs(c - v);

@@ -23,7 +23,7 @@ struct AnimalStamp {
 
 /// What the user asked for: a flower density mask and individual animals.
 struct DecorRequest {
-    Eigen::MatrixXd flowerDensity;   ///< Values in [0, 1]; any size (sampled by position)
+    Eigen::MatrixXd flowerDensity; ///< Values in [0, 1]; any size (sampled by position)
     std::vector<AnimalStamp> animals;
 };
 
@@ -31,17 +31,17 @@ struct DecorRequest {
 struct DecorInstance {
     DecorKind kind = DecorKind::Flower;
     float x = 0.0f, y = 0.0f, z = 0.0f;
-    float yaw = 0.0f;                 ///< Rotation around Z in radians
+    float yaw = 0.0f; ///< Rotation around Z in radians
     float scale = 1.0f;
-    std::array<float, 3> color{1.0f, 1.0f, 1.0f};  ///< Linear RGB tint
+    std::array<float, 3> color{1.0f, 1.0f, 1.0f}; ///< Linear RGB tint
 };
 
 /// World-space mapping, must match the parameters given to buildTerrainMesh.
 struct DecorWorld {
     double worldSize = 2.0;
     double verticalExaggeration = 0.5;
-    double flowersPerCell = 0.3;      ///< Expected flowers per cell at full density
-    double maxFlowerSlope = 0.9;      ///< Height change per cell above which no flowers grow
+    double flowersPerCell = 0.3; ///< Expected flowers per cell at full density
+    double maxFlowerSlope = 0.9; ///< Height change per cell above which no flowers grow
     std::size_t maxFlowers = 60000;
 };
 

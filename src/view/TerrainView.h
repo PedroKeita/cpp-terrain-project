@@ -8,24 +8,24 @@
 
 #include "terrain-generator/life/Decorations.h"
 #include "terrain-generator/life/FirstPerson.h"
+#include "terrain-generator/output/TerrainMesh.h"
 #include "terrain-generator/sandbox/MaterialSimulation.h"
 #include "terrain-generator/sandbox/Sculpt.h"
-#include "terrain-generator/output/TerrainMesh.h"
 
 #include <Eigen/Core>
+#include <QElapsedTimer>
+#include <QMatrix4x4>
 #include <QOpenGLBuffer>
 #include <QOpenGLExtraFunctions>
 #include <QOpenGLShaderProgram>
 #include <QOpenGLTexture>
 #include <QOpenGLVertexArrayObject>
-#include <QElapsedTimer>
 #include <QOpenGLWidget>
+#include <QPoint>
 #include <QSet>
 #include <QTimer>
-#include <QPoint>
 #include <QVector2D>
 #include <QVector3D>
-#include <QMatrix4x4>
 #include <array>
 #include <memory>
 #include <optional>
@@ -85,7 +85,7 @@ signals:
     void walkModeChanged(bool walking);
     void sculptModeChanged(bool on);
     void sculptStrokeStarted();
-    void sculptDab(const terrain::SculptDab& dab);  ///< Emitted ~30 times per second while held
+    void sculptDab(const terrain::SculptDab& dab); ///< Emitted ~30 times per second while held
     void sculptStrokeFinished();
     void materialDab(terrain::Material material, double row, double col, double radius, bool remove);
 
@@ -108,10 +108,10 @@ private:
     void uploadDecorations();
     void uploadMaterials();
     void fillDecorBatch(terrain::DecorKind kind);
-    void walkTick();                      ///< Physics + wildlife step (walk mode timer)
-    void walkLook(const QPoint& pos);     ///< Mouse-look with cursor re-centring
+    void walkTick();                  ///< Physics + wildlife step (walk mode timer)
+    void walkLook(const QPoint& pos); ///< Mouse-look with cursor re-centring
     void drawWalkHud();
-    void drawEmptyHint();                 ///< Shown before the first terrain arrives
+    void drawEmptyHint(); ///< Shown before the first terrain arrives
     void drawWindArrow();
     terrain::WalkInput walkInput() const;
     void drawDecorations(const QMatrix4x4& viewProj, const QVector3D& eye, const QVector3D& sun);
@@ -120,7 +120,7 @@ private:
     void orbitAndPan(const QPoint& delta, bool orbit, bool pan);
     std::optional<Eigen::Vector3f> pickTerrain(const QPoint& pos) const;
     void updateBrushHover(const QPoint& pos);
-    void sculptTick();                    ///< Emits one dab at the brush position
+    void sculptTick(); ///< Emits one dab at the brush position
     QVector3D eyePosition() const;
     QVector3D sunDirection() const;
     void bindTerrainUniforms(QOpenGLShaderProgram& program, const QVector3D& eye, const QVector3D& sun);
@@ -128,11 +128,11 @@ private:
     std::unique_ptr<QOpenGLShaderProgram> m_terrainShader;
     std::unique_ptr<QOpenGLShaderProgram> m_waterShader;
     std::unique_ptr<QOpenGLShaderProgram> m_skyShader;
-    std::unique_ptr<QOpenGLTexture> m_heightTexture;  ///< World Z per cell, sampled by shaders
-    QOpenGLVertexArrayObject m_skyVao;                ///< Empty VAO for the full-screen triangle
+    std::unique_ptr<QOpenGLTexture> m_heightTexture; ///< World Z per cell, sampled by shaders
+    QOpenGLVertexArrayObject m_skyVao;               ///< Empty VAO for the full-screen triangle
     std::unique_ptr<QOpenGLShaderProgram> m_decorShader;
     std::unique_ptr<QOpenGLShaderProgram> m_skirtShader;
-    QOpenGLVertexArrayObject m_skirtVao;              ///< Side walls of the terrain block
+    QOpenGLVertexArrayObject m_skirtVao; ///< Side walls of the terrain block
     QOpenGLBuffer m_skirtVbo{QOpenGLBuffer::VertexBuffer};
     int m_skirtVertices = 0;
 
@@ -143,7 +143,7 @@ private:
         QOpenGLBuffer instanceVbo{QOpenGLBuffer::VertexBuffer};
         int shapeVertices = 0;
         int instances = 0;
-        std::vector<float> pending;  ///< Instance data waiting for upload
+        std::vector<float> pending; ///< Instance data waiting for upload
         bool dirty = false;
     };
     static constexpr int kDecorKinds = 3;
@@ -155,20 +155,20 @@ private:
     bool m_sculpting = false;
     bool m_sculptHeld = false;
     terrain::SculptTool m_sculptTool = terrain::SculptTool::Raise;
-    terrain::SculptTool m_strokeTool = terrain::SculptTool::Raise;  ///< Tool after modifiers
+    terrain::SculptTool m_strokeTool = terrain::SculptTool::Raise; ///< Tool after modifiers
     double m_sculptRadius = 9.0;
-    double m_flattenTarget = 0.0;  ///< Height units, taken where the stroke started
+    double m_flattenTarget = 0.0; ///< Height units, taken where the stroke started
     std::optional<Eigen::Vector3f> m_brushHit;
     QTimer m_sculptTimer;
     std::optional<terrain::Material> m_materialBrush;
     QVector2D m_windDirection;
     float m_windStrength = 0.0f;
     bool m_removeMaterial = false;
-    std::vector<float> m_materialTexels[2];  ///< Pending RGBA uploads: (sand water lava ice), (glass ash fire steam)
+    std::vector<float> m_materialTexels[2]; ///< Pending RGBA uploads: (sand water lava ice), (glass ash fire steam)
     int m_materialCols = 0, m_materialRows = 0;
     bool m_materialsDirty = false;
     std::unique_ptr<QOpenGLTexture> m_materialTextures[2];
-    QElapsedTimer m_clock;  ///< Animates fire and lava
+    QElapsedTimer m_clock; ///< Animates fire and lava
 
     // Walk mode
     bool m_walking = false;
@@ -191,7 +191,7 @@ private:
     int m_indexCount = 0;
     int m_gridWidth = 0;
     int m_gridHeight = 0;
-    std::vector<float> m_heightTexels;  ///< Pending heightmap upload (row 0 = top of sketch)
+    std::vector<float> m_heightTexels; ///< Pending heightmap upload (row 0 = top of sketch)
     float m_waterZ = 0.0f;
     bool m_showWater = false;
 

@@ -19,10 +19,10 @@ enum class SculptTool { Raise, Lower, Smooth, Flatten };
 /// One application of the sculpt brush, in grid coordinates.
 struct SculptDab {
     SculptTool tool = SculptTool::Raise;
-    double row = 0.0, col = 0.0;  ///< Brush centre (may be fractional or off the grid)
-    double radius = 8.0;          ///< Cells; the effect fades smoothly to zero at the rim
-    double strength = 1.0;        ///< Raise/Lower: height units at the centre. Smooth/Flatten: blend 0..1
-    double target = 0.0;          ///< Flatten: height the brush pulls towards
+    double row = 0.0, col = 0.0; ///< Brush centre (may be fractional or off the grid)
+    double radius = 8.0;         ///< Cells; the effect fades smoothly to zero at the rim
+    double strength = 1.0;       ///< Raise/Lower: height units at the centre. Smooth/Flatten: blend 0..1
+    double target = 0.0;         ///< Flatten: height the brush pulls towards
 };
 
 /// Returns a copy of heights with one dab applied. Throws if radius <= 0.

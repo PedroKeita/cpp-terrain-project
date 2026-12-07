@@ -12,10 +12,10 @@
 namespace terrain {
 namespace {
 
-constexpr float kSwimDepth = 0.6f;      ///< Fraction of eye height submerged while swimming
+constexpr float kSwimDepth = 0.6f; ///< Fraction of eye height submerged while swimming
 constexpr float kSheepSpeed = 0.12f;
 constexpr float kDeerSpeed = 0.22f;
-constexpr float kAnimalMargin = 0.02f;  ///< Animals keep this far from the map edge
+constexpr float kAnimalMargin = 0.02f; ///< Animals keep this far from the map edge
 constexpr float kPi = 3.14159265358979f;
 
 Eigen::Vector2f rotated(const Eigen::Vector2f& v, float angle) {
@@ -61,8 +61,7 @@ Walker spawnWalker(const HeightField& field, float waterZ) {
     return w;
 }
 
-void stepWalker(Walker& w, const WalkInput& in, float dt, const HeightField& field, float waterZ,
-                const WalkParams& p) {
+void stepWalker(Walker& w, const WalkInput& in, float dt, const HeightField& field, float waterZ, const WalkParams& p) {
     const Eigen::Vector2f forward(std::cos(w.yaw), std::sin(w.yaw));
     const Eigen::Vector2f right(std::sin(w.yaw), -std::cos(w.yaw));
     Eigen::Vector2f move = forward * in.forward + right * in.strafe;
@@ -109,8 +108,7 @@ void stepWildlife(std::vector<DecorInstance>& animals, const Eigen::Vector2f& pl
         for (float turn : turns) {
             const Eigen::Vector2f dir = rotated(away, turn);
             const Eigen::Vector2f next = pos + dir * step;
-            if (std::abs(next.x()) > field.halfX - kAnimalMargin ||
-                std::abs(next.y()) > field.halfY - kAnimalMargin)
+            if (std::abs(next.x()) > field.halfX - kAnimalMargin || std::abs(next.y()) > field.halfY - kAnimalMargin)
                 continue;
             const float ground = field.at(next.x(), next.y());
             if (ground <= waterZ) continue;

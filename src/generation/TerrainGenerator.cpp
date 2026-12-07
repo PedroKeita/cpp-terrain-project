@@ -33,7 +33,7 @@
 Eigen::MatrixXd TerrainGenerator::generate() {
     int h = m_dx.rows(); ///< Number of rows in the map
     int w = m_dx.cols(); ///< Number of columns in the map
-    int n = h * w; ///< Total number of variables in the system
+    int n = h * w;       ///< Total number of variables in the system
 
     // -------------------------------------------------------------------------
     //  Assemble vector 'b' containing the divergence of the gradient field
@@ -55,9 +55,9 @@ Eigen::MatrixXd TerrainGenerator::generate() {
         for (int x = 0; x < w; ++x) {
             double sum = 0.0;
             if (x < w - 1) sum += (m_dx(y, x) + m_dx(y, x + 1)) / 2.0;
-            if (x > 0)     sum -= (m_dx(y, x) + m_dx(y, x - 1)) / 2.0;
+            if (x > 0) sum -= (m_dx(y, x) + m_dx(y, x - 1)) / 2.0;
             if (y < h - 1) sum += (m_dy(y, x) + m_dy(y + 1, x)) / 2.0;
-            if (y > 0)     sum -= (m_dy(y, x) + m_dy(y - 1, x)) / 2.0;
+            if (y > 0) sum -= (m_dy(y, x) + m_dy(y - 1, x)) / 2.0;
             b(y * w + x) = sum;
         }
     }
@@ -87,10 +87,22 @@ Eigen::MatrixXd TerrainGenerator::generate() {
             int i = y * w + x;
             int neighbors = 0;
 
-            if (x > 0) { triplets.push_back(T(i, i - 1, 1.0)); neighbors++; }
-            if (x < w - 1) { triplets.push_back(T(i, i + 1, 1.0)); neighbors++; }
-            if (y > 0) { triplets.push_back(T(i, i - w, 1.0)); neighbors++; }
-            if (y < h - 1) { triplets.push_back(T(i, i + w, 1.0)); neighbors++; }
+            if (x > 0) {
+                triplets.push_back(T(i, i - 1, 1.0));
+                neighbors++;
+            }
+            if (x < w - 1) {
+                triplets.push_back(T(i, i + 1, 1.0));
+                neighbors++;
+            }
+            if (y > 0) {
+                triplets.push_back(T(i, i - w, 1.0));
+                neighbors++;
+            }
+            if (y < h - 1) {
+                triplets.push_back(T(i, i + w, 1.0));
+                neighbors++;
+            }
 
             triplets.push_back(T(i, i, -static_cast<double>(neighbors)));
         }
@@ -112,19 +124,16 @@ Eigen::MatrixXd TerrainGenerator::generate() {
 
     Eigen::SimplicialLDLT<Eigen::SparseMatrix<double>> solver;
     solver.compute(A);
-    if (solver.info() != Eigen::Success)
-        throw std::runtime_error("TerrainGenerator::generate: factorization failed");
+    if (solver.info() != Eigen::Success) throw std::runtime_error("TerrainGenerator::generate: factorization failed");
     Eigen::VectorXd z = solver.solve(-b);
-    if (solver.info() != Eigen::Success)
-        throw std::runtime_error("TerrainGenerator::generate: solve failed");
+    if (solver.info() != Eigen::Success) throw std::runtime_error("TerrainGenerator::generate: solve failed");
 
     // -------------------------------------------------------------------------
     // Convert the solution vector to h × w matrix
     // -------------------------------------------------------------------------
     Eigen::MatrixXd result(h, w);
     for (int y = 0; y < h; ++y)
-        for (int x = 0; x < w; ++x)
-            result(y, x) = z(y * w + x);
+        for (int x = 0; x < w; ++x) result(y, x) = z(y * w + x);
 
     return result;
 }

@@ -17,15 +17,15 @@ using terrain::DecorKind;
 
 namespace {
 
-constexpr std::size_t kMaxHistory = 60;   ///< Undo steps kept in memory
-constexpr int kGridSpacing = 40;          ///< Canvas guide grid in pixels
+constexpr std::size_t kMaxHistory = 60; ///< Undo steps kept in memory
+constexpr int kGridSpacing = 40;        ///< Canvas guide grid in pixels
 constexpr int kMaxBrush = 40;
 constexpr int kAnimalIconPx = 22;
-constexpr int kFlowerAlpha = 150;         ///< Flowers are an overlay: terrain stays visible
+constexpr int kFlowerAlpha = 150; ///< Flowers are an overlay: terrain stays visible
 
 /// Draw order on screen. Terrain layers no longer overlap (last stroke wins).
-constexpr std::array<BrushType, 5> kLayerOrder = {
-    BrushType::Plateau, BrushType::Ridge, BrushType::Valley, BrushType::Water, BrushType::Flowers};
+constexpr std::array<BrushType, 5> kLayerOrder = {BrushType::Plateau, BrushType::Ridge, BrushType::Valley,
+                                                  BrushType::Water, BrushType::Flowers};
 
 int layerIndex(BrushType b) {
     switch (b) {
@@ -73,7 +73,7 @@ QString animalIcon(DecorKind kind) {
 
 PaintWidget::PaintWidget(QWidget* parent) : QWidget(parent) {
     setMinimumSize(400, 300);
-    setCursor(Qt::BlankCursor);  // the brush outline replaces the arrow
+    setCursor(Qt::BlankCursor); // the brush outline replaces the arrow
     setMouseTracking(true);
 }
 
@@ -93,10 +93,8 @@ QColor PaintWidget::brushColor(BrushType b) {
 
 terrain::SketchLayers PaintWidget::layers(int size) const {
     const Masks& m = m_sketch.masks;
-    return {maskToMatrix(m[layerIndex(BrushType::Ridge)], size),
-            maskToMatrix(m[layerIndex(BrushType::Valley)], size),
-            maskToMatrix(m[layerIndex(BrushType::Plateau)], size),
-            maskToMatrix(m[layerIndex(BrushType::Water)], size)};
+    return {maskToMatrix(m[layerIndex(BrushType::Ridge)], size), maskToMatrix(m[layerIndex(BrushType::Valley)], size),
+            maskToMatrix(m[layerIndex(BrushType::Plateau)], size), maskToMatrix(m[layerIndex(BrushType::Water)], size)};
 }
 
 terrain::DecorRequest PaintWidget::decorations(int size) const {
@@ -144,8 +142,7 @@ void PaintWidget::restore(std::vector<Sketch>& from, std::vector<Sketch>& to) {
 }
 
 void PaintWidget::finishChange(bool terrain, bool decor) {
-    m_empty = isEmpty() && !maskHasInk(m_sketch.masks[layerIndex(BrushType::Flowers)]) &&
-              m_sketch.animals.empty();
+    m_empty = isEmpty() && !maskHasInk(m_sketch.masks[layerIndex(BrushType::Flowers)]) && m_sketch.animals.empty();
     rebuildDisplay();
     update();
     emit historyChanged(canUndo(), canRedo());
@@ -191,10 +188,8 @@ void PaintWidget::rebuildDisplay() {
     {
         QPainter grid(&m_display);
         grid.setPen(m_gridColor);
-        for (int x = kGridSpacing; x < m_display.width(); x += kGridSpacing)
-            grid.drawLine(x, 0, x, m_display.height());
-        for (int y = kGridSpacing; y < m_display.height(); y += kGridSpacing)
-            grid.drawLine(0, y, m_display.width(), y);
+        for (int x = kGridSpacing; x < m_display.width(); x += kGridSpacing) grid.drawLine(x, 0, x, m_display.height());
+        for (int y = kGridSpacing; y < m_display.height(); y += kGridSpacing) grid.drawLine(0, y, m_display.width(), y);
     }
 
     // Alpha-blend each layer colour using its mask value as coverage
@@ -209,9 +204,7 @@ void PaintWidget::rebuildDisplay() {
                 const int a = qRed(src[x]) * maxAlpha / 255;
                 if (a == 0) continue;
                 auto mix = [a](int from, int to) { return (from * (255 - a) + to * a) / 255; };
-                dst[x] = qRgb(mix(qRed(dst[x]), c.red()),
-                              mix(qGreen(dst[x]), c.green()),
-                              mix(qBlue(dst[x]), c.blue()));
+                dst[x] = qRgb(mix(qRed(dst[x]), c.red()), mix(qGreen(dst[x]), c.green()), mix(qBlue(dst[x]), c.blue()));
             }
         }
     }
@@ -241,7 +234,7 @@ void PaintWidget::paintStroke(const QPoint& from, const QPoint& to) {
         rebuildDisplay();
     } else if (m_brush == BrushType::Flowers) {
         stroke(masks[layerIndex(BrushType::Flowers)], Qt::white);
-        rebuildDisplay();  // flowers are translucent: composite properly
+        rebuildDisplay(); // flowers are translucent: composite properly
     } else {
         // Last stroke wins: painting a terrain brush removes the other terrain
         // layers underneath, so the canvas and the 3D terrain agree.
@@ -249,7 +242,7 @@ void PaintWidget::paintStroke(const QPoint& from, const QPoint& to) {
         for (int i = 0; i < kTerrainLayers; ++i)
             if (i != active) stroke(masks[i], Qt::black);
         stroke(masks[active], Qt::white);
-        stroke(m_display, brushColor(m_brush));  // fast incremental preview
+        stroke(m_display, brushColor(m_brush)); // fast incremental preview
     }
     update();
 }
@@ -292,7 +285,7 @@ void PaintWidget::paintEvent(QPaintEvent*) {
     if (m_empty && !m_drawing) {
         p.setPen(m_hintColor);
         QFont f = font();
-        f.setPixelSize(14);  // the style sheet sizes fonts in pixels: pointSize() would be -1
+        f.setPixelSize(14); // the style sheet sizes fonts in pixels: pointSize() would be -1
         p.setFont(f);
         p.drawText(rect(), Qt::AlignCenter,
                    "Draw ridges, rivers, plateaus and lakes, then add flowers and animals\n"
@@ -304,9 +297,9 @@ void PaintWidget::paintEvent(QPaintEvent*) {
         QFont f = font();
         f.setPixelSize(kAnimalIconPx);
         p.setFont(f);
-        p.drawText(QRectF(m_cursor.x() - kAnimalIconPx, m_cursor.y() - kAnimalIconPx, 2 * kAnimalIconPx,
-                          2 * kAnimalIconPx), Qt::AlignCenter,
-                   animalIcon(m_brush == BrushType::Deer ? DecorKind::Deer : DecorKind::Sheep));
+        p.drawText(
+            QRectF(m_cursor.x() - kAnimalIconPx, m_cursor.y() - kAnimalIconPx, 2 * kAnimalIconPx, 2 * kAnimalIconPx),
+            Qt::AlignCenter, animalIcon(m_brush == BrushType::Deer ? DecorKind::Deer : DecorKind::Sheep));
         return;
     }
     const QColor c = m_brush == BrushType::Eraser ? m_hintColor : brushColor(m_brush);
@@ -337,7 +330,7 @@ void PaintWidget::mouseMoveEvent(QMouseEvent* e) {
     if (m_drawing) {
         paintStroke(m_lastPoint, e->pos());
         m_lastPoint = e->pos();
-        return;  // paintStroke already repaints
+        return; // paintStroke already repaints
     }
     const int r = std::max(m_brushSize, kAnimalIconPx) + 4;
     update(QRect(old, old).adjusted(-r, -r, r, r));

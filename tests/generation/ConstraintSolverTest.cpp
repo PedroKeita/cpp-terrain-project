@@ -59,7 +59,7 @@ TEST(ConstraintSolver, CascadicMatchesDirectSolve) {
     const int n = 160;
     Eigen::MatrixXd target = Eigen::MatrixXd::Zero(n, n);
     Eigen::MatrixXd weight = Eigen::MatrixXd::Zero(n, n);
-    for (int y = 30; y < 130; ++y) {  // a thin diagonal-ish ridge and a plateau
+    for (int y = 30; y < 130; ++y) { // a thin diagonal-ish ridge and a plateau
         target(y, 40 + y / 4) = 100.0;
         weight(y, 40 + y / 4) = 50.0;
     }

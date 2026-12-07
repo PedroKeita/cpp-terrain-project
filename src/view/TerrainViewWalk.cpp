@@ -13,7 +13,7 @@
 
 namespace {
 
-constexpr float kLookSpeed = 0.0035f;  ///< Radians per pixel
+constexpr float kLookSpeed = 0.0035f; ///< Radians per pixel
 constexpr float kMaxLookPitch = 1.45f;
 constexpr float kMaxTickSeconds = 0.05f;
 constexpr float kPickReach = 0.05f;
@@ -30,7 +30,7 @@ void TerrainView::setWalkMode(bool walking) {
     m_keys.clear();
     if (walking) {
         m_walker = terrain::spawnWalker(m_field, m_waterZ);
-        m_walker.yaw = 1.5708f;  // look "up" the sketch, like the default orbit view
+        m_walker.yaw = 1.5708f; // look "up" the sketch, like the default orbit view
         m_flowersPicked = 0;
         setCursor(Qt::BlankCursor);
         setMouseTracking(true);
@@ -50,7 +50,7 @@ void TerrainView::setWalkMode(bool walking) {
 void TerrainView::walkLook(const QPoint& pos) {
     const QPoint centre = rect().center();
     const QPoint delta = pos - centre;
-    if (delta.isNull()) return;  // the event caused by re-centring
+    if (delta.isNull()) return; // the event caused by re-centring
     m_walker.yaw -= delta.x() * kLookSpeed;
     m_walker.pitch = std::clamp(m_walker.pitch - delta.y() * kLookSpeed, -kMaxLookPitch, kMaxLookPitch);
     QCursor::setPos(mapToGlobal(centre));
@@ -85,13 +85,9 @@ void TerrainView::keyPressEvent(QKeyEvent* e) {
     }
     if (e->isAutoRepeat()) return;
     switch (e->key()) {
-    case Qt::Key_Escape:
-        setWalkMode(false);
-        return;
-    case Qt::Key_Space:
-        m_jumpQueued = true;
-        return;
-    case Qt::Key_E: {
+    case Qt::Key_Escape: setWalkMode(false); return;
+    case Qt::Key_Space:  m_jumpQueued = true; return;
+    case Qt::Key_E:      {
         const int picked = terrain::pickFlowers(m_flowers, m_walker, kPickReach);
         if (picked > 0) {
             m_flowersPicked += picked;
@@ -99,8 +95,7 @@ void TerrainView::keyPressEvent(QKeyEvent* e) {
         }
         return;
     }
-    default:
-        m_keys.insert(e->key());
+    default: m_keys.insert(e->key());
     }
 }
 
@@ -113,7 +108,7 @@ void TerrainView::keyReleaseEvent(QKeyEvent* e) {
 }
 
 void TerrainView::focusOutEvent(QFocusEvent* e) {
-    m_keys.clear();  // avoid walking forever after alt-tab
+    m_keys.clear(); // avoid walking forever after alt-tab
     QOpenGLWidget::focusOutEvent(e);
 }
 
@@ -128,7 +123,8 @@ void TerrainView::drawWalkHud() {
     const QString status = m_walker.swimming ? "Swimming" : "Walking";
     const QString text = QString("%1  |  Flowers picked: %2\n"
                                  "WASD move  Shift run  Space jump  E pick flower  Esc exit")
-                             .arg(status).arg(m_flowersPicked);
+                             .arg(status)
+                             .arg(m_flowersPicked);
     const QRectF box(12, 12, 430, 48);
     p.setPen(Qt::NoPen);
     p.setBrush(QColor(0, 0, 0, 120));
@@ -148,9 +144,9 @@ void TerrainView::drawWindArrow() {
     // Project the wind direction from the ground plane to the screen
     const QMatrix4x4 vp = viewProjection();
     const QVector3D a = vp.map(QVector3D(m_target.x(), m_target.y(), 0.0f));
-    const QVector3D b = vp.map(QVector3D(m_target.x() + m_windDirection.x() * 0.2f,
-                                         m_target.y() + m_windDirection.y() * 0.2f, 0.0f));
-    QVector2D screen(b.x() - a.x(), a.y() - b.y());  // NDC y points up, screen y down
+    const QVector3D b =
+        vp.map(QVector3D(m_target.x() + m_windDirection.x() * 0.2f, m_target.y() + m_windDirection.y() * 0.2f, 0.0f));
+    QVector2D screen(b.x() - a.x(), a.y() - b.y()); // NDC y points up, screen y down
     if (screen.lengthSquared() < 1e-8f) return;
     screen.normalize();
 

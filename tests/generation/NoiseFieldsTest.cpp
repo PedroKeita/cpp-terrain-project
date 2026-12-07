@@ -25,8 +25,7 @@ TEST(NoiseFields, FbmIsBounded) {
 
 TEST(NoiseFields, BilinearInterpolatesAndClamps) {
     Eigen::MatrixXd g(2, 2);
-    g << 0, 10,
-         20, 30;
+    g << 0, 10, 20, 30;
     EXPECT_DOUBLE_EQ(sampleBilinear(g, 0.5, 0.0), 5.0);
     EXPECT_DOUBLE_EQ(sampleBilinear(g, 0.5, 0.5), 15.0);
     EXPECT_DOUBLE_EQ(sampleBilinear(g, -3.0, 9.0), 20.0);
@@ -46,8 +45,7 @@ TEST(NoiseFields, ZeroAmplitudeWarpIsIdentity) {
 
 TEST(NoiseFields, ResampleKeepsCornersAndIdentity) {
     Eigen::MatrixXd g(2, 2);
-    g << 0, 10,
-         20, 30;
+    g << 0, 10, 20, 30;
     const Eigen::MatrixXd up = resampleBilinear(g, 5, 5);
     EXPECT_DOUBLE_EQ(up(0, 0), 0.0);
     EXPECT_DOUBLE_EQ(up(0, 4), 10.0);

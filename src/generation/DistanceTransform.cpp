@@ -24,8 +24,8 @@ constexpr double kInf = std::numeric_limits<double>::infinity();
 std::vector<double> squaredDistance1D(const std::vector<double>& f) {
     const int n = static_cast<int>(f.size());
     std::vector<double> d(n, kInf);
-    std::vector<int> v(n);           // parabola vertex locations
-    std::vector<double> z(n + 1);    // boundaries between parabolas
+    std::vector<int> v(n);        // parabola vertex locations
+    std::vector<double> z(n + 1); // boundaries between parabolas
     int k = -1;
 
     for (int q = 0; q < n; ++q) {
@@ -51,7 +51,7 @@ std::vector<double> squaredDistance1D(const std::vector<double>& f) {
         z[k + 1] = kInf;
     }
 
-    if (k < 0) return d;  // no finite samples
+    if (k < 0) return d; // no finite samples
 
     int j = 0;
     for (int q = 0; q < n; ++q) {

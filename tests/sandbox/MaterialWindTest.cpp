@@ -51,7 +51,7 @@ TEST(Wind, WithoutItAFireSpreadsAboutEvenly) {
 
 TEST(Wind, PushesAFireDownwind) {
     MaterialWorld w = meadow();
-    w.setWind({6.0f, 0.0f});  // towards +column
+    w.setWind({6.0f, 0.0f}); // towards +column
     w.add(Material::Fire, 30, 30, 3.0, 1.0f);
     run(w, 8.0f);
     const auto [left, right] = burnedLeftRight(w, 30);
@@ -68,11 +68,11 @@ TEST(Wind, CarriesSteamAway) {
 
 TEST(Regrowth, PlantsComeBackAfterAFireFasterNearWater) {
     Eigen::MatrixXd ground = Eigen::MatrixXd::Constant(41, 41, 5.0);
-    ground.block(17, 34, 7, 5).setConstant(3.0);  // a small pit for a pond
+    ground.block(17, 34, 7, 5).setConstant(3.0); // a small pit for a pond
     MaterialWorld w(ground);
-    w.add(Material::Vegetation, 20, 10, 6.0, -1.0f);  // burned patch, dry
-    w.add(Material::Vegetation, 20, 30, 6.0, -1.0f);  // burned patch...
-    w.add(Material::Water, 20, 36, 2.5, 1.5f);        // ...beside the pond
+    w.add(Material::Vegetation, 20, 10, 6.0, -1.0f); // burned patch, dry
+    w.add(Material::Vegetation, 20, 30, 6.0, -1.0f); // burned patch...
+    w.add(Material::Water, 20, 36, 2.5, 1.5f);       // ...beside the pond
     run(w, 30.0f);
     const float dry = w.layer(Material::Vegetation)(20, 10);
     const float wet = w.layer(Material::Vegetation)(20, 30);

@@ -13,10 +13,10 @@
 namespace terrain {
 namespace {
 
-constexpr float kHot = 0.05f;              ///< Lava thicker than this pins the cell at lava temperature
-constexpr float kWet = 0.02f;              ///< Water thicker than this stops fires
-constexpr float kMeltLatent = 80.0f;       ///< Degrees absorbed per unit of ice melted
-constexpr float kBoilLatent = 300.0f;      ///< Degrees absorbed per unit of water boiled
+constexpr float kHot = 0.05f;         ///< Lava thicker than this pins the cell at lava temperature
+constexpr float kWet = 0.02f;         ///< Water thicker than this stops fires
+constexpr float kMeltLatent = 80.0f;  ///< Degrees absorbed per unit of ice melted
+constexpr float kBoilLatent = 300.0f; ///< Degrees absorbed per unit of water boiled
 constexpr float kBlastTemperature = 600.0f;
 constexpr float kMinFuel = 0.001f;
 constexpr float kIgnitionFuel = 0.05f;
@@ -56,7 +56,8 @@ void MaterialWorld::seedVegetation() {
             m_vegetation(r, c) = fertile ? 1.0f : 0.0f;
             m_fertile(r, c) = fertile ? 1.0f : 0.0f;
             const float patchy = 0.6f * patchNoise(r, c, 6) + 0.4f * hash01(c, r);
-            m_ignitionPoint(r, c) = m_params.igniteTemperature * (1.0f + m_params.flammabilitySpread * (patchy - 0.5f) * 2.0f);
+            m_ignitionPoint(r, c) =
+                m_params.igniteTemperature * (1.0f + m_params.flammabilitySpread * (patchy - 0.5f) * 2.0f);
         }
     }
 }
@@ -162,7 +163,7 @@ void MaterialWorld::quenchLava(int r, int c, float dt) {
     if (q <= 0.0f) return;
     m_lava(r, c) -= q;
     m_water(r, c) -= q;
-    m_glass(r, c) += q;  // volcanic glass (hyaloclastite)
+    m_glass(r, c) += q; // volcanic glass (hyaloclastite)
     m_steam(r, c) += q;
     m_steamReleased += q;
     m_pressure(r, c) += q;
@@ -205,7 +206,7 @@ void MaterialWorld::reactCell(int r, int c, float dt) {
     float& fire = m_fire(r, c);
     float& fuel = m_vegetation(r, c);
     if (water > kWet) {
-        fire = 0.0f;  // doused
+        fire = 0.0f; // doused
     } else if (fire > 0.0f) {
         const float burned = std::min(fuel, m_params.burnRate * dt);
         fuel -= burned;

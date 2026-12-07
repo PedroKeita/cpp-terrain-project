@@ -14,8 +14,8 @@ namespace terrain {
 namespace {
 
 constexpr double kPi = 3.14159265358979323846;
-constexpr int kRaySteps = 512;      ///< Coarse march samples across the map
-constexpr int kRefineSteps = 24;    ///< Bisection steps once the surface is bracketed
+constexpr int kRaySteps = 512;   ///< Coarse march samples across the map
+constexpr int kRefineSteps = 24; ///< Bisection steps once the surface is bracketed
 
 /// Smooth bell: 1 at the centre, 0 at the rim, flat derivative at both ends.
 double falloff(double distance, double radius) {
@@ -109,14 +109,14 @@ std::optional<Eigen::Vector3f> raycastHeightField(const HeightField& field, cons
     };
     const float step = (tExit - tEnter) / kRaySteps;
     float prevT = tEnter;
-    if (above(prevT) <= 0.0f) return origin + d * prevT;  // starts inside the terrain
+    if (above(prevT) <= 0.0f) return origin + d * prevT; // starts inside the terrain
     for (int i = 1; i <= kRaySteps; ++i) {
         const float t = tEnter + step * i;
         if (above(t) > 0.0f) {
             prevT = t;
             continue;
         }
-        float lo = prevT, hi = t;  // bracketed: refine
+        float lo = prevT, hi = t; // bracketed: refine
         for (int k = 0; k < kRefineSteps; ++k) {
             const float mid = 0.5f * (lo + hi);
             (above(mid) > 0.0f ? lo : hi) = mid;

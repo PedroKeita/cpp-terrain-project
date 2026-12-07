@@ -1,7 +1,7 @@
 #include "terrain-generator/life/FirstPerson.h"
 
-#include <gtest/gtest.h>
 #include <cmath>
+#include <gtest/gtest.h>
 
 using namespace terrain;
 
@@ -24,7 +24,7 @@ void run(Walker& w, const WalkInput& in, float seconds, const HeightField& f, fl
 
 TEST(HeightField, InterpolatesAndMapsRowZeroToPositiveY) {
     HeightField f = flatField(0.0f, 3);
-    for (int x = 0; x < 3; ++x) f.z[x] = 1.0f;  // row 0
+    for (int x = 0; x < 3; ++x) f.z[x] = 1.0f; // row 0
     EXPECT_FLOAT_EQ(f.at(0.0f, 1.0f), 1.0f);
     EXPECT_FLOAT_EQ(f.at(0.0f, -1.0f), 0.0f);
     EXPECT_FLOAT_EQ(f.at(0.0f, 0.5f), 0.5f);
@@ -32,7 +32,7 @@ TEST(HeightField, InterpolatesAndMapsRowZeroToPositiveY) {
 
 TEST(Walker, SpawnsOnLandNearestTheCentre) {
     HeightField f = flatField(-1.0f, 5);
-    f.z[4 * 5 + 4] = 0.5f;  // single island in the bottom-right corner
+    f.z[4 * 5 + 4] = 0.5f; // single island in the bottom-right corner
     const Walker w = spawnWalker(f, 0.0f);
     EXPECT_NEAR(w.feet.x(), 1.0f, 1e-5);
     EXPECT_NEAR(w.feet.y(), -1.0f, 1e-5);
@@ -117,7 +117,7 @@ TEST(Wildlife, DistantAnimalsStayPut) {
 TEST(Wildlife, AnimalsDoNotRunIntoWater) {
     HeightField f = flatField(0.2f, 21);
     for (int r = 0; r < 21; ++r)
-        for (int c = 12; c < 21; ++c) f.z[r * 21 + c] = -0.5f;  // sea on the +X side
+        for (int c = 12; c < 21; ++c) f.z[r * 21 + c] = -0.5f; // sea on the +X side
     std::vector<DecorInstance> animals(1);
     animals[0].x = 0.05f;
     for (int i = 0; i < 300; ++i) stepWildlife(animals, {0.0f, 0.0f}, kDt, f, 0.0f);
@@ -126,8 +126,8 @@ TEST(Wildlife, AnimalsDoNotRunIntoWater) {
 
 TEST(Flowers, PickingTakesOnlyFlowersInFront) {
     std::vector<DecorInstance> flowers(2);
-    flowers[0].x = 0.03f;   // in front (+X)
-    flowers[1].x = -0.03f;  // behind
+    flowers[0].x = 0.03f;  // in front (+X)
+    flowers[1].x = -0.03f; // behind
     Walker w;
     EXPECT_EQ(pickFlowers(flowers, w), 1);
     ASSERT_EQ(flowers.size(), 1u);

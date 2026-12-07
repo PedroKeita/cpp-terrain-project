@@ -29,10 +29,10 @@ class MaterialSimulation {
 public:
     /// Everything needed to draw one frame of the world.
     struct Snapshot {
-        std::uint64_t frame = 0;   ///< Increases with every published change
-        Eigen::MatrixXd surface;   ///< Rock + sand + lava + water
+        std::uint64_t frame = 0; ///< Increases with every published change
+        Eigen::MatrixXd surface; ///< Rock + sand + lava + water
         MaterialWorld::Grid sand, water, lava, ice, glass, ash, fire, steam;
-        int explosions = 0;        ///< Steam explosions since the start
+        int explosions = 0; ///< Steam explosions since the start
     };
 
     explicit MaterialSimulation(const Eigen::MatrixXd& rock, const MaterialParams& params = {},
@@ -44,9 +44,9 @@ public:
 
     void addMaterial(Material m, double row, double col, double radius, float amount);
     void sculpt(const SculptDab& dab);
-    void setRock(const Eigen::MatrixXd& rock);  ///< Same size as the world; materials stay
+    void setRock(const Eigen::MatrixXd& rock); ///< Same size as the world; materials stay
     void clearMaterials();
-    void setWind(const Eigen::Vector2f& wind);  ///< Cells per second (x along columns, y along rows)
+    void setWind(const Eigen::Vector2f& wind); ///< Cells per second (x along columns, y along rows)
 
     /// Most recent published frame (never null).
     std::shared_ptr<const Snapshot> latest() const;
@@ -61,18 +61,18 @@ private:
     void loop();
     void publish();
 
-    MaterialWorld m_world;  ///< Only touched by the worker thread after construction
+    MaterialWorld m_world; ///< Only touched by the worker thread after construction
     const double m_stepSeconds;
     std::atomic<bool> m_running{false};
     std::atomic<bool> m_quit{false};
 
-    mutable std::mutex m_mutex;  ///< Guards m_commands, m_latest and the wake-up
+    mutable std::mutex m_mutex; ///< Guards m_commands, m_latest and the wake-up
     std::condition_variable m_wake;
     std::vector<Command> m_commands;
     std::shared_ptr<const Snapshot> m_latest;
     std::uint64_t m_frame = 0;
 
-    std::thread m_thread;  ///< Last member: starts after everything above exists
+    std::thread m_thread; ///< Last member: starts after everything above exists
 };
 
 } // namespace terrain

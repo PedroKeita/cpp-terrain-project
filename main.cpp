@@ -1,15 +1,14 @@
+#include "app/MainWindow.h"
 #include <QApplication>
 #include <QSurfaceFormat>
-#include "app/MainWindow.h"
 
 namespace {
 constexpr int kGlMajor = 3;
 constexpr int kGlMinor = 3;
 constexpr int kMsaaSamples = 4;
-}
+} // namespace
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char* argv[]) {
     // The terrain view uses GLSL 330 core; the format must be set before QApplication.
     QSurfaceFormat format;
     format.setVersion(kGlMajor, kGlMinor);

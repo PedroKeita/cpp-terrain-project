@@ -1,5 +1,5 @@
 /**
-* @file TerrainGenerator.h
+ * @file TerrainGenerator.h
  * @brief Poisson-based terrain reconstruction from gradient fields
  */
 #ifndef TERRAINGENERATOR_H
@@ -22,8 +22,7 @@ public:
      * @param dy Partial derivatives in Y direction (∂z/∂y)
      * @pre dx and dy must have same dimensions
      */
-    TerrainGenerator(const Eigen::MatrixXd& dx, const Eigen::MatrixXd& dy)
-        : m_dx(dx), m_dy(dy) {}
+    TerrainGenerator(const Eigen::MatrixXd& dx, const Eigen::MatrixXd& dy) : m_dx(dx), m_dy(dy) {}
 
     /**
      * @brief Generate heightmap by solving Poisson equation
@@ -34,8 +33,8 @@ public:
     Eigen::MatrixXd generate();
 
 private:
-    Eigen::MatrixXd m_dx;  ///< Gradient in X direction
-    Eigen::MatrixXd m_dy;  ///< Gradient in Y direction
+    Eigen::MatrixXd m_dx; ///< Gradient in X direction
+    Eigen::MatrixXd m_dy; ///< Gradient in Y direction
 };
 
 #endif

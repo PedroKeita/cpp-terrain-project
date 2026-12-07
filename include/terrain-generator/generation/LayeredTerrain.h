@@ -56,8 +56,7 @@ struct LayeredParams {
  *
  * @throws std::invalid_argument if layers are inconsistent or smaller than 3x3.
  */
-Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers,
-                                       const LayeredParams& params = {},
+Eigen::MatrixXd generateLayeredTerrain(const SketchLayers& layers, const LayeredParams& params = {},
                                        const ProgressCallback& progress = {});
 
 } // namespace terrain

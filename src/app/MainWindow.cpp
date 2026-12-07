@@ -10,15 +10,16 @@
  */
 
 #include "app/MainWindow.h"
+#include "app/PaintWidget.h"
+#include "app/UiConstants.h"
+#include "terrain-generator/generation/LayeredTerrain.h"
 #include "terrain-generator/life/Decorations.h"
 #include "terrain-generator/output/HeightmapExport.h"
-#include "terrain-generator/generation/LayeredTerrain.h"
-#include "app/PaintWidget.h"
 #include "view/TerrainView.h"
-#include "app/UiConstants.h"
 
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QDial>
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -34,14 +35,13 @@
 #include <QPushButton>
 #include <QRandomGenerator>
 #include <QSettings>
-#include <QToolButton>
 #include <QShortcut>
 #include <QSlider>
 #include <QSplitter>
 #include <QThread>
 #include <QTimer>
+#include <QToolButton>
 #include <QVBoxLayout>
-#include <QDial>
 #include <QtMath>
 #include <cmath>
 #include <iterator>
@@ -50,12 +50,12 @@
 
 namespace {
 
-constexpr std::size_t kSculptHistory = 30;  ///< Sculpt strokes kept for undo
-constexpr double kSculptRadiusPerBrushPx = 1.5;  ///< Sculpt radius (cells) per sketch brush px
-constexpr float kPourPerDab = 0.6f;     ///< Material height poured per dab at the brush centre
+constexpr std::size_t kSculptHistory = 30;      ///< Sculpt strokes kept for undo
+constexpr double kSculptRadiusPerBrushPx = 1.5; ///< Sculpt radius (cells) per sketch brush px
+constexpr float kPourPerDab = 0.6f;             ///< Material height poured per dab at the brush centre
 constexpr float kRemovePerDab = 1.5f;
-constexpr float kCoverPerDab = 1.0f;    ///< Plants and fire are 0..1 covers, not heights
-constexpr int kFrameIntervalMs = 33;    ///< How often the view pulls simulated frames
+constexpr float kCoverPerDab = 1.0f; ///< Plants and fire are 0..1 covers, not heights
+constexpr int kFrameIntervalMs = 33; ///< How often the view pulls simulated frames
 
 /// Shared state between the worker thread and the UI thread for one generation.
 struct GenerationResult {
@@ -80,11 +80,16 @@ void writePng16(const QString& path, const Eigen::MatrixXd& heights) {
 void exportTerrain(const QString& path, const Eigen::MatrixXd& heights) {
     const QString suffix = QFileInfo(path).suffix().toLower();
     const std::string file = QFile::encodeName(path).toStdString();
-    if (suffix == "png") writePng16(path, heights);
-    else if (suffix == "raw") terrain::writeRaw16(file, heights);
-    else if (suffix == "pgm") terrain::writePgm16(file, heights);
-    else if (suffix == "obj") terrain::writeObj(file, terrain::buildTerrainMesh(heights));
-    else throw std::runtime_error("Unsupported export format: ." + suffix.toStdString());
+    if (suffix == "png")
+        writePng16(path, heights);
+    else if (suffix == "raw")
+        terrain::writeRaw16(file, heights);
+    else if (suffix == "pgm")
+        terrain::writePgm16(file, heights);
+    else if (suffix == "obj")
+        terrain::writeObj(file, terrain::buildTerrainMesh(heights));
+    else
+        throw std::runtime_error("Unsupported export format: ." + suffix.toStdString());
 }
 
 } // namespace
@@ -127,9 +132,9 @@ MainWindow::~MainWindow() {
 
 void MainWindow::selectBrush(int id) {
     const auto type = static_cast<terrain::BrushType>(id);
-    const bool life = type == terrain::BrushType::Flowers || type == terrain::BrushType::Sheep ||
-                      type == terrain::BrushType::Deer;
-    if (life) lifeToggle->setChecked(true);  // reveal the Life group when picked by shortcut
+    const bool life =
+        type == terrain::BrushType::Flowers || type == terrain::BrushType::Sheep || type == terrain::BrushType::Deer;
+    if (life) lifeToggle->setChecked(true); // reveal the Life group when picked by shortcut
     if (QAbstractButton* button = brushGroup->button(id)) button->setChecked(true);
     paintWidget->setBrush(static_cast<terrain::BrushType>(id));
 }
@@ -149,10 +154,9 @@ void MainWindow::installShortcuts() {
     bind(QKeySequence(Qt::Key_N), [this] { onNewSeed(); });
     bind(QKeySequence(Qt::Key_F), [this] { terrainView->setWalkMode(!terrainView->isWalking()); });
 
-    const terrain::BrushType order[] = {terrain::BrushType::Ridge, terrain::BrushType::Valley,
-                                        terrain::BrushType::Plateau, terrain::BrushType::Water,
-                                        terrain::BrushType::Eraser, terrain::BrushType::Flowers,
-                                        terrain::BrushType::Sheep, terrain::BrushType::Deer};
+    const terrain::BrushType order[] = {
+        terrain::BrushType::Ridge,  terrain::BrushType::Valley,  terrain::BrushType::Plateau, terrain::BrushType::Water,
+        terrain::BrushType::Eraser, terrain::BrushType::Flowers, terrain::BrushType::Sheep,   terrain::BrushType::Deer};
     for (int i = 0; i < static_cast<int>(std::size(order)); ++i) {
         const int id = static_cast<int>(order[i]);
         bind(QKeySequence(Qt::Key_1 + i), [this, id] { selectBrush(id); });
@@ -170,7 +174,7 @@ void MainWindow::onErosionChanged(int value) {
 }
 
 void MainWindow::onDecorChanged() {
-    if (lastHeights.size() == 0) return;  // shown once the first terrain is generated
+    if (lastHeights.size() == 0) return; // shown once the first terrain is generated
     const terrain::DecorRequest request = paintWidget->decorations(static_cast<int>(lastHeights.rows()));
     terrainView->setDecorations(terrain::placeDecorations(lastHeights, lastSeaLevel, request, seed));
 }
@@ -181,16 +185,14 @@ void MainWindow::onNewSeed() {
     onSketchChanged();
 }
 
-void MainWindow::updateSeedLabel() {
-    seedLabel->setText(QString("Seed: %1").arg(seed));
-}
+void MainWindow::updateSeedLabel() { seedLabel->setText(QString("Seed: %1").arg(seed)); }
 
 void MainWindow::onSketchChanged() {
-    if (livePreviewBox->isChecked()) liveTimer->start();  // restarts the debounce window
+    if (livePreviewBox->isChecked()) liveTimer->start(); // restarts the debounce window
 }
 
 void MainWindow::onGenerateTerrain() {
-    if (worker) {  // coalesce: run once more after the current generation
+    if (worker) { // coalesce: run once more after the current generation
         regenerateQueued = true;
         return;
     }
@@ -226,8 +228,8 @@ void MainWindow::onExport() {
     const QStringList sizes = {"257", "513", "1025"};
     bool ok = false;
     const QString choice = QInputDialog::getItem(
-        this, "Export resolution",
-        "Heightmap size in cells (Unity prefers 2^n + 1; larger takes longer):", sizes, 1, false, &ok);
+        this, "Export resolution", "Heightmap size in cells (Unity prefers 2^n + 1; larger takes longer):", sizes, 1,
+        false, &ok);
     if (!ok) return;
 
     auto writer = [path, offset = sculptOffset](const Eigen::MatrixXd& heights) {
@@ -255,9 +257,9 @@ void MainWindow::runGeneration(int size, const WorkerStep& inWorker, const DoneC
 
     worker = QThread::create([this, layers, params, result, inWorker]() {
         auto report = [this](double fraction) {
-            QMetaObject::invokeMethod(this, [this, fraction]() {
-                progressBar->setValue(static_cast<int>(fraction * 100));
-            }, Qt::QueuedConnection);
+            QMetaObject::invokeMethod(
+                this, [this, fraction]() { progressBar->setValue(static_cast<int>(fraction * 100)); },
+                Qt::QueuedConnection);
         };
         try {
             result->heights = terrain::generateLayeredTerrain(layers, params, report);
@@ -295,12 +297,14 @@ void MainWindow::finishGeneration() {
 
 void MainWindow::showTerrain() {
     lastHeights = terrain::withSculpt(baseHeights, sculptOffset);
-    if (simulation) simulation->setRock(lastHeights);  // materials stay; the next frame shows it
-    else terrainView->setTerrain(lastHeights, lastSeaLevel);
+    if (simulation)
+        simulation->setRock(lastHeights); // materials stay; the next frame shows it
+    else
+        terrainView->setTerrain(lastHeights, lastSeaLevel);
 }
 
 void MainWindow::beginSculptStroke() {
-    if (materialBrushActive) return;  // pouring is not a sculpt stroke
+    if (materialBrushActive) return; // pouring is not a sculpt stroke
     sculptUndo.push_back(sculptOffset);
     if (sculptUndo.size() > kSculptHistory) sculptUndo.erase(sculptUndo.begin());
     sculptRedo.clear();
@@ -310,9 +314,11 @@ void MainWindow::beginSculptStroke() {
 void MainWindow::onSculptDab(const terrain::SculptDab& dab) {
     if (lastHeights.size() == 0) return;
     lastHeights = terrain::applySculptDab(lastHeights, dab);
-    sculptOffset = lastHeights - baseHeights;  // same size: both come from the preview
-    if (simulation) simulation->sculpt(dab);
-    else terrainView->setTerrain(lastHeights, lastSeaLevel);
+    sculptOffset = lastHeights - baseHeights; // same size: both come from the preview
+    if (simulation)
+        simulation->sculpt(dab);
+    else
+        terrainView->setTerrain(lastHeights, lastSeaLevel);
 }
 
 // --- Material sandbox ----------------------------------------------------------
@@ -355,7 +361,7 @@ void MainWindow::showSimulationFrame() {
     terrainView->setMaterialLayers(*frame);
     if (frame->explosions > shownExplosions) {
         statusLabel->setText(frame->explosions - shownExplosions > 1 ? "Steam explosions! Lava met too much water"
-                                                                      : "Steam explosion! Lava met too much water");
+                                                                     : "Steam explosion! Lava met too much water");
         shownExplosions = frame->explosions;
     }
 }
@@ -366,7 +372,7 @@ void MainWindow::onWindChanged() {
     const double angle = qDegreesToRadians(static_cast<double>(windDial->value()));
     const float strength = windSlider->value() / static_cast<float>(ui::kWindSteps);
     const QVector2D world(static_cast<float>(-std::sin(angle)), static_cast<float>(-std::cos(angle)));
-    wind = Eigen::Vector2f(world.x(), -world.y()) * (strength * ui::kMaxWind);  // grid rows grow towards -Y
+    wind = Eigen::Vector2f(world.x(), -world.y()) * (strength * ui::kMaxWind); // grid rows grow towards -Y
     terrainView->setWindIndicator(world, strength);
     if (simulation) simulation->setWind(wind);
 }

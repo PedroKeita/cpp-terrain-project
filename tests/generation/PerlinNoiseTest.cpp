@@ -1,12 +1,11 @@
 #include "terrain-generator/generation/PerlinNoise.h"
 
-#include <gtest/gtest.h>
 #include <cmath>
+#include <gtest/gtest.h>
 
 TEST(PerlinNoise, SameSeedIsDeterministic) {
     PerlinNoise a(7), b(7);
-    for (int i = 0; i < 50; ++i)
-        EXPECT_DOUBLE_EQ(a.noise(i * 0.37, i * 0.11), b.noise(i * 0.37, i * 0.11));
+    for (int i = 0; i < 50; ++i) EXPECT_DOUBLE_EQ(a.noise(i * 0.37, i * 0.11), b.noise(i * 0.37, i * 0.11));
 }
 
 TEST(PerlinNoise, DifferentSeedsDiffer) {

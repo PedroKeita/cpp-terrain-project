@@ -13,7 +13,8 @@
 namespace shaders {
 
 /// Helpers shared by the terrain and water fragment shaders.
-#define TERRAIN_SHADER_COMMON R"(
+#define TERRAIN_SHADER_COMMON                                                                                          \
+    R"(
 uniform sampler2D uHeight;  // world-space Z per grid cell
 uniform vec2 uHalf;         // half extent of the grid in world units
 uniform vec2 uGrid;         // grid size in cells

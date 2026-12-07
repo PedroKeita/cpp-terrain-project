@@ -11,10 +11,10 @@
 namespace {
 
 // Per dab (~30 dabs per second while the button is held)
-constexpr double kRaisePerDab = 0.8;     ///< Height units at the brush centre
-constexpr double kSmoothPerDab = 0.5;    ///< Blend towards the local mean
-constexpr double kFlattenPerDab = 0.3;   ///< Blend towards the stroke's start height
-constexpr double kMinRadius = 2.0;       ///< Cells
+constexpr double kRaisePerDab = 0.8;   ///< Height units at the brush centre
+constexpr double kSmoothPerDab = 0.5;  ///< Blend towards the local mean
+constexpr double kFlattenPerDab = 0.3; ///< Blend towards the stroke's start height
+constexpr double kMinRadius = 2.0;     ///< Cells
 
 double strengthFor(terrain::SculptTool tool) {
     switch (tool) {
@@ -40,8 +40,9 @@ void TerrainView::setSculptMode(bool on) {
     m_brushHit.reset();
     setMouseTracking(on);
     setCursor(on ? Qt::CrossCursor : Qt::ArrowCursor);
-    setToolTip(on ? "Left-drag: sculpt or pour | Shift: dig / remove | Ctrl: smooth | Right-drag: orbit | Middle-drag: pan"
-                  : "Left-drag: orbit | Right-drag: pan | Wheel: zoom | Double-click: reset view | F: walk");
+    setToolTip(
+        on ? "Left-drag: sculpt or pour | Shift: dig / remove | Ctrl: smooth | Right-drag: orbit | Middle-drag: pan"
+           : "Left-drag: orbit | Right-drag: pan | Wheel: zoom | Double-click: reset view | F: walk");
     emit sculptModeChanged(on);
     update();
 }

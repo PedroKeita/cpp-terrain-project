@@ -1,8 +1,8 @@
 #include "terrain-generator/output/TerrainMesh.h"
 
-#include <gtest/gtest.h>
 #include <algorithm>
 #include <cmath>
+#include <gtest/gtest.h>
 #include <stdexcept>
 
 using namespace terrain;
@@ -28,7 +28,7 @@ TEST(TerrainMesh, IsCentredAndSpansWorldSize) {
     const float* first = &m.vertices[0];
     const float* last = &m.vertices[(m.vertexCount() - 1) * TerrainMesh::kFloatsPerVertex];
     EXPECT_FLOAT_EQ(first[0], -1.0f);
-    EXPECT_FLOAT_EQ(first[1], 1.0f);  // top row of the sketch is the far (+Y) edge
+    EXPECT_FLOAT_EQ(first[1], 1.0f); // top row of the sketch is the far (+Y) edge
     EXPECT_FLOAT_EQ(last[0], 1.0f);
     EXPECT_FLOAT_EQ(last[1], -1.0f);
 }
@@ -42,7 +42,7 @@ TEST(TerrainMesh, FlatTerrainNormalsPointUp) {
 TEST(TerrainMesh, SlopeTiltsNormalDownhill) {
     Eigen::MatrixXd ramp(5, 5);
     for (int y = 0; y < 5; ++y)
-        for (int x = 0; x < 5; ++x) ramp(y, x) = x * 10.0;  // rises toward +x
+        for (int x = 0; x < 5; ++x) ramp(y, x) = x * 10.0; // rises toward +x
     const TerrainMesh m = buildTerrainMesh(ramp);
     const Eigen::Vector3d n = normalAt(m, 2 * 5 + 2);
     EXPECT_LT(n.x(), 0.0);
@@ -70,7 +70,7 @@ TEST(TerrainMesh, NormalFacesAwayFromHigherRows) {
         for (int x = 0; x < 5; ++x) ramp(y, x) = y * 10.0;
     const TerrainMesh m = buildTerrainMesh(ramp);
     const Eigen::Vector3d n = normalAt(m, 2 * 5 + 2);
-    EXPECT_GT(n.y(), 0.0);  // surface rises toward -Y, so it faces +Y
+    EXPECT_GT(n.y(), 0.0); // surface rises toward -Y, so it faces +Y
     EXPECT_NEAR(n.x(), 0.0, 1e-6);
 }
 
@@ -83,7 +83,7 @@ TEST(TerrainSkirt, WrapsTheBorderDownToTheBase) {
     for (std::size_t i = 0; i < skirt.size(); i += TerrainMesh::kFloatsPerVertex) {
         minZ = std::min(minZ, skirt[i + 2]);
         maxZ = std::max(maxZ, skirt[i + 2]);
-        EXPECT_FLOAT_EQ(skirt[i + 5], 0.0f);  // walls face sideways
+        EXPECT_FLOAT_EQ(skirt[i + 5], 0.0f); // walls face sideways
         EXPECT_NEAR(std::hypot(skirt[i + 3], skirt[i + 4]), 1.0f, 1e-6);
     }
     EXPECT_FLOAT_EQ(minZ, -1.0f);

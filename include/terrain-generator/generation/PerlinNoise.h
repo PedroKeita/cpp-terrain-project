@@ -1,5 +1,5 @@
 /**
-* @file PerlinNoise.h
+ * @file PerlinNoise.h
  * @brief Ken Perlin's improved noise algorithm implementation
  */
 #ifndef PERLINNOISE_H
@@ -16,7 +16,7 @@
  */
 class PerlinNoise {
 private:
-    std::vector<int> p;  ///< 512-element permutation table
+    std::vector<int> p; ///< 512-element permutation table
 
 public:
     /** @brief Classic Ken Perlin permutation */
@@ -39,8 +39,8 @@ public:
     double octaveNoise(double x, double y, int octaves, double persistence) const;
 
 private:
-    double fade(double t) const;                       ///< 6t⁵-15t⁴+10t³ smoothing
-    double lerp(double t, double a, double b) const;   ///< Linear interpolation
+    double fade(double t) const;                               ///< 6t⁵-15t⁴+10t³ smoothing
+    double lerp(double t, double a, double b) const;           ///< Linear interpolation
     double grad(int hash, double x, double y, double z) const; ///< Gradient dot product
 };
 

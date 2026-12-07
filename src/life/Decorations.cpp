@@ -16,13 +16,12 @@ namespace terrain {
 namespace {
 
 constexpr double kPi = 3.14159265358979323846;
-constexpr double kShoreMargin = 0.3;  ///< Height units above sea level kept bare (beach)
+constexpr double kShoreMargin = 0.3; ///< Height units above sea level kept bare (beach)
 constexpr float kAnimalScale = 1.7f;
 
 using Rgb = std::array<float, 3>;
-const Rgb kFlowerColors[] = {
-    {0.80f, 0.06f, 0.06f}, {0.92f, 0.72f, 0.04f}, {0.92f, 0.92f, 0.90f},
-    {0.42f, 0.12f, 0.72f}, {0.92f, 0.32f, 0.52f}, {0.95f, 0.42f, 0.05f}};
+const Rgb kFlowerColors[] = {{0.80f, 0.06f, 0.06f}, {0.92f, 0.72f, 0.04f}, {0.92f, 0.92f, 0.90f},
+                             {0.42f, 0.12f, 0.72f}, {0.92f, 0.32f, 0.52f}, {0.95f, 0.42f, 0.05f}};
 const Rgb kSheepWool{0.86f, 0.85f, 0.80f};
 const Rgb kDeerCoat{0.42f, 0.24f, 0.11f};
 
@@ -86,14 +85,14 @@ void scatterFlowers(const Eigen::MatrixXd& heights, double seaLevel, const Decor
     }
 }
 
-void dropAnimals(const Eigen::MatrixXd& heights, double seaLevel, const DecorRequest& request,
-                 const GridFrame& frame, std::mt19937& rng, std::vector<DecorInstance>& out) {
+void dropAnimals(const Eigen::MatrixXd& heights, double seaLevel, const DecorRequest& request, const GridFrame& frame,
+                 std::mt19937& rng, std::vector<DecorInstance>& out) {
     std::uniform_real_distribution<double> unit(0.0, 1.0);
     for (const AnimalStamp& stamp : request.animals) {
         const double fc = std::clamp(stamp.u, 0.0, 1.0) * (frame.cols - 1);
         const double fr = std::clamp(stamp.v, 0.0, 1.0) * (frame.rows - 1);
         const double h = sampleBilinear(heights, fc, fr);
-        const double yaw = unit(rng) * 2.0 * kPi;  // drawn even if skipped: keeps others stable
+        const double yaw = unit(rng) * 2.0 * kPi; // drawn even if skipped: keeps others stable
         if (h <= seaLevel) continue;
 
         DecorInstance a;
@@ -117,8 +116,8 @@ struct ShapeBuilder {
         shape.vertices.insert(shape.vertices.end(), {x, y, z, nx, ny, nz, c[0], c[1], c[2], tint});
     }
 
-    void triangle(const Eigen::Vector3f& a, const Eigen::Vector3f& b, const Eigen::Vector3f& c,
-                  const Rgb& color, float tint) {
+    void triangle(const Eigen::Vector3f& a, const Eigen::Vector3f& b, const Eigen::Vector3f& c, const Rgb& color,
+                  float tint) {
         const Eigen::Vector3f n = (b - a).cross(c - a).normalized();
         for (const Eigen::Vector3f* p : {&a, &b, &c}) vertex(p->x(), p->y(), p->z(), n.x(), n.y(), n.z(), color, tint);
     }
@@ -137,7 +136,8 @@ struct ShapeBuilder {
 
     /// Octahedron (a faceted blossom).
     void octahedron(const Eigen::Vector3f& c, float r, float squash, const Rgb& color, float tint) {
-        const Eigen::Vector3f top = c + Eigen::Vector3f(0, 0, r * squash), bottom = c - Eigen::Vector3f(0, 0, r * squash);
+        const Eigen::Vector3f top = c + Eigen::Vector3f(0, 0, r * squash),
+                              bottom = c - Eigen::Vector3f(0, 0, r * squash);
         const Eigen::Vector3f ring[4] = {c + Eigen::Vector3f(r, 0, 0), c + Eigen::Vector3f(0, r, 0),
                                          c + Eigen::Vector3f(-r, 0, 0), c + Eigen::Vector3f(0, -r, 0)};
         for (int i = 0; i < 4; ++i) {
@@ -155,9 +155,9 @@ const Rgb kAntler{0.55f, 0.47f, 0.36f};
 
 void buildFlower(ShapeBuilder& b) {
     b.box({0, 0, 0.0040f}, {0.0003f, 0.0003f, 0.0040f}, kStem);
-    b.box({0.0012f, 0, 0.0025f}, {0.0012f, 0.0006f, 0.0002f}, kStem);  // leaf
+    b.box({0.0012f, 0, 0.0025f}, {0.0012f, 0.0006f, 0.0002f}, kStem); // leaf
     b.octahedron({0, 0, 0.0088f}, 0.0024f, 0.45f, kStem, 1.0f);
-    b.box({0, 0, 0.0094f}, {0.0007f, 0.0007f, 0.0004f}, {0.95f, 0.80f, 0.15f});  // pollen centre
+    b.box({0, 0, 0.0094f}, {0.0007f, 0.0007f, 0.0004f}, {0.95f, 0.80f, 0.15f}); // pollen centre
 }
 
 void buildSheep(ShapeBuilder& b) {
@@ -171,9 +171,9 @@ void buildDeer(ShapeBuilder& b) {
     b.box({0, 0, 0.0165f}, {0.0095f, 0.0036f, 0.0038f}, kDeerCoat, 1.0f);
     for (float x : {-0.0068f, 0.0068f})
         for (float y : {-0.0022f, 0.0022f}) b.box({x, y, 0.0064f}, {0.0009f, 0.0009f, 0.0064f}, kDark);
-    b.box({0.0085f, 0, 0.0225f}, {0.0018f, 0.0018f, 0.0050f}, kDeerCoat, 1.0f);  // neck
-    b.box({0.0112f, 0, 0.0275f}, {0.0032f, 0.0018f, 0.0019f}, kDeerCoat, 1.0f);  // head
-    b.box({-0.0098f, 0, 0.0190f}, {0.0010f, 0.0012f, 0.0016f}, {0.92f, 0.90f, 0.86f});  // tail
+    b.box({0.0085f, 0, 0.0225f}, {0.0018f, 0.0018f, 0.0050f}, kDeerCoat, 1.0f);        // neck
+    b.box({0.0112f, 0, 0.0275f}, {0.0032f, 0.0018f, 0.0019f}, kDeerCoat, 1.0f);        // head
+    b.box({-0.0098f, 0, 0.0190f}, {0.0010f, 0.0012f, 0.0016f}, {0.92f, 0.90f, 0.86f}); // tail
     for (float y : {-0.0016f, 0.0016f}) {
         b.box({0.0095f, y, 0.0330f}, {0.0004f, 0.0004f, 0.0038f}, kAntler);
         b.box({0.0103f, y, 0.0350f}, {0.0010f, 0.0004f, 0.0004f}, kAntler);
@@ -183,8 +183,7 @@ void buildDeer(ShapeBuilder& b) {
 } // namespace
 
 std::vector<DecorInstance> placeDecorations(const Eigen::MatrixXd& heights, double seaLevel,
-                                            const DecorRequest& request, unsigned int seed,
-                                            const DecorWorld& world) {
+                                            const DecorRequest& request, unsigned int seed, const DecorWorld& world) {
     if (heights.rows() < 2 || heights.cols() < 2)
         throw std::invalid_argument("placeDecorations: heightmap must be at least 2x2");
 

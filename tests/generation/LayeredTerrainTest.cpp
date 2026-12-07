@@ -1,7 +1,7 @@
 #include "terrain-generator/generation/LayeredTerrain.h"
 
-#include <gtest/gtest.h>
 #include <cmath>
+#include <gtest/gtest.h>
 #include <stdexcept>
 
 using namespace terrain;
@@ -10,7 +10,7 @@ namespace {
 
 constexpr int kSize = 64;
 
-SketchLayers withVerticalStroke(Eigen::MatrixXd SketchLayers::*layer, int column) {
+SketchLayers withVerticalStroke(Eigen::MatrixXd SketchLayers::* layer, int column) {
     SketchLayers l = SketchLayers::empty(kSize, kSize);
     for (int y = kSize / 4; y < 3 * kSize / 4; ++y) (l.*layer)(y, column) = 1.0;
     return l;
@@ -33,10 +33,10 @@ TEST(LayeredTerrain, EmptySketchIsGentlePlains) {
 
 TEST(LayeredTerrain, RidgeRisesAboveSurroundings) {
     LayeredParams p;
-    p.mountainSpread = 10.0;  // scaled to the small test grid
+    p.mountainSpread = 10.0; // scaled to the small test grid
     const Eigen::MatrixXd hm = generateLayeredTerrain(withVerticalStroke(&SketchLayers::ridge, 32), p);
     const double crest = hm.block(kSize / 3, 28, kSize / 3, 9).maxCoeff();
-    EXPECT_GT(crest, 50.0);  // erosion lowers crests a little
+    EXPECT_GT(crest, 50.0); // erosion lowers crests a little
     EXPECT_GT(crest, hm(kSize / 2, 2) + 40.0);
 }
 
@@ -47,8 +47,8 @@ TEST(LayeredTerrain, WaterHasASeabedBelowSeaLevel) {
     p.warpAmplitude = 0.0;
     const Eigen::MatrixXd hm = generateLayeredTerrain(l, p);
     const Eigen::MatrixXd sea = hm.block(10, 2, 40, 6);
-    EXPECT_LT(sea.maxCoeff(), p.seaLevel);                     // all of it is under water
-    EXPECT_LT(sea.minCoeff(), p.seaLevel + p.waterDepth / 2);  // with real depth, not a flat sheet
+    EXPECT_LT(sea.maxCoeff(), p.seaLevel);                      // all of it is under water
+    EXPECT_LT(sea.minCoeff(), p.seaLevel + p.waterDepth / 2);   // with real depth, not a flat sheet
     EXPECT_GT(hm.block(10, 40, 40, 20).minCoeff(), p.seaLevel); // land away from it stays dry
 }
 
@@ -57,7 +57,7 @@ TEST(LayeredTerrain, PlateauIsFlatterThanRidge) {
     plateau.plateau.block(16, 16, 32, 32).setOnes();
     LayeredParams p;
     p.warpAmplitude = 0.0;
-    p.erosionDensity = 0.0;  // erosion roughness is platform-sensitive and tested separately
+    p.erosionDensity = 0.0; // erosion roughness is platform-sensitive and tested separately
     const Eigen::MatrixXd hm = generateLayeredTerrain(plateau, p);
     const Eigen::MatrixXd top = hm.block(24, 24, 16, 16);
     EXPECT_NEAR(top.mean(), p.plateauHeight, 8.0);
@@ -109,8 +109,7 @@ SketchLayers sketchAt(int n) {
 Eigen::MatrixXd downsample2x(const Eigen::MatrixXd& m) {
     Eigen::MatrixXd out(m.rows() / 2, m.cols() / 2);
     for (int y = 0; y < out.rows(); ++y)
-        for (int x = 0; x < out.cols(); ++x)
-            out(y, x) = m.block(2 * y, 2 * x, 2, 2).mean();
+        for (int x = 0; x < out.cols(); ++x) out(y, x) = m.block(2 * y, 2 * x, 2, 2).mean();
     return out;
 }
 
@@ -118,8 +117,8 @@ Eigen::MatrixXd downsample2x(const Eigen::MatrixXd& m) {
 
 TEST(LayeredTerrain, ShapeIsIndependentOfResolution) {
     LayeredParams p;
-    p.erosionDensity = 0.0;   // erosion detail is inherently resolution dependent
-    p.detailAmplitude = 0.0;  // compare the large-scale shape only
+    p.erosionDensity = 0.0;  // erosion detail is inherently resolution dependent
+    p.detailAmplitude = 0.0; // compare the large-scale shape only
     p.plainsAmplitude = 0.0;
     const Eigen::MatrixXd low = generateLayeredTerrain(sketchAt(128), p);
     const Eigen::MatrixXd high = downsample2x(generateLayeredTerrain(sketchAt(256), p));
@@ -129,7 +128,7 @@ TEST(LayeredTerrain, ShapeIsIndependentOfResolution) {
 
 TEST(LayeredTerrain, LargeMapsErodeOnCappedGrid) {
     LayeredParams capped;
-    capped.maxErosionSize = 32;  // force the downsample -> erode -> upsample path
+    capped.maxErosionSize = 32; // force the downsample -> erode -> upsample path
     const Eigen::MatrixXd hm = generateLayeredTerrain(sketchAt(96), capped);
     EXPECT_TRUE(hm.allFinite());
 
@@ -158,8 +157,8 @@ TEST(LayeredTerrain, ThinRiverStaysNarrow) {
     p.erosionDensity = 0.0;
     const Eigen::MatrixXd hm = generateLayeredTerrain(l, p);
     const int wet = wetCellsInRow(hm, kRef / 2, p.seaLevel);
-    EXPECT_GE(wet, 2);  // the river is really there
-    EXPECT_LE(wet, 5);  // and not a wide lake
+    EXPECT_GE(wet, 2); // the river is really there
+    EXPECT_LE(wet, 5); // and not a wide lake
 }
 
 TEST(LayeredTerrain, LakeShoreFollowsTheDrawnArea) {
@@ -168,7 +167,7 @@ TEST(LayeredTerrain, LakeShoreFollowsTheDrawnArea) {
     LayeredParams p;
     p.warpAmplitude = 0.0;
     const Eigen::MatrixXd hm = generateLayeredTerrain(l, p);
-    EXPECT_LT(hm(32, 32), p.seaLevel);  // the lake itself
+    EXPECT_LT(hm(32, 32), p.seaLevel); // the lake itself
     for (int y = 0; y < kSize; ++y)
         for (int x = 0; x < kSize; ++x) {
             const bool nearLake = y >= 18 && y < 46 && x >= 18 && x < 46;
@@ -186,6 +185,6 @@ TEST(LayeredTerrain, LakeIsShallowAtTheShoreAndDeepInTheMiddle) {
     const Eigen::MatrixXd hm = generateLayeredTerrain(l, p);
     const double edge = hm(128, 81), middle = hm(128, 128);
     EXPECT_LT(edge, p.seaLevel);
-    EXPECT_GT(edge, p.seaLevel + p.waterDepth / 3);  // shallow shelf near the shore
-    EXPECT_LT(middle, edge - 5.0);                    // deep basin in the middle
+    EXPECT_GT(edge, p.seaLevel + p.waterDepth / 3); // shallow shelf near the shore
+    EXPECT_LT(middle, edge - 5.0);                  // deep basin in the middle
 }

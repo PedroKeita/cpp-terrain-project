@@ -3,12 +3,12 @@
  * @brief Layout of the main window: top bar, tool rail, sketch and 3D cards, status bar, themes.
  */
 
+#include "app/Icons.h"
 #include "app/MainWindow.h"
 #include "app/PaintWidget.h"
-#include "view/TerrainView.h"
-#include "app/Icons.h"
 #include "app/Theme.h"
 #include "app/UiConstants.h"
+#include "view/TerrainView.h"
 
 #include <QButtonGroup>
 #include <QCheckBox>
@@ -35,14 +35,16 @@ struct BrushEntry {
     const char* icon;
 };
 
-const BrushEntry kTerrainBrushes[] = {
-    {BrushType::Ridge, "Ridge", "ridge"},       {BrushType::Valley, "Valley / River", "valley"},
-    {BrushType::Plateau, "Plateau", "plateau"}, {BrushType::Water, "Water", "water"},
-    {BrushType::Eraser, "Eraser", "eraser"}};
-const BrushEntry kLifeBrushes[] = {
-    {BrushType::Flowers, "Flowers", "flowers"}, {BrushType::Sheep, "Sheep", "sheep"}, {BrushType::Deer, "Deer", "deer"}};
+const BrushEntry kTerrainBrushes[] = {{BrushType::Ridge, "Ridge", "ridge"},
+                                      {BrushType::Valley, "Valley / River", "valley"},
+                                      {BrushType::Plateau, "Plateau", "plateau"},
+                                      {BrushType::Water, "Water", "water"},
+                                      {BrushType::Eraser, "Eraser", "eraser"}};
+const BrushEntry kLifeBrushes[] = {{BrushType::Flowers, "Flowers", "flowers"},
+                                   {BrushType::Sheep, "Sheep", "sheep"},
+                                   {BrushType::Deer, "Deer", "deer"}};
 
-int shortcutNumber(BrushType type) { return static_cast<int>(type) + 1; }  // enum order = keys 1..8
+int shortcutNumber(BrushType type) { return static_cast<int>(type) + 1; } // enum order = keys 1..8
 
 QFrame* divider(const char* name = "divider") {
     auto* line = new QFrame();
@@ -287,11 +289,14 @@ QWidget* MainWindow::buildViewCard() {
     connect(walkButton, &QToolButton::clicked, terrainView, &TerrainView::setWalkMode);
     connect(terrainView, &TerrainView::walkModeChanged, this, [this](bool walking) {
         walkButton->setChecked(walking);
-        if (walking) statusLabel->setText("Walking - Esc or F to return to the orbit view");
-        else if (!terrainView->hasTerrain()) statusLabel->setText("Generate a terrain first, then walk on it");
+        if (walking)
+            statusLabel->setText("Walking - Esc or F to return to the orbit view");
+        else if (!terrainView->hasTerrain())
+            statusLabel->setText("Generate a terrain first, then walk on it");
     });
 
-    sculptButton = toolButton("sculpt", "Sculpt the 3D terrain (T): left-drag sculpts, Shift lowers, Ctrl smooths, right-drag orbits, middle-drag pans");
+    sculptButton = toolButton("sculpt", "Sculpt the 3D terrain (T): left-drag sculpts, Shift lowers, Ctrl smooths, "
+                                        "right-drag orbits, middle-drag pans");
     sculptButton->setCheckable(true);
     connect(sculptButton, &QToolButton::clicked, terrainView, &TerrainView::setSculptMode);
 
@@ -299,9 +304,12 @@ QWidget* MainWindow::buildViewCard() {
         sculptButton->setChecked(on);
         sculptTools->setVisible(on);
         updateHistoryButtons();
-        if (on) statusLabel->setText("Sculpting - left-drag shapes the terrain, right-drag orbits, T to stop");
-        else if (!terrainView->hasTerrain()) statusLabel->setText("Generate a terrain first, then sculpt it");
-        else statusLabel->setText("Drag to orbit, wheel to zoom");
+        if (on)
+            statusLabel->setText("Sculpting - left-drag shapes the terrain, right-drag orbits, T to stop");
+        else if (!terrainView->hasTerrain())
+            statusLabel->setText("Generate a terrain first, then sculpt it");
+        else
+            statusLabel->setText("Drag to orbit, wheel to zoom");
     });
 
     header->addWidget(sculptButton);
@@ -318,7 +326,7 @@ QWidget* MainWindow::buildViewCard() {
 }
 
 namespace {
-constexpr int kMaterialIdBase = 100;  ///< Button ids for materials (sculpt tools use 0..3)
+constexpr int kMaterialIdBase = 100; ///< Button ids for materials (sculpt tools use 0..3)
 }
 
 QWidget* MainWindow::buildSculptTools() {
@@ -363,7 +371,7 @@ QWidget* MainWindow::buildSculptTools() {
     connect(clearSculpt, &QToolButton::clicked, this, [this] {
         if (sculptOffset.size() == 0 || baseHeights.size() == 0) return;
         const bool pouring = materialBrushActive;
-        materialBrushActive = false;  // record it as an undoable sculpt step
+        materialBrushActive = false; // record it as an undoable sculpt step
         beginSculptStroke();
         materialBrushActive = pouring;
         sculptOffset.resize(0, 0);
@@ -376,7 +384,8 @@ QWidget* MainWindow::buildSculptTools() {
     material(terrain::Material::Sand, "sand", "Sand: piles up and slides; lava melts it into glass (Shift removes)");
     section("LIQUIDS");
     material(terrain::Material::Water, "water", "Water: runs downhill, fills holes, boils near lava (Shift removes)");
-    material(terrain::Material::Lava, "lava", "Lava: flows slowly, cools into rock; flooded with water it explodes (Shift removes)");
+    material(terrain::Material::Lava, "lava",
+             "Lava: flows slowly, cools into rock; flooded with water it explodes (Shift removes)");
     section("COLD");
     material(terrain::Material::Ice, "ice", "Ice: melts into water when heated (Shift removes)");
     section("LIFE");
@@ -426,8 +435,10 @@ QWidget* MainWindow::buildSculptTools() {
 
     sculptGroup->button(static_cast<int>(terrain::SculptTool::Raise))->setChecked(true);
     connect(sculptGroup, &QButtonGroup::idClicked, this, [this](int id) {
-        if (id >= kMaterialIdBase) selectMaterial(static_cast<terrain::Material>(id - kMaterialIdBase));
-        else selectSculptTool(static_cast<terrain::SculptTool>(id));
+        if (id >= kMaterialIdBase)
+            selectMaterial(static_cast<terrain::Material>(id - kMaterialIdBase));
+        else
+            selectSculptTool(static_cast<terrain::SculptTool>(id));
     });
     box->setVisible(false);
     return box;

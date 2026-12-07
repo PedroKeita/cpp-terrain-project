@@ -1,8 +1,8 @@
 #include "terrain-generator/sandbox/MaterialWorld.h"
 
-#include <gtest/gtest.h>
 #include <chrono>
 #include <cmath>
+#include <gtest/gtest.h>
 
 using namespace terrain;
 
@@ -89,7 +89,7 @@ TEST(Sand, SettlesIntoAPileNoSteeperThanItsReposeAngle) {
     w.add(Material::Sand, 20, 20, 1.5, 15.0f);
     run(w, 8.0f);
 
-    const float limit = w.params().sandRepose * 1.15f;  // small tolerance: still creeping
+    const float limit = w.params().sandRepose * 1.15f; // small tolerance: still creeping
     for (int r = 1; r < w.rows() - 1; ++r)
         for (int c = 1; c < w.cols() - 1; ++c) {
             if (w.layer(Material::Sand)(r, c) < 0.01f) continue;
@@ -131,9 +131,9 @@ TEST(Water, RunsDownhillAndFillsAHole) {
     Eigen::MatrixXd ground(41, 41);
     for (int r = 0; r < 41; ++r)
         for (int c = 0; c < 41; ++c) ground(r, c) = 5.0 + 0.1 * std::hypot(r - 20.0, c - 20.0);
-    ground.block(18, 18, 5, 5).setZero();  // holds far more than we pour
+    ground.block(18, 18, 5, 5).setZero(); // holds far more than we pour
     MaterialWorld w(ground);
-    w.add(Material::Water, 20, 8, 2.0, 2.0f);  // poured on the slope, beside the pit
+    w.add(Material::Water, 20, 8, 2.0, 2.0f); // poured on the slope, beside the pit
     const float total = w.totalMass(Material::Water);
     run(w, 10.0f);
 
@@ -141,7 +141,7 @@ TEST(Water, RunsDownhillAndFillsAHole) {
     EXPECT_GT(inPit, 0.8f * total);
     MaterialWorld::Grid outside = w.layer(Material::Water);
     outside.block(18, 18, 5, 5).setZero();
-    EXPECT_LT(outside.maxCoeff(), 0.02f);  // no puddles left on the slope
+    EXPECT_LT(outside.maxCoeff(), 0.02f); // no puddles left on the slope
 }
 
 TEST(Lava, FlowsSlowerThanWater) {
@@ -173,7 +173,7 @@ TEST(Lava, MeetingWaterTurnsIntoStoneAndSteam) {
 
     EXPECT_LT(quenched.totalMass(Material::Lava), 0.5f * alone.totalMass(Material::Lava));
     EXPECT_GT(quenched.steamReleased(), 0.0f);
-    EXPECT_GT(quenched.totalMass(Material::Glass), 0.0f);  // quenched lava is glass, not rock
+    EXPECT_GT(quenched.totalMass(Material::Glass), 0.0f); // quenched lava is glass, not rock
 }
 
 TEST(MaterialWorld, StepsA384MapFastEnoughForRealTime) {
@@ -186,7 +186,7 @@ TEST(MaterialWorld, StepsA384MapFastEnoughForRealTime) {
     const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count() / 10;
     RecordProperty("ms_per_step", std::to_string(ms));
 #ifdef NDEBUG
-    EXPECT_LT(ms, 33.0);  // one 30 Hz frame
+    EXPECT_LT(ms, 33.0); // one 30 Hz frame
 #endif
 }
 

@@ -11,20 +11,16 @@
 
 namespace terrain {
 
-TerrainMesh buildTerrainMesh(const Eigen::MatrixXd& heights, double worldSize,
-                             double verticalExaggeration) {
+TerrainMesh buildTerrainMesh(const Eigen::MatrixXd& heights, double worldSize, double verticalExaggeration) {
     const int h = static_cast<int>(heights.rows());
     const int w = static_cast<int>(heights.cols());
-    if (h < 2 || w < 2)
-        throw std::invalid_argument("buildTerrainMesh: heightmap must be at least 2x2");
+    if (h < 2 || w < 2) throw std::invalid_argument("buildTerrainMesh: heightmap must be at least 2x2");
     if (worldSize <= 0.0 || verticalExaggeration <= 0.0)
         throw std::invalid_argument("buildTerrainMesh: sizes must be positive");
 
     const double cell = worldSize / std::max(w - 1, h - 1);
     const double zScale = cell * verticalExaggeration;
-    auto z = [&](int y, int x) {
-        return heights(std::clamp(y, 0, h - 1), std::clamp(x, 0, w - 1)) * zScale;
-    };
+    auto z = [&](int y, int x) { return heights(std::clamp(y, 0, h - 1), std::clamp(x, 0, w - 1)) * zScale; };
 
     TerrainMesh mesh;
     mesh.heightScale = static_cast<float>(zScale);
@@ -41,13 +37,16 @@ TerrainMesh buildTerrainMesh(const Eigen::MatrixXd& heights, double worldSize,
             double ny = (z(y + 1, x) - z(y - 1, x)) / spanY;
             double nz = 1.0;
             const double len = std::sqrt(nx * nx + ny * ny + nz * nz);
-            nx /= len; ny /= len; nz /= len;
+            nx /= len;
+            ny /= len;
+            nz /= len;
 
-            const float v[TerrainMesh::kFloatsPerVertex] = {
-                static_cast<float>((x - (w - 1) / 2.0) * cell),
-                static_cast<float>(((h - 1) / 2.0 - y) * cell),
-                static_cast<float>(z(y, x)),
-                static_cast<float>(nx), static_cast<float>(ny), static_cast<float>(nz)};
+            const float v[TerrainMesh::kFloatsPerVertex] = {static_cast<float>((x - (w - 1) / 2.0) * cell),
+                                                            static_cast<float>(((h - 1) / 2.0 - y) * cell),
+                                                            static_cast<float>(z(y, x)),
+                                                            static_cast<float>(nx),
+                                                            static_cast<float>(ny),
+                                                            static_cast<float>(nz)};
             mesh.vertices.insert(mesh.vertices.end(), v, v + TerrainMesh::kFloatsPerVertex);
         }
     }
@@ -63,8 +62,7 @@ TerrainMesh buildTerrainMesh(const Eigen::MatrixXd& heights, double worldSize,
     return mesh;
 }
 
-std::vector<float> buildTerrainSkirt(const TerrainMesh& mesh, int cols, int rows, float baseZ,
-                                     float minTop) {
+std::vector<float> buildTerrainSkirt(const TerrainMesh& mesh, int cols, int rows, float baseZ, float minTop) {
     if (cols < 2 || rows < 2 || mesh.vertexCount() != static_cast<std::size_t>(cols) * rows)
         throw std::invalid_argument("buildTerrainSkirt: mesh does not match the grid size");
 
@@ -76,15 +74,19 @@ std::vector<float> buildTerrainSkirt(const TerrainMesh& mesh, int cols, int rows
     auto wall = [&](auto indexAt, int count, float nx, float ny) {
         for (int i = 0; i + 1 < count; ++i) {
             const std::size_t a = indexAt(i), b = indexAt(i + 1);
-            vertex(a, false, nx, ny); vertex(b, false, nx, ny); vertex(b, true, nx, ny);
-            vertex(a, false, nx, ny); vertex(b, true, nx, ny); vertex(a, true, nx, ny);
+            vertex(a, false, nx, ny);
+            vertex(b, false, nx, ny);
+            vertex(b, true, nx, ny);
+            vertex(a, false, nx, ny);
+            vertex(b, true, nx, ny);
+            vertex(a, true, nx, ny);
         }
     };
     const auto c = static_cast<std::size_t>(cols);
-    wall([&](int x) { return static_cast<std::size_t>(x); }, cols, 0.0f, 1.0f);                   // top row: +Y
-    wall([&](int x) { return (rows - 1) * c + x; }, cols, 0.0f, -1.0f);                           // bottom row: -Y
-    wall([&](int y) { return y * c; }, rows, -1.0f, 0.0f);                                        // left: -X
-    wall([&](int y) { return y * c + (cols - 1); }, rows, 1.0f, 0.0f);                            // right: +X
+    wall([&](int x) { return static_cast<std::size_t>(x); }, cols, 0.0f, 1.0f); // top row: +Y
+    wall([&](int x) { return (rows - 1) * c + x; }, cols, 0.0f, -1.0f);         // bottom row: -Y
+    wall([&](int y) { return y * c; }, rows, -1.0f, 0.0f);                      // left: -X
+    wall([&](int y) { return y * c + (cols - 1); }, rows, 1.0f, 0.0f);          // right: +X
     return out;
 }
 

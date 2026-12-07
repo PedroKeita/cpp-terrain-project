@@ -1,7 +1,7 @@
 #include "terrain-generator/generation/TerrainGenerator.h"
 
-#include <gtest/gtest.h>
 #include <cmath>
+#include <gtest/gtest.h>
 
 // Poisson reconstruction should recover a smooth surface (up to a constant offset)
 TEST(TerrainGenerator, ReconstructsSmoothSurfaceUpToConstant) {

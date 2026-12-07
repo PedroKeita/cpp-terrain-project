@@ -18,35 +18,35 @@ namespace terrain {
 
 /// World-space heights on a regular grid, queried with bilinear interpolation.
 struct HeightField {
-    std::vector<float> z;   ///< Row-major, row 0 = +Y edge
+    std::vector<float> z; ///< Row-major, row 0 = +Y edge
     int cols = 0, rows = 0;
     float halfX = 1.0f, halfY = 1.0f;
 
     bool contains(float x, float y) const { return x >= -halfX && x <= halfX && y >= -halfY && y <= halfY; }
-    float at(float x, float y) const;  ///< Clamped to the grid edges
+    float at(float x, float y) const; ///< Clamped to the grid edges
 };
 
 struct WalkParams {
     float eyeHeight = 0.03f;
-    float walkSpeed = 0.09f;   ///< World units per second
+    float walkSpeed = 0.09f; ///< World units per second
     float runSpeed = 0.24f;
     float gravity = 0.6f;
     float jumpSpeed = 0.17f;
-    float swimFactor = 0.5f;   ///< Speed multiplier in water
-    float edgeMargin = 0.01f;  ///< Keeps the player inside the map
+    float swimFactor = 0.5f;  ///< Speed multiplier in water
+    float edgeMargin = 0.01f; ///< Keeps the player inside the map
 };
 
 struct WalkInput {
-    float forward = 0.0f;  ///< -1 (back) .. 1 (forward)
-    float strafe = 0.0f;   ///< -1 (left) .. 1 (right)
+    float forward = 0.0f; ///< -1 (back) .. 1 (forward)
+    float strafe = 0.0f;  ///< -1 (left) .. 1 (right)
     bool run = false;
     bool jump = false;
 };
 
 struct Walker {
     Eigen::Vector3f feet = Eigen::Vector3f::Zero();
-    float yaw = 0.0f;    ///< Radians, 0 looks along +X
-    float pitch = 0.0f;  ///< Radians, positive looks up
+    float yaw = 0.0f;   ///< Radians, 0 looks along +X
+    float pitch = 0.0f; ///< Radians, positive looks up
     float vz = 0.0f;
     bool grounded = true;
     bool swimming = false;
@@ -59,8 +59,8 @@ struct Walker {
 Walker spawnWalker(const HeightField& field, float waterZ);
 
 /// Advances the walker by dt seconds: movement, gravity, jumping, swimming, map bounds.
-void stepWalker(Walker& walker, const WalkInput& input, float dt, const HeightField& field,
-                float waterZ, const WalkParams& params = {});
+void stepWalker(Walker& walker, const WalkInput& input, float dt, const HeightField& field, float waterZ,
+                const WalkParams& params = {});
 
 /// Animals within fleeRadius run away from the player, staying on land and on the map.
 void stepWildlife(std::vector<DecorInstance>& animals, const Eigen::Vector2f& player, float dt,

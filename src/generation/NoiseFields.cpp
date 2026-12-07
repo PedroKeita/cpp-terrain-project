@@ -59,8 +59,7 @@ double sampleBilinear(const Eigen::MatrixXd& g, double x, double y) {
 }
 
 Eigen::MatrixXd resampleBilinear(const Eigen::MatrixXd& grid, int rows, int cols) {
-    if (grid.size() == 0 || rows < 1 || cols < 1)
-        throw std::invalid_argument("resampleBilinear: invalid sizes");
+    if (grid.size() == 0 || rows < 1 || cols < 1) throw std::invalid_argument("resampleBilinear: invalid sizes");
     const double sy = rows > 1 ? (grid.rows() - 1.0) / (rows - 1.0) : 0.0;
     const double sx = cols > 1 ? (grid.cols() - 1.0) / (cols - 1.0) : 0.0;
     Eigen::MatrixXd out(rows, cols);
@@ -69,8 +68,7 @@ Eigen::MatrixXd resampleBilinear(const Eigen::MatrixXd& grid, int rows, int cols
     return out;
 }
 
-Eigen::MatrixXd domainWarp(const Eigen::MatrixXd& grid, const PerlinNoise& noise,
-                           double amplitude, double frequency) {
+Eigen::MatrixXd domainWarp(const Eigen::MatrixXd& grid, const PerlinNoise& noise, double amplitude, double frequency) {
     Eigen::MatrixXd out(grid.rows(), grid.cols());
     for (int y = 0; y < grid.rows(); ++y) {
         for (int x = 0; x < grid.cols(); ++x) {

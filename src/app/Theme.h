@@ -13,14 +13,14 @@ namespace ui {
 
 struct Theme {
     bool dark = true;
-    QColor window;      ///< Application background
-    QColor surface;     ///< Bars and cards
-    QColor surfaceAlt;  ///< Hover, inputs, grooves
+    QColor window;     ///< Application background
+    QColor surface;    ///< Bars and cards
+    QColor surfaceAlt; ///< Hover, inputs, grooves
     QColor border;
     QColor text;
     QColor textMuted;
     QColor accent;
-    QColor accentSoft;  ///< Selected tool background
+    QColor accentSoft; ///< Selected tool background
     QColor danger;
     QColor canvasPaper; ///< Sketch background
     QColor canvasGrid;

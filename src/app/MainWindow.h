@@ -48,17 +48,17 @@ public:
     ~MainWindow() override;
 
 public slots:
-    void onGenerateTerrain();          ///< Starts (or queues) a terrain generation
-    void onBrushSizeChanged(int size); ///< Updates brush size and its label
-    void onErosionChanged(int value);  ///< Updates the erosion label
-    void onNewSeed();                  ///< Rolls a new seed and regenerates if live
-    void onSketchChanged();            ///< Schedules a live regeneration
-    void onExport();                   ///< Generates at a chosen size and writes a file
-    void onDecorChanged();             ///< Re-places flowers and animals on the current terrain
-    void onSculptDab(const terrain::SculptDab& dab);  ///< Applies one dab to the shown terrain
+    void onGenerateTerrain();                        ///< Starts (or queues) a terrain generation
+    void onBrushSizeChanged(int size);               ///< Updates brush size and its label
+    void onErosionChanged(int value);                ///< Updates the erosion label
+    void onNewSeed();                                ///< Rolls a new seed and regenerates if live
+    void onSketchChanged();                          ///< Schedules a live regeneration
+    void onExport();                                 ///< Generates at a chosen size and writes a file
+    void onDecorChanged();                           ///< Re-places flowers and animals on the current terrain
+    void onSculptDab(const terrain::SculptDab& dab); ///< Applies one dab to the shown terrain
     void onWindChanged();
     void onMaterialDab(terrain::Material material, double row, double col, double radius, bool remove);
-    void undo();                       ///< Undoes a sculpt stroke in sculpt mode, else a sketch stroke
+    void undo(); ///< Undoes a sculpt stroke in sculpt mode, else a sketch stroke
     void redo();
 
 private:
@@ -68,18 +68,18 @@ private:
     using DoneCallback = std::function<void(const Eigen::MatrixXd& heights, double seaLevel)>;
 
     void runGeneration(int size, const WorkerStep& inWorker, const DoneCallback& onDone);
-    void installShortcuts();           ///< Keyboard shortcuts for drawing
-    void selectBrush(int id);          ///< Checks the rail button and sets the brush
+    void installShortcuts();  ///< Keyboard shortcuts for drawing
+    void selectBrush(int id); ///< Checks the rail button and sets the brush
     void updateSeedLabel();
     void finishGeneration();
-    void showTerrain();                ///< Base terrain + sculpt layer -> 3D view
+    void showTerrain(); ///< Base terrain + sculpt layer -> 3D view
     void beginSculptStroke();
     void updateHistoryButtons();
     void selectSculptTool(terrain::SculptTool tool);
     void selectMaterial(terrain::Material material);
-    bool ensureSimulation();           ///< Starts the material world on the current terrain
-    void stopSimulation();             ///< Drops all materials, back to the plain terrain
-    void showSimulationFrame();        ///< Pulls the newest simulated frame into the view
+    bool ensureSimulation();    ///< Starts the material world on the current terrain
+    void stopSimulation();      ///< Drops all materials, back to the plain terrain
+    void showSimulationFrame(); ///< Pulls the newest simulated frame into the view
     QWidget* buildSculptTools();
 
     // Layout (MainWindowUi.cpp)
@@ -91,7 +91,7 @@ private:
     QWidget* buildStatusBar();
     QWidget* cardWithHeader(const QString& title, QWidget* content, QHBoxLayout*& headerRow);
     QToolButton* toolButton(const QString& iconName, const QString& tip);
-    void applyTheme(bool dark);        ///< Restyles everything and remembers the choice
+    void applyTheme(bool dark); ///< Restyles everything and remembers the choice
 
     struct BrushIcon {
         QAbstractButton* button;
@@ -105,12 +105,12 @@ private:
     QPushButton* exportButton = nullptr;
     QToolButton* walkButton = nullptr;
     QToolButton* sculptButton = nullptr;
-    QWidget* sculptTools = nullptr;     ///< Raise/Lower/Smooth/Flatten, shown in sculpt mode
+    QWidget* sculptTools = nullptr; ///< Raise/Lower/Smooth/Flatten, shown in sculpt mode
     QButtonGroup* sculptGroup = nullptr;
     QToolButton* playButton = nullptr;
     QDial* windDial = nullptr;
     QSlider* windSlider = nullptr;
-    Eigen::Vector2f wind = Eigen::Vector2f::Zero();  ///< Cells per second, grid axes
+    Eigen::Vector2f wind = Eigen::Vector2f::Zero(); ///< Cells per second, grid axes
     bool materialBrushActive = false;
     QToolButton* undoButton = nullptr;
     QToolButton* redoButton = nullptr;
@@ -133,19 +133,19 @@ private:
     QTimer* liveTimer = nullptr;
 
     bool darkMode = true;
-    std::vector<std::pair<QAbstractButton*, QString>> themedIcons;  ///< Recoloured on theme change
+    std::vector<std::pair<QAbstractButton*, QString>> themedIcons; ///< Recoloured on theme change
     std::vector<BrushIcon> brushIcons;
 
-    QPointer<QThread> worker;           ///< Running generation, if any
-    bool regenerateQueued = false;      ///< A request arrived during a running generation
-    unsigned int seed = 12345;          ///< Noise seed for terrain variation
-    Eigen::MatrixXd baseHeights;        ///< Last generated terrain, before sculpting
-    Eigen::MatrixXd sculptOffset;       ///< Sculpt layer added on top (empty = none)
-    std::vector<Eigen::MatrixXd> sculptUndo, sculptRedo;  ///< Offsets before/after each stroke
-    Eigen::MatrixXd lastHeights;        ///< Terrain currently shown (empty before the first run)
+    QPointer<QThread> worker;                            ///< Running generation, if any
+    bool regenerateQueued = false;                       ///< A request arrived during a running generation
+    unsigned int seed = 12345;                           ///< Noise seed for terrain variation
+    Eigen::MatrixXd baseHeights;                         ///< Last generated terrain, before sculpting
+    Eigen::MatrixXd sculptOffset;                        ///< Sculpt layer added on top (empty = none)
+    std::vector<Eigen::MatrixXd> sculptUndo, sculptRedo; ///< Offsets before/after each stroke
+    Eigen::MatrixXd lastHeights;                         ///< Terrain currently shown (empty before the first run)
     double lastSeaLevel = 0.0;
-    std::unique_ptr<terrain::MaterialSimulation> simulation;  ///< Null until material is poured
-    QTimer* simulationTimer = nullptr;  ///< Pulls simulated frames into the view
+    std::unique_ptr<terrain::MaterialSimulation> simulation; ///< Null until material is poured
+    QTimer* simulationTimer = nullptr;                       ///< Pulls simulated frames into the view
     std::uint64_t shownFrame = 0;
     int shownExplosions = 0;
 

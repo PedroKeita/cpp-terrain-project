@@ -7,9 +7,9 @@
 #include "view/TerrainShaders.h"
 
 #include <QMatrix4x4>
-#include <QVector2D>
 #include <QMessageBox>
 #include <QMouseEvent>
+#include <QVector2D>
 #include <QWheelEvent>
 #include <QtMath>
 #include <algorithm>
@@ -19,28 +19,27 @@ namespace {
 
 constexpr float kFieldOfView = 45.0f;
 constexpr float kNearPlane = 0.01f;
-constexpr float kWalkNearPlane = 0.002f;  ///< Eye height is only a few hundredths
+constexpr float kWalkNearPlane = 0.002f; ///< Eye height is only a few hundredths
 constexpr float kFarPlane = 50.0f;
 constexpr float kMinDistance = 0.4f;
 constexpr float kMaxDistance = 10.0f;
 constexpr float kMinPitch = 5.0f;
 constexpr float kMaxPitch = 89.0f;
-constexpr float kOrbitSpeed = 0.4f;     ///< Degrees per pixel
-constexpr float kPanSpeed = 0.002f;     ///< World units per pixel per unit distance
-constexpr float kZoomFactor = 0.0012f;  ///< Per wheel angle unit
-constexpr float kSunElevation = 32.0f;  ///< Degrees above the horizon
-constexpr float kWaterOffset = 0.0005f; ///< Lifts water slightly to avoid z-fighting
-constexpr float kSkirtDepth = 0.08f;    ///< How far the block extends below the lowest point
-const QVector3D kFogLinear(0.62f, 0.70f, 0.80f);     ///< Horizon haze (linear RGB)
-const QVector3D kZenithLinear(0.22f, 0.38f, 0.66f);  ///< Sky overhead (linear RGB)
+constexpr float kOrbitSpeed = 0.4f;                 ///< Degrees per pixel
+constexpr float kPanSpeed = 0.002f;                 ///< World units per pixel per unit distance
+constexpr float kZoomFactor = 0.0012f;              ///< Per wheel angle unit
+constexpr float kSunElevation = 32.0f;              ///< Degrees above the horizon
+constexpr float kWaterOffset = 0.0005f;             ///< Lifts water slightly to avoid z-fighting
+constexpr float kSkirtDepth = 0.08f;                ///< How far the block extends below the lowest point
+const QVector3D kFogLinear(0.62f, 0.70f, 0.80f);    ///< Horizon haze (linear RGB)
+const QVector3D kZenithLinear(0.22f, 0.38f, 0.66f); ///< Sky overhead (linear RGB)
 constexpr int kHeightTextureUnit = 0;
-constexpr int kMaterialTextureUnit = 1;  ///< And the next unit for the second pack
+constexpr int kMaterialTextureUnit = 1; ///< And the next unit for the second pack
 
 std::unique_ptr<QOpenGLShaderProgram> buildProgram(const char* vertex, const char* fragment) {
     auto program = std::make_unique<QOpenGLShaderProgram>();
     if (!program->addShaderFromSourceCode(QOpenGLShader::Vertex, vertex) ||
-        !program->addShaderFromSourceCode(QOpenGLShader::Fragment, fragment) ||
-        !program->link()) {
+        !program->addShaderFromSourceCode(QOpenGLShader::Fragment, fragment) || !program->link()) {
         qWarning("Terrain shader error: %s", qPrintable(program->log()));
         return nullptr;
     }
@@ -158,8 +157,7 @@ void TerrainView::initializeGL() {
     m_decorShader = buildProgram(shaders::kDecorVertex, shaders::kDecorFragment);
     m_skirtShader = buildProgram(shaders::kTerrainVertex, shaders::kSkirtFragment);
     if (!m_terrainShader || !m_waterShader || !m_skyShader || !m_decorShader || !m_skirtShader) {
-        QMessageBox::critical(this, "OpenGL error",
-                              "Could not compile the terrain shaders. OpenGL 3.3 is required.");
+        QMessageBox::critical(this, "OpenGL error", "Could not compile the terrain shaders. OpenGL 3.3 is required.");
         return;
     }
 
@@ -183,24 +181,26 @@ void TerrainView::initializeGL() {
         const int sizes[] = {3, 3, 3, 1};
         for (int a = 0, offset = 0; a < 4; offset += sizes[a], ++a) {
             glEnableVertexAttribArray(a);
-            glVertexAttribPointer(a, sizes[a], GL_FLOAT, GL_FALSE, stride, reinterpret_cast<void*>(offset * sizeof(float)));
+            glVertexAttribPointer(a, sizes[a], GL_FLOAT, GL_FALSE, stride,
+                                  reinterpret_cast<void*>(offset * sizeof(float)));
         }
         batch.instanceVbo.create();
         batch.instanceVbo.bind();
         for (int a = 4; a < 6; ++a) {
             glEnableVertexAttribArray(a);
-            glVertexAttribPointer(a, 4, GL_FLOAT, GL_FALSE, 8 * sizeof(float), reinterpret_cast<void*>((a - 4) * 4 * sizeof(float)));
+            glVertexAttribPointer(a, 4, GL_FLOAT, GL_FALSE, 8 * sizeof(float),
+                                  reinterpret_cast<void*>((a - 4) * 4 * sizeof(float)));
             glVertexAttribDivisor(a, 1);
         }
         batch.vao.release();
         batch.shapeVertices = static_cast<int>(shape.vertexCount());
     }
-    for (DecorBatch& batch : m_decor) batch.dirty = true;  // instances set before the context existed
+    for (DecorBatch& batch : m_decor) batch.dirty = true; // instances set before the context existed
 
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_MULTISAMPLE);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    if (m_hasMesh) m_meshDirty = true;  // context was recreated: re-upload
+    if (m_hasMesh) m_meshDirty = true; // context was recreated: re-upload
     m_materialsDirty = m_materialRows > 0;
 }
 
@@ -220,7 +220,7 @@ void TerrainView::uploadMesh() {
 
     // Water: one quad covering the grid extents at sea level
     const float* last = &m_mesh.vertices[(m_mesh.vertexCount() - 1) * terrain::TerrainMesh::kFloatsPerVertex];
-    const float hx = std::abs(last[0]), hy = std::abs(last[1]), z = m_waterZ;  // ends flush with the walls
+    const float hx = std::abs(last[0]), hy = std::abs(last[1]), z = m_waterZ; // ends flush with the walls
     const float quad[] = {-hx, -hy, z, hx, -hy, z, hx, hy, z, -hx, -hy, z, hx, hy, z, -hx, hy, z};
     m_waterVao.bind();
     m_waterVbo.bind();
@@ -256,15 +256,12 @@ void TerrainView::uploadMesh() {
     m_meshDirty = false;
 }
 
-void TerrainView::resizeGL(int w, int h) {
-    m_aspect = h > 0 ? static_cast<float>(w) / static_cast<float>(h) : 1.0f;
-}
+void TerrainView::resizeGL(int w, int h) { m_aspect = h > 0 ? static_cast<float>(w) / static_cast<float>(h) : 1.0f; }
 
 QVector3D TerrainView::eyePosition() const {
     const float yaw = qDegreesToRadians(m_yaw), pitch = qDegreesToRadians(m_pitch);
-    return m_target + m_distance * QVector3D(std::cos(pitch) * std::cos(yaw),
-                                             std::cos(pitch) * std::sin(yaw),
-                                             std::sin(pitch));
+    return m_target +
+           m_distance * QVector3D(std::cos(pitch) * std::cos(yaw), std::cos(pitch) * std::sin(yaw), std::sin(pitch));
 }
 
 QVector3D TerrainView::sunDirection() const {
@@ -272,8 +269,7 @@ QVector3D TerrainView::sunDirection() const {
     return QVector3D(std::cos(el) * std::cos(az), std::cos(el) * std::sin(az), std::sin(el)).normalized();
 }
 
-void TerrainView::bindTerrainUniforms(QOpenGLShaderProgram& program, const QVector3D& eye,
-                                      const QVector3D& sun) {
+void TerrainView::bindTerrainUniforms(QOpenGLShaderProgram& program, const QVector3D& eye, const QVector3D& sun) {
     const float* last = &m_mesh.vertices[(m_mesh.vertexCount() - 1) * terrain::TerrainMesh::kFloatsPerVertex];
     program.setUniformValue("uHeight", kHeightTextureUnit);
     program.setUniformValue("uHalf", QVector2D(std::abs(last[0]), std::abs(last[1])));
@@ -306,7 +302,7 @@ void TerrainView::paintGL() {
     const QVector3D sun = sunDirection();
 
     // Sky: full-screen triangle behind everything
-    glDisable(GL_DEPTH_TEST);  // the sky sits on the far plane and would fail the depth test
+    glDisable(GL_DEPTH_TEST); // the sky sits on the far plane and would fail the depth test
     m_skyShader->bind();
     m_skyShader->setUniformValue("uInvViewProj", viewProj.inverted());
     m_skyShader->setUniformValue("uSunDir", sun);
@@ -337,8 +333,9 @@ void TerrainView::paintGL() {
         m_materialTextures[0]->bind(kMaterialTextureUnit);
         m_materialTextures[1]->bind(kMaterialTextureUnit + 1);
     }
-    const float brushRadius = m_sculpting && m_brushHit
-        ? static_cast<float>(m_sculptRadius) * 2.0f * m_field.halfX / std::max(m_gridWidth - 1, 1) : 0.0f;
+    const float brushRadius = m_sculpting && m_brushHit ? static_cast<float>(m_sculptRadius) * 2.0f * m_field.halfX /
+                                                              std::max(m_gridWidth - 1, 1)
+                                                        : 0.0f;
     m_terrainShader->setUniformValue("uBrush", m_brushHit ? QVector3D(m_brushHit->x(), m_brushHit->y(), brushRadius)
                                                           : QVector3D());
     m_terrainVao.bind();
@@ -371,14 +368,16 @@ void TerrainView::paintGL() {
         glDisable(GL_BLEND);
     }
     m_heightTexture->release(kHeightTextureUnit);
-    if (m_walking) drawWalkHud();
-    else if (m_sculpting) drawWindArrow();
+    if (m_walking)
+        drawWalkHud();
+    else if (m_sculpting)
+        drawWindArrow();
 }
 
 QMatrix4x4 TerrainView::viewProjection() const {
     QMatrix4x4 projection, view;
-    projection.perspective(m_walking ? 70.0f : kFieldOfView, m_aspect,
-                           m_walking ? kWalkNearPlane : kNearPlane, kFarPlane);
+    projection.perspective(m_walking ? 70.0f : kFieldOfView, m_aspect, m_walking ? kWalkNearPlane : kNearPlane,
+                           kFarPlane);
     QVector3D eye = eyePosition();
     QVector3D center = m_target;
     if (m_walking) {
@@ -470,7 +469,6 @@ void TerrainView::mouseDoubleClickEvent(QMouseEvent*) {
 
 void TerrainView::wheelEvent(QWheelEvent* e) {
     if (m_walking) return;
-    m_distance = std::clamp(m_distance * (1.0f - e->angleDelta().y() * kZoomFactor),
-                            kMinDistance, kMaxDistance);
+    m_distance = std::clamp(m_distance * (1.0f - e->angleDelta().y() * kZoomFactor), kMinDistance, kMaxDistance);
     update();
 }

@@ -38,9 +38,9 @@ TEST(Heat, LavaHeatsItsSurroundingsButNotTheWholeMap) {
     w.add(Material::Lava, 20, 20, 3.0, 2.0f);
     run(w, 2.0f);
     const float ambient = w.params().ambientTemperature;
-    EXPECT_GT(w.temperature().maxCoeff(), 0.8f * w.params().lavaTemperature);  // lava cells stay hot
-    EXPECT_GT(temperatureAt(w, 20, 26), ambient + 100.0f);  // just outside the lava
-    EXPECT_LT(temperatureAt(w, 20, 39), ambient + 20.0f);   // far away
+    EXPECT_GT(w.temperature().maxCoeff(), 0.8f * w.params().lavaTemperature); // lava cells stay hot
+    EXPECT_GT(temperatureAt(w, 20, 26), ambient + 100.0f);                    // just outside the lava
+    EXPECT_LT(temperatureAt(w, 20, 39), ambient + 20.0f);                     // far away
 }
 
 TEST(Heat, FadesBackToAmbientOnceTheSourceIsGone) {
@@ -98,8 +98,8 @@ TEST(Lava, DoesNotExplodeWithJustADrizzle) {
 
 TEST(Ice, NextToLavaMeltsIntoWaterWhileFarIceStays) {
     MaterialWorld w = bareGround(61);
-    w.add(Material::Ice, 30, 24, 3.0, 2.0f);  // touching the lava
-    w.add(Material::Ice, 30, 55, 3.0, 2.0f);  // far from it
+    w.add(Material::Ice, 30, 24, 3.0, 2.0f); // touching the lava
+    w.add(Material::Ice, 30, 55, 3.0, 2.0f); // far from it
     w.add(Material::Lava, 30, 30, 3.0, 2.0f);
     run(w, 5.0f);
     EXPECT_LT(w.layer(Material::Ice)(30, 24), 1.0f);
@@ -127,8 +127,8 @@ TEST(Steam, RisesAwayAndDisappears) {
 
 TEST(Vegetation, GrowsOnLowGentleLandOnly) {
     Eigen::MatrixXd ground = Eigen::MatrixXd::Constant(30, 30, 5.0);
-    ground.block(0, 0, 10, 30).setConstant(-3.0);  // under the sea
-    for (int c = 0; c < 30; ++c) ground.block(20, c, 10, 1).setConstant(5.0 + 4.0 * c);  // cliff-steep ramp
+    ground.block(0, 0, 10, 30).setConstant(-3.0);                                       // under the sea
+    for (int c = 0; c < 30; ++c) ground.block(20, c, 10, 1).setConstant(5.0 + 4.0 * c); // cliff-steep ramp
     const MaterialWorld w(ground);
     EXPECT_FLOAT_EQ(w.layer(Material::Vegetation)(5, 15), 0.0f);
     EXPECT_FLOAT_EQ(w.layer(Material::Vegetation)(15, 15), 1.0f);

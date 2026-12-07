@@ -12,9 +12,9 @@ namespace terrain {
 
 /// How the sparse system is solved.
 enum class SolverMethod {
-    Auto,      ///< Direct for small grids, Cascadic for large ones
-    Direct,    ///< Sparse Cholesky (LDLT): exact, cost grows fast with size
-    Cascadic   ///< Solve a half-resolution problem, upsample it as the initial guess for CG
+    Auto,    ///< Direct for small grids, Cascadic for large ones
+    Direct,  ///< Sparse Cholesky (LDLT): exact, cost grows fast with size
+    Cascadic ///< Solve a half-resolution problem, upsample it as the initial guess for CG
 };
 
 /**
@@ -35,11 +35,8 @@ enum class SolverMethod {
  * @throws std::invalid_argument on size mismatch, negative weights or screening <= 0.
  * @throws std::runtime_error if the factorisation fails.
  */
-Eigen::MatrixXd solveConstrainedSurface(const Eigen::MatrixXd& target,
-                                        const Eigen::MatrixXd& weight,
-                                        double screening,
-                                        double baseLevel,
-                                        SolverMethod method = SolverMethod::Auto);
+Eigen::MatrixXd solveConstrainedSurface(const Eigen::MatrixXd& target, const Eigen::MatrixXd& weight, double screening,
+                                        double baseLevel, SolverMethod method = SolverMethod::Auto);
 
 } // namespace terrain
 

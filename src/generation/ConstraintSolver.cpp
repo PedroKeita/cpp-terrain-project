@@ -17,8 +17,8 @@ namespace terrain {
 
 namespace {
 
-constexpr int kDirectSolveLimit = 320;     ///< Max cells per side solved directly in Auto mode
-constexpr int kMinCascadeSize = 8;         ///< Below this the cascade bottoms out with LDLT
+constexpr int kDirectSolveLimit = 320; ///< Max cells per side solved directly in Auto mode
+constexpr int kMinCascadeSize = 8;     ///< Below this the cascade bottoms out with LDLT
 constexpr double kCgTolerance = 1e-7;
 constexpr int kCgMaxIterations = 4000;
 
@@ -30,8 +30,7 @@ struct System {
 };
 
 /// (-L + W + screening*I) z = W t + screening*base, with z stored row-major (i = y*w + x).
-System assemble(const Eigen::MatrixXd& target, const Eigen::MatrixXd& weight,
-                double screening, double baseLevel) {
+System assemble(const Eigen::MatrixXd& target, const Eigen::MatrixXd& weight, double screening, double baseLevel) {
     const int h = static_cast<int>(target.rows());
     const int w = static_cast<int>(target.cols());
     const int n = h * w;
@@ -70,16 +69,14 @@ Eigen::VectorXd toVector(const Eigen::MatrixXd& grid) {
 
 Eigen::MatrixXd solveDirect(const System& sys, int h, int w) {
     Eigen::SimplicialLDLT<Eigen::SparseMatrix<double>> solver(sys.A);
-    if (solver.info() != Eigen::Success)
-        throw std::runtime_error("solveConstrainedSurface: factorization failed");
+    if (solver.info() != Eigen::Success) throw std::runtime_error("solveConstrainedSurface: factorization failed");
     const Eigen::VectorXd z = solver.solve(sys.rhs);
-    if (solver.info() != Eigen::Success)
-        throw std::runtime_error("solveConstrainedSurface: solve failed");
+    if (solver.info() != Eigen::Success) throw std::runtime_error("solveConstrainedSurface: solve failed");
     return toGrid(z, h, w);
 }
 
-Eigen::MatrixXd solveCascadic(const Eigen::MatrixXd& target, const Eigen::MatrixXd& weight,
-                              double screening, double baseLevel, const System& sys) {
+Eigen::MatrixXd solveCascadic(const Eigen::MatrixXd& target, const Eigen::MatrixXd& weight, double screening,
+                              double baseLevel, const System& sys) {
     const int h = static_cast<int>(target.rows());
     const int w = static_cast<int>(target.cols());
     const int ch = (h + 1) / 2, cw = (w + 1) / 2;
@@ -90,42 +87,35 @@ Eigen::MatrixXd solveCascadic(const Eigen::MatrixXd& target, const Eigen::Matrix
     const Eigen::MatrixXd weightedTarget = resampleBilinear(weight.cwiseProduct(target), ch, cw);
     const Eigen::MatrixXd coarseTarget =
         (coarseWeight.array() > 0.0).select(weightedTarget.array() / coarseWeight.array(), 0.0).matrix();
-    const Eigen::MatrixXd coarse = solveConstrainedSurface(
-        coarseTarget, coarseWeight * ratio * ratio, screening * ratio * ratio, baseLevel, SolverMethod::Auto);
+    const Eigen::MatrixXd coarse = solveConstrainedSurface(coarseTarget, coarseWeight * ratio * ratio,
+                                                           screening * ratio * ratio, baseLevel, SolverMethod::Auto);
 
     Eigen::ConjugateGradient<Eigen::SparseMatrix<double>, Eigen::Lower | Eigen::Upper> cg;
     cg.setTolerance(kCgTolerance);
     cg.setMaxIterations(kCgMaxIterations);
     cg.compute(sys.A);
     const Eigen::VectorXd z = cg.solveWithGuess(sys.rhs, toVector(resampleBilinear(coarse, h, w)));
-    if (cg.info() != Eigen::Success) return solveDirect(sys, h, w);  // safety net
+    if (cg.info() != Eigen::Success) return solveDirect(sys, h, w); // safety net
     return toGrid(z, h, w);
 }
 
 } // namespace
 
-Eigen::MatrixXd solveConstrainedSurface(const Eigen::MatrixXd& target,
-                                        const Eigen::MatrixXd& weight,
-                                        double screening,
-                                        double baseLevel,
-                                        SolverMethod method) {
+Eigen::MatrixXd solveConstrainedSurface(const Eigen::MatrixXd& target, const Eigen::MatrixXd& weight, double screening,
+                                        double baseLevel, SolverMethod method) {
     if (target.rows() != weight.rows() || target.cols() != weight.cols())
         throw std::invalid_argument("solveConstrainedSurface: target/weight size mismatch");
-    if (target.size() == 0)
-        throw std::invalid_argument("solveConstrainedSurface: empty input");
-    if (screening <= 0.0)
-        throw std::invalid_argument("solveConstrainedSurface: screening must be > 0");
-    if (weight.minCoeff() < 0.0)
-        throw std::invalid_argument("solveConstrainedSurface: weights must be >= 0");
+    if (target.size() == 0) throw std::invalid_argument("solveConstrainedSurface: empty input");
+    if (screening <= 0.0) throw std::invalid_argument("solveConstrainedSurface: screening must be > 0");
+    if (weight.minCoeff() < 0.0) throw std::invalid_argument("solveConstrainedSurface: weights must be >= 0");
 
     const int h = static_cast<int>(target.rows());
     const int w = static_cast<int>(target.cols());
     const int side = std::max(h, w);
     const System sys = assemble(target, weight, screening, baseLevel);
 
-    const bool cascade = side > kMinCascadeSize &&
-                         (method == SolverMethod::Cascadic ||
-                          (method == SolverMethod::Auto && side > kDirectSolveLimit));
+    const bool cascade = side > kMinCascadeSize && (method == SolverMethod::Cascadic ||
+                                                    (method == SolverMethod::Auto && side > kDirectSolveLimit));
     return cascade ? solveCascadic(target, weight, screening, baseLevel, sys) : solveDirect(sys, h, w);
 }
 

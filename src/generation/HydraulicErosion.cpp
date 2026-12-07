@@ -28,8 +28,7 @@ HeightAndGradient sample(const Eigen::MatrixXd& m, double px, double py) {
     const double u = px - x, v = py - y;
     const double nw = m(y, x), ne = m(y, x + 1), sw = m(y + 1, x), se = m(y + 1, x + 1);
     return {nw * (1 - u) * (1 - v) + ne * u * (1 - v) + sw * (1 - u) * v + se * u * v,
-            (ne - nw) * (1 - v) + (se - sw) * v,
-            (sw - nw) * (1 - u) + (se - ne) * u};
+            (ne - nw) * (1 - v) + (se - sw) * v, (sw - nw) * (1 - u) + (se - ne) * u};
 }
 
 struct BrushCell {
@@ -72,8 +71,8 @@ void erode(Eigen::MatrixXd& m, const std::vector<BrushCell>& brush, int cx, int 
 }
 
 /// Runs one droplet until it evaporates, stops or leaves the map.
-void simulateDroplet(Eigen::MatrixXd& m, const std::vector<BrushCell>& brush,
-                     const HydraulicParams& p, double startX, double startY) {
+void simulateDroplet(Eigen::MatrixXd& m, const std::vector<BrushCell>& brush, const HydraulicParams& p, double startX,
+                     double startY) {
     const double maxX = static_cast<double>(m.cols() - 1);
     const double maxY = static_cast<double>(m.rows() - 1);
     double px = startX, py = startY, dirX = 0.0, dirY = 0.0;
@@ -86,7 +85,7 @@ void simulateDroplet(Eigen::MatrixXd& m, const std::vector<BrushCell>& brush,
         dirX = dirX * p.inertia - here.gx * (1 - p.inertia);
         dirY = dirY * p.inertia - here.gy * (1 - p.inertia);
         const double len = std::hypot(dirX, dirY);
-        if (len < 1e-12) return;  // perfectly flat: droplet stays put
+        if (len < 1e-12) return; // perfectly flat: droplet stays put
         dirX /= len;
         dirY /= len;
 
@@ -96,13 +95,12 @@ void simulateDroplet(Eigen::MatrixXd& m, const std::vector<BrushCell>& brush,
         if (px < 0 || py < 0 || px >= maxX || py >= maxY) return;
 
         const double newHeight = sample(m, px, py).height;
-        if (newHeight < stopBelow) return;  // reached the sea
+        if (newHeight < stopBelow) return; // reached the sea
         const double deltaH = newHeight - here.height;
         const double capacity = std::max(-deltaH * speed * water * p.sedimentCapacity, p.minCapacity);
 
         if (sediment > capacity || deltaH > 0) {
-            const double amount = deltaH > 0 ? std::min(deltaH, sediment)
-                                             : (sediment - capacity) * p.depositSpeed;
+            const double amount = deltaH > 0 ? std::min(deltaH, sediment) : (sediment - capacity) * p.depositSpeed;
             sediment -= amount;
             deposit(m, oldX, oldY, amount);
         } else {

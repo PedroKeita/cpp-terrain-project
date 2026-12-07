@@ -15,14 +15,14 @@ namespace {
 
 constexpr double kPi = 3.14159265358979323846;
 constexpr float kDiagonal = 1.41421356f;
-constexpr float kYieldSlope = 6.0f;  ///< How fast the lava yield thickness drops with slope
+constexpr float kYieldSlope = 6.0f; ///< How fast the lava yield thickness drops with slope
 
 /// 8 neighbours with their distance (sand uses all of them: rounder piles).
 struct Offset {
     int dr, dc;
     float distance;
 };
-constexpr Offset kNeighbours[] = {{-1, 0, 1.0f}, {1, 0, 1.0f}, {0, -1, 1.0f}, {0, 1, 1.0f},
+constexpr Offset kNeighbours[] = {{-1, 0, 1.0f},       {1, 0, 1.0f},       {0, -1, 1.0f},      {0, 1, 1.0f},
                                   {-1, -1, kDiagonal}, {-1, 1, kDiagonal}, {1, -1, kDiagonal}, {1, 1, kDiagonal}};
 
 float brushWeight(double distance, double radius) {
@@ -42,8 +42,8 @@ MaterialWorld::MaterialWorld(const Eigen::MatrixXd& rock, const MaterialParams& 
     if (rock.rows() < 2 || rock.cols() < 2) throw std::invalid_argument("MaterialWorld: map must be at least 2x2");
     m_rock = rock.cast<float>().array();
     const int r = rows(), c = cols();
-    for (Grid* g : {&m_glass, &m_ice, &m_sand, &m_ash, &m_lava, &m_water, &m_vegetation, &m_fire, &m_steam,
-                    &m_pressure, &m_scratch, &m_ignitionPoint, &m_fertile, &m_moisture})
+    for (Grid* g : {&m_glass, &m_ice, &m_sand, &m_ash, &m_lava, &m_water, &m_vegetation, &m_fire, &m_steam, &m_pressure,
+                    &m_scratch, &m_ignitionPoint, &m_fertile, &m_moisture})
         g->setZero(r, c);
     m_temperature.setConstant(r, c, m_params.ambientTemperature);
     m_waterFlux.resize(r, c);
@@ -53,16 +53,16 @@ MaterialWorld::MaterialWorld(const Eigen::MatrixXd& rock, const MaterialParams& 
 
 const MaterialWorld::Grid& MaterialWorld::layer(Material m) const {
     switch (m) {
-    case Material::Rock:  return m_rock;
-    case Material::Sand:  return m_sand;
-    case Material::Water: return m_water;
-    case Material::Lava:  return m_lava;
-    case Material::Ice:   return m_ice;
-    case Material::Glass: return m_glass;
-    case Material::Ash:   return m_ash;
+    case Material::Rock:       return m_rock;
+    case Material::Sand:       return m_sand;
+    case Material::Water:      return m_water;
+    case Material::Lava:       return m_lava;
+    case Material::Ice:        return m_ice;
+    case Material::Glass:      return m_glass;
+    case Material::Ash:        return m_ash;
     case Material::Vegetation: return m_vegetation;
-    case Material::Fire:  return m_fire;
-    case Material::Steam: return m_steam;
+    case Material::Fire:       return m_fire;
+    case Material::Steam:      return m_steam;
     }
     return m_rock;
 }
@@ -76,9 +76,7 @@ float MaterialWorld::surface(int row, int col) const {
            m_lava(row, col) + m_water(row, col);
 }
 
-float MaterialWorld::totalMass(Material m) const {
-    return static_cast<float>(layer(m).cast<double>().sum());
-}
+float MaterialWorld::totalMass(Material m) const { return static_cast<float>(layer(m).cast<double>().sum()); }
 
 Eigen::MatrixXd MaterialWorld::surfaceHeights() const {
     return (solids() + m_sand + m_ash + m_lava + m_water).cast<double>().matrix();
@@ -109,8 +107,7 @@ void MaterialWorld::setRock(const Eigen::MatrixXd& rock) {
 }
 
 void MaterialWorld::clearMaterials() {
-    for (Grid* g : {&m_glass, &m_ice, &m_sand, &m_ash, &m_water, &m_lava, &m_fire, &m_steam, &m_pressure})
-        g->setZero();
+    for (Grid* g : {&m_glass, &m_ice, &m_sand, &m_ash, &m_water, &m_lava, &m_fire, &m_steam, &m_pressure}) g->setZero();
     m_temperature.setConstant(m_params.ambientTemperature);
     m_waterFlux.resize(rows(), cols());
     m_lavaFlux.resize(rows(), cols());
@@ -171,11 +168,11 @@ void MaterialWorld::slidePowder(Grid& powder, const Grid& below, float repose) {
     powder = (powder + m_scratch).max(0.0f);
 }
 
-void MaterialWorld::flowFluid(Grid& depth, const Grid& base, Flux& f, float conductance, float damping,
-                              float dt, float yield) {
+void MaterialWorld::flowFluid(Grid& depth, const Grid& base, Flux& f, float conductance, float damping, float dt,
+                              float yield) {
     const int R = rows(), C = cols();
     const Grid level = base + depth;
-    const float keep = std::exp(-damping * dt);  // damping is per second: same feel at any step size
+    const float keep = std::exp(-damping * dt); // damping is per second: same feel at any step size
     const float gain = dt * conductance;
 
     for (int r = 0; r < R; ++r) {

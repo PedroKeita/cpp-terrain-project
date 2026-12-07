@@ -9,9 +9,9 @@
 
 namespace terrain {
 
-MaterialSimulation::MaterialSimulation(const Eigen::MatrixXd& rock, const MaterialParams& params,
-                                       double stepsPerSecond)
-    : m_world(rock, params), m_stepSeconds(1.0 / stepsPerSecond) {
+MaterialSimulation::MaterialSimulation(const Eigen::MatrixXd& rock, const MaterialParams& params, double stepsPerSecond)
+    : m_world(rock, params),
+      m_stepSeconds(1.0 / stepsPerSecond) {
     publish();
     m_thread = std::thread(&MaterialSimulation::loop, this);
 }
@@ -90,8 +90,10 @@ void MaterialSimulation::loop() {
         {
             std::unique_lock<std::mutex> lock(m_mutex);
             // Paused: sleep until a command arrives. Running: sleep until the next tick.
-            if (m_running) m_wake.wait_until(lock, next, [this] { return m_quit.load(); });
-            else m_wake.wait(lock, [this] { return m_quit || m_running || !m_commands.empty(); });
+            if (m_running)
+                m_wake.wait_until(lock, next, [this] { return m_quit.load(); });
+            else
+                m_wake.wait(lock, [this] { return m_quit || m_running || !m_commands.empty(); });
             commands.swap(m_commands);
         }
         if (m_quit) break;
@@ -101,7 +103,7 @@ void MaterialSimulation::loop() {
         if (m_running && Clock::now() >= next) {
             m_world.step(static_cast<float>(m_stepSeconds));
             next += period;
-            if (next < Clock::now()) next = Clock::now() + period;  // fell behind: don't spiral
+            if (next < Clock::now()) next = Clock::now() + period; // fell behind: don't spiral
             changed = true;
         }
         if (changed) publish();

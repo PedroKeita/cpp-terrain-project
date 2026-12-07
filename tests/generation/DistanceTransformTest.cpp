@@ -1,18 +1,17 @@
 #include "terrain-generator/generation/DistanceTransform.h"
 
-#include <gtest/gtest.h>
 #include <cmath>
+#include <gtest/gtest.h>
 #include <limits>
 #include <random>
 
-using terrain::MaskGrid;
 using terrain::euclideanDistanceTransform;
+using terrain::MaskGrid;
 
 namespace {
 
 Eigen::MatrixXd bruteForce(const MaskGrid& f) {
-    Eigen::MatrixXd d = Eigen::MatrixXd::Constant(f.rows(), f.cols(),
-                                                  std::numeric_limits<double>::infinity());
+    Eigen::MatrixXd d = Eigen::MatrixXd::Constant(f.rows(), f.cols(), std::numeric_limits<double>::infinity());
     for (int py = 0; py < f.rows(); ++py)
         for (int px = 0; px < f.cols(); ++px) {
             if (!f(py, px)) continue;

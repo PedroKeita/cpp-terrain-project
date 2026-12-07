@@ -1,7 +1,7 @@
 #include "terrain-generator/generation/HydraulicErosion.h"
 
-#include <gtest/gtest.h>
 #include <cmath>
+#include <gtest/gtest.h>
 #include <stdexcept>
 
 using namespace terrain;
@@ -12,8 +12,7 @@ namespace {
 Eigen::MatrixXd cone(int n, double peak) {
     Eigen::MatrixXd m(n, n);
     for (int y = 0; y < n; ++y)
-        for (int x = 0; x < n; ++x)
-            m(y, x) = std::max(0.0, peak - 2.0 * std::hypot(x - n / 2.0, y - n / 2.0));
+        for (int x = 0; x < n; ++x) m(y, x) = std::max(0.0, peak - 2.0 * std::hypot(x - n / 2.0, y - n / 2.0));
     return m;
 }
 

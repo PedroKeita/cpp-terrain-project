@@ -1,0 +1,77 @@
+name: Release
+
+# Push a version tag (git tag v1.0.0 && git push origin v1.0.0) to publish a GitHub
+# Release with a ready-to-run Windows build. Tests must pass first.
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch: # dry run: builds the zip as an artifact without publishing
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Core tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Configure, build and test
+        run: cmake --workflow --preset core
+
+  windows-package:
+    name: Windows package
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          version: '6.7.3'
+          cache: true
+
+      - name: Build
+        run: |
+          cmake -S . -B build -DTERRAIN_BUILD_TESTS=OFF
+          cmake --build build --config Release --parallel
+
+      - name: Bundle Qt runtime
+        shell: pwsh
+        run: |
+          $name = "cpp-terrain-project-${{ github.ref_name }}-windows-x64"
+          New-Item -ItemType Directory -Path "dist/$name" | Out-Null
+          Copy-Item build/Release/cpp-terrain-project.exe "dist/$name/"
+          Copy-Item README.md, LICENSE "dist/$name/"
+          windeployqt --release --no-translations --compiler-runtime "dist/$name/cpp-terrain-project.exe"
+          Compress-Archive -Path "dist/$name" -DestinationPath "dist/$name.zip"
+          "ZIP=dist/$name.zip" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Keep the zip as a workflow artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: windows-package
+          path: ${{ env.ZIP }}
+
+  publish:
+    name: Publish GitHub Release
+    needs: windows-package
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # the only job allowed to create the release
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: windows-package
+      - name: Create the release with the zip attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${{ github.ref_name }}" ./*.zip
+          --repo "${{ github.repository }}"
+          --title "${{ github.ref_name }}"
+          --generate-notes

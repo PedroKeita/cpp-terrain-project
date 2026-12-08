@@ -5,3 +5,8 @@
 *.png binary
 *.jpg binary
 *.gif binary
+
+# Shell scripts run inside Linux containers and CI: never CRLF, even on a Windows checkout
+*.sh text eol=lf
+Makefile text eol=lf
+Dockerfile text eol=lf

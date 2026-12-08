@@ -1,0 +1,4 @@
+# Lint and coverage tools, pinned so local runs, Docker and CI format and analyse identically.
+clang-format==23.1.5
+clang-tidy==23.1.6
+gcovr==8.9

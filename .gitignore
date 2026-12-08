@@ -113,3 +113,6 @@ docs/wiki/.trash/
 
 # CMake preset build trees
 /out/
+
+# Makefile above is ours (the Qt template ignores generated ones)
+!/Makefile

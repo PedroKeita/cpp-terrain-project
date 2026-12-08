@@ -82,8 +82,12 @@ double meanAround(const Eigen::MatrixXd& m, int row, int col, int radius) {
 
 class SketchToExport : public ::testing::Test {
 protected:
-    static void SetUpTestSuite() { terrainMap = generateLayeredTerrain(ridgeAndLake(), fastParams()); }
-    static Eigen::MatrixXd terrainMap; ///< Generated once: generation is the slow part
+    /// Generated once, on first use inside a test (generation is the slow part). A function-local
+    /// static, so an exception during generation is reported by the test instead of before main().
+    static const Eigen::MatrixXd& terrainMap() {
+        static const Eigen::MatrixXd map = generateLayeredTerrain(ridgeAndLake(), fastParams());
+        return map;
+    }
 
     void TearDown() override {
         for (const char* name : {"map.pgm", "map.raw", "map.obj", "a.pgm", "b.pgm"})
@@ -91,13 +95,11 @@ protected:
     }
 };
 
-Eigen::MatrixXd SketchToExport::terrainMap;
-
 } // namespace
 
 TEST_F(SketchToExport, PgmFileKeepsTheShapeOfTheSketch) {
     const std::string path = tempPath("map.pgm");
-    writePgm16(path, terrainMap);
+    writePgm16(path, terrainMap());
 
     const Eigen::MatrixXd file = readPgm16(path);
     ASSERT_EQ(file.rows(), kSize);
@@ -110,13 +112,13 @@ TEST_F(SketchToExport, PgmFileKeepsTheShapeOfTheSketch) {
 
 TEST_F(SketchToExport, RawFileHasTwoBytesPerCellAndNoHeader) {
     const std::string path = tempPath("map.raw");
-    writeRaw16(path, terrainMap);
+    writeRaw16(path, terrainMap());
     EXPECT_EQ(readAll(path).size(), static_cast<std::size_t>(kSize) * kSize * 2);
 }
 
 TEST_F(SketchToExport, ObjFileHasOneVertexPerCellAndTwoTrianglesPerQuad) {
     const std::string path = tempPath("map.obj");
-    writeObj(path, buildTerrainMesh(terrainMap));
+    writeObj(path, buildTerrainMesh(terrainMap()));
 
     const std::string obj = readAll(path);
     EXPECT_EQ(countLinesStartingWith(obj, "v "), kSize * kSize);
@@ -127,14 +129,14 @@ TEST_F(SketchToExport, ObjFileHasOneVertexPerCellAndTwoTrianglesPerQuad) {
 TEST_F(SketchToExport, SameSketchAndSeedGiveByteIdenticalFiles) {
     // Users share a sketch + seed to get the same map: the export must be reproducible
     const Eigen::MatrixXd again = generateLayeredTerrain(ridgeAndLake(), fastParams());
-    writePgm16(tempPath("a.pgm"), terrainMap);
+    writePgm16(tempPath("a.pgm"), terrainMap());
     writePgm16(tempPath("b.pgm"), again);
     EXPECT_EQ(readAll(tempPath("a.pgm")), readAll(tempPath("b.pgm")));
 }
 
 TEST_F(SketchToExport, WaterPouredOnTheGeneratedTerrainRunsIntoTheDrawnLake) {
     // Generation -> sandbox: water poured on the mountain slope ends up in the lake basin
-    MaterialWorld world(terrainMap);
+    MaterialWorld world(terrainMap());
     world.add(Material::Water, 32, kRidgeCol + 6, 3.0, 3.0f);
     const float poured = world.totalMass(Material::Water);
     for (int i = 0; i < 300; ++i) world.step(1.0f / 30.0f); // 10 s

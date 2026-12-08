@@ -96,6 +96,10 @@ if(TERRAIN_BUILD_APP)
     )
     target_include_directories(cpp-terrain-project PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(cpp-terrain-project PRIVATE terrain_core ${TERRAIN_QT_LIBS})
+    if(QT_VERSION_MAJOR EQUAL 6)
+        # GUI app on Windows: no console window next to it (Qt 6 supplies the WinMain entry point)
+        set_target_properties(cpp-terrain-project PROPERTIES WIN32_EXECUTABLE TRUE)
+    endif()
 endif()
 
 # -----------------------------------------------------------------------------

@@ -1,0 +1,5 @@
+<map id="terrain::windFromDial" name="terrain::windFromDial">
+<area shape="rect" id="Node000001" title="Wind from a dial angle and a strength." alt="" coords="272,5,434,33"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a468e9d0a1379badbfa5539e488537400" title=" " alt="" coords="5,5,224,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="253,19,224,22,224,17,259,19"/>
+</map>

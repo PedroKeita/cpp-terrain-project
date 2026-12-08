@@ -2,9 +2,9 @@
 <area shape="rect" id="Node000001" title="Semantic sketch layers &#45;&gt; heightmap (see LayeredTerrain.h)." alt="" coords="946,5,1188,33"/>
 <area shape="rect" id="Node000002" href="$_layered_terrain_8h.html" title="Semantic sketch &#45;&gt; heightmap: constraints, solve, then natural detail." alt="" coords="216,81,422,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="945,36,438,92,437,86,948,31"/>
-<area shape="rect" id="Node000007" href="$_distance_transform_8h.html" title="Exact Euclidean distance transform (Felzenszwalb &amp; Huttenlocher)." alt="" coords="516,174,722,218"/>
+<area shape="rect" id="Node000007" href="$_constraint_solver_8h.html" title="Screened Poisson interpolation of sparse height constraints." alt="" coords="516,174,722,218"/>
 <area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="1030,33,893,83,683,170,682,165,892,79,1024,34"/>
-<area shape="rect" id="Node000008" href="$_constraint_solver_8h.html" title="Screened Poisson interpolation of sparse height constraints." alt="" coords="747,174,953,218"/>
+<area shape="rect" id="Node000008" href="$_distance_transform_8h.html" title="Exact Euclidean distance transform (Felzenszwalb &amp; Huttenlocher)." alt="" coords="747,174,953,218"/>
 <area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="1031,33,985,55,941,83,902,122,872,163,869,158,898,118,938,79,982,51,1026,34"/>
 <area shape="rect" id="Node000009" href="$_noise_fields_8h.html" title="Fractal noise variants and grid resampling used to add natural detail." alt="" coords="977,174,1184,218"/>
 <area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="1020,33,983,54,967,67,955,82,948,103,955,124,974,147,999,167,994,165,970,150,950,127,942,103,950,80,963,63,980,50,1015,34"/>

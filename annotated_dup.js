@@ -17,7 +17,8 @@ var annotated_dup =
       [ "MaterialSimulation", "classterrain_1_1_material_simulation.html", "classterrain_1_1_material_simulation" ],
       [ "MaterialParams", "structterrain_1_1_material_params.html", "structterrain_1_1_material_params" ],
       [ "MaterialWorld", "classterrain_1_1_material_world.html", "classterrain_1_1_material_world" ],
-      [ "SculptDab", "structterrain_1_1_sculpt_dab.html", "structterrain_1_1_sculpt_dab" ]
+      [ "SculptDab", "structterrain_1_1_sculpt_dab.html", "structterrain_1_1_sculpt_dab" ],
+      [ "WindVector", "structterrain_1_1_wind_vector.html", "structterrain_1_1_wind_vector" ]
     ] ],
     [ "ui", "namespaceui.html", [
       [ "Theme", "structui_1_1_theme.html", "structui_1_1_theme" ]

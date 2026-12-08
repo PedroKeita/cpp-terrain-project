@@ -1,23 +1,29 @@
 <map id="src/output/HeightmapExport.cpp" name="src/output/HeightmapExport.cpp">
-<area shape="rect" id="Node000001" title="RAW16 / PGM16 / OBJ writers (see HeightmapExport.h)." alt="" coords="302,5,533,33"/>
-<area shape="rect" id="Node000002" href="$_heightmap_export_8h.html" title="Writes heightmaps/meshes in formats game engines and DCC tools import." alt="" coords="139,81,318,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="385,35,294,77,291,72,389,32"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="341,90,404,117"/>
-<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="412,32,389,78,385,74,408,35"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="428,90,500,117"/>
-<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="426,31,452,77,447,76,424,36"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="524,90,610,117"/>
-<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="442,31,532,81,527,82,441,36"/>
+<area shape="rect" id="Node000001" title="RAW16 / PGM16 / OBJ writers (see HeightmapExport.h)." alt="" coords="474,5,705,33"/>
+<area shape="rect" id="Node000002" href="$_heightmap_export_8h.html" title="Writes heightmaps/meshes in formats game engines and DCC tools import." alt="" coords="202,81,380,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="539,35,386,79,384,74,544,32"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="405,90,489,117"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="569,32,484,84,482,79,564,35"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="514,90,578,117"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="585,32,562,78,558,74,581,35"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="602,90,665,117"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="598,31,622,77,617,75,596,36"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="690,90,762,117"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="612,31,694,81,688,81,611,36"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="786,90,871,117"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="632,31,775,78,784,84,778,84,773,84,631,36"/>
 <area shape="rect" id="Node000003" href="$_terrain_mesh_8h.html" title="Converts a heightmap into a GPU&#45;ready indexed triangle mesh." alt="" coords="139,174,318,218"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="230,124,231,159,226,157,227,128"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="278,124,254,163,250,159,274,128"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="5,266,97,294"/>
-<area shape="poly" id="edge7_Node000002_Node000004" title=" " alt="" coords="181,128,150,149,118,176,87,215,65,254,61,251,83,212,114,172,147,145,185,125"/>
+<area shape="poly" id="edge7_Node000002_Node000004" title=" " alt="" coords="201,128,158,148,115,176,98,193,84,213,63,253,59,250,80,210,94,190,112,172,155,143,205,125"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="121,266,186,294"/>
-<area shape="poly" id="edge8_Node000002_Node000005" title=" " alt="" coords="176,128,151,148,129,175,124,194,125,214,140,253,135,252,120,215,119,193,125,172,147,144,180,124"/>
+<area shape="poly" id="edge8_Node000002_Node000005" title=" " alt="" coords="199,123,161,144,144,158,129,175,123,193,124,213,139,254,134,253,118,215,117,193,125,172,140,154,159,140,204,120"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="308,266,370,294"/>
-<area shape="poly" id="edge10_Node000002_Node000007" title=" " alt="" coords="277,123,308,144,332,172,340,192,345,212,345,253,341,250,339,213,335,193,327,175,304,148,277,129"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="392,182,451,210"/>
-<area shape="poly" id="edge9_Node000002_Node000008" title=" " alt="" coords="275,124,382,175,377,176,274,129"/>
+<area shape="poly" id="edge11_Node000002_Node000007" title=" " alt="" coords="307,123,321,147,332,173,340,213,342,252,337,249,335,214,327,174,317,150,305,128"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="392,182,467,210"/>
+<area shape="poly" id="edge9_Node000002_Node000008" title=" " alt="" coords="325,124,400,173,394,174,324,129"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="491,182,550,210"/>
+<area shape="poly" id="edge10_Node000002_Node000009" title=" " alt="" coords="356,124,480,171,485,175,479,175,478,176,355,129"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="184,220,94,262,92,257,179,217"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="211,218,178,257,174,252,206,220"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="210,266,268,294"/>

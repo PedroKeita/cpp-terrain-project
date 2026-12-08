@@ -123,6 +123,7 @@ Classes</h2></td></tr>
 <tr class="memitem:MaterialWorld" id="r_MaterialWorld"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classterrain_1_1_material_world.html">MaterialWorld</a></td></tr>
 <tr class="memitem:SculptDab" id="r_SculptDab"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_sculpt_dab.html">SculptDab</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One application of the sculpt brush, in grid coordinates.  <a href="structterrain_1_1_sculpt_dab.html#details">More...</a><br /></td></tr>
+<tr class="memitem:WindVector" id="r_WindVector"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structterrain_1_1_wind_vector.html">WindVector</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -155,6 +156,12 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a2af7549786bdb5f9510b09c09b02abeea572b2541c97aec9d07ca45dad125559b">Sheep</a>
 , <a class="el" href="#a2af7549786bdb5f9510b09c09b02abeea529ab9b63ee5a372145f878078cddfee">Deer</a>
  }</td></tr>
+<tr class="memitem:ac502af7d76384e685f77cad153ee121a" id="r_ac502af7d76384e685f77cad153ee121a"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac502af7d76384e685f77cad153ee121a">ExportFormat</a> { <a class="el" href="#ac502af7d76384e685f77cad153ee121aadc635155e3c3b2785f8118aecc1ede6c">Png16</a>
+, <a class="el" href="#ac502af7d76384e685f77cad153ee121aa5c10dce70c240c2c7de96d49b72a9d6e">Raw16</a>
+, <a class="el" href="#ac502af7d76384e685f77cad153ee121aa196ebeba70ccb0c22a0986b57a12d2d5">Pgm16</a>
+, <a class="el" href="#ac502af7d76384e685f77cad153ee121aaf4c93c906a99a31bf2d92cf5724dfbed">Obj</a>
+ }</td></tr>
+<tr class="memdesc:ac502af7d76384e685f77cad153ee121a"><td class="mdescLeft">&#160;</td><td class="mdescRight">File formats the app can export.  <a href="#ac502af7d76384e685f77cad153ee121a">More...</a><br /></td></tr>
 <tr class="memitem:a2b7635960ecb5cd5e1f567119e5829e6" id="r_a2b7635960ecb5cd5e1f567119e5829e6"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b7635960ecb5cd5e1f567119e5829e6">Material</a> { <br />
 &#160;&#160;<a class="el" href="#a2b7635960ecb5cd5e1f567119e5829e6a4cfbb125e9878528bab91d12421134d8">Rock</a>
 , <a class="el" href="#a2b7635960ecb5cd5e1f567119e5829e6acec7ca178e2f7b1ae3a4600868c57aca">Sand</a>
@@ -211,6 +218,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:aad57aacff0b73c4763936b3090be6c43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Animals within fleeRadius run away from the player, staying on land and on the map.  <br /></td></tr>
 <tr class="memitem:ac7e02b2428389736dc18ef7976c04d13" id="r_ac7e02b2428389736dc18ef7976c04d13"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7e02b2428389736dc18ef7976c04d13">pickFlowers</a> (std::vector&lt; <a class="el" href="structterrain_1_1_decor_instance.html">DecorInstance</a> &gt; &amp;flowers, const <a class="el" href="structterrain_1_1_walker.html">Walker</a> &amp;walker, float reach=0.05f)</td></tr>
 <tr class="memdesc:ac7e02b2428389736dc18ef7976c04d13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes flowers within reach in front of the walker.  <br /></td></tr>
+<tr class="memitem:a17f38094c5ba54606c92f580bd364d75" id="r_a17f38094c5ba54606c92f580bd364d75"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="#ac502af7d76384e685f77cad153ee121a">ExportFormat</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17f38094c5ba54606c92f580bd364d75">exportFormatFromPath</a> (const std::string &amp;path)</td></tr>
+<tr class="memdesc:a17f38094c5ba54606c92f580bd364d75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format from the file extension (case-insensitive); empty when it is not one we write.  <br /></td></tr>
 <tr class="memitem:aa4bf11d6867fa2de31fb4bd158aaf027" id="r_aa4bf11d6867fa2de31fb4bd158aaf027"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::uint16_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4bf11d6867fa2de31fb4bd158aaf027">toUint16</a> (const Eigen::MatrixXd &amp;heights)</td></tr>
 <tr class="memdesc:aa4bf11d6867fa2de31fb4bd158aaf027"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linearly maps heights to the full 16-bit range (min -&gt; 0, max -&gt; 65535).  <br /></td></tr>
 <tr class="memitem:a487a055e82b2768703a661903e03ba4c" id="r_a487a055e82b2768703a661903e03ba4c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a487a055e82b2768703a661903e03ba4c">writeRaw16</a> (const std::string &amp;path, const Eigen::MatrixXd &amp;heights)</td></tr>
@@ -231,6 +240,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a6e26b656a72e6c4ad0ce3fe6032d2013"><td class="mdescLeft">&#160;</td><td class="mdescRight">First point where a ray meets the terrain surface, if any (direction need not be unit).  <br /></td></tr>
 <tr class="memitem:a97fe0972f4fe3d3f90e0cfcc9bee7491" id="r_a97fe0972f4fe3d3f90e0cfcc9bee7491"><td class="memItemLeft" align="right" valign="top">Eigen::Vector2d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97fe0972f4fe3d3f90e0cfcc9bee7491">worldToGrid</a> (const <a class="el" href="structterrain_1_1_height_field.html">HeightField</a> &amp;field, float x, float y)</td></tr>
 <tr class="memdesc:a97fe0972f4fe3d3f90e0cfcc9bee7491"><td class="mdescLeft">&#160;</td><td class="mdescRight">World XY to fractional grid coordinates: x() = column, y() = row (row 0 = +Y edge).  <br /></td></tr>
+<tr class="memitem:a21e788bb7c25e821374970b5a84fc207" id="r_a21e788bb7c25e821374970b5a84fc207"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structterrain_1_1_wind_vector.html">WindVector</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21e788bb7c25e821374970b5a84fc207">windFromDial</a> (double degrees, float strength, float maxSpeed)</td></tr>
+<tr class="memdesc:a21e788bb7c25e821374970b5a84fc207"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wind from a dial angle and a strength.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="a1c707bdb561ac081575b549a98caa1af" name="a1c707bdb561ac081575b549a98caa1af"></a>
@@ -332,6 +343,38 @@ Functions</h2></td></tr>
 </table>
 
 <p class="definition">Definition at line <a class="el" href="_decorations_8h_source.html#l00015">15</a> of file <a class="el" href="_decorations_8h_source.html">Decorations.h</a>.</p>
+
+</div>
+</div>
+<a id="ac502af7d76384e685f77cad153ee121a" name="ac502af7d76384e685f77cad153ee121a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac502af7d76384e685f77cad153ee121a">&#9670;&#160;</a></span>ExportFormat</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ac502af7d76384e685f77cad153ee121a">terrain::ExportFormat</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>File formats the app can export. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac502af7d76384e685f77cad153ee121aadc635155e3c3b2785f8118aecc1ede6c" name="ac502af7d76384e685f77cad153ee121aadc635155e3c3b2785f8118aecc1ede6c"></a>Png16&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac502af7d76384e685f77cad153ee121aa5c10dce70c240c2c7de96d49b72a9d6e" name="ac502af7d76384e685f77cad153ee121aa5c10dce70c240c2c7de96d49b72a9d6e"></a>Raw16&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac502af7d76384e685f77cad153ee121aa196ebeba70ccb0c22a0986b57a12d2d5" name="ac502af7d76384e685f77cad153ee121aa196ebeba70ccb0c22a0986b57a12d2d5"></a>Pgm16&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac502af7d76384e685f77cad153ee121aaf4c93c906a99a31bf2d92cf5724dfbed" name="ac502af7d76384e685f77cad153ee121aaf4c93c906a99a31bf2d92cf5724dfbed"></a>Obj&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="_heightmap_export_8h_source.html#l00020">20</a> of file <a class="el" href="_heightmap_export_8h_source.html">HeightmapExport.h</a>.</p>
 
 </div>
 </div>
@@ -486,7 +529,7 @@ Functions</h2></td></tr>
 
 <p class="reference">References <a class="el" href="_sculpt_8h_source.html#l00022">terrain::SculptDab::col</a>, <a class="el" href="_sculpt_8h_source.html#l00023">terrain::SculptDab::radius</a>, and <a class="el" href="_sculpt_8h_source.html#l00022">terrain::SculptDab::row</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00310">MainWindow::onSculptDab()</a>, and <a class="el" href="_material_simulation_8cpp_source.html#l00034">terrain::MaterialSimulation::sculpt()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00312">MainWindow::onSculptDab()</a>, and <a class="el" href="_material_simulation_8cpp_source.html#l00034">terrain::MaterialSimulation::sculpt()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -516,9 +559,9 @@ Here is the caller graph for this function:</div>
 
 <p>Soft thermal-like erosion: moves material from steep cells to lower neighbours (mass-conserving). </p>
 
-<p class="definition">Definition at line <a class="el" href="_terrain_filters_8cpp_source.html#l00042">42</a> of file <a class="el" href="_terrain_filters_8cpp_source.html">TerrainFilters.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_filters_8cpp_source.html#l00041">41</a> of file <a class="el" href="_terrain_filters_8cpp_source.html">TerrainFilters.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00186">generateLayeredTerrain()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -542,11 +585,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_decorations_8cpp_source.html#l00202">202</a> of file <a class="el" href="_decorations_8cpp_source.html">Decorations.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_decorations_8cpp_source.html#l00201">201</a> of file <a class="el" href="_decorations_8cpp_source.html">Decorations.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_decorations_8h_source.html#l00015">Deer</a>, <a class="el" href="_decorations_8h_source.html#l00015">Flower</a>, and <a class="el" href="_decorations_8h_source.html#l00015">Sheep</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00153">TerrainView::initializeGL()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00152">TerrainView::initializeGL()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -599,7 +642,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="_terrain_mesh_8h_source.html#l00026">terrain::TerrainMesh::heightScale</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00025">terrain::TerrainMesh::indices</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00022">terrain::TerrainMesh::kFloatsPerVertex</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00028">terrain::TerrainMesh::maxZ</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00027">terrain::TerrainMesh::minZ</a>, and <a class="el" href="_terrain_mesh_8h_source.html#l00024">terrain::TerrainMesh::vertices</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00089">TerrainView::setTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_8cpp_source.html#l00088">TerrainView::setTerrain()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -657,7 +700,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_terrain_mesh_8cpp_source.html#l00066">66</a> of file <a class="el" href="_terrain_mesh_8cpp_source.html">TerrainMesh.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_terrain_mesh_8cpp_source.html#l00065">65</a> of file <a class="el" href="_terrain_mesh_8cpp_source.html">TerrainMesh.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_terrain_mesh_8h_source.html#l00022">terrain::TerrainMesh::kFloatsPerVertex</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00030">terrain::TerrainMesh::vertexCount()</a>, and <a class="el" href="_terrain_mesh_8h_source.html#l00024">terrain::TerrainMesh::vertices</a>.</p>
 <div class="dynheader">
@@ -706,11 +749,11 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_noise_fields_8cpp_source.html#l00072">72</a> of file <a class="el" href="_noise_fields_8cpp_source.html">NoiseFields.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_noise_fields_8cpp_source.html#l00071">71</a> of file <a class="el" href="_noise_fields_8cpp_source.html">NoiseFields.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_noise_fields_8cpp_source.html#l00022">fbm()</a>, and <a class="el" href="_noise_fields_8cpp_source.html#l00047">sampleBilinear()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00186">generateLayeredTerrain()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -750,6 +793,29 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>Matrix of distances (0 on features). If there are no features, every cell is +infinity. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="_distance_transform_8cpp_source.html#l00067">67</a> of file <a class="el" href="_distance_transform_8cpp_source.html">DistanceTransform.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a17f38094c5ba54606c92f580bd364d75" name="a17f38094c5ba54606c92f580bd364d75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17f38094c5ba54606c92f580bd364d75">&#9670;&#160;</a></span>exportFormatFromPath()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="#ac502af7d76384e685f77cad153ee121a">ExportFormat</a> &gt; terrain::exportFormatFromPath </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Format from the file extension (case-insensitive); empty when it is not one we write. </p>
+
+<p class="definition">Definition at line <a class="el" href="_heightmap_export_8cpp_source.html#l00016">16</a> of file <a class="el" href="_heightmap_export_8cpp_source.html">HeightmapExport.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_heightmap_export_8h_source.html#l00020">Obj</a>, <a class="el" href="_heightmap_export_8h_source.html#l00020">Pgm16</a>, <a class="el" href="_heightmap_export_8h_source.html#l00020">Png16</a>, and <a class="el" href="_heightmap_export_8h_source.html#l00020">Raw16</a>.</p>
 
 </div>
 </div>
@@ -796,9 +862,9 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_noise_fields_8cpp_source.html#l00022">22</a> of file <a class="el" href="_noise_fields_8cpp_source.html">NoiseFields.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_perlin_noise_8cpp_source.html#l00133">PerlinNoise::noise()</a>.</p>
+<p class="reference">References <a class="el" href="_perlin_noise_8cpp_source.html#l00122">PerlinNoise::noise()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_noise_fields_8cpp_source.html#l00072">domainWarp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_noise_fields_8cpp_source.html#l00071">domainWarp()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -852,9 +918,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_layered_terrain_8cpp_source.html#l00185">185</a> of file <a class="el" href="_layered_terrain_8cpp_source.html">LayeredTerrain.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_layered_terrain_8cpp_source.html#l00186">186</a> of file <a class="el" href="_layered_terrain_8cpp_source.html">LayeredTerrain.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_terrain_filters_8cpp_source.html#l00042">applySoftErosion()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00029">terrain::LayeredParams::baseLevel</a>, <a class="el" href="_sketch_layers_8h_source.html#l00037">terrain::SketchLayers::cols()</a>, <a class="el" href="_noise_fields_8cpp_source.html#l00072">domainWarp()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00039">terrain::LayeredParams::erosionDensity</a>, <a class="el" href="_layered_terrain_8h_source.html#l00037">terrain::LayeredParams::erosionIterations</a>, <a class="el" href="_sketch_layers_8h_source.html#l00040">terrain::SketchLayers::isConsistent()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00038">terrain::LayeredParams::maxErosionSize</a>, <a class="el" href="_layered_terrain_8h_source.html#l00031">terrain::LayeredParams::mountainSpread</a>, <a class="el" href="_layered_terrain_8h_source.html#l00024">terrain::LayeredParams::peakHeight</a>, <a class="el" href="_layered_terrain_8h_source.html#l00032">terrain::LayeredParams::peakSharpness</a>, <a class="el" href="_sketch_layers_8h_source.html#l00036">terrain::SketchLayers::rows()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00023">terrain::LayeredParams::seed</a>, <a class="el" href="_constraint_solver_8cpp_source.html#l00107">solveConstrainedSurface()</a>, and <a class="el" href="_layered_terrain_8h_source.html#l00034">terrain::LayeredParams::warpAmplitude</a>.</p>
+<p class="reference">References <a class="el" href="_terrain_filters_8cpp_source.html#l00041">applySoftErosion()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00029">terrain::LayeredParams::baseLevel</a>, <a class="el" href="_sketch_layers_8h_source.html#l00037">terrain::SketchLayers::cols()</a>, <a class="el" href="_noise_fields_8cpp_source.html#l00071">domainWarp()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00039">terrain::LayeredParams::erosionDensity</a>, <a class="el" href="_layered_terrain_8h_source.html#l00037">terrain::LayeredParams::erosionIterations</a>, <a class="el" href="_sketch_layers_8h_source.html#l00040">terrain::SketchLayers::isConsistent()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00038">terrain::LayeredParams::maxErosionSize</a>, <a class="el" href="_layered_terrain_8h_source.html#l00031">terrain::LayeredParams::mountainSpread</a>, <a class="el" href="_layered_terrain_8h_source.html#l00024">terrain::LayeredParams::peakHeight</a>, <a class="el" href="_layered_terrain_8h_source.html#l00032">terrain::LayeredParams::peakSharpness</a>, <a class="el" href="_sketch_layers_8h_source.html#l00036">terrain::SketchLayers::rows()</a>, <a class="el" href="_layered_terrain_8h_source.html#l00023">terrain::LayeredParams::seed</a>, <a class="el" href="_constraint_solver_8cpp_source.html#l00104">solveConstrainedSurface()</a>, and <a class="el" href="_layered_terrain_8h_source.html#l00034">terrain::LayeredParams::warpAmplitude</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -896,7 +962,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_hydraulic_erosion_8cpp_source.html#l00121">121</a> of file <a class="el" href="_hydraulic_erosion_8cpp_source.html">HydraulicErosion.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_hydraulic_erosion_8cpp_source.html#l00119">119</a> of file <a class="el" href="_hydraulic_erosion_8cpp_source.html">HydraulicErosion.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_hydraulic_erosion_8h_source.html#l00018">terrain::HydraulicParams::droplets</a>, <a class="el" href="_hydraulic_erosion_8h_source.html#l00021">terrain::HydraulicParams::erosionRadius</a>, <a class="el" href="_hydraulic_erosion_8h_source.html#l00020">terrain::HydraulicParams::heightScale</a>, <a class="el" href="_hydraulic_erosion_8h_source.html#l00029">terrain::HydraulicParams::maxLifetime</a>, and <a class="el" href="_hydraulic_erosion_8h_source.html#l00019">terrain::HydraulicParams::seed</a>.</p>
 
@@ -929,7 +995,7 @@ Here is the call graph for this function:</div>
 <p>Removes flowers within reach in front of the walker. </p>
 <dl class="section return"><dt>Returns</dt><dd>Number of flowers picked. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_first_person_8cpp_source.html#l00126">126</a> of file <a class="el" href="_first_person_8cpp_source.html">FirstPerson.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_first_person_8cpp_source.html#l00124">124</a> of file <a class="el" href="_first_person_8cpp_source.html">FirstPerson.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_first_person_8h_source.html#l00047">terrain::Walker::feet</a>, and <a class="el" href="_first_person_8h_source.html#l00048">terrain::Walker::yaw</a>.</p>
 
@@ -988,7 +1054,7 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="_decorations_8h_source.html#l00042">terrain::DecorWorld::verticalExaggeration</a>, and <a class="el" href="_decorations_8h_source.html#l00041">terrain::DecorWorld::worldSize</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00172">MainWindow::onDecorChanged()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00174">MainWindow::onDecorChanged()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1128,7 +1194,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_noise_fields_8cpp_source.html#l00033">33</a> of file <a class="el" href="_noise_fields_8cpp_source.html">NoiseFields.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_perlin_noise_8cpp_source.html#l00133">PerlinNoise::noise()</a>.</p>
+<p class="reference">References <a class="el" href="_perlin_noise_8cpp_source.html#l00122">PerlinNoise::noise()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1165,7 +1231,7 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_noise_fields_8cpp_source.html#l00047">47</a> of file <a class="el" href="_noise_fields_8cpp_source.html">NoiseFields.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_noise_fields_8cpp_source.html#l00072">domainWarp()</a>, and <a class="el" href="_noise_fields_8cpp_source.html#l00061">resampleBilinear()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_noise_fields_8cpp_source.html#l00071">domainWarp()</a>, and <a class="el" href="_noise_fields_8cpp_source.html#l00061">resampleBilinear()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1229,11 +1295,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_constraint_solver_8cpp_source.html#l00107">107</a> of file <a class="el" href="_constraint_solver_8cpp_source.html">ConstraintSolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_constraint_solver_8cpp_source.html#l00104">104</a> of file <a class="el" href="_constraint_solver_8cpp_source.html">ConstraintSolver.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_constraint_solver_8h_source.html#l00015">Auto</a>, and <a class="el" href="_constraint_solver_8h_source.html#l00017">Cascadic</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00185">generateLayeredTerrain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_layered_terrain_8cpp_source.html#l00186">generateLayeredTerrain()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1374,7 +1440,7 @@ Here is the call graph for this function:</div>
 
 <p>Animals within fleeRadius run away from the player, staying on land and on the map. </p>
 
-<p class="definition">Definition at line <a class="el" href="_first_person_8cpp_source.html#l00098">98</a> of file <a class="el" href="_first_person_8cpp_source.html">FirstPerson.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_first_person_8cpp_source.html#l00097">97</a> of file <a class="el" href="_first_person_8cpp_source.html">FirstPerson.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_first_person_8cpp_source.html#l00028">terrain::HeightField::at()</a>, <a class="el" href="_decorations_8h_source.html#l00015">Deer</a>, <a class="el" href="_first_person_8h_source.html#l00023">terrain::HeightField::halfX</a>, and <a class="el" href="_first_person_8h_source.html#l00023">terrain::HeightField::halfY</a>.</p>
 <div class="dynheader">
@@ -1403,13 +1469,57 @@ Here is the call graph for this function:</div>
 <p>Linearly maps heights to the full 16-bit range (min -&gt; 0, max -&gt; 65535). </p>
 <dl class="section return"><dt>Returns</dt><dd>Row-major samples (index = y * cols + x). A flat map yields all zeros. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_heightmap_export_8cpp_source.html#l00033">33</a> of file <a class="el" href="_heightmap_export_8cpp_source.html">HeightmapExport.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_heightmap_export_8cpp_source.html#l00049">49</a> of file <a class="el" href="_heightmap_export_8cpp_source.html">HeightmapExport.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_heightmap_export_8cpp_source.html#l00057">writePgm16()</a>, and <a class="el" href="_heightmap_export_8cpp_source.html#l00047">writeRaw16()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_heightmap_export_8cpp_source.html#l00073">writePgm16()</a>, and <a class="el" href="_heightmap_export_8cpp_source.html#l00063">writeRaw16()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespaceterrain_aa4bf11d6867fa2de31fb4bd158aaf027_icgraph.svg" width="338" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a21e788bb7c25e821374970b5a84fc207" name="a21e788bb7c25e821374970b5a84fc207"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21e788bb7c25e821374970b5a84fc207">&#9670;&#160;</a></span>windFromDial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structterrain_1_1_wind_vector.html">WindVector</a> terrain::windFromDial </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>degrees</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>strength</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>maxSpeed</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wind from a dial angle and a strength. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">degrees</td><td>Dial angle; 0 points at the viewer (world -Y) and it turns clockwise seen from above. </td></tr>
+    <tr><td class="paramname">strength</td><td>0 (calm) to 1 (maxSpeed); values outside are clamped. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_wind_8cpp_source.html#l00008">8</a> of file <a class="el" href="_wind_8cpp_source.html">Wind.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00374">MainWindow::onWindChanged()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespaceterrain_a21e788bb7c25e821374970b5a84fc207_icgraph.svg" width="440" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1507,7 +1617,7 @@ Here is the caller graph for this function:</div>
 
 <p>Wavefront OBJ with vertex normals (Blender, most DCC tools). </p>
 
-<p class="definition">Definition at line <a class="el" href="_heightmap_export_8cpp_source.html#l00068">68</a> of file <a class="el" href="_heightmap_export_8cpp_source.html">HeightmapExport.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_heightmap_export_8cpp_source.html#l00084">84</a> of file <a class="el" href="_heightmap_export_8cpp_source.html">HeightmapExport.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_terrain_mesh_8h_source.html#l00025">terrain::TerrainMesh::indices</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00022">terrain::TerrainMesh::kFloatsPerVertex</a>, <a class="el" href="_terrain_mesh_8h_source.html#l00030">terrain::TerrainMesh::vertexCount()</a>, and <a class="el" href="_terrain_mesh_8h_source.html#l00024">terrain::TerrainMesh::vertices</a>.</p>
 <div class="dynheader">
@@ -1539,9 +1649,9 @@ Here is the call graph for this function:</div>
 
 <p>Binary 16-bit PGM (P5, maxval 65535, big-endian as the format requires). </p>
 
-<p class="definition">Definition at line <a class="el" href="_heightmap_export_8cpp_source.html#l00057">57</a> of file <a class="el" href="_heightmap_export_8cpp_source.html">HeightmapExport.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_heightmap_export_8cpp_source.html#l00073">73</a> of file <a class="el" href="_heightmap_export_8cpp_source.html">HeightmapExport.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_heightmap_export_8cpp_source.html#l00033">toUint16()</a>.</p>
+<p class="reference">References <a class="el" href="_heightmap_export_8cpp_source.html#l00049">toUint16()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1571,9 +1681,9 @@ Here is the call graph for this function:</div>
 
 <p>Raw 16-bit little-endian, row-major, no header (Unity "Import Raw", Windows byte order). </p>
 
-<p class="definition">Definition at line <a class="el" href="_heightmap_export_8cpp_source.html#l00047">47</a> of file <a class="el" href="_heightmap_export_8cpp_source.html">HeightmapExport.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_heightmap_export_8cpp_source.html#l00063">63</a> of file <a class="el" href="_heightmap_export_8cpp_source.html">HeightmapExport.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_heightmap_export_8cpp_source.html#l00033">toUint16()</a>.</p>
+<p class="reference">References <a class="el" href="_heightmap_export_8cpp_source.html#l00049">toUint16()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

@@ -1,13 +1,13 @@
 <map id="src/app/PaintWidget.h" name="src/app/PaintWidget.h">
 <area shape="rect" id="Node000001" title="Drawing canvas with one mask per semantic brush (ridge, valley, ...)." alt="" coords="399,5,562,33"/>
-<area shape="rect" id="Node000002" href="$_decorations_8h.html" title="Places flowers and animals on a generated terrain, plus their low&#45;poly shapes." alt="" coords="286,81,443,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="464,32,409,74,407,69,459,35"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="237,174,292,201"/>
-<area shape="poly" id="edge10_Node000001_Node000004" title=" " alt="" coords="396,24,366,32,332,43,301,59,276,83,266,100,261,119,261,160,257,157,256,119,261,98,272,79,298,55,330,38,364,27,401,22"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="391,174,453,201"/>
-<area shape="poly" id="edge11_Node000001_Node000005" title=" " alt="" coords="480,32,473,76,458,127,440,162,436,158,453,125,468,74,477,35"/>
-<area shape="rect" id="Node000006" href="$_sketch_layers_8h.html" title="Semantic sketch layers: each brush type paints its own mask." alt="" coords="5,81,212,126"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="419,35,223,80,221,75,423,32"/>
+<area shape="rect" id="Node000002" href="$_sketch_layers_8h.html" title="Semantic sketch layers: each brush type paints its own mask." alt="" coords="5,81,212,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="419,35,223,80,221,75,423,32"/>
+<area shape="rect" id="Node000004" href="$_decorations_8h.html" title="Places flowers and animals on a generated terrain, plus their low&#45;poly shapes." alt="" coords="286,81,443,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="464,32,409,74,407,69,459,35"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="237,174,292,201"/>
+<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="396,24,366,32,332,43,301,59,276,83,266,100,261,119,261,160,257,157,256,119,261,98,272,79,298,55,330,38,364,27,401,22"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="391,174,453,201"/>
+<area shape="poly" id="edge11_Node000001_Node000006" title=" " alt="" coords="480,32,473,76,458,127,440,162,436,158,453,125,468,74,477,35"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="518,90,590,117"/>
 <area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="493,31,535,79,530,78,491,36"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="614,90,678,117"/>
@@ -15,8 +15,8 @@
 <area shape="rect" id="Node000009" title=" " alt="" coords="702,90,779,117"/>
 <area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="532,31,691,78,700,84,694,83,689,84,531,36"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="84,174,176,201"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="305,126,183,171,181,166,300,127"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="341,125,294,166,291,161,336,127"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="381,124,406,162,401,160,378,128"/>
-<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="116,124,125,159,120,158,113,128"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="116,124,125,159,120,158,113,128"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="305,126,183,171,181,166,300,127"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="341,125,294,166,291,161,336,127"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="381,124,406,162,401,160,378,128"/>
 </map>

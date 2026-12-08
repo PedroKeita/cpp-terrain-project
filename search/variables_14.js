@@ -8,5 +8,6 @@ var searchData=
   ['waterflow_5',['waterFlow',['../structterrain_1_1_material_params.html#a5e5d1e723eda99f5ce0d9c461c8b6423',1,'terrain::MaterialParams']]],
   ['windheat_6',['windHeat',['../structterrain_1_1_material_params.html#a210a203893445cff2372df5525324827',1,'terrain::MaterialParams']]],
   ['window_7',['window',['../structui_1_1_theme.html#ada8912c8720002051d93cf83ea340603',1,'ui::Theme']]],
-  ['worldsize_8',['worldSize',['../structterrain_1_1_decor_world.html#a78e79e6ba73bfeeda0256b97133748f2',1,'terrain::DecorWorld']]]
+  ['world_8',['world',['../structterrain_1_1_wind_vector.html#ac1560b8c9e08d8ccdd409bf5d1450c77',1,'terrain::WindVector']]],
+  ['worldsize_9',['worldSize',['../structterrain_1_1_decor_world.html#a78e79e6ba73bfeeda0256b97133748f2',1,'terrain::DecorWorld']]]
 ];

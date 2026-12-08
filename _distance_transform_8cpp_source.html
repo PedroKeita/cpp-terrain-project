@@ -108,8 +108,8 @@ $(function(){initNavTree('_distance_transform_8cpp_source.html','',''); });
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>std::vector&lt;double&gt; squaredDistance1D(<span class="keyword">const</span> std::vector&lt;double&gt;&amp; f) {</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> n = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(f.size());</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    std::vector&lt;double&gt; d(n, kInf);</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    std::vector&lt;int&gt; v(n);           <span class="comment">// parabola vertex locations</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    std::vector&lt;double&gt; z(n + 1);    <span class="comment">// boundaries between parabolas</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    std::vector&lt;int&gt; v(n);        <span class="comment">// parabola vertex locations</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    std::vector&lt;double&gt; z(n + 1); <span class="comment">// boundaries between parabolas</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordtype">int</span> k = -1;</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> q = 0; q &lt; n; ++q) {</div>
@@ -135,7 +135,7 @@ $(function(){initNavTree('_distance_transform_8cpp_source.html','',''); });
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        z[k + 1] = kInf;</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    }</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">if</span> (k &lt; 0) <span class="keywordflow">return</span> d;  <span class="comment">// no finite samples</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">if</span> (k &lt; 0) <span class="keywordflow">return</span> d; <span class="comment">// no finite samples</span></div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">int</span> j = 0;</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> q = 0; q &lt; n; ++q) {</div>

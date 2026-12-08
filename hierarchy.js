@@ -32,5 +32,6 @@ var hierarchy =
     [ "ui::Theme", "structui_1_1_theme.html", null ],
     [ "terrain::Walker", "structterrain_1_1_walker.html", null ],
     [ "terrain::WalkInput", "structterrain_1_1_walk_input.html", null ],
-    [ "terrain::WalkParams", "structterrain_1_1_walk_params.html", null ]
+    [ "terrain::WalkParams", "structterrain_1_1_walk_params.html", null ],
+    [ "terrain::WindVector", "structterrain_1_1_wind_vector.html", null ]
 ];

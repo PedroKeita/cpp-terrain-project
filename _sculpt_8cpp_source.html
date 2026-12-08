@@ -105,8 +105,8 @@ $(function(){initNavTree('_sculpt_8cpp_source.html','',''); });
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">namespace </span>{</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">constexpr</span> <span class="keywordtype">double</span> kPi = 3.14159265358979323846;</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">constexpr</span> <span class="keywordtype">int</span> kRaySteps = 512;      </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">constexpr</span> <span class="keywordtype">int</span> kRefineSteps = 24;    </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">constexpr</span> <span class="keywordtype">int</span> kRaySteps = 512;   </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">constexpr</span> <span class="keywordtype">int</span> kRefineSteps = 24; </div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keywordtype">double</span> falloff(<span class="keywordtype">double</span> distance, <span class="keywordtype">double</span> radius) {</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">if</span> (distance &gt;= radius) <span class="keywordflow">return</span> 0.0;</div>
@@ -202,14 +202,14 @@ $(function(){initNavTree('_sculpt_8cpp_source.html','',''); });
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    };</div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> step = (tExit - tEnter) / kRaySteps;</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordtype">float</span> prevT = tEnter;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordflow">if</span> (above(prevT) &lt;= 0.0f) <span class="keywordflow">return</span> origin + d * prevT;  <span class="comment">// starts inside the terrain</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordflow">if</span> (above(prevT) &lt;= 0.0f) <span class="keywordflow">return</span> origin + d * prevT; <span class="comment">// starts inside the terrain</span></div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 1; i &lt;= kRaySteps; ++i) {</div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> t = tEnter + step * i;</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keywordflow">if</span> (above(t) &gt; 0.0f) {</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>            prevT = t;</div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        }</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordtype">float</span> lo = prevT, hi = t;  <span class="comment">// bracketed: refine</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordtype">float</span> lo = prevT, hi = t; <span class="comment">// bracketed: refine</span></div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; kRefineSteps; ++k) {</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> mid = 0.5f * (lo + hi);</div>
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>            (above(mid) &gt; 0.0f ? lo : hi) = mid;</div>

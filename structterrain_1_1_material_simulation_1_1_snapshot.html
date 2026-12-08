@@ -114,11 +114,15 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a208f92bbf3a161243cff55af4b23229e" id="r_a208f92bbf3a161243cff55af4b23229e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classterrain_1_1_material_world.html#a08548e81af20be42d03255608161f946">MaterialWorld::Grid</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a208f92bbf3a161243cff55af4b23229e">steam</a></td></tr>
 <tr class="memitem:a38f689ab40f3ba2ab4ed4ec5d57bd3b5" id="r_a38f689ab40f3ba2ab4ed4ec5d57bd3b5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38f689ab40f3ba2ab4ed4ec5d57bd3b5">explosions</a> = 0</td></tr>
 <tr class="memdesc:a38f689ab40f3ba2ab4ed4ec5d57bd3b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Steam explosions since the start.  <br /></td></tr>
+<tr class="memitem:a935d3f39bd01d7f7d88613e583927cf9" id="r_a935d3f39bd01d7f7d88613e583927cf9"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a935d3f39bd01d7f7d88613e583927cf9">error</a></td></tr>
+<tr class="memdesc:a935d3f39bd01d7f7d88613e583927cf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message of the last failed command or step (empty when all went well).  <br /></td></tr>
+<tr class="memitem:a14f0ec4c1f6bf5a43423323fd9c34425" id="r_a14f0ec4c1f6bf5a43423323fd9c34425"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14f0ec4c1f6bf5a43423323fd9c34425">failures</a> = 0</td></tr>
+<tr class="memdesc:a14f0ec4c1f6bf5a43423323fd9c34425"><td class="mdescLeft">&#160;</td><td class="mdescRight">Failed commands and steps so far: a repeated message still counts.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Everything needed to draw one frame of the world. </p>
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00031">31</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00032">32</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a2bd8e2ef7121c2a421615de13bb7eb95" name="a2bd8e2ef7121c2a421615de13bb7eb95"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2bd8e2ef7121c2a421615de13bb7eb95">&#9670;&#160;</a></span>ash</h2>
@@ -132,9 +136,27 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00034">34</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00035">35</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00049">TerrainView::setMaterialLayers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00050">TerrainView::setMaterialLayers()</a>.</p>
+
+</div>
+</div>
+<a id="a935d3f39bd01d7f7d88613e583927cf9" name="a935d3f39bd01d7f7d88613e583927cf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a935d3f39bd01d7f7d88613e583927cf9">&#9670;&#160;</a></span>error</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string terrain::MaterialSimulation::Snapshot::error</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Message of the last failed command or step (empty when all went well). </p>
+
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00037">37</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
 </div>
 </div>
@@ -152,7 +174,25 @@ Public Attributes</h2></td></tr>
 
 <p>Steam explosions since the start. </p>
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00035">35</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00036">36</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+
+</div>
+</div>
+<a id="a14f0ec4c1f6bf5a43423323fd9c34425" name="a14f0ec4c1f6bf5a43423323fd9c34425"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14f0ec4c1f6bf5a43423323fd9c34425">&#9670;&#160;</a></span>failures</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int terrain::MaterialSimulation::Snapshot::failures = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Failed commands and steps so far: a repeated message still counts. </p>
+
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00038">38</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
 </div>
 </div>
@@ -168,9 +208,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00034">34</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00035">35</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00049">TerrainView::setMaterialLayers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00050">TerrainView::setMaterialLayers()</a>.</p>
 
 </div>
 </div>
@@ -188,7 +228,7 @@ Public Attributes</h2></td></tr>
 
 <p>Increases with every published change. </p>
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00032">32</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00033">33</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
 </div>
 </div>
@@ -204,9 +244,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00034">34</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00035">35</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00049">TerrainView::setMaterialLayers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00050">TerrainView::setMaterialLayers()</a>.</p>
 
 </div>
 </div>
@@ -222,9 +262,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00034">34</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00035">35</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00049">TerrainView::setMaterialLayers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00050">TerrainView::setMaterialLayers()</a>.</p>
 
 </div>
 </div>
@@ -240,9 +280,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00034">34</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00035">35</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00049">TerrainView::setMaterialLayers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00050">TerrainView::setMaterialLayers()</a>.</p>
 
 </div>
 </div>
@@ -258,9 +298,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00034">34</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00035">35</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00049">TerrainView::setMaterialLayers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00050">TerrainView::setMaterialLayers()</a>.</p>
 
 </div>
 </div>
@@ -276,9 +316,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00034">34</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00035">35</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00049">TerrainView::setMaterialLayers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00050">TerrainView::setMaterialLayers()</a>.</p>
 
 </div>
 </div>
@@ -296,7 +336,7 @@ Public Attributes</h2></td></tr>
 
 <p>Rock + sand + lava + water. </p>
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00033">33</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00034">34</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
 </div>
 </div>
@@ -312,9 +352,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00034">34</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_material_simulation_8h_source.html#l00035">35</a> of file <a class="el" href="_material_simulation_8h_source.html">MaterialSimulation.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00049">TerrainView::setMaterialLayers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_terrain_view_sculpt_8cpp_source.html#l00050">TerrainView::setMaterialLayers()</a>.</p>
 
 </div>
 </div>

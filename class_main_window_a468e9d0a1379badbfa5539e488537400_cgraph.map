@@ -1,0 +1,5 @@
+<map id="MainWindow::onWindChanged" name="MainWindow::onWindChanged">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,224,33"/>
+<area shape="rect" id="Node000002" href="$namespaceterrain.html#a21e788bb7c25e821374970b5a84fc207" title="Wind from a dial angle and a strength." alt="" coords="272,5,434,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,17,259,19,253,19,224,22"/>
+</map>

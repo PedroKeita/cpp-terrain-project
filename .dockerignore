@@ -1,0 +1,10 @@
+# Only the sources reach the image: local build trees are large and host-specific
+.git
+build/
+out/
+cmake-build-*/
+build-cov/
+docs/doxygen/
+images/
+.idea/
+.vscode/

@@ -1,0 +1,15 @@
+# docker compose run --rm --build test       -> build and run every test
+# docker compose run --rm --build coverage   -> coverage report in ./out/coverage-report (fails below 80%)
+services:
+  test:
+    build:
+      context: .
+      target: test
+
+  coverage:
+    build:
+      context: .
+      target: build
+    command: ["bash", "-c", "./scripts/coverage.sh && cp -r out/coverage-report/. /report/"]
+    volumes:
+      - ./out/coverage-report:/report

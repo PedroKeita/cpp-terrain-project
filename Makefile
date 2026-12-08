@@ -8,7 +8,8 @@ TIDY_ARGS    ?=
 APP          := out/app/cpp-terrain-project
 
 CORE_SOURCES := $(wildcard src/generation/*.cpp src/life/*.cpp src/output/*.cpp src/sandbox/*.cpp tests/*/*.cpp)
-ALL_SOURCES   = $(shell git ls-files '*.cpp' '*.h')
+# make's own wildcard, not a shell command: same file list on Linux, macOS and Windows, with or without .git
+ALL_SOURCES  := main.cpp $(wildcard include/terrain-generator/*/*.h src/*/*.cpp src/*/*.h tests/*/*.cpp)
 
 .PHONY: help test build app run lint format format-check tidy coverage docker-test docker-coverage clean
 
@@ -30,6 +31,7 @@ run: app ## Build and start the desktop app
 lint: format-check tidy ## Formatting check + static analysis
 
 format-check: ## Fail if any file is not clang-formatted
+	@test -n "$(filter %.cpp,$(ALL_SOURCES))" || { echo "format-check: no sources found" >&2; exit 1; }
 	$(CLANG_FORMAT) --dry-run --Werror $(ALL_SOURCES)
 
 format: ## Reformat every C++ file in place

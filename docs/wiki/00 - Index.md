@@ -26,9 +26,10 @@ erosão hidráulica → viewport OpenGL embutida.
 | [[Referências de Pesquisa]] | Papers e docs que embasam o projeto |
 | [[Decisões]] | Registro de decisões técnicas (estilo ADR) |
 | [[Problemas Conhecidos]] | Riscos e pendências abertas |
+| [[Diário de Desenvolvimento]] | Observações e problemas registrados ao longo do desenvolvimento |
 | [[Glossário]] | Termos usados no código e nas notas |
 
 ## Estado atual (2026-12-05)
 - Núcleo (`terrain_core`): 40 testes GoogleTest passando, sem warnings em `-Wall -Wextra`.
-- App Qt (Fases 1–3): **ainda não compilado/validado** — ver [[Problemas Conhecidos]].
+- App Qt: compilado e testado com Qt 6.12.1. Interface redesenhada (temas escuro e claro); próxima fase: cenário. Ver [[Diário de Desenvolvimento]].
 - Branch de trabalho: `develop`.

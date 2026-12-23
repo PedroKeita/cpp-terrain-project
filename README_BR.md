@@ -20,7 +20,9 @@ Começou como trabalho da faculdade (computação gráfica) em 2025 e eu continu
 
 ## 2. Demonstração
 
-> Espaço reservado: GIF de um esboço virando terreno e depois lava encontrando água.
+[![Um esboço virando terreno 3D, lava encontrando água e a caminhada em primeira pessoa](images/demo.gif)](images/terrain-sketch.mp4)
+
+[Veja o vídeo completo](images/terrain-sketch.mp4) (40 segundos, com som).
 
 ![Esboço 2D](images/before-convert.png)
 ![Terreno 3D](images/after-convert.png)

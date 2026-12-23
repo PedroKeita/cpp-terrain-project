@@ -21,7 +21,9 @@ It started as a university assignment (computer graphics) in 2025 and I kept dev
 
 ## 2. Demo
 
-> Placeholder: GIF of a sketch turning into terrain, then lava meeting water.
+[![A sketch turning into 3D terrain, lava meeting water and a first-person walk](images/demo.gif)](images/terrain-sketch.mp4)
+
+[Watch the full video](images/terrain-sketch.mp4) (40 seconds, with sound).
 
 ![2D sketch](images/before-convert.png)
 ![3D terrain](images/after-convert.png)
